@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="44dddac">
+<meta name="nyawa-build" content="3a64794">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -1785,6 +1785,7 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
     <h4 class="how-sub">【カードに出ること】</h4>
     <ul>
       <li>今のコーデの全身（着がえると、カードの絵も変わるよ）・名前・好きな子・最高ステージ・<b>フレンドID</b>が出るよ。</li>
+      <li>フレンドIDの<b>コピー</b>を押すと、IDをコピーできるよ（「画像でシェア」の絵にはボタンは入らないよ）。</li>
       <li>書いたときだけ、<b>誕生日</b>（月日だけ）・<b>自己紹介</b>・<b>X・Instagram・TikTok</b>・<b>URL</b>も出るよ。</li>
       <li>全身の絵を押すと大きく見られるよ。</li>
       <li>自分のカードの<b>画像でシェア</b>を押すと、カードが1枚の画像になって、ゲームのリンクといっしょにSNSに送れるよ。</li>
@@ -2099,7 +2100,7 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
         <div class="card-pet"><canvas id="pc-pet" aria-hidden="true"></canvas><span id="pc-pet-name"></span></div>
         <dl class="pc-mini"><div id="pc-bday-row"><dt><img src="ui/ic-cake.webp" alt="誕生日"></dt><dd id="pc-bday"></dd></div><div><dt><img src="ui/ic-star.webp" alt="最高ステージ"></dt><dd id="pc-stage"></dd></div></dl></div>
     </div>
-    <div class="friend-id" id="friend-id-row" hidden><span>フレンドID</span><strong id="friend-id"></strong></div>
+    <div class="friend-id" id="friend-id-row" hidden><span>フレンドID</span><strong id="friend-id"></strong><button class="pill" id="friend-id-copy" type="button">コピー</button></div>
     <p class="pc-bio" id="pc-bio"></p>
     <div class="pc-sns" id="pc-sns"></div>
     <p class="pc-empty" id="pc-empty" hidden>まだカードが書かれていないよ。</p>
@@ -3418,6 +3419,7 @@ function renderMyStamps(){
     return li;
   }));
 }
+get('friend-id-copy').onclick=async()=>{const b=get('friend-id-copy');try {await navigator.clipboard.writeText(get('friend-id').textContent);b.textContent='コピーした！';} catch {b.textContent='長押しでコピーしてね';}setTimeout(()=>b.textContent='コピー',1800);};
 // ---- フレンドID: a short code made from each player's id ----
 const FID_CHARS='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 function friendCode(id){
