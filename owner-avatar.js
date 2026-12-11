@@ -1125,7 +1125,9 @@
         label.textContent=day+'日目';amount.textContent=coins+'コイン';
         token.textContent=done?'✓':'¢';token.className='bonus-token';token.setAttribute('aria-hidden','true');
         card.className=done?'bonus-done':day===step?'bonus-today':'';
-        card.append(label,token,amount);return card;
+        card.append(label,token,amount);
+        if(day===dailyRewards.length){const tk=document.createElement('small');tk.className='bonus-ticket';tk.innerHTML='<i class="tk-ic" aria-hidden="true"></i>×2';tk.setAttribute('aria-label','ガチャチケット2枚');card.classList.add('bonus-last');card.append(tk);}
+        return card;
       }));
       claim.textContent=claimed?'閉じる':'もらう';
       get('daily-bonus-later').hidden=claimed;
@@ -1143,7 +1145,7 @@
       if(claimed){bonus.close();return;}
       const reward=dailyRewards[step-1];
       state.coins+=reward;logCoins(reward,'ログインボーナス');state.day=localDate();state.bonusStep=step;save();renderBonus();
-      status.innerHTML=`＋${reward}コインを受け取ったよ！（<i class="coin-ic" aria-hidden="true"></i> ${(state.coins+state.paidCoins).toLocaleString('ja-JP')}）`;document.dispatchEvent(new Event('nyan:daily-claimed'));
+      status.innerHTML=`＋${reward}コイン${step===dailyRewards.length?'とガチャチケット2枚':''}を受け取ったよ！（<i class="coin-ic" aria-hidden="true"></i> ${(state.coins+state.paidCoins).toLocaleString('ja-JP')}）`;document.dispatchEvent(new CustomEvent('nyan:daily-claimed',{detail:{step,last:step===dailyRewards.length}}));
     };
     renderBonus();
     if(document.readyState==='complete') maybeShowBonus(); else window.addEventListener('load',maybeShowBonus,{once:true});

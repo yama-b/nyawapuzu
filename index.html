@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="6589a84">
+<meta name="nyawa-build" content="6072637">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -1559,6 +1559,7 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
 .vl-offline{display:grid;gap:6px;justify-items:center;text-align:center;margin:0 0 12px;padding:14px 14px 16px;border-radius:18px;background:#fff;box-shadow:0 4px 14px #8fbfe022}.vl-offline b{font-size:16px;color:#c0729a}.vl-offline small{font-size:13px;line-height:1.6;color:#8aa0b3}.vl-offline button{margin-top:4px;padding:9px 22px;border:0;border-radius:999px;background:#ecbfd2;color:#fff;font:inherit;font-size:14px;font-weight:800;cursor:pointer}
 .visit-photo-hint{display:flex;align-items:center;justify-content:center;gap:5px;margin:6px 0 2px;font-size:12.5px;font-weight:700;color:#c0729a}.visit-photo-hint svg{width:17px;height:17px;flex:none}
 .foot-list .foot-cam{margin-left:auto;display:grid;justify-items:center;gap:1px;flex:none;padding:6px 10px;border:0;border-radius:14px;background:#fbeef4;color:#c0729a;font:inherit;font-size:11px;font-weight:800;cursor:pointer;box-shadow:none!important;min-height:0!important}.foot-list .foot-cam svg{width:20px;height:20px}.foot-list .foot-cam span{color:inherit;font-weight:800}.foot-photo-hint{margin:0 0 6px}
+.bonus-days li.bonus-last .bonus-ticket{display:flex;align-items:center;justify-content:center;gap:2px;font-size:13px;margin-top:-2px;font-weight:800;color:#c0729a;white-space:nowrap}.bonus-days li.bonus-last .bonus-ticket .tk-ic{width:20px;height:20px}
 </style>
 </head>
 <body data-screen="home">
@@ -1770,8 +1771,9 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
     <li><b>初めて遊ぶとき</b>に、<b>500コイン</b>がもらえるよ。</li>
     <li>ホームの<b>今日のミッション</b>：その日初めて遊ぶときは、ログインボーナスのあとに自動で出るよ。毎日3つのミッションが出るよ（パズル・ガチャや着せ替えなど・写真館やみんなのコーデから1つずつ）。写真館のミッションは<b>行く</b>ボタンでそのまま行けるよ。1つクリアで<b>30コイン</b>、3つ全部クリアで<b>ガチャチケット1まい</b>。日付が変わると新しいミッションになるよ。</li>
     <li>ホームの<b>お知らせ</b>：新しいガチャが始まったときや、できることが増えたときにお知らせするよ。新しいお知らせがあると、ピンクの丸がつくよ。</li>
-    <li>ステージをクリアするとコインがもらえるよ（にゃんパズ・わんパズ）。<b>★1で20・★2で30・★3で50</b>コイン。そのステージを<b>初めてクリア</b>したときは、さらに<b>＋30</b>！毎日の<b>ログインボーナス</b>でもコインがもらえるよ（続けて受け取るほど増えるよ）。</li>
+    <li>ステージをクリアするとコインがもらえるよ（にゃんパズ・わんパズ）。<b>★1で20・★2で30・★3で50</b>コイン。そのステージを<b>初めてクリア</b>したときは、さらに<b>＋30</b>！毎日の<b>ログインボーナス</b>でもコインがもらえるよ（続けて受け取るほど増えるよ）。<b>7日目</b>には<b>ガチャチケット2枚</b>もついてくるよ。</li>
     <li>にゃんパズ・わんパズそれぞれで、<b>10ステージ</b>ごとに<b>ガチャチケット</b>が1枚もらえるよ。</li>
+    <li>ログインボーナスの<b>7日目</b>にも、<b>ガチャチケット</b>が<b>2枚</b>もらえるよ。</li>
     <li>記録はにゃん・わん別々。止めたところから続きを遊べるよ。</li>
     <li><b>コインの数</b>（プロフィール右上・パズルのレベルマップの横・お店）をタップすると<b>コインショップ</b>が開くよ。今は<b>試作版</b>なので、コインを買うことはまだできないよ。<b>正式リリース</b>したら、コインショップでコインを買えるようになるよ。ショップの「コインの記録を見る」から、<b>コインの記録</b>（いつ・何で・何枚増えた／減った）が見られるよ。</li>
   </ol></details>
@@ -2322,7 +2324,7 @@ window.nyanAsk=(onYes,text='保存されていませんが大丈夫ですか？'
   if(!d.open) d.showModal();
 };
 </script>
-<script src="owner-avatar.js?v=273"></script>
+<script src="owner-avatar.js?v=274"></script>
 <script>
 const cats = [
   {name:'茶トラ', tile:'#ffaca3', fur:'#ffc894', ink:'#b76741', ear:'#ffe3bd'},
@@ -5862,7 +5864,7 @@ function setIconText(el,text){
     const k=ITEMS.findIndex(x=>x.id===m[1]);const i=document.createElement('i');i.className='item-pic item-inline';i.style.setProperty('--i',k);i.setAttribute('aria-hidden','true');el.append(i);
   }
 }
-document.addEventListener('nyan:daily-claimed',()=>{const it=giveItem();const st=get('daily-bonus-status');if(st){const span=document.createElement('span');setIconText(span,` アイテム「${itemTag(it)}${it.name}」もプレゼント！`);st.append(span);}});
+document.addEventListener('nyan:daily-claimed',e=>{if(e.detail?.last){prog().tickets+=2;saveProgress(false);}const it=giveItem();const st=get('daily-bonus-status');if(st){const span=document.createElement('span');setIconText(span,` アイテム「${itemTag(it)}${it.name}」もプレゼント！`);st.append(span);}});
 function renderItems(){
   const box=get('items');if(!box) return;
   box.replaceChildren(...ITEMS.map(it=>{
@@ -6983,6 +6985,7 @@ const NEWS=[
   {d:'2026-12-12',t:'ランキングのごほうびができたよ',b:'毎週月曜日に、先週のフレンドランキングの順位でコインやガチャチケットがもらえるよ。フレンドに抜かれたときもお知らせが出るよ。'},
   {d:'2026-12-12',t:'フレンドと遊べることが増えたよ',b:'フレンドに毎日プレゼントを送れるようになったよ（送っても届いてもコインがもらえるよ）。フレンドのお部屋に遊びに行くとボーナスコイン、「今週のランキング」でフレンドと点数を比べられるよ。'},
   {d:'2026-12-12',t:'♡を送るとコインがもらえるようになったよ',b:'みんなのコーデで♡を1回送るごとに5コイン（1日50コインまで）もらえるよ。'},
+  {d:'2026-12-12',t:'ログインボーナス7日目にチケット2枚！',b:'毎日のログインボーナスの7日目に、300コインといっしょにガチャチケットが2枚もらえるようになったよ。'},
   {d:'2026-12-12',t:'お友だちのお部屋で記念撮影！',b:'お友だちのお部屋に遊びに行くと、自分もいっしょにお部屋に立つよ。お部屋をタップして「画像を保存」で、2人の記念撮影ができるよ。足あとの「撮る」で、来てくれた人と自分のお部屋でも撮れるよ。'},
   {d:'2026-12-12',t:'フレンドのお知らせができたよ',b:'だれかがあなたをフレンドに追加すると、ゲームを開いたときにお知らせが出るよ。'},
   {d:'2026-12-11',t:'ガチャの確率が見られるようになったよ',b:'ガチャの画面の「確率」から、レア度ごとと、1つずつの確率が見られるよ。'},
