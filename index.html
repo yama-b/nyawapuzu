@@ -23,8 +23,8 @@
     storageBucket:"nyawapuzu.firebasestorage.app",messagingSenderId:"107040792125",appId:"1:107040792125:web:f10554b4a0287629009454"};
   let ready=null;
   const fb=()=>!FIREBASE_CONFIG?Promise.resolve(null):ready||(ready=(async()=>{
-    const B='https://www.gstatic.com/firebasejs/10.12.2/';
-    const [{initializeApp},A,F]=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase-auth.js'),import(B+'firebase-firestore.js')]);
+    // Firebase 10.12.2, bundled into app/firebase.js (only what the game uses)
+    const A=await import('./app/firebase.js'), F=A, {initializeApp}=A;
     const app=initializeApp(FIREBASE_CONFIG), auth=A.getAuth(app);
     const user=await new Promise((res,rej)=>{const un=A.onAuthStateChanged(auth,u=>{if(u){un();res(u);}});if(!auth.currentUser) A.signInAnonymously(auth).catch(rej);});
     const fs=F.getFirestore(app);
