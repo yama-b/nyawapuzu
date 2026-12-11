@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="0836aa0">
+<meta name="nyawa-build" content="cd80505">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -1515,13 +1515,13 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
   <div class="welcome-wordmark"><h1 class="nyawa-title"><img class="nyawa-logo" src="nyawa-logo2.webp" width="900" height="465" alt="にゃわパズ"></h1></div>
   <div class="animal-choice" id="animal-choice" role="group" aria-label="遊ぶパズルを選ぶ"><button class="animal-option" type="button" data-animal="cat" aria-pressed="true"><img class="animal-face" src="ui/face-cat.webp" alt="" aria-hidden="true"><img class="animal-logo" src="nyan-logo.webp?l2" alt="にゃんパズ"></button><button class="animal-option" type="button" data-animal="dog" aria-pressed="false"><img class="animal-face" src="ui/face-dog.webp" alt="" aria-hidden="true"><img class="animal-logo" src="wan-logo.webp?l2" alt="わんパズ"></button></div>
   <div class="welcome-actions"><button class="primary welcome-play" id="start-puzzle" type="button">パズルで遊ぶ</button></div><div class="welcome-tools"><button class="pill img-btn home-tool" id="welcome-guide" type="button" aria-label="遊び方" style="background-image:url(ui/btn-guide.webp?b2)">遊び方</button><button class="pill home-tool home-label" id="welcome-bonus" type="button" aria-label="ログインボーナス"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7h-2.2c.1-.3.2-.7.2-1a3 3 0 0 0-5.5-1.7L12 5l-.5-.7A3 3 0 0 0 6 6c0 .3.1.7.2 1H4a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h7V7h2v5h7a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1zM9 7a1 1 0 1 1 1-1v1H9zm6 0h-1V6a1 1 0 1 1 1 1zM4 13v7a1 1 0 0 0 1 1h6v-8H4zm9 8h6a1 1 0 0 0 1-1v-7h-7v8z"/></svg><span>ログイン<br>ボーナス</span></button><button class="pill home-tool home-label mission-open" id="welcome-mission" type="button" aria-label="今日のミッション"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6a2 2 0 0 1 2 2h1a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h1a2 2 0 0 1 2-2zm0 2v1h6V5H9zm-.7 6.3-1.4 1.4 2.6 2.6 5.1-5.1-1.4-1.4-3.7 3.7-1.2-1.2zM8 17v1.5h8V17H8z"/></svg><span>今日の<br>ミッション</span><b class="mission-dot" id="mission-dot" hidden></b></button><button class="pill home-tool home-label" id="welcome-news" type="button" aria-label="お知らせ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a2.4 2.4 0 0 0 2.4-2.3H9.6A2.4 2.4 0 0 0 12 22zm7-5.6-1.6-1.7V10c0-2.9-1.6-5.3-4.3-6V3.4a1.1 1.1 0 0 0-2.2 0V4c-2.7.7-4.3 3.1-4.3 6v4.7L5 16.4V18h14z"/></svg><span>お知らせ</span><b class="mission-dot" id="news-dot" hidden></b></button></div>
-  <div class="first-steps" id="first-steps" hidden><img src="ui/first-steps.webp" width="900" height="442" alt="はじめての方へ　1. パズルで遊んでコインをためよう　2. コインでガチャを回して、服や家具をゲット　3. 着せかえやお部屋を、すきなようにかざろう"></div>
+  <div class="first-steps" id="first-steps" hidden><img src="ui/first-steps.webp" width="900" height="442" alt="初めての方へ　1. パズルで遊んでコインをためよう　2. コインでガチャを回して、服や家具をゲット　3. 着せかえやお部屋を、すきなようにかざろう"></div>
   <img class="home-team-logo" src="ui/chomu-banner.webp" width="800" height="183" alt="ちょむGAMES">
 </section>
 <div class="layout" id="play-area" hidden>
 <section class="intro">
 <div class="hero" aria-hidden="true"><canvas data-cat="0"></canvas><canvas data-cat="3"></canvas><span class="note">♪</span><span class="spark">✦</span></div>
-<button type="button" class="play-home" id="play-home" aria-label="トップへ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 10v9.5h5v-6h3v6h5V10"/></svg><span>トップ</span></button><div class="puzzle-nav"><button class="pill puzzle-home" id="puzzle-home" type="button">トップへ</button><button class="pill puzzle-home" id="puzzle-map" type="button">レベルマップ</button><button type="button" class="card-coins nav-coins" id="nav-coins-btn" aria-label="コイン（コインショップをひらく）"><i class="coin-ic" aria-hidden="true"></i> <b id="nav-coins">0</b></button></div>
+<button type="button" class="play-home" id="play-home" aria-label="トップへ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 10v9.5h5v-6h3v6h5V10"/></svg><span>トップ</span></button><div class="puzzle-nav"><button class="pill puzzle-home" id="puzzle-home" type="button">トップへ</button><button class="pill puzzle-home" id="puzzle-map" type="button">レベルマップ</button><button type="button" class="card-coins nav-coins" id="nav-coins-btn" aria-label="コイン（コインショップを開く）"><i class="coin-ic" aria-hidden="true"></i> <b id="nav-coins">0</b></button></div>
 <h1><canvas class="wan-mascot" aria-hidden="true"></canvas><img class="mode-logo" data-mode="dog" src="wan-logo.webp?l2" width="900" height="296" alt="わんパズ"><img class="mode-logo" data-mode="cat" src="nyan-logo.webp?l2" width="900" height="278" alt="にゃんパズ"><b class="title-animal" style="font-weight:inherit">にゃん</b><span>パズ</span></h1>
 <p class="description" id="instructions">同じ柄が上下左右に2匹以上つながったらタップすると、鳴いて消えるよ。（設定で「光らせてからもう一度タップで消す」にもできるよ）<br>手数のうちに<b>おねがい</b>をかなえよう。<br>5匹以上まとめて消すと<b>おもちゃ</b>が出るよ。<br>同じ子を続けて消すと<b>なかよしコンボ</b>！<br><b>好きな子</b>のゲージがたまったらタップでお手伝い。<span class="item-help"><b class="item-help-title">アイテム（手数は減らない・無い時はコインで買える）</b><span><i class="item-pic" style="--i:0"></i>毛糸玉：置いたマスの縦と横を消す（<i class="coin-ic" aria-hidden="true"></i>50）</span><span><i class="item-pic" style="--i:1"></i>鈴：置いたマスと同じ子を全部消す（<i class="coin-ic" aria-hidden="true"></i>80）</span><span><i class="item-pic" style="--i:2"></i>まぜる：盤の子を混ぜる（<i class="coin-ic" aria-hidden="true"></i>30）</span><span><i class="item-pic" style="--i:3"></i>＋5手：手数が5増える（<i class="coin-ic" aria-hidden="true"></i>100）</span></span></p>
 <div class="legend" id="legend" aria-label="遊び方"></div>
@@ -1537,8 +1537,8 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
 <div class="orders" id="orders" aria-label="おねがい"></div>
 <div class="helpers"><div class="nyan-goalrow"><img class="orders-tag tag-img" src="ui/tag-odai.webp" alt="この面のお題"><div class="nyan-goals" id="nyan-goals"></div></div><div class="statpills helper-stats"><div class="sp" id="goal-stat" style="--sp:url(ui/stat-moves-w.webp?w2);--pt:52%"><b id="goal"></b><span id="goal-label" hidden></span></div></div><span class="combo" id="combo" hidden></span></div>
 <div class="toolrow"><button class="item-btn flower-btn" id="flower" type="button" aria-pressed="false" title="1匹だけで孤立しているのを1匹消す"><span class="flower-ic" aria-hidden="true"></span><b>0</b></button><div class="items" id="items" aria-label="アイテム"></div></div>
-<div class="result-banner" id="game-result" hidden><strong>ゲームオーバー</strong><span id="game-result-score"></span><span class="revive-row"><button class="pill revive" id="revive" type="button" hidden>＋5手でつづける</button><button class="pill revive revive-buy" id="revive-buy" type="button" hidden><i class="coin-ic" aria-hidden="true"></i>100で＋5手</button></span></div>
-<div class="board-area"><span class="streak-badge" id="streak-badge" hidden></span><span class="hard-badge" id="hard-badge" hidden>むずかしい・コイン2倍</span><div class="board" id="board" aria-label="パズル盤" aria-describedby="instructions"></div><div class="blocked-board" id="blocked-board" aria-hidden="true" hidden>手詰まり…</div><div class="tip-card" id="tip-card" role="dialog" aria-labelledby="tip-title" hidden><small>あたらしいこと</small><strong id="tip-title"></strong><p id="tip-text"></p><button class="primary" type="button" id="tip-ok">わかった！</button></div>
+<div class="result-banner" id="game-result" hidden><strong>ゲームオーバー</strong><span id="game-result-score"></span><span class="revive-row"><button class="pill revive" id="revive" type="button" hidden>＋5手で続ける</button><button class="pill revive revive-buy" id="revive-buy" type="button" hidden><i class="coin-ic" aria-hidden="true"></i>100で＋5手</button></span></div>
+<div class="board-area"><span class="streak-badge" id="streak-badge" hidden></span><span class="hard-badge" id="hard-badge" hidden>難しい・コイン2倍</span><div class="board" id="board" aria-label="パズル盤" aria-describedby="instructions"></div><div class="blocked-board" id="blocked-board" aria-hidden="true" hidden>手詰まり…</div><div class="tip-card" id="tip-card" role="dialog" aria-labelledby="tip-title" hidden><small>あたらしいこと</small><strong id="tip-title"></strong><p id="tip-text"></p><button class="primary" type="button" id="tip-ok">わかった！</button></div>
 <div class="clear-celebration" id="clear-celebration" aria-hidden="true" hidden>
   <div class="clear-confetti" id="clear-confetti"></div>
   <div class="clear-message"><span class="clear-stage" id="clear-stage"></span><strong>おめでとう！！！！</strong><span class="clear-english" lang="en">Congratulations!!</span></div>
@@ -1555,34 +1555,34 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
 <button class="wan-slot wan-keep" id="wan-keep" type="button" aria-label="キープ"><small>キープ</small><canvas width="128" height="128"></canvas></button>
 <div class="wan-slot wan-now"><small>いま</small><canvas id="wan-now" width="128" height="128"></canvas></div>
 <div class="wan-slot wan-next"><small>つぎ</small><canvas width="128" height="128"></canvas></div>
-<div class="wan-slot wan-next"><small>そのつぎ</small><canvas width="128" height="128"></canvas></div>
+<div class="wan-slot wan-next"><small>その次</small><canvas width="128" height="128"></canvas></div>
 </div>
 <div class="statpills helper-stats"><div class="sp" id="wan-left" style="--sp:url(ui/stat-moves-w.webp?w2);--pt:52%"><b></b></div></div>
 </div>
 
 <div class="board-area wan-board-area"><div class="board wan-board" id="wan-board" style="--columns:6" aria-label="わんこの盤。列をタップすると落ちるよ"></div>
-<div class="wan-born" id="wan-born" hidden></div><div class="wan-danger-tag" aria-hidden="true">あぶない！</div>
+<div class="wan-born" id="wan-born" hidden></div><div class="wan-danger-tag" aria-hidden="true">危ない！</div>
 <div class="wan-falling" id="wan-falling" hidden><canvas width="128" height="128"></canvas></div>
 <div class="wan-result" id="wan-result" hidden><strong id="wan-result-title"></strong><span id="wan-result-text"></span><span class="wan-result-actions" id="wan-result-actions"></span></div></div>
 <div class="wan-ladder" id="wan-ladder" aria-label="わんこの育ち順"></div>
 <div class="footer"><div class="actions wan-actions" hidden role="group" aria-label="わんこを動かす"><button class="pill wan-mv" type="button" id="wan-left-btn" aria-label="左へ">◀</button><button class="pill wan-dn" type="button" id="wan-down-btn">すぐ落とす</button><button class="pill wan-mv" type="button" id="wan-right-btn" aria-label="右へ">▶</button><button class="pill wan-rs" id="wan-reset" type="button">やり直す</button></div><p class="status" id="wan-status" role="status"></p></div>
 <nav class="wan-bar" id="wan-bar" aria-label="メニュー"><button type="button" id="wb-menu" aria-expanded="false" aria-controls="wan-menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg><span>メニュー</span></button><div class="wan-rise" id="wan-rise" aria-live="polite"></div><button type="button" id="wb-ladder" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19V13M12 19V9M19 19V5M3 19.5h18"/></svg><span>育ち順</span></button><div class="wan-menu" id="wan-menu" hidden><button type="button" id="wb-map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5 9 4.5l6 2 5-2v13l-5 2-6-2-5 2zM9 4.5v13M15 6.5v13"/></svg><span>マップ</span></button><button type="button" id="wb-guide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .9-1 1.6v.6M12 17h.01"/></svg><span>遊び方</span></button><button type="button" id="wb-settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4zM19.4 13.5l1.6 1.2-2 3.4-1.9-.7a7.6 7.6 0 0 1-2 1.2L14.8 21h-4l-.3-2.4a7.6 7.6 0 0 1-2-1.2l-1.9.7-2-3.4 1.6-1.2a7.7 7.7 0 0 1 0-3L4.6 9.3l2-3.4 1.9.7a7.6 7.6 0 0 1 2-1.2L10.8 3h4l.3 2.4a7.6 7.6 0 0 1 2 1.2l1.9-.7 2 3.4-1.6 1.2a7.7 7.7 0 0 1 0 3z"/></svg><span>設定</span></button></div></nav>
-<div class="legend wan-legend"><p class="description wan-desc">わんこが上から落ちてくるよ。<br>盤を<b>指でなぞって</b>動かして、<b>はなすと落ちる</b>よ。<br>同じ子を<b>3匹くっつける</b>と<b>合体</b>！<br>育った子がまたくっつくと<b>れんさ</b>！<br>点数がどんどんアップ。<br><b>つぎ</b>の子を見ながら、<b>キープ</b>も使ってみてね。<span class="item-help"><b class="item-help-title">あそびかた</b><span>お題の子を、残り手数のうちに作るとクリア</span><span>ほね：何回か置くと下からせり上がる</span><span>ほねのとなりで合体すると、ほねがくだける</span><span>キープ：いまの子を取っておける</span><span>にじわんこ：となりの子に変身（ステージ4から）</span><span>手数がなくなったら（<i class="coin-ic" aria-hidden="true"></i>100）で＋5回</span></span></p></div>
+<div class="legend wan-legend"><p class="description wan-desc">わんこが上から落ちてくるよ。<br>盤を<b>指でなぞって</b>動かして、<b>離すと落ちる</b>よ。<br>同じ子を<b>3匹くっつける</b>と<b>合体</b>！<br>育った子がまたくっつくと<b>連鎖</b>！<br>点数がどんどんアップ。<br><b>つぎ</b>の子を見ながら、<b>キープ</b>も使ってみてね。<span class="item-help"><b class="item-help-title">あそびかた</b><span>お題の子を、残り手数のうちに作るとクリア</span><span>ほね：何回か置くと下からせり上がる</span><span>ほねの隣で合体すると、ほねが砕ける</span><span>キープ：今の子を取っておける</span><span>にじわんこ：隣の子に変身（ステージ4から）</span><span>手数がなくなったら（<i class="coin-ic" aria-hidden="true"></i>100）で＋5回</span></span></p></div>
 </section>
 </div>
 </main>
 <dialog class="settings coin-shop" id="coin-shop" aria-labelledby="coin-shop-title">
   <h2 id="coin-shop-title"><i class="coin-ic" aria-hidden="true"></i> コインショップ</h2>
-  <p class="coin-shop-have">いまのコイン <b id="coin-shop-have">0</b> 枚</p>
+  <p class="coin-shop-have">今のコイン <b id="coin-shop-have">0</b> 枚</p>
   <div class="coin-shop-wip"><span aria-hidden="true">🚧</span><b>ただいま工事中</b><small>コインを買えるお店を準備中だよ。<br>もうしばらく待っててね！</small></div>
   <button class="link-btn" type="button" id="coin-shop-log">コインの記録を見る ›</button>
-  <button class="pill" type="button" id="coin-shop-close">とじる</button>
+  <button class="pill" type="button" id="coin-shop-close">閉じる</button>
 </dialog>
 <dialog class="settings coin-log" id="coin-log" aria-labelledby="coin-log-title">
   <h2 id="coin-log-title"><i class="coin-ic" aria-hidden="true"></i> コインの記録</h2>
   <p class="coin-log-sum" id="coin-log-sum"></p>
   <ol class="coin-log-list" id="coin-log-list"></ol>
-  <button class="pill" type="button" id="coin-log-close">とじる</button>
+  <button class="pill" type="button" id="coin-log-close">閉じる</button>
 </dialog>
 <dialog class="stage-result" id="stage-result" aria-labelledby="stage-result-title" aria-describedby="stage-result-stars stage-result-scores">
   <img src="nyan-emblem.webp" alt="">
@@ -1591,7 +1591,7 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
   <dl class="stage-result-scores" id="stage-result-scores">
     <div class="stage-result-total"><dt>累計スコア</dt><dd id="stage-result-total"></dd></div>
     <div><dt>今回の点数</dt><dd id="stage-result-score"></dd></div>
-    <div><dt>のこった手数</dt><dd id="stage-result-goal"></dd></div>
+    <div><dt>残った手数</dt><dd id="stage-result-goal"></dd></div>
     <div><dt>自己ベスト</dt><dd id="stage-result-best"></dd></div>
   </dl>
   <div class="stage-result-actions">
@@ -1612,24 +1612,24 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
   <img class="guide-first" src="ui/first-steps.webp" width="900" height="442" alt="はじめての方へ　1. パズルで遊んでコインをためよう　2. コインでガチャを回して、服や家具をゲット　3. 着せかえやお部屋を、すきなようにかざろう">
   <p class="visit-note">にゃわパズでできることだよ。気になるところをタップしてね。</p>
   <details class="how-to"><summary>ボタンの説明（画面ごと）</summary><ol>
-    <li>パズル・着せ替え・模様替え・写真館・ガチャの画面をはじめて開いたときだけ、ボタンを丸でかこんで、何のボタンか教えてくれるよ（2回目からは出ないよ）。</li>
+    <li>パズル・着せ替え・模様替え・写真館・ガチャの画面を初めて開いたときだけ、ボタンを丸でかこんで、何のボタンか教えてくれるよ（2回目からは出ないよ）。</li>
     <li>あとで見たくなったら、ここの絵をタップすると大きく見られるよ。</li></ol>
     <div class="coach-shots"><button type="button" class="coach-shot" style="--i:0" aria-label="にゃんパズのボタンの説明を大きく見る"><span></span><small>にゃんパズ</small></button><button type="button" class="coach-shot" style="--i:5" aria-label="わんパズのボタンの説明を大きく見る"><span></span><small>わんパズ</small></button><button type="button" class="coach-shot" style="--i:1" aria-label="着せ替えのボタンの説明を大きく見る"><span></span><small>着せ替え</small></button><button type="button" class="coach-shot" style="--i:2" aria-label="模様替えのボタンの説明を大きく見る"><span></span><small>模様替え</small></button><button type="button" class="coach-shot" style="--i:3" aria-label="写真館のボタンの説明を大きく見る"><span></span><small>写真館</small></button><button type="button" class="coach-shot" style="--i:4" aria-label="ガチャのボタンの説明を大きく見る"><span></span><small>ガチャ</small></button></div>
   </details>
   <details class="how-to"><summary>にゃんパズの遊び方</summary>
     <ol>
       <li>同じ柄の子が上下左右に<b>2匹以上</b>つながっていたら<b>タップで消える</b>よ。設定の<b>「1回タップで消す」</b>を切ると、光らせてからもう一度タップで消すやり方になるよ。</li>
-      <li>はじめのステージでは、新しいことが出てくるたびに<b>説明カード</b>が出るよ。</li>
-      <li>上に出ている<b>おねがい</b>（この子を○匹消す、5匹以上まとめ消し、おもちゃを使う）を、<b>のこり手数</b>のうちにぜんぶかなえるとクリア！</li>
-      <li>画面の上に、左から<b>応援する子</b>・まんなかの丸に<b>のこり手数</b>（下の★はいまクリアしたときの星の目安）・右に<b>スコア</b>が出るよ。その下の段に<b>お題</b>が大きく出るよ。盤はどのステージも<b>横8マス×たて10マス</b>（わんパズと同じ）だよ。アイテムは画面の下のバーにあるよ。トップへは左上の<b>トップ</b>ボタン。ヒント・1手戻す・やり直す・レベルマップ・遊び方・設定は、左下の<b>メニュー</b>から。</li>
-      <li>消すと上から新しい子が落ちてくるよ。1回消すと手数が1へるよ。</li>
-      <li>ステージが進むほど、手数が<b>少しずつへって</b>むずかしくなるよ。</li>
+      <li>最初のステージでは、新しいことが出てくるたびに<b>説明カード</b>が出るよ。</li>
+      <li>上に出ている<b>おねがい</b>（この子を○匹消す、5匹以上まとめ消し、おもちゃを使う）を、<b>残り手数</b>のうちに全部かなえるとクリア！</li>
+      <li>画面の上に、左から<b>応援する子</b>・真ん中の丸に<b>残り手数</b>（下の★は今クリアしたときの星の目安）・右に<b>スコア</b>が出るよ。その下の段に<b>お題</b>が大きく出るよ。盤はどのステージも<b>横8マス×縦10マス</b>（わんパズと同じ）だよ。アイテムは画面の下のバーにあるよ。トップへは左上の<b>トップ</b>ボタン。ヒント・1手戻す・やり直す・レベルマップ・遊び方・設定は、左下の<b>メニュー</b>から。</li>
+      <li>消すと上から新しい子が落ちてくるよ。1回消すと手数が1減るよ。</li>
+      <li>ステージが進むほど、手数が<b>少しずつ減って</b>難しくなるよ。</li>
       <li><b>5匹以上</b>まとめて消すと<b>おもちゃ</b>が出るよ。タップで使えるよ。
-        <ul><li>5〜6匹：肉球スタンプ（まわりを消す）</li><li>7〜8匹：毛糸玉（たてとよこを消す）</li><li>9匹以上：鈴（同じ子を全部消す）</li></ul></li>
-      <li><b>おもちゃ同士がとなり（ななめもOK）</b>にあると光るよ。<b>指で片方をもう片方に重ねる</b>と<b>スペシャル技</b>！ 手数は1へるよ。強いおもちゃほどすごい技になるよ。
-        <ul><li>肉球＋肉球：足あとクロス（縦と横の列をぜんぶ消す）</li><li>肉球＋毛糸玉：ふわふわクロス（縦3列と横3列を消す）</li><li>毛糸玉＋毛糸玉：毛糸スター（縦3列・横3列・ななめを消す）</li><li>肉球＋鈴：すずの足あと（まわり5×5と、鈴の色の子をぜんぶ消す）</li><li>毛糸玉＋鈴：すずの毛糸（鈴の色の子と、いちばん多い子をぜんぶ消す）</li><li>鈴＋鈴：にゃんこパレード（盤面をぜんぶ消す）</li></ul></li>
-      <li><b>花</b>は、ひとりぼっちの子を1匹消せるよ（手数はへらないよ）。5ステージごとにもらえるよ。</li>
-      <li>クリアすると、のこった子がみんな鳴きながら消えて1匹5点のボーナス！ 手数がたくさんのこるほど星が増えるよ。10ステージごとにガチャチケットがもらえるよ。</li>
+        <ul><li>5〜6匹：肉球スタンプ（周りを消す）</li><li>7〜8匹：毛糸玉（縦と横を消す）</li><li>9匹以上：鈴（同じ子を全部消す）</li></ul></li>
+      <li><b>おもちゃ同士が隣（斜めもOK）</b>にあると光るよ。<b>指で片方をもう片方に重ねる</b>と<b>スペシャル技</b>！ 手数は1減るよ。強いおもちゃほどすごい技になるよ。
+        <ul><li>肉球＋肉球：足あとクロス（縦と横の列を全部消す）</li><li>肉球＋毛糸玉：ふわふわクロス（縦3列と横3列を消す）</li><li>毛糸玉＋毛糸玉：毛糸スター（縦3列・横3列・斜めを消す）</li><li>肉球＋鈴：すずの足あと（周り5×5と、鈴の色の子を全部消す）</li><li>毛糸玉＋鈴：すずの毛糸（鈴の色の子と、一番多い子を全部消す）</li><li>鈴＋鈴：にゃんこパレード（盤面を全部消す）</li></ul></li>
+      <li><b>花</b>は、ひとりぼっちの子を1匹消せるよ（手数は減らないよ）。5ステージごとにもらえるよ。</li>
+      <li>クリアすると、残った子がみんな鳴きながら消えて1匹5点のボーナス！ 手数がたくさん残るほど星が増えるよ。10ステージごとにガチャチケットがもらえるよ。</li>
       <li>レベルマップから、クリアしたステージをいつでも遊び直せるよ。</li>
       <li>クリアの画面から、<b>次のステージ・もう一度・レベルマップ・トップへ</b>にすぐ行けるよ。</li>
     </ol>
@@ -1640,146 +1640,146 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
       <li><b>同じ子</b>を続けて消すとコンボになるよ。画面に「なかよし×2」「×3」…と出るよ。</li>
       <li>コンボが続くほど点数アップ！（×2で1.5倍、×3で2倍 … 最大3倍）</li>
       <li><b>3コンボごと</b>に、消したところに<i class="item-pic guide-ic" style="--i:0" aria-hidden="true"></i>毛糸玉が出るよ。</li>
-      <li>ちがう子を消すと、コンボは1からやり直しだよ。</li>
+      <li>違う子を消すと、コンボは1からやり直しだよ。</li>
     </ul>
     <h4 class="how-sub">【応援する子】</h4>
     <ul>
       <li>プロフィールの<b>「パズルで応援する子」</b>で選んだねこが、画面の上の左の枠で応援してくれるよ。</li>
       <li>子を消すとゲージがたまるよ（右に何％たまったか出るよ）。<b>応援する子と同じ子</b>を消すと2倍たまるよ。</li>
-      <li>ゲージがいっぱいになると光るよ。<b>タップでお手伝い</b>！（手数はへらないよ）</li>
-      <li>お手伝いは子によってちがうよ。
-        <ul><li>まとめてお手伝い：いちばん多い子をぜんぶ消す</li><li>がんばれ！＋3手：手数が3ふえる</li><li>おもちゃプレゼント：<i class="item-pic guide-ic" style="--i:0" aria-hidden="true"></i>毛糸玉を2こおく</li><li>したの段おそうじ：いちばん下の段を消す</li></ul></li>
-      <li>応援する子を変えると、お手伝いも変わるよ。いろいろためしてね。</li>
+      <li>ゲージがいっぱいになると光るよ。<b>タップでお手伝い</b>！（手数は減らないよ）</li>
+      <li>お手伝いは子によって違うよ。
+        <ul><li>まとめてお手伝い：一番多い子を全部消す</li><li>がんばれ！＋3手：手数が3増える</li><li>おもちゃプレゼント：<i class="item-pic guide-ic" style="--i:0" aria-hidden="true"></i>毛糸玉を2個置く</li><li>したの段おそうじ：一番下の段を消す</li></ul></li>
+      <li>応援する子を変えると、お手伝いも変わるよ。いろいろ試してね。</li>
     </ul>
-    <h4 class="how-sub">【れんぞくクリア】</h4>
+    <h4 class="how-sub">【連続クリア】</h4>
     <ul>
-      <li>失敗しないで続けてクリアすると、盤の左上に<b>★れんぞくクリア×〇</b>が出るよ。</li>
-      <li>れんぞくクリア中は、次のステージに<b>おもちゃがはじめから置いてある</b>よ。×1で肉球スタンプ、×2で肉球スタンプと毛糸玉、×3からは毛糸玉・鈴・肉球スタンプ！</li>
-      <li>手数がなくなってあきらめたり、とちゅうで「もう一度」やほかのステージにしたりすると、れんぞくは0にもどるよ。手数がなくなっても「＋5手でつづける」でクリアすれば続くよ。</li>
+      <li>失敗しないで続けてクリアすると、盤の左上に<b>★連続クリア×〇</b>が出るよ。</li>
+      <li>連続クリア中は、次のステージに<b>おもちゃが最初から置いてある</b>よ。×1で肉球スタンプ、×2で肉球スタンプと毛糸玉、×3からは毛糸玉・鈴・肉球スタンプ！</li>
+      <li>手数がなくなってあきらめたり、途中で「もう一度」やほかのステージにしたりすると、連続は0に戻るよ。手数がなくなっても「＋5手で続ける」でクリアすれば続くよ。</li>
       <li>手数がなくなったとき、おねがいがあと少しだったら「<b>おしい！ あと〇だったよ！</b>」と教えてくれるよ。</li>
     </ul>
-    <h4 class="how-sub">【むずかしいステージ】</h4>
+    <h4 class="how-sub">【難しいステージ】</h4>
     <ul>
-      <li>10・20・30…と<b>10ステージごと</b>は「むずかしいステージ」。手数が3少ないけど、クリアすると<b>コインが2倍</b>！ 盤の右上にピンクの印が出るよ。</li>
-      <li>むずかしいステージの次のステージは、手数が2多くてちょっとやさしいよ。</li>
+      <li>10・20・30…と<b>10ステージごと</b>は「難しいステージ」。手数が3少ないけど、クリアすると<b>コインが2倍</b>！ 盤の右上にピンクの印が出るよ。</li>
+      <li>難しいステージの次のステージは、手数が2多くてちょっとやさしいよ。</li>
     </ul>
     <h4 class="how-sub">【アイテム】</h4>
     <ul>
-      <li>画面の下のバーのボタンで使えるよ。どれも<b>手数はへらないよ</b>。
-        <ul><li><i class="item-pic guide-ic" style="--i:0" aria-hidden="true"></i> 毛糸玉：ボタンを押してから、おきたいマスをタップ（たてとよこを消す）</li><li><i class="item-pic guide-ic" style="--i:1" aria-hidden="true"></i> 鈴：ボタンを押してから、おきたいマスをタップ（同じ子をぜんぶ消す）</li><li><i class="item-pic guide-ic" style="--i:2" aria-hidden="true"></i> まぜる：盤の子をまぜるよ</li><li><i class="item-pic guide-ic" style="--i:3" aria-hidden="true"></i> ＋5手：手数が5ふえるよ</li></ul></li>
-      <li>おいた毛糸玉・鈴は、タップすると使えるよ。</li>
-      <li><b>手数がなくなっても</b>、<i class="item-pic guide-ic" style="--i:3" aria-hidden="true"></i>があれば「＋5手でつづける」でそのまま続きを遊べるよ。</li>
+      <li>画面の下のバーのボタンで使えるよ。どれも<b>手数は減らないよ</b>。
+        <ul><li><i class="item-pic guide-ic" style="--i:0" aria-hidden="true"></i> 毛糸玉：ボタンを押してから、置きたいマスをタップ（縦と横を消す）</li><li><i class="item-pic guide-ic" style="--i:1" aria-hidden="true"></i> 鈴：ボタンを押してから、置きたいマスをタップ（同じ子を全部消す）</li><li><i class="item-pic guide-ic" style="--i:2" aria-hidden="true"></i> まぜる：盤の子をまぜるよ</li><li><i class="item-pic guide-ic" style="--i:3" aria-hidden="true"></i> ＋5手：手数が5増えるよ</li></ul></li>
+      <li>置いた毛糸玉・鈴は、タップすると使えるよ。</li>
+      <li><b>手数がなくなっても</b>、<i class="item-pic guide-ic" style="--i:3" aria-hidden="true"></i>があれば「＋5手で続ける」でそのまま続きを遊べるよ。</li>
       <li>アイテムが<b>なくなったら、コインで買えるよ</b>（ボタンに値段が出るよ）。<i class="item-pic guide-ic" style="--i:0" aria-hidden="true"></i>毛糸玉50枚・<i class="item-pic guide-ic" style="--i:1" aria-hidden="true"></i>鈴80枚・<i class="item-pic guide-ic" style="--i:2" aria-hidden="true"></i>まぜる30枚・<i class="item-pic guide-ic" style="--i:3" aria-hidden="true"></i>＋5手100枚。買ったらすぐ使えるよ。</li><li><i class="item-pic guide-ic" style="--i:3" aria-hidden="true"></i>＋5手は、手数がなくなったときでも買えるよ。</li>
-      <li>もらえるとき：<b>はじめてクリア</b>したとき・<b>★3</b>のとき・<b>毎日のログインボーナス</b>で1こずつ。</li>
+      <li>もらえるとき：<b>初めてクリア</b>したとき・<b>★3</b>のとき・<b>毎日のログインボーナス</b>で1こずつ。</li>
       <li>アイテムはステージをまたいで持ちこせるよ。</li>
     </ul>
   </details>
   <details class="how-to"><summary>わんパズの遊び方（わんこ合体）</summary>
     <ol>
       <li><b>スタート</b>を押すと、わんこが上から<b>自動で落ちてくる</b>よ。</li>
-      <li>盤を<b>指でさわって左右になぞる</b>と、わんこが指についてくるよ。<b>指をはなすと、そこにストンと落ちる</b>よ。ステージが進むほど落ちるのが速くなるよ。</li>
-      <li>何回か置くと、下から<b>ほね</b>の段がせり上がってくるよ（盤の上に「あと何回」とゲージが出るよ。ゲージがいっぱいになると来るよ）。ほねは、<b>となりで合体が起きるとくだける</b>よ。</li>
-      <li>上のほうまで積み上がると、盤が赤く光って<b>「あぶない！」</b>。曲も速くなってドキドキ…！ れんさで一気に減らそう。</li>
-      <li><b>同じわんこが3匹以上</b>、上下左右にくっつくと<b>合体</b>して、ひとつ大きいわんこに育つよ。わんこの右下の数字が大きさだよ。</li>
-      <li>育ったわんこがまたくっつくと、続けて合体する<b>れんさ</b>！ れんさするほど点数がアップするよ。</li>
-      <li>盤の下に<b>育ち順</b>が出ているよ。作ったことのある子は色がつくよ。いちばん大きい子が3匹そろうと、<b>ごほうびの大きな点数</b>！</li>
-      <li><b>つぎ・そのつぎ</b>で、あとから来るわんこが見えるよ。先を読んで置いてね。</li>
+      <li>盤を<b>指で触って左右になぞる</b>と、わんこが指についてくるよ。<b>指を離すと、そこにストンと落ちる</b>よ。ステージが進むほど落ちるのが速くなるよ。</li>
+      <li>何回か置くと、下から<b>ほね</b>の段がせり上がってくるよ（盤の上に「あと何回」とゲージが出るよ。ゲージがいっぱいになると来るよ）。ほねは、<b>隣で合体が起きると砕ける</b>よ。</li>
+      <li>上のほうまで積み上がると、盤が赤く光って<b>「危ない！」</b>。曲も速くなってドキドキ…！ 連鎖で一気に減らそう。</li>
+      <li><b>同じわんこが3匹以上</b>、上下左右にくっつくと<b>合体</b>して、1つ大きいわんこに育つよ。わんこの右下の数字が大きさだよ。</li>
+      <li>育ったわんこがまたくっつくと、続けて合体する<b>連鎖</b>！ 連鎖するほど点数がアップするよ。</li>
+      <li>盤の下に<b>育ち順</b>が出ているよ。作ったことのある子は色がつくよ。一番大きい子が3匹そろうと、<b>ごほうびの大きな点数</b>！</li>
+      <li><b>つぎ・その次</b>で、あとから来るわんこが見えるよ。先を読んで置いてね。</li>
       <li><b>キープ</b>をタップすると、「いま」のわんこを取っておけるよ（もう一度タップで入れかえ）。1回落とすと、また使えるよ。</li>
-      <li><b>ステージ4から</b>、虹色の<b>にじわんこ</b>がときどき落ちてくるよ。置いたところで、<b>となりの子に変身</b>するから、あと1匹足りないときのお助けになるよ。</li>
+      <li><b>ステージ4から</b>、虹色の<b>にじわんこ</b>がときどき落ちてくるよ。置いたところで、<b>隣の子に変身</b>するから、あと1匹足りないときのお助けになるよ。</li>
       <li>どの列もいっぱいになるか、ほねがせり上がって上からあふれると、おしまい。</li>
     </ol>
     <h4 class="how-sub">【ステージ】</h4>
     <ul>
-      <li><b>お題</b>のわんこを、<b>残り手数</b>のうちに作るとクリア！ ステージが進むほど大きい子がお題になるよ。盤は<b>横8マス×たて10マス</b>だよ。手数がたくさんのこるほど星が増えるよ。失敗したときは、盤の中の<b>やり直す</b>ボタンで、すぐにもう一回あそべるよ。</li>
-      <li>画面の上に、左から<b>お題</b>・まんなかの丸に<b>のこり手数</b>・右に<b>スコア</b>が出るよ。丸の下の<b>★</b>は「いまクリアしたら星いくつ」の目安だよ。</li>
-      <li>画面の下のバーのまんなかに「ほねが来るまで あと何回」が出るよ。左上の<b>トップ</b>ボタンでトップにもどれるよ。左下の<b>メニュー</b>からレベルマップ・遊び方・設定、右の<b>育ち順</b>でどの子がどの子に育つかを見られるよ。</li>
+      <li><b>お題</b>のわんこを、<b>残り手数</b>のうちに作るとクリア！ ステージが進むほど大きい子がお題になるよ。盤は<b>横8マス×縦10マス</b>だよ。手数がたくさん残るほど星が増えるよ。失敗したときは、盤の中の<b>やり直す</b>ボタンで、すぐにもう一回遊べるよ。</li>
+      <li>画面の上に、左から<b>お題</b>・真ん中の丸に<b>残り手数</b>・右に<b>スコア</b>が出るよ。丸の下の<b>★</b>は「今クリアしたら星いくつ」の目安だよ。</li>
+      <li>画面の下のバーの真ん中に「ほねが来るまで あと何回」が出るよ。左上の<b>トップ</b>ボタンでトップに戻れるよ。左下の<b>メニュー</b>からレベルマップ・遊び方・設定、右の<b>育ち順</b>でどの子がどの子に育つかを見られるよ。</li>
       <li>わんこを動かしているとき、<b>落ちる場所のマスがピンク</b>に光るよ。</li>
-      <li>手数がなくなったら、<b>コイン100枚で＋5回</b>つづけられるよ（1ステージ1回まで）。</li>
+      <li>手数がなくなったら、<b>コイン100枚で＋5回</b>続けられるよ（1ステージ1回まで）。</li>
       <li>レベルマップから、クリアしたステージをいつでも遊び直せるよ。</li>
       <li>クリアの画面から、<b>次のステージ・もう一度・レベルマップ・トップへ</b>にすぐ行けるよ。</li>
     </ul>
   </details>
   <details class="how-to"><summary>コインとごほうび</summary><ol>
-    <li><b>はじめて遊ぶとき</b>に、<b>500コイン</b>がもらえるよ。</li>
-    <li>ホームの<b>今日のミッション</b>：その日はじめてあそぶときは、ログインボーナスのあとに自動で出るよ。毎日3つのミッションが出るよ（パズル・ガチャや着せ替えなど・写真館やみんなのコーデから1つずつ）。写真館のミッションは<b>行く</b>ボタンでそのまま行けるよ。1つクリアで<b>30コイン</b>、3つぜんぶクリアで<b>ガチャチケット1まい</b>。日付がかわると新しいミッションになるよ。</li>
-    <li>ホームの<b>お知らせ</b>：新しいガチャがはじまったときや、できることがふえたときにお知らせするよ。新しいお知らせがあると、ピンクの丸がつくよ。</li>
-    <li>ステージをクリアするとコインがもらえるよ（にゃんパズ・わんパズ）。<b>★1で20・★2で30・★3で50</b>コイン。そのステージを<b>はじめてクリア</b>したときは、さらに<b>＋30</b>！毎日の<b>ログインボーナス</b>でもコインがもらえるよ（続けて受け取るほど増えるよ）。</li>
+    <li><b>初めて遊ぶとき</b>に、<b>500コイン</b>がもらえるよ。</li>
+    <li>ホームの<b>今日のミッション</b>：その日初めて遊ぶときは、ログインボーナスのあとに自動で出るよ。毎日3つのミッションが出るよ（パズル・ガチャや着せ替えなど・写真館やみんなのコーデから1つずつ）。写真館のミッションは<b>行く</b>ボタンでそのまま行けるよ。1つクリアで<b>30コイン</b>、3つ全部クリアで<b>ガチャチケット1まい</b>。日付が変わると新しいミッションになるよ。</li>
+    <li>ホームの<b>お知らせ</b>：新しいガチャが始まったときや、できることが増えたときにお知らせするよ。新しいお知らせがあると、ピンクの丸がつくよ。</li>
+    <li>ステージをクリアするとコインがもらえるよ（にゃんパズ・わんパズ）。<b>★1で20・★2で30・★3で50</b>コイン。そのステージを<b>初めてクリア</b>したときは、さらに<b>＋30</b>！毎日の<b>ログインボーナス</b>でもコインがもらえるよ（続けて受け取るほど増えるよ）。</li>
     <li>にゃんパズ・わんパズそれぞれで、<b>10ステージ</b>ごとに<b>ガチャチケット</b>が1枚もらえるよ。</li>
     <li>記録はにゃん・わん別々。止めたところから続きを遊べるよ。</li>
-    <li><b>コインの数</b>（プロフィール右上・パズルのレベルマップの横・お店）をタップすると<b>コインショップ</b>がひらくよ。コインを買えるお店は<b>ただいま工事中</b>。ショップの「コインの記録を見る」から、<b>コインの記録</b>（いつ・何で・何枚ふえた／へった）が見られるよ。</li>
+    <li><b>コインの数</b>（プロフィール右上・パズルのレベルマップの横・お店）をタップすると<b>コインショップ</b>が開くよ。コインを買えるお店は<b>ただいま工事中</b>。ショップの「コインの記録を見る」から、<b>コインの記録</b>（いつ・何で・何枚増えた／減った）が見られるよ。</li>
   </ol></details>
   <details class="how-to"><summary>アバター（着せ替え）</summary><ol>
     <li>プロフィールの<b>着せ替え</b>から、体・前髪・後ろ髪・顔（目・眉毛・口）・セットアップ・ヘアアクセ・帽子・メガネを選べるよ。</li>
     <li><b>帽子</b>と<b>ヘアアクセ</b>は、着せ替えの上の絵を<b>指でドラッグ</b>すると位置を動かせて、<b>2本指でつまむ</b>と大きさを、<b>2本指でくるっと回す</b>と角度を変えられるよ（ー・＋・↺・↻ボタンでもOK）。アイテムごとに覚えておくよ。</li>
-    <li>着せ替えのアバターも、<b>2本指でつまむと大きく</b>して見られるよ。指でずらして見たい所を見てね。ダブルタップで元にもどるよ。</li>
+    <li>着せ替えのアバターも、<b>2本指でつまむと大きく</b>して見られるよ。指でずらして見たい所を見てね。ダブルタップで元に戻るよ。</li>
     <li><b>目・眉・口</b>は自由に組み合わせて、にっこり・てれてれ・なみだ目・ジト目など色んな表情にできるよ。眉毛は<b>眉の色</b>で好きな色にできるよ（選ばないときは髪の色と同じになるよ）。前髪で眉が隠れるときは<b>眉の透け</b>で前髪の上から見せられるよ。</li>
-    <li><b>男の子と女の子</b>は、それぞれのコーデを別々に覚えているよ。切りかえても前に保存したコーデは消えないから、両方で楽しんでね。</li>
+    <li><b>男の子と女の子</b>は、それぞれのコーデを別々に覚えているよ。切り替えても前に保存したコーデは消えないから、両方で楽しんでね。</li>
     <li>髪・毛先・前髪のグラデーション・肌・目（カラコン）・服の<b>色</b>は、それぞれの項目の中で変えられるよ。</li>
     <li>お気に入りの組み合わせは<b>コーデ</b>に保存して、いつでも呼び出せるよ。</li>
     <li>変えたら<b>保存する</b>を押してね。🔒の服は服ガチャで手に入るよ。</li>
-    <li>まちがえたときは、左下の<b>↶（1つ前に戻る）</b>ボタンで、1つ前のすがたに戻せるよ。何回でも戻れるよ。</li>
+    <li>間違えたときは、左下の<b>↶（1つ前に戻る）</b>ボタンで、1つ前の姿に戻せるよ。何回でも戻れるよ。</li>
     <li>着せ替えの画面の右がわに、上から<b>ガチャ</b>・<b>🛍ショップ</b>・<b>🛋模様替え</b>・<b>🖼写真館</b>・<b>📷カメラ</b>のアイコンと<b>保存</b>ボタンがあるよ。<b>👤プロフィール</b>は左下（↶の上）にあるよ。<b>🖼写真館</b>を押すと、そのまま写真がとれるよ（保存していないときは、先に聞いてくれるよ）。</li>
   </ol></details>
   <details class="how-to"><summary>お部屋・家具</summary><ol>
     <li>プロフィールの<b>お部屋</b>（またはお散歩の「お部屋」）で模様替えができるよ。</li>
     <li>模様替えでも、お部屋の絵の左下の<b>↶（1つ前に戻る）</b>ボタンで、1つ前のお部屋に戻せるよ。</li>
-    <li>模様替えのいちばん右の<b>ルーム保存</b>（おうちのマーク）で、今のお部屋を<b>ルーム1〜ルーム10</b>に保存できるよ。<b>呼び出す</b>と、その部屋から続けて模様替えできるよ。お部屋に反映するときは「保存する」を押してね。</li>
-    <li>模様替えの画面（お部屋の右）と着せ替えの画面（保存ボタンの上）の<b>📷カメラ</b>ボタンで、いまの画面を<b>スクショ</b>できるよ。とった画像は保存したり、シェアしたりできるよ。</li>
-    <li><b>アイコン・フレーム</b>をえらぶ画面（右下）と、<b>写真館</b>の写真（右上）にも↶ボタンがあるよ。えらび直す前のものに戻せるよ。</li>
+    <li>模様替えの一番右の<b>ルーム保存</b>（おうちのマーク）で、今のお部屋を<b>ルーム1〜ルーム10</b>に保存できるよ。<b>呼び出す</b>と、その部屋から続けて模様替えできるよ。お部屋に反映するときは「保存する」を押してね。</li>
+    <li>模様替えの画面（お部屋の右）と着せ替えの画面（保存ボタンの上）の<b>📷カメラ</b>ボタンで、今の画面を<b>スクショ</b>できるよ。とった画像は保存したり、シェアしたりできるよ。</li>
+    <li><b>アイコン・フレーム</b>を選ぶ画面（右下）と、<b>写真館</b>の写真（右上）にも↶ボタンがあるよ。選び直す前のものに戻せるよ。</li>
     <li>模様替えの画面の<b>👗</b>アイコン（カメラの上）、着せ替えの画面の<b>🛋</b>アイコンで、行ったり来たりできるよ。</li>
-    <li>模様替えの<b>季節</b>（ツリーのマーク）には、<b>ツリー</b>・<b>かざり</b>（雪だるま・門松など）・<b>こたつ</b>など、季節の家具が入るよ。</li>
+    <li>模様替えの<b>季節</b>（ツリーのマーク）には、<b>ツリー</b>・<b>飾り</b>（雪だるま・門松など）・<b>こたつ</b>など、季節の家具が入るよ。</li>
     <li>模様替えで<b>新しく増えたカテゴリー</b>には、<b style="color:#ff4d6d">●</b>赤い点がつくよ。1回開くと消えるよ。</li>
     <li>模様替えの画面の右がわには、上から<b>ガチャ</b>・<b>👤プロフィール</b>・<b>🗺マップ</b>・<b>👗着せ替え</b>・<b>📷カメラ</b>のアイコンがあるよ。</li>
-    <li><b>かべ紙・ゆか・外の景色・まど</b>を選べるよ。まどは「左・真ん中・右」を選んでから変えてね。窓のあるかべ紙は、外の景色が窓にうつるよ。</li>
-    <li><b>ルームセット</b>は、かべと床がセットになったお部屋だよ（全部で17しゅるい。★3の<b>宮殿</b>は窓から外の景色が見えるよ）。どのお部屋でも家具は同じ場所に置けるよ。ルームセットにも<b>まど</b>を付けられるよ。</li>
-    <li><b>照明</b>は、天井からさげる<b>シャンデリア・ペンダントライト</b>と、床に立てる<b>スタンドライト</b>があるよ（各20しゅるい）。スタンドライトは指で好きな所へ動かせるよ。</li>
-    <li>ベッド・ソファ・収納家具（ドレッサー・キャビネット・チェスト）・ラグ・スタンドライトは、お部屋の中の家具を<b>タップ</b>すると光って動かせるようになるよ。<b>指でなぞると好きな所へ動かせる</b>よ。置きたい所で<b>もう1回タップすると置ける</b>よ。つぎの家具もタップして動かしてね。手前に置くほど大きく見えるよ。<b>2本指でひろげる・つまむ</b>と大きさが変わるよ。</li>
+    <li><b>壁紙・床・外の景色・まど</b>を選べるよ。窓は「左・真ん中・右」を選んでから変えてね。窓のある壁紙は、外の景色が窓に映るよ。</li>
+    <li><b>ルームセット</b>は、壁と床がセットになったお部屋だよ（全部で17種類。★3の<b>宮殿</b>は窓から外の景色が見えるよ）。どのお部屋でも家具は同じ場所に置けるよ。ルームセットにも<b>まど</b>を付けられるよ。</li>
+    <li><b>照明</b>は、天井からさげる<b>シャンデリア・ペンダントライト</b>と、床に立てる<b>スタンドライト</b>があるよ（各20種類）。スタンドライトは指で好きな所へ動かせるよ。</li>
+    <li>ベッド・ソファ・収納家具（ドレッサー・キャビネット・チェスト）・ラグ・スタンドライトは、お部屋の中の家具を<b>タップ</b>すると光って動かせるようになるよ。<b>指でなぞると好きな所へ動かせる</b>よ。置きたい所で<b>もう1回タップすると置ける</b>よ。次の家具もタップして動かしてね。手前に置くほど大きく見えるよ。<b>2本指で広げる・つまむ</b>と大きさが変わるよ。</li>
     <li>ソファやベッドは、同じくらいの位置にある収納家具より手前に見えるよ。</li>
     <li><b>立ち位置</b>で、自分とペットが立つ場所も左・真ん中・右から選べるよ。</li>
-    <li>🔒のものはガチャで手に入るよ（いまのガチャに入っていなくて、<b>これからのガチャ</b>で出るものもあるよ）。持っていない家具も<b>ためし置き</b>して見られるけど、保存はできないよ。変えたらお部屋の下の<b>保存</b>を押してね。</li>
+    <li>🔒のものはガチャで手に入るよ（今のガチャに入っていなくて、<b>これからのガチャ</b>で出るものもあるよ）。持っていない家具も<b>試し置き</b>して見られるけど、保存はできないよ。変えたらお部屋の下の<b>保存</b>を押してね。</li>
   </ol></details>
   <details class="how-to"><summary>ガチャ・ショップ</summary><ol>
-    <li><b>ショップ</b>：お散歩マップの<b>ショップ</b>や、着せ替えの画面の<b>🛍</b>、ガチャの画面の右上の<b>🛍</b>から行けるよ。いつもの服・かべ紙・ゆか・家具を、<b>コインで1つずつ買える</b>よ。★1は400コイン・★2は1000コイン・★3は3000コイン。タップすると<b>お試し試着・ためし置き</b>できるよ。</li>
+    <li><b>ショップ</b>：お散歩マップの<b>ショップ</b>や、着せ替えの画面の<b>🛍</b>、ガチャの画面の右上の<b>🛍</b>から行けるよ。いつもの服・壁紙・床・家具を、<b>コインで1つずつ買える</b>よ。★1は400コイン・★2は1000コイン・★3は3000コイン。タップすると<b>お試し試着・試し置き</b>できるよ。</li>
     <li>プロフィールの<b>ガチャ</b>ボタンや、お散歩マップのまん中の<b>ガチャマシン</b>から、ガチャのページに行けるよ。みんなのコーデの<b>ガチャへ</b>からも行けるよ。</li>
-    <li>ガチャはバナーで並んでいるよ。押すとそのガチャのお店に行けるよ。<b>服ガチャ</b>で服、<b>家具ガチャ</b>でかべ紙・ゆか・ルームセット・景色・家具・照明が出るよ。</li>
-    <li><b>期間限定ガチャ</b>：テーマごとに<b>服ガチャ</b>と<b>家具ガチャ</b>があって、それぞれ<b>8〜10しゅるい</b>くらい入っているよ。<b>毎月15日</b>に新しいテーマが出るよ。季節のテーマは1ヶ月早めに出るよ（クリスマスは11月、お正月は12月）。新しいテーマが<b>いちばん上</b>で、いつも3テーマ並んでいるよ。期間は出てから<b>2ヶ月後の14日 23:59</b>まで（12月15日に出たら2月14日まで）。バナーに<b>いつまでか</b>と<b>あと何日</b>が出るよ。終わりが近いと「もうすぐ終わり！」になるよ。</li>
-    <li>ときどき<b>特別なガチャ</b>が出るよ。いちばん上に並ぶよ。<b>クリスマス特別ガチャ</b>（12月31日まで）は、<b>服も家具も1つのガチャ</b>から出るよ。サンタのコーデには<b>おそろいの帽子</b>がおまけでついてくるよ（ダブりも出るよ）。家具は、クリスマスの<b>外の景色</b>・<b>ツリー</b>・<b>雪だるま</b>・<b>プレゼントの山</b>だよ。<b>★3はクリスマスの外の景色2つだけ</b>だよ。模様替えの「季節」のところで置けるよ。</li>
-    <li>期間限定ガチャの中には、出た服に<b>おそろいの髪かざり</b>（かんざしなど）がおまけでつくものもあるよ。ヘアアクセから着けられるよ。</li>
-    <li>はじめて手に入れたものには、キラキラ動く<b>「NEW!」</b>マークが出るよ。</li>
+    <li>ガチャはバナーで並んでいるよ。押すとそのガチャのお店に行けるよ。<b>服ガチャ</b>で服、<b>家具ガチャ</b>で壁紙・床・ルームセット・景色・家具・照明が出るよ。</li>
+    <li><b>期間限定ガチャ</b>：テーマごとに<b>服ガチャ</b>と<b>家具ガチャ</b>があって、それぞれ<b>8〜10種類</b>くらい入っているよ。<b>毎月15日</b>に新しいテーマが出るよ。季節のテーマは1ヶ月早めに出るよ（クリスマスは11月、お正月は12月）。新しいテーマが<b>一番上</b>で、いつも3テーマ並んでいるよ。期間は出てから<b>2ヶ月後の14日 23:59</b>まで（12月15日に出たら2月14日まで）。バナーに<b>いつまでか</b>と<b>あと何日</b>が出るよ。終わりが近いと「もうすぐ終わり！」になるよ。</li>
+    <li>ときどき<b>特別なガチャ</b>が出るよ。一番上に並ぶよ。<b>クリスマス特別ガチャ</b>（12月31日まで）は、<b>服も家具も1つのガチャ</b>から出るよ。サンタのコーデには<b>おそろいの帽子</b>がおまけでついてくるよ（ダブりも出るよ）。家具は、クリスマスの<b>外の景色</b>・<b>ツリー</b>・<b>雪だるま</b>・<b>プレゼントの山</b>だよ。<b>★3はクリスマスの外の景色2つだけ</b>だよ。模様替えの「季節」のところで置けるよ。</li>
+    <li>期間限定ガチャの中には、出た服に<b>おそろいの髪飾り</b>（かんざしなど）がおまけでつくものもあるよ。ヘアアクセから着けられるよ。</li>
+    <li>初めて手に入れたものには、キラキラ動く<b>「NEW!」</b>マークが出るよ。</li>
     <li><b>期間がすぎると、そのガチャの服や家具はもう手に入らないよ。</b>手に入れたものは、ずっと使えるよ。</li>
     <li>ガチャは<b>期間限定ガチャ</b>と<b>特別なガチャ</b>だけだよ。いつもの服や家具は<b>ショップ</b>で買ってね。</li>
     <li>服ガチャは<b>女の子と男の子の服</b>がどちらも出るよ。</li>
-    <li>ガチャの中身は、はじめから<b>ぜんぶ見える</b>よ（レア度の★つき）。服ガチャでは、ラインナップの服を<b>タップするとお試し試着</b>できるよ。家具ガチャでは、タップすると上のお部屋に<b>ためし置き</b>して見られるよ。一覧の上のアイコンで、<b>種類ごと</b>（女の子・男の子、ベッド・ソファ・照明など）にしぼって見られるよ。試着中のアバターは<b>2本指で大きく</b>できるよ（ダブルタップで元にもどる）。おまけの帽子は「👒 帽子を動かす」（髪かざりのときは「髪かざりを動かす」）を押すと、<b>指で位置・大きさ・角度</b>を変えられるよ（着せ替えにも覚えておくよ）。名前は出た時にわかるよ。</li>
+    <li>ガチャの中身は、最初から<b>全部見える</b>よ（レア度の★つき）。服ガチャでは、ラインナップの服を<b>タップするとお試し試着</b>できるよ。家具ガチャでは、タップすると上のお部屋に<b>試し置き</b>して見られるよ。一覧の上のアイコンで、<b>種類ごと</b>（女の子・男の子、ベッド・ソファ・照明など）にしぼって見られるよ。試着中のアバターは<b>2本指で大きく</b>できるよ（ダブルタップで元に戻る）。おまけの帽子は「👒 帽子を動かす」（髪飾りのときは「髪飾りを動かす」）を押すと、<b>指で位置・大きさ・角度</b>を変えられるよ（着せ替えにも覚えておくよ）。名前は出た時にわかるよ。</li>
     <li>1回<b>300コイン</b>、または<b>ガチャチケット</b>1枚で引けるよ。チケットはどのガチャでも使えるよ。</li>
-    <li>カプセルは3しゅるい。<b>ピンク＝★3 超レア</b>、<b>水色＝★2 レア</b>、<b>黄色＝★1 ふつう</b>だよ。出るかくりつは、どのガチャも★3 10%・★2 20%・★1 70%。ラインナップで、どれが何★かわかるよ。</li>
-    <li>ガチャのお店の左下（コインのとなり）の<b>「かくりつ」</b>を押すと、そのガチャのレア度ごとのかくりつと、<b>1つずつのかくりつ</b>が見られるよ。</li>
-    <li>出るものは、もう持っているものも同じかくりつで選ばれるよ。持っているものが出たら<b>ダブり</b>だよ。集めるほどダブりが出やすくなって、ぜんぶ集めたあとはダブりだけが出るよ。バナーとラインナップで集めた数がわかるよ。</li>
-    <li>そのガチャの最後の1しゅるいが出て<b>ぜんぶそろう</b>と、<b>コンプリート！</b>のお祝いが出るよ。バナーにも「コンプリート！」と出るよ。</li>
+    <li>カプセルは3種類。<b>ピンク＝★3 超レア</b>、<b>水色＝★2 レア</b>、<b>黄色＝★1 普通</b>だよ。出る確率は、どのガチャも★3 10%・★2 20%・★1 70%。ラインナップで、どれが何★かわかるよ。</li>
+    <li>ガチャのお店の左下（コインの隣）の<b>「確率」</b>を押すと、そのガチャのレア度ごとの確率と、<b>1つずつの確率</b>が見られるよ。</li>
+    <li>出るものは、もう持っているものも同じ確率で選ばれるよ。持っているものが出たら<b>ダブり</b>だよ。集めるほどダブりが出やすくなって、全部集めたあとはダブりだけが出るよ。バナーとラインナップで集めた数がわかるよ。</li>
+    <li>そのガチャの最後の1種類が出て<b>全部そろう</b>と、<b>コンプリート！</b>のお祝いが出るよ。バナーにも「コンプリート！」と出るよ。</li>
     <li>ガチャの結果画面の<b>もう1回まわす</b>で、そのまま続けて引けるよ（チケットで引いたときは、チケットがあるあいだはチケットを使うよ）。</li>
-    <li>ガチャのページの<b>🎫チケット</b>を押すと、のこりのチケットとダブりの数が見られるよ。ダブりが<b>5こ</b>たまると、そこの<b>チケットと交換</b>ボタンでガチャチケット1枚にできるよ。ダブりはぜんぶのガチャの合計で数えるよ。</li>
+    <li>ガチャのページの<b>🎫チケット</b>を押すと、残りのチケットとダブりの数が見られるよ。ダブりが<b>5こ</b>たまると、そこの<b>チケットと交換</b>ボタンでガチャチケット1枚にできるよ。ダブりは全部のガチャの合計で数えるよ。</li>
   </ol></details>
   <details class="how-to"><summary>写真館・みんなのコーデ</summary>
     <h4 class="how-sub">【写真館】</h4>
     <ul>
       <li>お散歩マップの<b>写真館</b>で、今のコーデの写真がとれるよ。</li>
-      <li>写真の下の<b>着せ替え</b>で、すぐ着がえられるよ。着せ替えの画面の<b>🖼</b>アイコンで、また写真館にもどれるよ。</li>
-      <li><b>背景</b>は「水色」「むらさき」「お部屋（自分のお部屋）」からえらべるよ。</li>
-      <li>「<b>好きな子もいっしょに写す</b>」にチェックすると、好きな子もいっしょに写るよ。</li>
+      <li>写真の下の<b>着せ替え</b>で、すぐ着がえられるよ。着せ替えの画面の<b>🖼</b>アイコンで、また写真館に戻れるよ。</li>
+      <li><b>背景</b>は「水色」「むらさき」「お部屋（自分のお部屋）」から選べるよ。</li>
+      <li>「<b>好きな子も一緒に写す</b>」にチェックすると、好きな子も一緒に写るよ。</li>
       <li><b>画像を保存</b>でスマホに保存、<b>SNSでシェア</b>でそのまま送れるよ。</li>
     </ul>
     <h4 class="how-sub">【みんなのコーデに飾る】</h4>
     <ul>
-      <li>テーマ（かわいい・クール・ゆめかわ・おでかけ・パーティー・おうち・きせつ・おきにいり）をえらんで<b>飾る</b>を押すと、みんなのコーデに並ぶよ。</li>
-      <li>お部屋の<b>📷</b>でスクショをとって<b>写真館に飾る</b>を押すと、<b>お部屋の写真</b>もみんなのコーデに飾れるよ（🔒のためし置き家具があると飾れないよ）。お部屋の写真にも♡がもらえるよ。</li>
+      <li>テーマ（かわいい・クール・ゆめかわ・おでかけ・パーティー・おうち・きせつ・おきにいり）を選んで<b>飾る</b>を押すと、みんなのコーデに並ぶよ。</li>
+      <li>お部屋の<b>📷</b>でスクショをとって<b>写真館に飾る</b>を押すと、<b>お部屋の写真</b>もみんなのコーデに飾れるよ（🔒の試し置き家具があると飾れないよ）。お部屋の写真にも♡がもらえるよ。</li>
       <li>飾れるのは、コーデとお部屋あわせて<b>6こ</b>まで。それより多いと古いものからはずれるよ。「じぶん」の中の<b>はずす</b>で自分ではずすこともできるよ。</li>
     </ul>
     <h4 class="how-sub">【みんなのコーデ】</h4>
     <ul>
       <li>お散歩マップの<b>写真館</b>の「みんなのコーデ」タブで、みんなのコーデが見られるよ。</li>
       <li>「<b>新着</b>」で新しい順、「<b>人気</b>」で♡の多い順、「<b>じぶん</b>」で自分の飾ったコーデが見られるよ。</li>
-      <li>すてきなコーデには<b>♡</b>をおくろう。もう一度押すと取り消せるよ。自分のコーデには♡はおくれないよ。</li>
-      <li>♡を1回おくるごとに<b>5コイン</b>もらえるよ（<b>1日50コインまで</b>）。同じコーデへの♡は1日1回だけ数えるよ。</li>
-      <li><b>お手本</b>のコーデもいつも並んでいるよ（みんなのコーデの後ろのほう）。お手本にも♡をおくれるよ。</li>
+      <li>すてきなコーデには<b>♡</b>を送ろう。もう一度押すと取り消せるよ。自分のコーデには♡は送れないよ。</li>
+      <li>♡を1回送るごとに<b>5コイン</b>もらえるよ（<b>1日50コインまで</b>）。同じコーデへの♡は1日1回だけ数えるよ。</li>
+      <li><b>お手本</b>のコーデもいつも並んでいるよ（みんなのコーデの後ろのほう）。お手本にも♡を送れるよ。</li>
       <li>写真を押すと大きく見られるよ。名前を押すと、その人の<b>プロフィールカード</b>が見られるよ。</li>
       <li>下の<b>ガチャへ</b>から、そのままガチャのページに行けるよ。</li>
     </ul>
@@ -1791,7 +1791,7 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
       <li>フレンドIDの<b>コピー</b>を押すと、IDをコピーできるよ（「画像でシェア」の絵にはボタンは入らないよ）。</li>
       <li>書いたときだけ、<b>誕生日</b>（月日だけ）・<b>自己紹介</b>・<b>X・Instagram・TikTok</b>・<b>URL</b>も出るよ。</li>
       <li>全身の絵を押すと大きく見られるよ。</li>
-      <li>自分のカードの<b>画像でシェア</b>を押すと、カードが1枚の画像になって、ゲームのリンクといっしょにSNSに送れるよ。</li>
+      <li>自分のカードの<b>画像でシェア</b>を押すと、カードが1枚の画像になって、ゲームのリンクと一緒にSNSに送れるよ。</li>
     </ul>
     <h4 class="how-sub">【見るには】</h4>
     <ul>
@@ -1801,31 +1801,31 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
     <h4 class="how-sub">【書くには】</h4>
     <ul>
       <li>自分のカードの<b>カードを書く</b>か、アイコン・フレーム・名前の画面の「プロフィールカード」で書けるよ。<b>保存する</b>でみんなに見えるようになるよ。<b>カードを見る</b>で見え方をたしかめられるよ。</li>
-      <li>自己紹介は<b>80文字</b>まで（改行もOK）。X・Instagram・TikTokは<b>ユーザー名</b>（@のあと）を入れてね。URLは<b>https://</b>ではじまるものだけ使えるよ。</li>
+      <li>自己紹介は<b>80文字</b>まで（改行もOK）。X・Instagram・TikTokは<b>ユーザー名</b>（@のあと）を入れてね。URLは<b>https://</b>で始まるものだけ使えるよ。</li>
       <li><b>本名・住所・電話番号・学校名</b>などは書かないでね。</li>
     </ul>
   </details>
   <details class="how-to"><summary>交流（ほかの飼い主）</summary><ol>
     <li>お散歩マップの<b>ほかの飼い主</b>で、みんなのプロフィールとお部屋を見に行けるよ。</li>
         <li>自分の<b>フレンドID</b>（6文字）は<b>プロフィールカード</b>にのってるよ（飼い主プロフィールの「公開プロフィールカードを見る」から）。友だちに教えてね。</li>
-    <li>ほかの飼い主のページで<b>フレンドIDで探す</b>と、その人に会いに行けるよ。<b>フレンドになる</b>を押すと、一覧のいちばん上に出るよ。</li>
-    <li>だれかがあなたを<b>フレンドに追加</b>すると、ゲームを開いたときにお知らせが出るよ。「フレンドになる」でフレンドを返したり、「会いに行く」でその人の部屋を見に行けるよ。<b>お知らせ</b>（ベルのボタン）にも30日のこるよ。</li>
+    <li>ほかの飼い主のページで<b>フレンドIDで探す</b>と、その人に会いに行けるよ。<b>フレンドになる</b>を押すと、一覧の一番上に出るよ。</li>
+    <li>だれかがあなたを<b>フレンドに追加</b>すると、ゲームを開いたときにお知らせが出るよ。「フレンドになる」でフレンドを返したり、「会いに行く」でその人の部屋を見に行けるよ。<b>お知らせ</b>（ベルのボタン）にも30日残るよ。</li>
     <li>行った先で<b>スタンプ</b>を押して、足あとを残せるよ。</li>
     <li>いやなことをされたら、その人のプロフィールカードかお部屋の下にある<b>ブロック</b>・<b>通報する</b>を押してね。ブロックすると、その人のコーデ・カード・お部屋・足あとが見えなくなるよ。</li>
-    <li><b>通報</b>は理由をえらんで送るよ（いっしょにブロックもできるよ）。通報はにゃわパズの運営にとどくよ。何人もから通報された人は、みんなから見えなくなるよ。</li>
+    <li><b>通報</b>は理由を選んで送るよ（一緒にブロックもできるよ）。通報はにゃわパズの運営にとどくよ。何人もから通報された人は、みんなから見えなくなるよ。</li>
     <li>ブロックした人は、アイコン・フレーム・名前の画面の<b>ブロックした人</b>から解除できるよ。</li>
     <li>自分に押されたスタンプは、マップの<b>足あと</b>で見られるよ。</li>
     <li>プロフィールの名前・好きな子（ねこでも犬でもOK・お部屋にも出るよ）・アバター・お部屋が、ほかの人に見えるよ。</li>
-      <li>飼い主プロフィールの<b>SNS</b>ボタンを押すと、シェア先（X・LINE・Facebook）をえらべるよ。最高ステージ入りの文章が入っているから、そのまま送れるよ（送るを押すまで投稿されないよ）。<b>アバターの画像</b>・<b>お部屋の画像</b>を保存して、いっしょに送ることもできるよ。</li>
+      <li>飼い主プロフィールの<b>SNS</b>ボタンを押すと、シェア先（X・LINE・Facebook）を選べるよ。最高ステージ入りの文章が入っているから、そのまま送れるよ（送るを押すまで投稿されないよ）。<b>アバターの画像</b>・<b>お部屋の画像</b>を保存して、一緒に送ることもできるよ。</li>
 </ol></details>
   <details class="how-to"><summary>図鑑</summary><ol>
     <li>プロフィールの<b>図鑑</b>で、にゃんパズ・わんパズの子たちを見られるよ。</li>
     <li>パズルで消すと「なかよし」が増えるよ。まだ会っていない子はシルエットだよ。タップすると鳴き声が聞けるよ。</li>
   </ol></details>
   <details class="how-to"><summary>データの引っ越し</summary><ol>
-    <li>ホーム画面に追加したアプリ版や、ほかのスマホに、いまのデータをうつせるよ。</li>
+    <li>ホーム画面に追加したアプリ版や、ほかのスマホに、今のデータをうつせるよ。</li>
     <li>引っ越し元で<b>設定 →「引っ越しコードを出す」</b>→<b>「コピーする」</b>。引っ越し先で<b>設定 →「引っ越しコードを入れる」</b>に貼りつけて<b>「データを受けとる」</b>を押してね。</li>
-    <li>コイン・ステージ・持っている服や家具・お部屋・プロフィールなどがうつるよ。引っ越し先にあったデータはおきかわるよ。</li>
+    <li>コイン・ステージ・持っている服や家具・お部屋・プロフィールなどが映るよ。引っ越し先にあったデータは置き換わるよ。</li>
     <li>引っ越しコードは<b>あなたのデータそのもの</b>だから、ほかの人には見せないでね。</li>
   </ol></details>
   <div class="owner-footer card-footer"><form method="dialog"><button class="primary">閉じる</button></form></div>
@@ -1841,17 +1841,17 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
   <h2 id="gender-title">どっちにする？</h2>
   <p class="visit-note">着せ替えるアバターを選んでね。</p>
   <div class="gender-grid"><button class="gender-option" type="button" data-g="0"><canvas width="400" height="510"></canvas><span>女の子</span></button><button class="gender-option" type="button" data-g="1"><canvas width="400" height="510"></canvas><span>男の子</span></button></div>
-  <p class="visit-note gender-note">今と違うほうを選ぶと、この絵のすがたから着せ替えるよ（保存するまで今のアバターは変わらないよ）。</p>
+  <p class="visit-note gender-note">今と違うほうを選ぶと、この絵の姿から着せ替えるよ（保存するまで今のアバターは変わらないよ）。</p>
 </dialog>
 <dialog class="avatar-zoom" id="room-zoom" aria-label="お部屋を大きく見る">
   <div class="room rz-room" id="rz-room"></div><img class="zoom-shot" id="rz-shot" alt="お部屋の画像" hidden>
   <button class="primary zoom-save" type="button" data-save="room" hidden>画像を保存</button>
-  <p class="az-hint">タップでとじる</p>
+  <p class="az-hint">タップで閉じる</p>
 </dialog>
 <dialog class="avatar-zoom" id="avatar-zoom" aria-label="アバターを大きく見る">
   <div class="az-stage" id="az-stage"><canvas id="az-canvas" width="800" height="1020"></canvas><canvas class="az-pet" id="az-pet" width="256" height="256" aria-hidden="true"></canvas><img class="zoom-shot" id="az-shot" alt="アバターの画像" hidden></div>
   <button class="primary zoom-save" type="button" data-save="avatar" hidden>画像を保存</button>
-  <p class="az-hint">タップでとじる</p>
+  <p class="az-hint">タップで閉じる</p>
 </dialog>
 <dialog class="settings ask-dialog" id="ask" aria-labelledby="ask-text">
   <p id="ask-text">保存されていませんが大丈夫ですか？</p>
@@ -1859,7 +1859,7 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
 </dialog>
 <dialog class="settings ask-dialog ticket-dialog" id="ticket-info" aria-labelledby="ti-title">
   <p class="ti-title" id="ti-title"><i class="tk-ic" aria-hidden="true"></i> ガチャチケット</p>
-  <p class="ti-left">のこり <b id="ti-left">0</b> 枚</p>
+  <p class="ti-left">残り <b id="ti-left">0</b> 枚</p>
   <div class="ti-dupe"><span>ダブり <b id="ti-dupes">0</b> / 5</span><span class="ti-bar"><i id="ti-bar"></i></span></div>
   <p class="ti-note" id="ti-note">ダブりが5こたまると、チケット1枚と交換できるよ。</p>
   <div class="ask-buttons"><button class="primary" id="ti-trade" type="button">チケットと交換</button><button class="pill" id="ti-close" type="button" autofocus>閉じる</button></div>
@@ -1875,14 +1875,14 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
 </dialog>
 <dialog class="settings ask-dialog shot-dialog" id="shot-view" aria-label="スクショ">
   <img id="shot-img" alt="とった画像"><p class="visit-note" id="shot-status"></p>
-  <div class="ask-buttons"><button class="primary" id="shot-save" type="button">画像を保存</button><button class="pill" id="shot-share" type="button">シェア</button><button class="pill" id="shot-post" type="button" hidden>写真館に飾る</button><button class="pill" id="shot-close" type="button">とじる</button></div>
+  <div class="ask-buttons"><button class="primary" id="shot-save" type="button">画像を保存</button><button class="pill" id="shot-share" type="button">シェア</button><button class="pill" id="shot-post" type="button" hidden>写真館に飾る</button><button class="pill" id="shot-close" type="button">閉じる</button></div>
 </dialog>
 <dialog class="settings ask-dialog share-dialog" id="share-pick" aria-labelledby="share-pick-text">
   <p id="share-pick-text">どこにシェアする？</p>
   <div class="share-links"><a class="pill" id="share-x" target="_blank" rel="noopener" href="https://x.com/">X</a><a class="pill" id="share-line" target="_blank" rel="noopener" href="https://line.me/">LINE</a><a class="pill" id="share-fb" target="_blank" rel="noopener" href="https://www.facebook.com/">Facebook</a><button class="pill" id="share-copy" type="button">リンクをコピー</button></div>
-  <p class="share-img-note">画像もいっしょに送るときは、先に保存してね</p>
+  <p class="share-img-note">画像も一緒に送るときは、先に保存してね</p>
   <div class="share-imgs"><button class="pill" id="share-img-avatar" type="button">アバターの画像</button><button class="pill" id="share-img-room" type="button">お部屋の画像</button></div>
-  <div class="ask-buttons"><button class="pill" id="share-close" type="button">とじる</button></div>
+  <div class="ask-buttons"><button class="pill" id="share-close" type="button">閉じる</button></div>
 </dialog>
 <dialog class="settings" id="settings" aria-labelledby="settings-title">
   <h2 id="settings-title">設定</h2>
@@ -1902,7 +1902,7 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
     </ul>
   </details>
   <h3 class="settings-sub">データの引っ越し</h3>
-  <p class="move-help">べつの場所（アプリ版やほかのスマホ）に、いまのデータをうつせるよ。</p>
+  <p class="move-help">べつの場所（アプリ版やほかのスマホ）に、今のデータをうつせるよ。</p>
   <div class="move-buttons"><button class="pill" id="move-out" type="button">引っ越しコードを出す</button><button class="pill" id="move-in" type="button">引っ越しコードを入れる</button></div>
   <h3 class="settings-sub">クレジット</h3>
   <div class="team-credit"><small>制作</small><img src="ui/chomu-banner.webp" width="800" height="183" alt="ちょむGAMES"><a class="x-link" href="https://x.com/chomu_games" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>公式X @chomu_games</a></div>
@@ -1936,7 +1936,7 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
   <button class="undo-btn undo-sticky" id="profile-undo" type="button" aria-label="1つ前に戻る" title="1つ前に戻る" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6.5H14a5.5 5.5 0 0 1 0 11H8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M11 3.5 7.6 6.5 11 9.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 </dialog>
 <dialog class="settings owner-card" id="owner-card" aria-labelledby="owner-card-title">
-  <div class="card-titlebar"><h2 id="owner-card-title">飼い主プロフィール</h2><button type="button" class="card-coins" id="card-coins-btn" aria-label="コインショップをひらく"><i class="coin-ic" aria-hidden="true"></i> <b id="card-coins">0</b></button></div>
+  <div class="card-titlebar"><h2 id="owner-card-title">飼い主プロフィール</h2><button type="button" class="card-coins" id="card-coins-btn" aria-label="コインショップを開く"><i class="coin-ic" aria-hidden="true"></i> <b id="card-coins">0</b></button></div>
   <div class="card-hero">
     <div class="card-left"><div class="owner-stage card-stage"><canvas id="card-avatar" width="800" height="1020" role="img" aria-label="飼い主の全身"></canvas><canvas id="card-stage-pet" class="card-stage-pet" width="256" height="256" aria-hidden="true"></canvas></div></div>
     <div class="card-name"><div class="card-label-row"><span class="card-label">飼い主</span><button class="card-name-pencil" id="card-name-pencil" type="button" aria-label="名前を変える"></button></div><button class="card-name-edit" id="card-name-edit" type="button" aria-label="名前を変える"><strong id="card-name"></strong></button>
@@ -2008,11 +2008,11 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
     <div class="try-stage" id="try-stage"><canvas id="try-canvas" width="840" height="900" role="img" aria-label="お試し試着"></canvas><div class="room try-room" id="try-room"></div><span class="try-tag" id="try-tag" hidden>👗 お試し試着中<br>2本指で拡大</span><button type="button" class="try-prof" id="try-prof" aria-label="プロフィール" onclick="window.nyanJump('profile')"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.4" y="5" width="19.2" height="14" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="5.4" y="8.2" width="6.4" height="7.6" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8.6" cy="10.9" r="1.35" fill="currentColor"/><path d="M6.4 15.1c.3-1.4 1.1-2.1 2.2-2.1s1.9.7 2.2 2.1z" fill="currentColor"/><path d="M14.2 10.2h4.6M14.2 13.6h4.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></i></button><button type="button" class="try-prof try-shop" id="try-shop" aria-label="ショップ" onclick="window.nyanJump('store')"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.6 9.2h18.8l-.8 9.9a1.6 1.6 0 0 1-1.6 1.5H5a1.6 1.6 0 0 1-1.6-1.5z" fill="currentColor"/><path d="M8.6 11.2V7.6a3.4 3.4 0 0 1 6.8 0v3.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="8.6" cy="11.8" r="1.1" fill="#fff"/><circle cx="15.4" cy="11.8" r="1.1" fill="#fff"/></svg></i></button><button type="button" class="try-hat" id="try-hat" hidden>👒 帽子を動かす</button></div>
     <div class="gacha-machine" id="gacha-machine" aria-hidden="true"><img class="gm-art" id="gm-art" src="gacha-machine-pink.webp" alt="" width="520" height="494"><div class="gm-capsule" id="gm-capsule"></div></div>
     <div class="shop-side">
-      <p class="shop-coins sc-simple"><span class="sc-item shop-tickets" aria-label="チケット"><i class="tk-ic" aria-hidden="true"></i><b id="shop-tickets">0</b></span><button type="button" class="sc-item" id="shop-coins-btn" aria-label="コインショップをひらく"><i class="coin-ic" aria-hidden="true"></i><b id="shop-coins">0</b></button><button type="button" class="sc-item sc-rates" id="shop-rates-btn" aria-label="ガチャのかくりつを見る">かくりつ</button></p>
+      <p class="shop-coins sc-simple"><span class="sc-item shop-tickets" aria-label="チケット"><i class="tk-ic" aria-hidden="true"></i><b id="shop-tickets">0</b></span><button type="button" class="sc-item" id="shop-coins-btn" aria-label="コインショップを開く"><i class="coin-ic" aria-hidden="true"></i><b id="shop-coins">0</b></button><button type="button" class="sc-item sc-rates" id="shop-rates-btn" aria-label="ガチャの確率を見る">確率</button></p>
       <div class="shop-actions"><button class="primary" id="shop-draw" type="button">1回引く<small>300コイン</small></button>
       <button class="pill shop-ticket" id="shop-ticket" type="button" hidden></button></div>
       <p class="shop-left" id="shop-left"></p>
-      <p class="shop-rates" id="shop-rates">かくりつ <span style="color:#e0568f">★3 超レア…<b id="rate3">10%</b></span>・<span style="color:#4d97e0">★2 レア…<b id="rate2">20%</b></span>・<span style="color:#e0a325">★1 ふつう…<b id="rate1">70%</b></span></p>
+      <p class="shop-rates" id="shop-rates">確率 <span style="color:#e0568f">★3 超レア…<b id="rate3">10%</b></span>・<span style="color:#4d97e0">★2 レア…<b id="rate2">20%</b></span>・<span style="color:#e0a325">★1 普通…<b id="rate1">70%</b></span></p>
       <p class="shop-dupes"><span id="shop-dupes">ダブり 0 / 5</span><button class="pill shop-trade" id="shop-trade" type="button" disabled><i class="tk-ic" aria-hidden="true"></i> チケットと交換</button></p>
     </div>
   </div>
@@ -2029,20 +2029,20 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
     <img class="gs-fx gs-frame" id="gs-frame" src="ui/fx/ring-1.webp?o5" alt="">
     <img class="gs-fx gs-ribbon" src="ui/fx/ribbon.webp" alt="">
     <p class="gs-name" id="gs-name"></p>
-    <div class="gs-buttons"><button class="gs-again" id="gs-again" type="button">もう1回まわす<small>300コイン</small></button><div class="gs-row"><button class="primary" id="gs-use" type="button">着せ替えする</button><button class="pill" id="gs-close" type="button">とじる</button></div></div>
+    <div class="gs-buttons"><button class="gs-again" id="gs-again" type="button">もう1回まわす<small>300コイン</small></button><div class="gs-row"><button class="primary" id="gs-use" type="button">着せ替えする</button><button class="pill" id="gs-close" type="button">閉じる</button></div></div>
     <p class="gs-skip" id="gs-skip">タップでスキップ</p>
   </div>
   <div class="shop-result" id="shop-result" hidden><div class="shop-prize" id="shop-prize"></div><p id="shop-prize-text"></p><button class="primary" id="shop-use" type="button">着せ替えする</button></div>
   <div class="shop-lineup" id="shop-lineup"><h3>ラインナップ</h3><nav class="shop-cats" id="shop-cats"></nav>
   <div class="shop-items" id="shop-items"></div></div>
-  <div class="owner-footer card-footer"><form method="dialog"><button class="primary" id="shop-back">お散歩にもどる</button></form></div>
+  <div class="owner-footer card-footer"><form method="dialog"><button class="primary" id="shop-back">お散歩に戻る</button></form></div>
 </dialog>
 <dialog class="settings owner-card walk-dialog" id="footprints" aria-labelledby="footprints-title">
   <h2 id="footprints-title">足あと</h2>
   <div class="card-stamps" id="card-stamps"><h3>もらったスタンプ</h3><div class="stamp-counts" id="stamp-counts"></div></div>
   <h3>来てくれた人</h3>
   <ul class="foot-list" id="foot-list"></ul>
-  <div class="owner-footer card-footer"><form method="dialog"><button class="primary">お散歩にもどる</button></form></div>
+  <div class="owner-footer card-footer"><form method="dialog"><button class="primary">お散歩に戻る</button></form></div>
 </dialog>
 <dialog class="settings owner-card visit-dialog" id="visit-list" aria-labelledby="visit-list-title">
   <h2 id="visit-list-title">ほかの飼い主</h2>
@@ -2053,7 +2053,7 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
   <h3 class="visit-sec">みんな</h3>
   <p class="visit-note" id="visit-note">遊びに行きたい飼い主さんを選んでね。</p>
   <div class="visit-grid" id="visit-grid"></div>
-  <div class="owner-footer card-footer"><form method="dialog"><button class="primary">もどる</button></form></div>
+  <div class="owner-footer card-footer"><form method="dialog"><button class="primary">戻る</button></form></div>
 </dialog>
 <dialog class="settings owner-card visit-dialog" id="visit-card" aria-labelledby="visit-card-name">
   <div class="room" id="visit-room"></div>
@@ -2066,11 +2066,11 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
   <p class="visit-comment" id="visit-comment" hidden></p>
   <div class="friend-row"><button class="pill" id="friend-toggle" type="button">フレンドになる</button><small id="visit-friend-id"></small></div>
   <dl class="card-stats visit-stats"><div><dt>最高ステージ</dt><dd id="visit-stage"></dd></div><div><dt>もらったスタンプ</dt><dd id="visit-received"></dd></div></dl>
-  <h3>スタンプをおくる</h3>
+  <h3>スタンプを送る</h3>
   <div class="stamp-buttons" id="stamp-buttons"></div>
   <p class="visit-status" id="visit-status" role="status"></p>
   <div id="visit-safety"></div>
-  <div class="owner-footer card-footer"><form method="dialog"><button class="primary">一覧にもどる</button></form></div>
+  <div class="owner-footer card-footer"><form method="dialog"><button class="primary">一覧に戻る</button></form></div>
 </dialog>
 <dialog class="settings owner-card studio-dialog" id="photo-studio" aria-labelledby="studio-title">
   <h2 id="studio-title">写真館</h2>
@@ -2079,10 +2079,10 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
     <div class="studio-photo"><img id="studio-shot" alt="今のコーデの写真" hidden><p class="studio-wait" id="studio-wait">写真をとっているよ…</p><button class="undo-btn" id="studio-undo" type="button" aria-label="1つ前に戻る" title="1つ前に戻る" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6.5H14a5.5 5.5 0 0 1 0 11H8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M11 3.5 7.6 6.5 11 9.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
     <button class="studio-dress" id="studio-dress" type="button" aria-label="着せ替え">着せ替え</button>
     <div class="studio-bgrow"><h3 class="studio-sec">背景</h3><div class="studio-chips" id="studio-bgs"></div></div>
-    <label class="studio-pet"><input type="checkbox" id="studio-pet" checked> 好きな子もいっしょに写す</label>
+    <label class="studio-pet"><input type="checkbox" id="studio-pet" checked> 好きな子も一緒に写す</label>
     <div class="studio-actions"><button class="pill" id="studio-save" type="button">画像を保存</button><button class="pill" id="studio-share" type="button">SNSでシェア</button></div>
     <h3 class="studio-sec">みんなのコーデに飾る</h3>
-    <p class="visit-note">コーデのテーマをえらんでね</p>
+    <p class="visit-note">コーデのテーマを選んでね</p>
     <div class="studio-chips" id="studio-tags"></div>
     <button class="primary studio-post" id="studio-post" type="button">飾る</button>
     <p class="visit-status" id="studio-status" role="status"></p>
@@ -2093,7 +2093,7 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
     <div class="board-grid" id="board-grid"></div>
     <div class="board-gacha"><span>あの子みたいな服がほしい？</span><button class="pill" id="board-to-gacha" type="button">ガチャへ</button></div>
   </section>
-  <div class="owner-footer card-footer"><form method="dialog"><button class="primary">マップにもどる</button></form></div>
+  <div class="owner-footer card-footer"><form method="dialog"><button class="primary">マップに戻る</button></form></div>
 </dialog>
 <dialog class="settings owner-card pub-dialog" id="pub-card" aria-labelledby="pub-card-title">
   <div class="pc-card">
@@ -2111,7 +2111,7 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
     <div class="pc-actions"><button class="pill" id="pc-room" type="button">お部屋を見に行く</button><button class="pill" id="pc-friend" type="button">フレンドになる</button><button class="pill" id="pc-edit" type="button" hidden>カードを書く</button><button class="pill" id="pc-share" type="button" hidden>画像でシェア</button></div>
     <div id="pc-safety"></div>
   </div>
-  <div class="owner-footer card-footer"><form method="dialog"><button class="primary">もどる</button></form></div><img class="pc-logo" src="nyawa-logo2.webp" width="900" height="465" alt="にゃわパズ">
+  <div class="owner-footer card-footer"><form method="dialog"><button class="primary">戻る</button></form></div><img class="pc-logo" src="nyawa-logo2.webp" width="900" height="465" alt="にゃわパズ">
 </dialog>
 <dialog class="settings owner-editor" id="owner-editor" aria-labelledby="owner-title">
   <h2 id="owner-title">飼い主の着せ替え</h2>
@@ -2125,22 +2125,22 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
 </dialog>
 <dialog class="settings profile bonus-dialog mission-dialog" id="mission" aria-labelledby="mission-title">
   <h2 id="mission-title">今日のミッション</h2>
-  <p>1つクリアで<b>30コイン</b>。<br>3つぜんぶで<b>ガチャチケット1まい</b>！</p>
+  <p>1つクリアで<b>30コイン</b>。<br>3つ全部で<b>ガチャチケット1まい</b>！</p>
   <ul class="mission-list" id="mission-list"></ul>
   <p class="bonus-status" id="mission-status" role="status"></p>
-  <div class="bonus-buttons"><form method="dialog"><button class="pill">とじる</button></form></div>
+  <div class="bonus-buttons"><form method="dialog"><button class="pill">閉じる</button></form></div>
 </dialog>
 <dialog class="settings profile bonus-dialog mission-dialog" id="move" aria-labelledby="move-title">
   <h2 id="move-title">データの引っ越し</h2>
   <p id="move-text"></p>
   <textarea id="move-code" rows="6" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
   <p class="bonus-status" id="move-status" role="status"></p>
-  <div class="bonus-buttons move-btns"><button class="primary" id="move-go" type="button"></button><form method="dialog"><button class="pill">とじる</button></form></div>
+  <div class="bonus-buttons move-btns"><button class="primary" id="move-go" type="button"></button><form method="dialog"><button class="pill">閉じる</button></form></div>
 </dialog>
 <dialog class="settings profile bonus-dialog mission-dialog" id="news" aria-labelledby="news-title">
   <h2 id="news-title">お知らせ</h2>
   <ul class="news-list" id="news-list"></ul>
-  <div class="bonus-buttons"><form method="dialog"><button class="pill">とじる</button></form></div>
+  <div class="bonus-buttons"><form method="dialog"><button class="pill">閉じる</button></form></div>
 </dialog>
 <dialog class="settings profile bonus-dialog mission-dialog fan-dialog" id="fan-pop" aria-labelledby="fan-title">
   <h2 id="fan-title">フレンドに追加されました</h2>
@@ -2148,12 +2148,12 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
   <div class="bonus-buttons"><form method="dialog"><button class="pill">閉じる</button></form></div>
 </dialog>
 <dialog class="settings profile bonus-dialog mission-dialog" id="rates" aria-labelledby="rates-title">
-  <h2 id="rates-title">ガチャのかくりつ</h2>
+  <h2 id="rates-title">ガチャの確率</h2>
   <p id="rates-name" style="margin:4px 0 0;font-weight:900"></p>
   <div class="rates-sum" id="rates-sum"></div>
   <ul class="rates-list" id="rates-list"></ul>
   <p class="rates-note" id="rates-note"></p>
-  <div class="bonus-buttons"><form method="dialog"><button class="pill">とじる</button></form></div>
+  <div class="bonus-buttons"><form method="dialog"><button class="pill">閉じる</button></form></div>
 </dialog>
 <dialog class="settings profile bonus-dialog" id="daily-bonus" aria-labelledby="daily-bonus-title">
   <h2 id="daily-bonus-title">毎日コインをゲット！</h2>
@@ -2967,7 +2967,7 @@ get('puzzle-home').onclick=()=>get('open-home').click();
   for(const id of pages){
     const d=get(id);if(!d) continue;
     const nav=document.createElement('div');nav.className='dlg-nav';
-    const bk=document.createElement('button');bk.type='button';bk.className='pill nav-back';bk.textContent='もどる';bk.setAttribute('aria-label','もどる');bk.onclick=()=>back(d);nav.append(bk);
+    const bk=document.createElement('button');bk.type='button';bk.className='pill nav-back';bk.textContent='戻る';bk.setAttribute('aria-label','戻る');bk.onclick=()=>back(d);nav.append(bk);
     if(id!=='owner-card'&&id!=='owner-editor'&&id!=='room-editor'){const b=document.createElement('button');b.type='button';b.className='pill nav-img nav-profile';b.textContent='プロフィール';b.setAttribute('aria-label','プロフィール');b.onclick=()=>jump('profile');nav.append(b);}
         if(id==='owner-card'){const g=document.createElement('button');g.type='button';g.className='pill nav-gacha';g.textContent='ガチャ';g.setAttribute('aria-label','ガチャ');g.onclick=()=>jump('gacha');nav.append(g);}
     const h=document.createElement('button');h.type='button';if(true){h.className='pill nav-top';h.textContent='トップ';h.setAttribute('aria-label','トップ');}else{h.className='pill nav-img nav-home';h.textContent='ホーム';h.setAttribute('aria-label','ホーム');}h.onclick=()=>jump('home');nav.append(h);
@@ -2978,7 +2978,7 @@ get('puzzle-home').onclick=()=>get('open-home').click();
 // closing the settings returns to the owner profile
 profileDialog.addEventListener('close',()=>setTimeout(()=>{if(!document.querySelector('dialog[open]')) window.nyanOpenCard();},0));
 get('profile-title').textContent='アイコン・フレーム・名前';
-get('close-profile').textContent='もどる';get('close-profile').setAttribute('aria-label','もどる');
+get('close-profile').textContent='戻る';get('close-profile').setAttribute('aria-label','戻る');
 for(const sheet of Object.values(spriteSheets)) sheet.addEventListener('load',()=>{if(ownerCard.open) renderOwnerCard();});
 // ---- お部屋 (placeholder art; each slot holds one item, swap for drawn art later) ----
 const ROOM={
@@ -3190,7 +3190,7 @@ function readBests(){
 function localStamp(){try {return Number(localStorage.getItem('nyan-save-updated'))||0;} catch {return 0;}}
 const cloud={doc:null,ready:false,timer:0,last:''};
 // new players get 500 start coins once (same flag as before, so players who already got them get nothing more)
-function grantTestCoins(){try {if(!localStorage.getItem('nyan-testcoins-2')){localStorage.setItem('nyan-testcoins-2','1');ownerAvatar.addCoins(500,'はじめてボーナス');}} catch {}}
+function grantTestCoins(){try {if(!localStorage.getItem('nyan-testcoins-2')){localStorage.setItem('nyan-testcoins-2','1');ownerAvatar.addCoins(500,'初めてボーナス');}} catch {}}
 // put a saved copy (cloud, or a 引っ越しコード) into this game
 function applySaveData(data){
   if(data.player&&typeof data.player==='object'){
@@ -3288,11 +3288,11 @@ async function readMoveCode(code){
       st.textContent=ok?'コピーしたよ！引っ越し先に貼りつけてね。':'コードを長押しして「すべてを選択」→「コピー」してね。';};
   };
   get('move-in').onclick=()=>{
-    get('move-text').innerHTML='引っ越し元でコピーした<b>引っ越しコード</b>を貼りつけてね。<br><small>⚠ いまこの場所にあるデータは、引っ越してきたデータにおきかわるよ。</small>';
+    get('move-text').innerHTML='引っ越し元でコピーした<b>引っ越しコード</b>を貼りつけてね。<br><small>⚠ いまこの場所にあるデータは、引っ越してきたデータに置き換わるよ。</small>';
     ta.value='';ta.readOnly=false;ta.placeholder='ここに貼りつける';st.textContent='';go.textContent='データを受けとる';go.disabled=false;dlg.showModal();
     go.onclick=async()=>{
-      let data;try{data=await readMoveCode(ta.value);}catch{st.textContent='コードが読めなかったよ。さいごまでコピーできているか見てね。';return;}
-      if(!confirm('いまのデータは、引っ越してきたデータにおきかわるよ。受けとる？')) return;
+      let data;try{data=await readMoveCode(ta.value);}catch{st.textContent='コードが読めなかったよ。最後までコピーできているか見てね。';return;}
+      if(!confirm('今のデータは、引っ越してきたデータに置き換わるよ。受けとる？')) return;
       go.disabled=true;st.textContent='受けとっています…';
       try{
         // coins, looks, tickets… come over as they were; owned things and records are added together
@@ -3301,7 +3301,7 @@ async function readMoveCode(code){
         if(cloud.doc){const body=saveBody();cloud.last=JSON.stringify(body);await cloud.doc.set({...body,updated:Date.now()});}
         document.dispatchEvent(new Event('nyan:data-changed'));
         st.textContent='引っ越しできたよ！もう一度ひらきなおすね。';setTimeout(()=>location.reload(),1500);
-      }catch{st.textContent='うまく受けとれなかったよ。もう一度ためしてね。';go.disabled=false;}
+      }catch{st.textContent='うまく受けとれなかったよ。もう一度試してね。';go.disabled=false;}
     };
   };
 }
@@ -3374,7 +3374,7 @@ get('report-send').onclick=async()=>{
   if(social.db&&social.me){
     const mine={...(social.reports?.get(social.me)||{}),[id]:{why,at:Date.now()}};
     try {await social.db.doc('stamps/'+social.me).set(stampDoc({reports:mine}));social.reports?.set(social.me,mine);}
-    catch {get('report-status').textContent='送れなかったよ。もう一度ためしてね。';return;}
+    catch {get('report-status').textContent='送れなかったよ。もう一度試してね。';return;}
   }
   get('report').close();
   if(get('report-block').checked) blockOwner(id);
@@ -3506,7 +3506,7 @@ async function sendStamp(st){
   try {
     await social.db.doc('stamps/'+social.me).set(stampDoc({sent}));
     social.sent.set(social.me,sent);window.nyanMission?.('stamp');
-    get('visit-status').textContent=`${st.mark} 「${st.text}」をおくったよ！`;
+    get('visit-status').textContent=`${st.mark} 「${st.text}」を送ったよ！`;
     renderVisit();
   } catch {
     get('visit-status').textContent='スタンプをおくれなかったよ。このページを書きこめる権限で共有してもらってね。';
@@ -3540,7 +3540,7 @@ function renderRoomSaves(){
     const store=document.createElement('button'), call=document.createElement('button');
     store.type=call.type='button';store.className=call.className='pill';
     store.textContent=saved?'上書き':'保存';call.textContent='呼び出す';call.disabled=!saved;
-    store.onclick=()=>{if(roomTrial().length){note.textContent='🔒の家具はためし置きだけ。手に入れると保存できるよ';return;}
+    store.onclick=()=>{if(roomTrial().length){note.textContent='🔒の家具は試し置きだけ。手に入れると保存できるよ';return;}
       const go=()=>{player.roomSaves[i]=validRoom(roomDraft);saveProfile();renderRoomEditor();};
       if(saved&&window.nyanAsk) window.nyanAsk(go,`ルーム${i+1}に上書きする？`);else go();};
     call.onclick=()=>{roomDraft=validRoom({...saved});roomMoving=null;get('room-save-status').textContent=`ルーム${i+1}を呼び出したよ`;renderRoomEditor();};
@@ -3555,9 +3555,9 @@ function renderRoomEditor(){
   if(roomMoving){mbox.querySelector(`[data-k="${roomMoving}"]`)?.classList.add('room-sel');
     const t=document.createElement('b');t.className='room-tap-tag';t.textContent=`${ROOM.slots[roomMoving].label}を動かし中・タップで置く`;mbox.append(t);}
   // the three windows share one まど tab; 左・真ん中・右 are picked inside it
-  const GROUP={window:['まど','変えるまど',[['左','window'],['真ん中','window3'],['右','window2']]],desk:['収納家具','種類',[['ドレッサー','desk'],['キャビネット','shelf'],['チェスト','chest']]],ceil:['照明','種類',[['天井','ceil'],['スタンド','lamp']]],tree:['季節','種類',[['ツリー','tree'],['かざり','xdeco'],['こたつ','kotatsu']]]};
+  const GROUP={window:['まど','変えるまど',[['左','window'],['真ん中','window3'],['右','window2']]],desk:['収納家具','種類',[['ドレッサー','desk'],['キャビネット','shelf'],['チェスト','chest']]],ceil:['照明','種類',[['天井','ceil'],['スタンド','lamp']]],tree:['季節','種類',[['ツリー','tree'],['飾り','xdeco'],['こたつ','kotatsu']]]};
   const groupOf=t=>Object.keys(GROUP).find(g=>GROUP[g][2].some(([,sl])=>sl===t));
-  const tabs=[['wall','かべ紙'],['floor','ゆか'],...Object.entries(ROOM.slots).filter(([k])=>!groupOf(k)||GROUP[k]).map(([k,v])=>GROUP[k]?[k,GROUP[k][0]]:[k,v.label]),['spot','立ち位置'],['saves','ルーム保存']];
+  const tabs=[['wall','壁紙'],['floor','ゆか'],...Object.entries(ROOM.slots).filter(([k])=>!groupOf(k)||GROUP[k]).map(([k,v])=>GROUP[k]?[k,GROUP[k][0]]:[k,v.label]),['spot','立ち位置'],['saves','ルーム保存']];
   const TAB_IC={ceil:'lamp',lamp:'lamp',tree:'xmas',xdeco:'xmas',kotatsu:'xmas',set:'set',spot:'spot',wall:'wall',floor:'floor',view:'view',window:'window',window2:'window',window3:'window',bed:'bed',sofa:'chair',desk:'storage',shelf:'storage',chest:'storage',rug:'rug'};
   get('room-tabs').replaceChildren(...tabs.map(([k,l])=>{const b=document.createElement('button');b.type='button';b.className='pill';b.setAttribute('aria-label',l);b.title=l;if(TAB_IC[k]){const ic=document.createElement('i');ic.className='tab-ic';ic.style.setProperty('--ic',window.NyanIC(`ic-${TAB_IC[k]}.${['set','spot','chair','xmas'].includes(TAB_IC[k])?'svg':'png'}`));b.prepend(ic);}if(k==='saves'){const ic=document.createElement('i');ic.className='tab-ic';ic.style.setProperty('--ic',ROOM_SAVE_IC);b.prepend(ic);}const on=k===roomTab||GROUP[k]&&groupOf(roomTab)===k;b.setAttribute('aria-pressed',String(on));if(NEW_TABS.includes(k)&&!tabSeen(k)){if(on) markTab(k);else{const d=document.createElement('i');d.className='new-dot';d.setAttribute('aria-hidden','true');b.append(d);}}b.onclick=()=>{markTab(k);if(!(GROUP[k]&&on)){roomTab=k;roomMoving=null;}renderRoomEditor();};return b;}));
   get('room-tabs').querySelector('[aria-pressed=true]')?.scrollIntoView({block:'nearest',inline:'nearest'});
@@ -3570,7 +3570,7 @@ function renderRoomEditor(){
     const row=key=>{const r=document.createElement('div');r.append(mk('左',key,0),mk('真ん中',key,1),mk('右',key,2));
       if(PLACED.includes(key.slice(0,-1))){const k=key.slice(0,-1);for(const [lbl,d,al] of [['ー',-.1,'小さく'],['＋',.1,'大きく']]){const b=document.createElement('button');b.type='button';b.className='pill size-btn';b.textContent=lbl;b.setAttribute('aria-label',al);b.onclick=()=>{const sp=furnSpot(roomDraft,k);roomDraft[k+'P']=clampSpot(k,[sp.x,sp.y,sp.s+d]);syncRoomSave();renderRoomEditor();};r.append(b);}}
       return r;};
-    const hint=()=>Object.assign(document.createElement('small'),{className:'room-move-hint',textContent:roomMoving?'指でなぞって好きな所へ動かしてね。2本指でひろげる・つまむと大きさが変わるよ。置きたい所で家具を1回タップすると置けるよ':'お部屋の中の家具をタップすると、動かせるようになるよ'});
+    const hint=()=>Object.assign(document.createElement('small'),{className:'room-move-hint',textContent:roomMoving?'指でなぞって好きな所へ動かしてね。2本指で広げる・つまむと大きさが変わるよ。置きたい所で家具を1回タップすると置けるよ':'お部屋の中の家具をタップすると、動かせるようになるよ'});
     const lab=t=>Object.assign(document.createElement('span'),{textContent:t});
     const g=groupOf(roomTab);
     if(g){const r=document.createElement('div');for(const [lbl,sl] of GROUP[g][2]){const b=document.createElement('button');b.type='button';b.className='pill';b.textContent=lbl;b.setAttribute('aria-pressed',String(roomTab===sl));b.onclick=()=>{roomTab=sl;renderRoomEditor();};r.append(b);}
@@ -3587,7 +3587,7 @@ function renderRoomEditor(){
     pic.innerHTML=art||'<svg class="none-mark" viewBox="0 0 48 48" fill="none" stroke="#9aa6b2" stroke-width="3.6" stroke-linecap="round"><circle cx="24" cy="24" r="17"/><path d="M12 36 36 12"/></svg>';
     if(art) {const t=document.createElement('span');t.textContent=name;b.append(pic,t);}else{b.classList.add('is-none');b.setAttribute('aria-label','なし');b.append(pic);}
     // not owned yet: it can still be tried in the room, but not saved
-    if(!ownsFurniture(roomTab,i)){b.classList.add('locked');const tag=document.createElement('small');tag.className='lock-tag';tag.textContent=i===roomDraft[roomTab]?'🔒 ためし置き中':'🔒 ためし置きできるよ';b.append(tag);}
+    if(!ownsFurniture(roomTab,i)){b.classList.add('locked');const tag=document.createElement('small');tag.className='lock-tag';tag.textContent=i===roomDraft[roomTab]?'🔒 試し置き中':'🔒 試し置きできるよ';b.append(tag);}
     b.onclick=()=>{roomDraft[roomTab]=i;roomMoving=PLACED.includes(roomTab)&&i?roomTab:null;
       // a centre window and side windows don't go together
       if(roomTab==='window3'&&i){roomDraft.window=0;roomDraft.window2=0;}
@@ -3603,17 +3603,17 @@ function renderRoomEditor(){
 }
 get('card-room').onclick=()=>{roomDraft=validRoom(player.room);roomResetHist();roomTab='wall';roomMoving=null;get('room-save-status').textContent='';ownerCard.close();roomEditor.showModal();renderRoomEditor();preloadSets();};
 const roomTrial=()=>['wall','floor',...Object.keys(ROOM.slots)].filter(sl=>!ownsFurniture(sl,roomDraft[sl]));
-get('room-save').onclick=()=>{if(roomTrial().length){get('room-save-status').textContent='🔒の家具はためし置きだけ。家具ガチャで手に入れると保存できるよ';return;}player.room=validRoom(roomDraft);saveProfile();publishSoon();syncRoomSave();window.nyanMission?.('save');get('room-save-status').textContent='保存したよ！';};
+get('room-save').onclick=()=>{if(roomTrial().length){get('room-save-status').textContent='🔒の家具は試し置きだけ。家具ガチャで手に入れると保存できるよ';return;}player.room=validRoom(roomDraft);saveProfile();publishSoon();syncRoomSave();window.nyanMission?.('save');get('room-save-status').textContent='保存したよ！';};
 get('room-dress').onclick=()=>window.nyanJump('dress');
 get('owner-studio').onclick=()=>{const go=()=>{window.nyanEditorGoing=true;get('owner-editor').close();openStudio(false);};if(!get('owner-save').disabled) window.nyanAsk(go); else go();};
 // はじめてだけ: circle each icon button on the dress-up / room screens and say what it does
 const COACH={
   'owner-editor':[['owner-gacha','ガチャ'],['owner-shop','ショップ'],['owner-profile','プロフィール'],['owner-room','模様替え'],['owner-studio','写真館'],['owner-camera','スクショをとる'],['owner-undo','1つ前に戻る'],['owner-save','保存']],
   'room-editor':[['room-gacha','ガチャ'],['room-profile','プロフィール'],['room-map','お散歩マップ'],['room-dress','着せ替え'],['room-camera','スクショをとる'],['room-undo','1つ前に戻る'],['room-save','保存']],
-  'photo-studio':[['studio-tab-shoot','写真をとる','below'],['studio-tab-board','みんなのコーデを見る','above'],['studio-undo','1つ前に戻る'],['studio-dress','着せ替えへ'],['studio-bgs','背景をえらぶ','below']],
+  'photo-studio':[['studio-tab-shoot','写真をとる','below'],['studio-tab-board','みんなのコーデを見る','above'],['studio-undo','1つ前に戻る'],['studio-dress','着せ替えへ'],['studio-bgs','背景を選ぶ','below']],
   shop:[['try-stage','お試し試着（指で動かせるよ）'],['.shop-tickets','ガチャチケット','below'],['shop-coins-btn','コイン（押すとコインショップ）','above'],['shop-draw','ガチャを引く','above']],
   'game-section':[['cheer','応援ゲージ','below'],['#nyan-hud .hud-moves','残り手数','above'],['nyan-goals','この面のお題','below2'],['nb-menu','メニュー（ヒントもここ）','above2'],['#nyan-bar .toolrow','アイテム（タップで使う）','above']],
-  wan:[['#wan-hud .hud-goal','お題','below'],['#wan-hud .hud-moves','残り手数','above'],['wan-keep','キープ','below'],['.wan-queue .wan-now','いまの子','above'],['wb-menu','メニュー','above'],['wb-ladder','育ち順','above']]
+  wan:[['#wan-hud .hud-goal','お題','below'],['#wan-hud .hud-moves','残り手数','above'],['wan-keep','キープ','below'],['.wan-queue .wan-now','今の子','above'],['wb-menu','メニュー','above'],['wb-ladder','育ち順','above']]
 };
 const COACH_NOTE={shop:.6,'game-section':.42,wan:.42};
 // owner: every screen's button guide only the first time — remembered here, in the browser and in the saved progress (cloud)
@@ -3662,7 +3662,7 @@ function showCoach(id){
     if(t.dataset.cx){const w=b.width,cx=Math.min(Math.max(+t.dataset.cx,w/2+6),innerWidth-w/2-6);t.style.left=cx+'px';}
     else if(b.left<6||b.right>innerWidth-6){const sh=b.left<6?6-b.left:innerWidth-6-b.right;if(t.style.left) t.style.left=(parseFloat(t.style.left)+sh)+'px';else t.style.right=(parseFloat(t.style.right)-sh)+'px';}}
 }
-document.querySelectorAll('.coach-shot').forEach(b=>b.onclick=()=>{const v=document.createElement('div');v.className='coach-big';v.style.setProperty('--i',b.style.getPropertyValue('--i'));v.innerHTML='<span></span><small>タップでとじる</small>';v.onclick=()=>v.remove();b.closest('dialog').append(v);});
+document.querySelectorAll('.coach-shot').forEach(b=>b.onclick=()=>{const v=document.createElement('div');v.className='coach-big';v.style.setProperty('--i',b.style.getPropertyValue('--i'));v.innerHTML='<span></span><small>タップで閉じる</small>';v.onclick=()=>v.remove();b.closest('dialog').append(v);});
 function gameCoach(n=0){if(!get('tip-card').hidden||get('play-area').hidden) return;
   if(document.querySelector('dialog[open]')){if(n<60) setTimeout(()=>gameCoach(n+1),1500);return;}
   showCoach(animal==='cat'?'game-section':'wan');}
@@ -3683,7 +3683,7 @@ get('shot-post').onclick=async()=>{
   const b=get('shot-post'), st=get('shot-status'), room=shotRoomData;
   if(!room||b.disabled) return;
   if(!social.db||!social.me){st.textContent='みんなのコーデは、オンラインのときに飾れるよ。';return;}
-  if(['wall','floor',...Object.keys(ROOM.slots)].some(sl=>!ownsFurniture(sl,room[sl]))){st.textContent='🔒の家具（ためし置き）があると飾れないよ。';return;}
+  if(['wall','floor',...Object.keys(ROOM.slots)].some(sl=>!ownsFurniture(sl,room[sl]))){st.textContent='🔒の家具（試し置き）があると飾れないよ。';return;}
   b.disabled=true;b.textContent='飾っています…';
   const post={id:Date.now().toString(36),kind:'room',room,look:ownerAvatar.look(),tag:'お部屋',pet:player.favorite||'cat:shiro',at:Date.now()};
   saveCoords([post,...myCoords()].slice(0,6));social.lastProfile='';
@@ -3712,7 +3712,7 @@ const DUPES_PER_TICKET=5;
 const GACHA_RARITY={"boy-setup-39":3,"boy-setup-35":2,"boy-setup-38":2,"boy-setup-36":1,"boy-setup-37":1,"girl-setup-34":3,"girl-setup-36":2,"girl-setup-38":2,"girl-setup-35":1,"girl-setup-37":1,"girl-setup-31":2,"boy-setup-30":2,"boy-setup-31":2,"boy-setup-32":2,"set-18":3,"set-19":3,"view-18":2,"view-19":2,"view-20":3,"view-21":3,"girl-setup-29":2,"girl-setup-30":2,"girl-setup-3":3,"boy-setup-3":3,"boy-setup-15":2,"girl-setup-14":3,"girl-setup-19":3,"girl-setup-21":2,"girl-setup-10":2,"girl-setup-12":3,"girl-setup-13":2,"girl-setup-20":2,"boy-setup-20":3,"boy-setup-24":3,"boy-setup-25":2,"boy-setup-14":2,"boy-setup-26":3,"boy-setup-27":2,"boy-setup-29":2,"wall-7":3,"wall-13":3,"wall-16":3,"wall-22":3,"wall-23":3,"wall-29":3,"wall-34":3,"wall-4":2,"wall-6":2,"wall-11":2,"wall-14":2,"wall-15":2,"wall-18":2,"wall-24":2,"wall-30":2,"wall-31":2,"wall-36":2,"wall-39":2,"wall-40":2,"wall-44":2,"floor-7":3,"floor-8":3,"floor-27":3,"floor-31":3,"floor-32":3,"floor-42":3,"floor-45":3,"floor-53":3,"floor-9":2,"floor-12":2,"floor-15":2,"floor-16":2,"floor-18":2,"floor-21":2,"floor-29":2,"floor-30":2,"floor-37":2,"floor-40":2,"floor-41":2,"floor-44":2,"floor-47":2,"floor-48":2,"floor-50":2,"floor-51":2,"floor-52":2,"view-12":3,"view-13":3,"view-15":3,"view-7":2,"view-9":2,"view-10":2,"view-11":2,"set-2":3,"set-3":3,"set-4":3,"set-5":3,"set-6":3,"set-7":3,"set-8":2,"set-9":2,"set-10":2,"set-11":2,"set-12":3,"set-13":2,"set-14":2,"set-15":2,"set-16":2,"set-17":2,"wall-47":2,"floor-58":2,"floor-63":2,"window-16":3,"window-19":3,"window-20":3,"window-12":2,"window-13":2,"window-14":2,"window-15":2,"window-17":2,"window-18":2,"window-21":2,"bed-2":3,"bed-3":3,"bed-4":3,"bed-5":3,"bed-8":2,"bed-9":2,"bed-10":2,"bed-11":2,"bed-12":2,"sofa-2":3,"sofa-7":3,"sofa-9":3,"sofa-15":2,"sofa-16":2,"sofa-17":2,"sofa-19":2,"sofa-20":2,"desk-7":3,"shelf-13":3,"shelf-14":3,"shelf-7":2,"shelf-8":2,"shelf-9":2,"shelf-10":2,"shelf-11":2,"shelf-12":2,"rug-2":3,"ceil-4":2,"ceil-5":3,"ceil-7":3,"ceil-9":3,"ceil-2":2,"ceil-6":2,"ceil-8":2,"ceil-10":2,"ceil-19":2,"lamp-3":3,"lamp-5":2,"lamp-8":3,"lamp-2":2,"lamp-4":2,"lamp-6":2,"lamp-7":2,"lamp-9":2,"lamp-10":2,"lamp-18":2,"lamp-20":2,"rug-3":3,"rug-7":2,"rug-9":2,"rug-12":2,"boy-setup-21":2,"tree-2":2,"tree-3":2,"tree-4":2};
 const RARITY_RATES={clothes:{3:2,2:4,1:14},furniture:{3:2,2:4,1:14}};   // ★3 10%・★2 20%・★1 70%
 const rarityRate=()=>RARITY_RATES[shopKind]||RARITY_RATES.clothes;
-const RARITY_NAME={1:'ふつう',2:'レア',3:'超レア'};
+const RARITY_NAME={1:'普通',2:'レア',3:'超レア'};
 const rarityOf=key=>{const w=/^window[23]-/.test(key)?key.replace(/^window[23]/,'window'):key;return GACHA_RARITY[w]||1;};
 const starsOf=r=>'★'.repeat(r);
 const FREE_CLOTHES={girl:{setup:[7,25],top:[1],bottom:[1],outer:[],shoes:[1,2]},boy:{setup:[7,12],top:[],bottom:[],outer:[],shoes:[1,2]}};
@@ -3742,7 +3742,7 @@ const furnitureRank=(slot,i)=>itemRank(i<=(slot==='wall'||slot==='floor'?3:slot=
 const shop=get('shop');let shopKind='clothes', shopTheme=null, shopSub=null;
 // 定番 家具 is split in two: 'room' = かべ紙・ゆか (walls, floors, views, room sets, windows), 'items' = 家具 (the rest)
 const ROOM_SLOTS=['wall','floor','view','set','window'];
-const kindLabel=(kind,sub)=>kind==='mixed'?'服・家具':kind==='clothes'?'服ガチャ':sub==='room'?'かべ紙・ゆかガチャ':'家具ガチャ';
+const kindLabel=(kind,sub)=>kind==='mixed'?'服・家具':kind==='clothes'?'服ガチャ':sub==='room'?'壁紙・床ガチャ':'家具ガチャ';
 // ---- 期間限定ガチャ ----
 // A new theme on the 15th of every month; seasonal themes come out 1 month early (クリスマス in 11月, お正月 in 12月).
 // A run lasts from `start` to the 14th of the 2nd month after it, 23:59 (12/15 → 2/14), or to `end` when given.
@@ -3862,10 +3862,10 @@ function shopPoolAll(){
 function openRates(){
   const all=shopPool(), RR=rarityRate(), ranks=[3,2,1].filter(r=>all.some(x=>x.r===r)), tot=ranks.reduce((t,r)=>t+RR[r],0);
   const pct=v=>(Math.round(v*1e4)/100).toFixed(2).replace(/\.?0+$/,'')+'%';
-  const LB={3:['★3 超レア','#e0568f'],2:['★2 レア','#4d97e0'],1:['★1 ふつう','#e0a325']};
+  const LB={3:['★3 超レア','#e0568f'],2:['★2 レア','#4d97e0'],1:['★1 普通','#e0a325']};
   get('rates-name').textContent=gachaName();
   get('rates-sum').replaceChildren(...[3,2,1].map(r=>{const d=document.createElement('div');const n=all.filter(x=>x.r===r).length;
-    d.innerHTML=`<span style="color:${LB[r][1]}">${LB[r][0]}</span><b style="color:${LB[r][1]}">${n?pct(RR[r]/tot):'0%'}</b><small>${n}しゅるい</small>`;return d;}));
+    d.innerHTML=`<span style="color:${LB[r][1]}">${LB[r][0]}</span><b style="color:${LB[r][1]}">${n?pct(RR[r]/tot):'0%'}</b><small>${n}種類</small>`;return d;}));
   const rows=[];
   for(const r of ranks){const its=all.filter(x=>x.r===r), each=RR[r]/tot/its.length;
     const h=document.createElement('li');h.className='rh';h.innerHTML=`<span style="color:${LB[r][1]}">${LB[r][0]}</span><b>1つあたり ${pct(each)}</b>`;rows.push(h);
@@ -3873,7 +3873,7 @@ function openRates(){
       const em=document.createElement('em');em.textContent=it.slot?'家具':it.folder==='boy'?'男の子':'女の子';sp.append(em);
       const b=document.createElement('b');b.textContent=pct(each);li.append(sp,b);rows.push(li);}}
   get('rates-list').replaceChildren(...rows);
-  get('rates-note').textContent='1回引くと、まずレア度がきまって、そのレア度の中からどれか1つが同じかくりつで出るよ。もう持っているもの（ダブり）も同じかくりつで出るよ。'+(shopTheme?.bonus?' 🎁おそろいの帽子・髪かざりは、その服が出たときのおまけだよ。':'');
+  get('rates-note').textContent='1回引くと、まずレア度がきまって、そのレア度の中からどれか1つが同じ確率で出るよ。もう持っているもの（ダブり）も同じ確率で出るよ。'+(shopTheme?.bonus?' 🎁おそろいの帽子・髪飾りは、その服が出たときのおまけだよ。':'');
   get('rates').showModal();
 }
 get('shop-rates-btn').onclick=openRates;
@@ -3889,7 +3889,7 @@ function prizePic(item){
   box.append(c);return box;
 }
 function renderShop(){
-  get('shop-title').textContent=shopKind==='store'?'ショップ':shopKind==='mixed'?shopTheme.title:shopTheme||shopKind==='clothes'?kindLabel(shopKind):shopSub==='room'?'かべ紙・ゆか':'家具ガチャ';
+  get('shop-title').textContent=shopKind==='store'?'ショップ':shopKind==='mixed'?shopTheme.title:shopTheme||shopKind==='clothes'?kindLabel(shopKind):shopSub==='room'?'壁紙・床':'家具ガチャ';
   {const u=get('shop-until'), run=shopTheme&&themeRun(shopTheme);
    u.className='shop-until'+(shopTheme?' limited':'')+(run&&daysLeft(run.end)<=14?' soon':'');
    u.innerHTML='';const n=document.createElement('b');n.textContent=shopKind==='store'?'ショップ':shopTheme?`${run&&run.revival?'復刻':'期間限定'}「${shopTheme.title}」`:'定番ガチャ';
@@ -3898,13 +3898,13 @@ function renderShop(){
    u.append(n,d,sh);}
   
   shop.dataset.kind=shopKind==='store'?'mixed':shopKind;shop.dataset.store=shopKind==='store'?'1':'';
-  {const r=get('shop-rates');r.dataset.orig??=r.innerHTML;r.innerHTML=shopTheme?.bonus?r.dataset.orig+'・'+(Object.values(shopTheme.bonus)[0].includes('-hat-')?'🎁おそろいの帽子つき':'🎁おそろいの髪かざりつき'):r.dataset.orig;}
+  {const r=get('shop-rates');r.dataset.orig??=r.innerHTML;r.innerHTML=shopTheme?.bonus?r.dataset.orig+'・'+(Object.values(shopTheme.bonus)[0].includes('-hat-')?'🎁おそろいの帽子つき':'🎁おそろいの髪飾りつき'):r.dataset.orig;}
   const pool=shopPool(), left=pool.filter(x=>!x.owned).length, coins=ownerAvatar.stats().coins;
   get('shop-coins').textContent=coins.toLocaleString('ja-JP');get('shop-tickets').textContent=prog().tickets;
-  get('shop-left').textContent=shopKind==='store'?`もってる ${pool.length-left} / ${pool.length} 種類`:left?`のこり ${left} / ${pool.length} 種類`:'ぜんぶ集めたよ!（ここからはダブりが出るよ）';
+  get('shop-left').textContent=shopKind==='store'?`もってる ${pool.length-left} / ${pool.length} 種類`:left?`残り ${left} / ${pool.length} 種類`:'ぜんぶ集めたよ!（ここからはダブりが出るよ）';
   const over=!!shopTheme&&!themeRun(shopTheme);
   get('shop-draw').disabled=over||!pool.length||coins<GACHA_COST;if(shopKind!=='store') get('shop-draw').innerHTML=`1回引く<small>${GACHA_COST}コイン</small>`;
-  const tk=prog().tickets, tb=get('shop-ticket');tb.hidden=!tk;tb.setAttribute('aria-label',`チケットで引く（のこり${tk}枚）`);tb.innerHTML=`<i class="tk-ic tk-big" aria-hidden="true"></i>で引く<small>のこり${tk}枚</small>`;tb.disabled=over||!pool.length;
+  const tk=prog().tickets, tb=get('shop-ticket');tb.hidden=!tk;tb.setAttribute('aria-label',`チケットで引く（残り${tk}枚）`);tb.innerHTML=`<i class="tk-ic tk-big" aria-hidden="true"></i>で引く<small>残り${tk}枚</small>`;tb.disabled=over||!pool.length;
   const du=prog().dupes;get('shop-dupes').textContent=`ダブり ${du} / ${DUPES_PER_TICKET}`;get('shop-trade').disabled=du<DUPES_PER_TICKET;
   shopCats(pool);
   get('shop-items').replaceChildren(...pool.map((x,i)=>[x,i]).filter(([x])=>shopCat==='all'||catOf(x)===shopCat).sort((p,q)=>q[0].r-p[0].r||p[1]-q[1]).map(([item])=>{
@@ -3938,7 +3938,7 @@ function shopCats(pool){
   const mk=(k,label,ic)=>{const b=document.createElement('button');b.type='button';b.className='shop-cat';b.title=label;b.setAttribute('aria-label',label);b.setAttribute('aria-pressed',String(k===shopCat));
     if(ic){const i=document.createElement('i');i.className='tab-ic';i.style.setProperty('--ic',window.NyanIC(`ic-${ic}.${['set','spot','chair','xmas'].includes(ic)?'svg':'png'}`));b.append(i);} else b.textContent=label;
     b.onclick=()=>{shopCat=k;renderShop();};return b;};
-  nav.replaceChildren(mk('all','ALL'),...cats.map(k=>k==='girl'?mk(k,'女の子'):k==='boy'?mk(k,'男の子'):mk(k,SHOP_CAT_NAME[k]||(k==='wall'?'かべ紙':k==='floor'?'ゆか':ROOM.slots[k]?.label||k),k)));
+  nav.replaceChildren(mk('all','ALL'),...cats.map(k=>k==='girl'?mk(k,'女の子'):k==='boy'?mk(k,'男の子'):mk(k,SHOP_CAT_NAME[k]||(k==='wall'?'壁紙':k==='floor'?'ゆか':ROOM.slots[k]?.label||k),k)));
   nav.hidden=cats.length<2;
 }
 // お試し試着: the player's own look (of that item's gender) wearing the item, plus its bonus hat
@@ -3947,7 +3947,7 @@ function tryOn(item){
   tryKey=item.key;if(shopKind==='store') storeButton(item);shop.dataset.try=item.slot?'furniture':'clothes';
   for(const c of get('shop-items').children) c.classList.toggle('trying',c.dataset.key===item.key);
   if(item.slot){const hb=get('try-hat');hb.hidden=true;hb.setAttribute('aria-pressed','false');hb.textContent='👒 帽子を動かす';}
-  get('try-tag').innerHTML=item.slot?'🪑 ためし置き中':'👗 お試し試着中<br>2本指で拡大';
+  get('try-tag').innerHTML=item.slot?'🪑 試し置き中':'👗 お試し試着中<br>2本指で拡大';
   if(item.slot){
     // ためし置き: the player's room with this piece put in (a wall / floor shows without a room set)
     const r={...validRoom(player.room)};
@@ -3964,10 +3964,10 @@ function tryOn(item){
      ownerAvatar.zoomable(cv,()=>hb.getAttribute('aria-pressed')!=='true');
      ownerAvatar.hatAdjust(cv,()=>hb.getAttribute('aria-pressed')==='true',(l,kd)=>kd&&ownerAvatar.setHatPos(l.gender,l[kd],l[kd+'Pos'][l[kd]],kd));
      hb.onclick=()=>{const on=hb.getAttribute('aria-pressed')!=='true', what=hb.dataset.what||'帽子';hb.setAttribute('aria-pressed',String(on));hb.textContent=on?`✓ ${what}を動かし中`:`${what==='帽子'?'👒':'🎀'} ${what}を動かす`;if(on&&cv.zoom){cv.zoom={z:1,px:0,py:0};}if(cv.lastLook) ownerAvatar.paintLook(cv,cv.lastLook,'stage');};}
-   {const what=hat?'帽子':'髪かざり';if(hb.dataset.what!==what||!(hat||ha)){hb.dataset.what=what;hb.setAttribute('aria-pressed','false');hb.textContent=`${hat?'👒':'🎀'} ${what}を動かす`;}}hb.hidden=!(hat||ha);
+   {const what=hat?'帽子':'髪飾り';if(hb.dataset.what!==what||!(hat||ha)){hb.dataset.what=what;hb.setAttribute('aria-pressed','false');hb.textContent=`${hat?'👒':'🎀'} ${what}を動かす`;}}hb.hidden=!(hat||ha);
    paintSoon(cv,look,'stage');}
 }
-function openShop(kind,fromHub=false,theme=null,sub=null){shopKind=kind;tryKey=null;shopCat='all';shopTheme=typeof theme==='string'?themeById(theme):theme;shopSub=!shopTheme&&kind==='furniture'?(sub||'items'):null;{const t=typeof theme==='string'?themeById(theme):theme;machineUrls(kind,t).forEach(bgLoad);}shopFromHub=fromHub;get('shop-back').textContent=fromHub?'ガチャにもどる':'お散歩にもどる';get('shop-result').hidden=true;walk.close();get('gacha-hub').close();shop.showModal();renderShop();}
+function openShop(kind,fromHub=false,theme=null,sub=null){shopKind=kind;tryKey=null;shopCat='all';shopTheme=typeof theme==='string'?themeById(theme):theme;shopSub=!shopTheme&&kind==='furniture'?(sub||'items'):null;{const t=typeof theme==='string'?themeById(theme):theme;machineUrls(kind,t).forEach(bgLoad);}shopFromHub=fromHub;get('shop-back').textContent=fromHub?'ガチャに戻る':'お散歩に戻る';get('shop-result').hidden=true;walk.close();get('gacha-hub').close();shop.showModal();renderShop();}
 // ガチャ page: 服ガチャ and 家具ガチャ side by side
 function openGachaHub(){
   const hub=get('gacha-hub'), keep=shopKind;
@@ -4014,7 +4014,7 @@ function gachaBanner(t,kind,sub=null){
   else until.textContent='期限なし';
   b.append(until);
   shopKind=kind;shopTheme=t;shopSub=t?null:sub;const pool=shopPool(),left=pool.filter(x=>!x.owned).length;
-  const got=document.createElement('span');got.className='gb-got';got.textContent=left?`のこり${left}/${pool.length}`:'コンプリート！';b.append(got);
+  const got=document.createElement('span');got.className='gb-got';got.textContent=left?`残り${left}/${pool.length}`:'コンプリート！';b.append(got);
   b.setAttribute('aria-label',`${t?'期間限定 '+t.title:'定番'} ${kindEl.textContent}`);
   b.onclick=()=>openShop(kind,true,t,sub);
   return b;
@@ -4085,7 +4085,7 @@ function drawGacha(useTicket){
     // はじめて出たもの: a big bouncing, sparkling NEW! mark
     if(!item.dup){const n=document.createElement('b');n.className='new-badge';n.innerHTML='<span>N</span><span>E</span><span>W</span><span>!</span>';get('shop-prize').append(n);}
     get('shop-prize-text').textContent=item.dup?`${starsOf(item.r)}「${item.name}」が出たよ! ダブりだよ（ダブり ${prog().dupes} / ${DUPES_PER_TICKET}）。${DUPES_PER_TICKET}こたまると、ガチャページのチケットからチケット1枚と交換できるよ。`:`${starsOf(item.r)}「${item.name}」が出たよ! ${item.slot?'お部屋の模様替え':'着せ替え'}で使えるよ。`;
-    if(bonusKey) get('shop-prize-text').textContent+=` 🎁おまけ：おそろいの${bonusKey.includes('-hat-')?'帽子':'髪かざり'}${bonusNew?'もプレゼント！':'（もう持っているよ）'}`;
+    if(bonusKey) get('shop-prize-text').textContent+=` 🎁おまけ：おそろいの${bonusKey.includes('-hat-')?'帽子':'髪飾り'}${bonusNew?'もプレゼント！':'（もう持っているよ）'}`;
     const use=get('shop-use');use.textContent=item.slot?'模様替えする':'着せ替えする';
     use.onclick=()=>{
       shop.close();
@@ -4105,8 +4105,8 @@ function showComplete(name,n){
   for(let i=0;i<46;i++){const c=document.createElement('i');c.className='comp-bit';
     c.style.cssText=`left:${Math.random()*100}%;background:${cols[i%cols.length]};animation-delay:${(Math.random()*1.2).toFixed(2)}s;animation-duration:${(2.2+Math.random()*1.6).toFixed(2)}s;--r:${Math.round(Math.random()*720-360)}deg;--x:${Math.round(Math.random()*80-40)}px;${i%3?'':'border-radius:50%;'}`;o.append(c);}
   const card=document.createElement('div');card.className='comp-card';
-  card.innerHTML=`<div class="comp-crown">👑</div><div class="comp-title">コンプリート！</div><div class="comp-name"></div><div class="comp-sub"></div><div class="comp-tap">タップでとじる</div>`;
-  card.querySelector('.comp-name').textContent=name;card.querySelector('.comp-sub').textContent=`ぜんぶ ${n}しゅるい そろったよ！ おめでとう！`;
+  card.innerHTML=`<div class="comp-crown">👑</div><div class="comp-title">コンプリート！</div><div class="comp-name"></div><div class="comp-sub"></div><div class="comp-tap">タップで閉じる</div>`;
+  card.querySelector('.comp-name').textContent=name;card.querySelector('.comp-sub').textContent=`全部 ${n}種類 そろったよ！ おめでとう！`;
   o.append(card);host.append(o);
   try{gachaSfx(3);}catch{}
   o.onclick=()=>{o.classList.add('out');setTimeout(()=>o.remove(),300);};
@@ -4225,7 +4225,7 @@ function playGachaShow(item,finish){
   // もう1回: same way as this time (ticket while any are left), otherwise coins
   {const again=get('gs-again'), t=lastDrawTicket&&prog().tickets>0, coins=ownerAvatar.stats().coins>=GACHA_COST;
    again.disabled=!(t||coins);
-   again.innerHTML=t?`もう1回まわす<small>チケット (のこり${prog().tickets}枚)</small>`:coins?`もう1回まわす<small>${GACHA_COST}コイン</small>`:'もう1回まわす<small>コインが足りないよ</small>';
+   again.innerHTML=t?`もう1回まわす<small>チケット (残り${prog().tickets}枚)</small>`:coins?`もう1回まわす<small>${GACHA_COST}コイン</small>`:'もう1回まわす<small>コインが足りないよ</small>';
    again.onclick=()=>{if(again.disabled) return;close();drawing=false;setTimeout(()=>drawGacha(t),80);};}
   use.onclick=()=>{close();get('shop-use').click();};
 }
@@ -4451,7 +4451,7 @@ document.querySelector('#owner-card .card-stage').onclick=()=>openAvatarZoom(own
 // coin history (free coins and, later, bought coins are counted separately)
 function openCoinLog(){
   const st=ownerAvatar.stats(),log=ownerAvatar.coinLog();
-  get('coin-log-sum').innerHTML=`ぜんぶで <b>${st.coins.toLocaleString('ja-JP')}</b> 枚`+(st.paidCoins?`（もらった ${st.freeCoins.toLocaleString('ja-JP')}・買った ${st.paidCoins.toLocaleString('ja-JP')}）`:'');
+  get('coin-log-sum').innerHTML=`全部で <b>${st.coins.toLocaleString('ja-JP')}</b> 枚`+(st.paidCoins?`（もらった ${st.freeCoins.toLocaleString('ja-JP')}・買った ${st.paidCoins.toLocaleString('ja-JP')}）`:'');
   get('coin-log-list').replaceChildren(...(log.length?log.map(e=>{const li=document.createElement('li');const d=new Date(e.t);
     li.innerHTML=`<span class="cl-date">${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}</span><span class="cl-why"></span><b class="${e.n<0?'cl-out':'cl-in'}">${e.n>0?'＋':'−'}${Math.abs(e.n).toLocaleString('ja-JP')}</b>`;
     li.querySelector('.cl-why').textContent=e.why;return li;}):[Object.assign(document.createElement('li'),{className:'cl-empty',textContent:'まだ記録がないよ'})]));
@@ -4738,8 +4738,8 @@ get('studio-share').onclick=async()=>{
       try {await navigator.share({files:[file],text:text+'\n'+info.url});return;} catch(e){if(e&&e.name==='AbortError') return;}
     }
   }
-  if(navigator.share){try {await navigator.share({title:'にゃわパズ',text,url:info.url});get('studio-status').textContent='写真は「画像を保存」してから、いっしょに投稿してね。';return;} catch(e){if(e&&e.name==='AbortError') return;}}
-  openSharePick();get('studio-status').textContent='写真は「画像を保存」してから、いっしょに投稿してね。';
+  if(navigator.share){try {await navigator.share({title:'にゃわパズ',text,url:info.url});get('studio-status').textContent='写真は「画像を保存」してから、一緒に投稿してね。';return;} catch(e){if(e&&e.name==='AbortError') return;}}
+  openSharePick();get('studio-status').textContent='写真は「画像を保存」してから、一緒に投稿してね。';
 };
 get('studio-post').onclick=async()=>{
   if(!social.db||!social.me||studio.busy) return;
@@ -4765,7 +4765,7 @@ function likeReward(k){
   if(st.keys.includes(k)) return '';
   if(st.keys.length*LIKE_COIN>=LIKE_COIN_MAX) return '今日の♡コインは上限（50コイン）に達しました。';
   st.keys.push(k);try{localStorage.setItem('nyan-like-coin',JSON.stringify(st));}catch{}prog().likeCoin=st;saveProgress();
-  ownerAvatar.addCoins(LIKE_COIN,'♡をおくった');
+  ownerAvatar.addCoins(LIKE_COIN,'♡を送った');
   const left=(LIKE_COIN_MAX-st.keys.length*LIKE_COIN)/LIKE_COIN;
   return `♡をおくりました！ ＋${LIKE_COIN}コイン（今日はあと${left}回）`;
 }
@@ -4808,7 +4808,7 @@ function renderBoard(){
   if(studio.sort==='mine') list=list.filter(c=>c.owner===social.me);
   list.sort((a,b)=>(a.sample?1:0)-(b.sample?1:0)||(studio.sort==='love'?b.love-a.love||(b.at||0)-(a.at||0):(b.at||0)-(a.at||0)));
   list=list.slice(0,60);
-  get('board-note').textContent=!social.db?'オンラインのときに見られるよ。':list.length?(studio.sort==='mine'?'じぶんが飾ったコーデやお部屋だよ（あわせて6こまで）。':'すてきなコーデに♡をおくろう！'):(studio.sort==='mine'?'まだ飾っていないよ。コーデは「写真をとる」から、お部屋は模様替えの📷から飾ってね。':'まだだれも飾っていないよ。いちばん乗りしよう！');
+  get('board-note').textContent=!social.db?'オンラインのときに見られるよ。':list.length?(studio.sort==='mine'?'じぶんが飾ったコーデやお部屋だよ（あわせて6こまで）。':'すてきなコーデに♡を送ろう！'):(studio.sort==='mine'?'まだ飾っていないよ。コーデは「写真をとる」から、お部屋は模様替えの📷から飾ってね。':'まだだれも飾っていないよ。一番乗りしよう！');
   const myLikes=social.likes.get(social.me)||{};
   grid.replaceChildren(...list.map(c=>{
     const card=document.createElement('div');card.className='board-card';
@@ -4828,7 +4828,7 @@ function renderBoard(){
     const row=document.createElement('div');row.className='board-row';
     const love=document.createElement('button');love.type='button';love.className='board-love';
     const liked=c.sample?!!sampleLikes()[c.id]:!!myLikes[likeKey(c.owner,c.id)];love.setAttribute('aria-pressed',String(liked));
-    love.textContent=(liked?'♥ ':'♡ ')+c.love;love.setAttribute('aria-label','♡をおくる');
+    love.textContent=(liked?'♥ ':'♡ ')+c.love;love.setAttribute('aria-label','♡を送る');
     if(c.owner===social.me){love.disabled=true;const del=document.createElement('button');del.type='button';del.className='board-del';del.textContent='はずす';del.onclick=()=>window.nyanAsk?window.nyanAsk(()=>removeCoord(c.id),isRoom?'このお部屋の写真をはずす？':'このコーデをはずす？'):removeCoord(c.id);row.append(love,del);}
     else{love.onclick=()=>c.sample?toggleSampleLike(c.id):toggleLike(c.owner,c.id);row.append(love);}
     card.append(pic,tag,who,row);return card;
@@ -5069,7 +5069,7 @@ function settle(cells, removed, fill=true){
 const TOY=100;
 const isToy=t=>t!==null&&t!==undefined&&t>=TOY;
 const toyOf=t=>Math.floor((t-TOY)/10), toyKind=t=>(t-TOY)%10;
-const TOYS=[{name:'肉球スタンプ',tip:'まわりを消すよ'},{name:'毛糸玉',tip:'たてとよこを消すよ'},{name:'鈴',tip:'同じ子を全部消すよ'}];
+const TOYS=[{name:'肉球スタンプ',tip:'周りを消すよ'},{name:'毛糸玉',tip:'縦と横を消すよ'},{name:'鈴',tip:'同じ子を全部消すよ'}];
 const toyForSize=n=>n>=9?2:n>=7?1:0;
 let orders=[], movesLeft=0, movesTotal=0;
 function stageColors(level){return Math.min(3+stageBand(level),5);}
@@ -5225,7 +5225,7 @@ function render(previous=grid){
   {const n=orders.reduce((a,o)=>a+Math.max(0,o.need-o.got),0), close=n<=Math.max(3,Math.ceil(orders.reduce((a,o)=>a+o.need,0)*.15));
    const res=get('game-result');res.classList.toggle('so-close',lost&&close);
    get('game-result').querySelector('strong').textContent=lost&&close?'おしい！':'手数がなくなったよ';
-   get('game-result-score').textContent=lost?(close?`あと ${n} だったよ！`:`おねがい あと ${n}`)+(animal==='cat'&&streak>0?` ・ ここでやめると れんぞくクリア×${streak} がなくなっちゃう`:''):'';}
+   get('game-result-score').textContent=lost?(close?`あと ${n} だったよ！`:`おねがい あと ${n}`)+(animal==='cat'&&streak>0?` ・ ここでやめると 連続クリア×${streak} がなくなっちゃう`:''):'';}
   renderOrders();
   status.classList.toggle('game-over',lost);
   if(!canUseFlower) flowerMode=false;
@@ -5269,7 +5269,7 @@ function render(previous=grid){
   get('nh-moves').textContent=movesLeft;get('nh-score').textContent=score.toLocaleString('ja-JP');
   get('nh-sub').textContent=`ステージ${stage}・ベスト${bestScore()}`;
   {const st=cleared?3:starsNow();get('nh-stars').querySelectorAll('i').forEach((e,i)=>e.classList.toggle('on',i<st));get('nyan-hud').classList.toggle('few',movesLeft<=5&&!cleared);}
-  get('goal-label').textContent=cleared?'おねがい達成 ✓':'のこり手数';
+  get('goal-label').textContent=cleared?'おねがい達成 ✓':'残り手数';
   get('goal-stat').classList.toggle('cleared',cleared);
   flower.querySelector('b').textContent=`${flowers}`;
   flower.disabled=busy||!canUseFlower;
@@ -5448,9 +5448,9 @@ function useToy(i,keyboard){
 
 // ---- おもちゃ合体: drag a toy onto a toy next to it for a special move ----
 // stronger toys (paw < yarn < bell) give stronger moves
-const FUSES={'0-0':{name:'足あとクロス',tip:'縦と横の列をぜんぶ消す'},'0-1':{name:'ふわふわクロス',tip:'縦3列と横3列を消す'},
-  '1-1':{name:'毛糸スター',tip:'縦3列・横3列・ななめを消す'},'0-2':{name:'すずの足あと',tip:'まわり5×5と鈴の色の子を消す'},
-  '1-2':{name:'すずの毛糸',tip:'鈴の色の子と、いちばん多い子を消す'},'2-2':{name:'にゃんこパレード',tip:'盤面をぜんぶ消す'}};
+const FUSES={'0-0':{name:'足あとクロス',tip:'縦と横の列を全部消す'},'0-1':{name:'ふわふわクロス',tip:'縦3列と横3列を消す'},
+  '1-1':{name:'毛糸スター',tip:'縦3列・横3列・斜めを消す'},'0-2':{name:'すずの足あと',tip:'周り5×5と鈴の色の子を消す'},
+  '1-2':{name:'すずの毛糸',tip:'鈴の色の子と、一番多い子を消す'},'2-2':{name:'にゃんこパレード',tip:'盤面を全部消す'}};
 const fuseKey=(a,b)=>{const p=[toyOf(a),toyOf(b)].sort();return p[0]+'-'+p[1];};
 const near8=(a,b)=>a!==b&&Math.abs(a%columns-b%columns)<=1&&Math.abs(Math.floor(a/columns)-Math.floor(b/columns))<=1;
 function fuseArea(cells,a,b){
@@ -5557,7 +5557,7 @@ function buyMoves(){
   if(busy||cleared) return;
   if(!ownerAvatar.spendCoins(MOVE_COST,'パズルの＋5手')){status.textContent=`コインが足りないよ（${MOVE_COST}枚いるよ）。`;render();return;}
   movesLeft+=5;movesTotal+=5;lastMove=null;
-  render();status.textContent=`コイン${MOVE_COST}枚で手数が5ふえたよ！`;
+  render();status.textContent=`コイン${MOVE_COST}枚で手数が5増えたよ！`;
 }
 // any item can be bought with coins once it runs out; it is used right away
 function buyItem(id){
@@ -5599,7 +5599,7 @@ function renderItems(){
     return b;
   }));
   const rb=get('revive-buy');if(rb){const c=ownerAvatar.stats().coins;rb.hidden=!(movesLeft<=0&&!cleared);rb.disabled=c<MOVE_COST;rb.innerHTML=`<i class="coin-ic" aria-hidden="true"></i>${MOVE_COST}で＋5手（もってる<i class="coin-ic" aria-hidden="true"></i>${c.toLocaleString('ja-JP')}）`;}
-  const rv=get('revive');if(rv){rv.hidden=!(movesLeft<=0&&!cleared&&items.plus5>0);rv.disabled=!(items.plus5>0);rv.innerHTML=`<i class="item-pic guide-ic" style="--i:3" aria-hidden="true"></i>＋5手でつづける（のこり${items.plus5||0}）`;}
+  const rv=get('revive');if(rv){rv.hidden=!(movesLeft<=0&&!cleared&&items.plus5>0);rv.disabled=!(items.plus5>0);rv.innerHTML=`<i class="item-pic guide-ic" style="--i:3" aria-hidden="true"></i>＋5手で続ける（残り${items.plus5||0}）`;}
 }
 function useItem(id){
   if(busy||!(items[id]>0)) return;
@@ -5613,23 +5613,23 @@ function useItem(id){
     }
     render(grid.map(()=>-1));status.textContent='シャッフルしたよ！';
   }else if(id==='plus5'){
-    movesLeft+=5;movesTotal+=5;render();status.textContent='手数が5ふえたよ！';
+    movesLeft+=5;movesTotal+=5;render();status.textContent='手数が5増えたよ！';
   }
 }
 function placeItem(i){
   const id=itemMode;itemMode='';
-  if(grid[i]===null||isToy(grid[i])){render();status.textContent='ねこ・わんこのいるマスをえらんでね。';return;}
+  if(grid[i]===null||isToy(grid[i])){render();status.textContent='ねこ・わんこのいるマスを選んでね。';return;}
   items[id]--;saveItems();lastMove=null;
   const previous=grid;grid=[...grid];grid[i]=TOY+(id==='bell'?2:1)*10+grid[i];
-  render(previous);status.textContent=`${ITEMS.find(x=>x.id===id).name}をおいたよ。タップして使ってね。`;
+  render(previous);status.textContent=`${ITEMS.find(x=>x.id===id).name}を置いたよ。タップして使ってね。`;
 }
 // ---- 応援: the favourite pet cheers; a full gauge lends a hand ----
 const CHEER_MAX=24;
 const CHEER_SKILLS=[
-  {name:'まとめてお手伝い',br:'まとめて|お手伝い',tip:'いちばん多い子をぜんぶ消す'},
-  {name:'がんばれ！＋3手',br:'がんばれ！|＋3手',tip:'手数が3ふえる'},
-  {name:'おもちゃプレゼント',br:'おもちゃ|プレゼント',tip:'毛糸玉を2こおく'},
-  {name:'したの段おそうじ',br:'したの段|おそうじ',tip:'いちばん下の段を消す'}
+  {name:'まとめてお手伝い',br:'まとめて|お手伝い',tip:'一番多い子を全部消す'},
+  {name:'がんばれ！＋3手',br:'がんばれ！|＋3手',tip:'手数が3増える'},
+  {name:'おもちゃプレゼント',br:'おもちゃ|プレゼント',tip:'毛糸玉を2個置く'},
+  {name:'したの段おそうじ',br:'したの段|おそうじ',tip:'一番下の段を消す'}
 ];
 const cheerPet=()=>{const k=cheerKey(animal==='dog'?'dog':'cat'),[kind,id]=k.split(':');return (kind==='dog'?dogs:nyanCats).find(x=>x.id===id)||(animal==='dog'?dogs:nyanCats)[0];};
 const cheerSkill=()=>CHEER_SKILLS[cheerPet().cell%CHEER_SKILLS.length];
@@ -5672,19 +5672,19 @@ get('cheer').onclick=()=>{
     const count=new Map();grid.forEach(t=>{if(t!==null&&!isToy(t)) count.set(t,(count.get(t)||0)+1);});
     const top=[...count.entries()].sort((a,b)=>b[1]-a[1])[0];
     helperClear(new Set(top?grid.map((t,j)=>t===top[0]?j:-1).filter(j=>j>=0):[]),say);
-  }else if(k===1){lastMove=null;movesLeft+=3;movesTotal+=3;render();status.textContent=say+' 手数が3ふえたよ。';}
+  }else if(k===1){lastMove=null;movesLeft+=3;movesTotal+=3;render();status.textContent=say+' 手数が3増えたよ。';}
   else if(k===2){
     lastMove=null;const plain=grid.map((t,j)=>t===null||isToy(t)?-1:j).filter(j=>j>=0);
     const previous=grid;grid=[...grid];
     for(let n=0;n<2&&plain.length;n++){const j=plain.splice(Math.floor(Math.random()*plain.length),1)[0];grid[j]=TOY+10+grid[j];}
-    render(previous);status.textContent=say+' 毛糸玉を2こおいたよ。';
+    render(previous);status.textContent=say+' 毛糸玉を2個置いたよ。';
   }else{
     const hit=new Set();for(let x=0;x<columns;x++){const j=(rows-1)*columns+x;if(grid[j]!==null) hit.add(j);}
     helperClear(hit,say);
   }
 };
 get('revive-buy').onclick=buyMoves;
-get('revive').onclick=()=>{if(items.plus5>0&&movesLeft<=0&&!cleared){items.plus5--;saveItems();movesLeft+=5;movesTotal+=5;lastMove=null;render();status.textContent='手数が5ふえたよ！ つづけてがんばろう。';}};
+get('revive').onclick=()=>{if(items.plus5>0&&movesLeft<=0&&!cleared){items.plus5--;saveItems();movesLeft+=5;movesTotal+=5;lastMove=null;render();status.textContent='手数が5増えたよ！ 続けてがんばろう。';}};
 // クリアしたら、盤の子がみんな鳴きながら消えていく（1匹5点）
 function finale(done){
   lastMove=null;
@@ -5701,7 +5701,7 @@ function finale(done){
     setTimeout(()=>{
       const bonus=left.length*5;score+=bonus;rememberScore();
       grid=Array(total).fill(null);render();
-      status.textContent=`みんなバイバイ！ のこった${left.length}匹 ＋${bonus}点 `+status.textContent;
+      status.textContent=`みんなバイバイ！ 残った${left.length}匹 ＋${bonus}点 `+status.textContent;
       done();
     },order.length*gap+320);
   },reduced?0:450);
@@ -5711,15 +5711,15 @@ function afterMove(previous,messages,i,keyboard){
   if(!cleared&&ordersDone()){
     cleared=true;
     const bonus=movesLeft*30;score+=bonus;rememberScore();
-    messages.push('おねがい達成！'+(bonus?` のこり手数ボーナス ＋${bonus}点`:''));
-    if(animal==='cat'){setStreak(streak+1);messages.push(`れんぞくクリア×${streak}！ 次のステージはおもちゃつきでスタート！`);}
+    messages.push('おねがい達成！'+(bonus?` 残り手数ボーナス ＋${bonus}点`:''));
+    if(animal==='cat'){setStreak(streak+1);messages.push(`連続クリア×${streak}！ 次のステージはおもちゃつきでスタート！`);}
     try {const st=starsNow();if(st>(Number(localStorage.getItem(starsKey(stage)))||0)) localStorage.setItem(starsKey(stage),String(st));} catch {}
     const firstClear=stage>prog()[animal].highest;
     for(const item of recordStageClear(stage)) messages.push(`「${item.name}」を獲得！`);
     const gotTickets=recordModeClear(stage);if(gotTickets) messages.push(`ガチャチケット＋${gotTickets}！`);
     // coins: ★1=20 ★2=30 ★3=50, plus 30 the first time a stage is cleared
     const coinStars=starsNow(), hard=animal==='cat'&&isHardStage(stage), coins=([0,20,30,50][coinStars]+(firstClear?30:0))*(hard?2:1);
-    ownerAvatar.addCoins(coins,`ステージ${stage}クリア`);window.nyanMission?.('nyan',1,coinStars);messages.push(`コイン＋${coins}`+(firstClear?'（はじめてクリアボーナス＋30）':'')+(hard?'（むずかしいステージで2倍！）':''));
+    ownerAvatar.addCoins(coins,`ステージ${stage}クリア`);window.nyanMission?.('nyan',1,coinStars);messages.push(`コイン＋${coins}`+(firstClear?'（初めてクリアボーナス＋30）':'')+(hard?'（難しいステージで2倍！）':''));
     if(stage%5===0){flowers++;messages.push('5ステージごとのごほうびに花＋1');}
     if(firstClear){const it=giveItem();messages.push(`アイテム「${itemTag(it)}${it.name}」＋1`);}
     if(coinStars===3){const it=giveItem();messages.push(`★3ボーナス「${itemTag(it)}${it.name}」＋1`);}
@@ -5734,7 +5734,7 @@ function afterMove(previous,messages,i,keyboard){
   }
   if(movesLeft<=0&&!cleared) messages.unshift(hint);
   else if(hint) messages.push(hint);
-  if(!cleared&&movesLeft>0&&fusablePairs().size) messages.push('おもちゃ同士がとなりにあるよ！ 指で重ねるとスペシャル技！');
+  if(!cleared&&movesLeft>0&&fusablePairs().size) messages.push('おもちゃ同士が隣にあるよ！ 指で重ねるとスペシャル技！');
   setIconText(status,messages.join(' '));
   if(keyboard){
     const focus=tiles[i].disabled?tiles.find(tile=>!tile.disabled):tiles[i];
@@ -5746,7 +5746,7 @@ const STREAK_KEY='nyan-streak';
 let streak=0;try {streak=Math.max(0,Number(localStorage.getItem(STREAK_KEY))||0);} catch {}
 function setStreak(n){streak=n;try {localStorage.setItem(STREAK_KEY,String(n));} catch {}renderStreak();}
 const streakToys=n=>n>=3?[1,2,0]:n===2?[0,1]:n===1?[0]:[];
-function renderStreak(){const b=get('streak-badge');if(!b) return;b.hidden=animal!=='cat'||streak<1;b.innerHTML=`<i aria-hidden="true">★</i>れんぞくクリア<b>×${streak}</b>`;}
+function renderStreak(){const b=get('streak-badge');if(!b) return;b.hidden=animal!=='cat'||streak<1;b.innerHTML=`<i aria-hidden="true">★</i>連続クリア<b>×${streak}</b>`;}
 function reset(){
   // giving up on (or losing) a stage you had started breaks the streak
   if(animal==='cat'&&!cleared&&movesTotal>0&&movesLeft<movesTotal&&streak) setStreak(0);
@@ -5763,10 +5763,10 @@ function reset(){
   if(animal==='cat'&&streak>0){
     const toys=streakToys(streak), plain=grid.map((t,j)=>t===null||isToy(t)?null:j).filter(j=>j!==null);
     for(const t of toys){if(!plain.length) break;const j=plain.splice(Math.floor(Math.random()*plain.length),1)[0];grid[j]=TOY+t*10+grid[j];}
-    streakMsg=`れんぞくクリア×${streak}のごほうび！ ${toys.map(t=>TOYS[t].name).join('・')}がはじめから置いてあるよ。 `;
+    streakMsg=`連続クリア×${streak}のごほうび！ ${toys.map(t=>TOYS[t].name).join('・')}が最初から置いてあるよ。 `;
   }
   renderStreak();
-  {const h=get('hard-badge'), hard=animal==='cat'&&isHardStage(stage);h.hidden=!hard;board.parentElement.classList.toggle('hard-stage',hard);if(hard) streakMsg='むずかしいステージ！ 手数が少ないけど、クリアするとコイン2倍だよ。 '+streakMsg;}
+  {const h=get('hard-badge'), hard=animal==='cat'&&isHardStage(stage);h.hidden=!hard;board.parentElement.classList.toggle('hard-stage',hard);if(hard) streakMsg='難しいステージ！ 手数が少ないけど、クリアするとコイン2倍だよ。 '+streakMsg;}
   get('stage').textContent=`${stage}`;
   status.textContent=stage===1&&!tutorialDone
     ?`指が示す${noun()}を${oneTap?'':'2回'}タップしてみてね。`
@@ -5799,14 +5799,14 @@ function startStage(){
 // にゃんパズ: one new thing is explained at a time during the first stages (shown once each)
 const STAGE_TIPS={
   1:['まずは消してみよう',()=>`同じ子が上下左右に<b>2匹以上</b>つながっているところを${oneTap?'<b>タップ</b>すると消えるよ':'タップ。光ったら<b>もう一度タップ</b>で消えるよ'}。`],
-  2:['お題と残り手数',()=>'上の<b>お題</b>を、<b>残り手数</b>のうちにぜんぶかなえるとクリア！ 1回消すと手数が1へるよ。'],
-  3:['おもちゃ',()=>'<b>5匹以上</b>まとめて消すと<b>おもちゃ</b>が出るよ。タップで使うと、まわりをまとめて消せるよ。'],
+  2:['お題と残り手数',()=>'上の<b>お題</b>を、<b>残り手数</b>のうちに全部かなえるとクリア！ 1回消すと手数が1減るよ。'],
+  3:['おもちゃ',()=>'<b>5匹以上</b>まとめて消すと<b>おもちゃ</b>が出るよ。タップで使うと、周りをまとめて消せるよ。'],
   4:['まとめ消しのお題',()=>'「5匹以上まとめ消し」のお題も出てくるよ。大きなかたまりを作ってから消そう！'],
   5:['なかよしコンボ',()=>'<b>同じ子</b>を続けて消すとコンボ！ 点数がアップして、3コンボごとに毛糸玉が出るよ。'],
-  6:['花',()=>'5ステージごとに<b>花</b>がもらえるよ。ひとりぼっちの子を1匹消せるよ（手数はへらないよ）。'],
+  6:['花',()=>'5ステージごとに<b>花</b>がもらえるよ。ひとりぼっちの子を1匹消せるよ（手数は減らないよ）。'],
   7:['応援する子',()=>'消すとゲージがたまって、いっぱいになったら<b>タップでお手伝い</b>！ 応援する子はプロフィールで選べるよ。'],
-  8:['アイテム',()=>'盤の上のボタンで<b>アイテム</b>が使えるよ。手数はへらないよ。なくなったらコインで買えるよ。'],
-  9:['スペシャル技',()=>'<b>おもちゃ同士がとなり</b>にあると光るよ。指で重ねると<b>スペシャル技</b>！']
+  8:['アイテム',()=>'盤の上のボタンで<b>アイテム</b>が使えるよ。手数は減らないよ。なくなったらコインで買えるよ。'],
+  9:['スペシャル技',()=>'<b>おもちゃ同士が隣</b>にあると光るよ。指で重ねると<b>スペシャル技</b>！']
 };
 function showStageTip(){
   const card=get('tip-card');
@@ -6047,7 +6047,7 @@ function wanNew(){
   if(wan.mode==='challenge'){wan.stage=wanData.stage;wan.conf=wanStage(wan.stage);wan.left=wan.conf.drops;}
   wan.cur=wanSpawn();wan.queue=[wanSpawn(),wanSpawn()];wan.fall=null;wan.riseIn=wanRiseEvery()+2;wan.danger=false;wanBoard.parentElement.classList.remove('danger');try {setSong('calm');} catch {}
   wanResult.hidden=true;wanBusy=false;get('wan-falling').hidden=true;
-  wanStatus.textContent='盤を指でなぞると、わんこがついてくるよ。はなすと落ちるよ！';
+  wanStatus.textContent='盤を指でなぞると、わんこがついてくるよ。離すと落ちるよ！';
   wanRender();
   wanShowResult(wan.mode==='challenge'?`ステージ${wan.stage}`:'気軽に',
     wan.mode==='challenge'?`${dogs[wan.conf.target].name}を作ろう！`+(wan.stage===WAN_RAINBOW_FROM?'　きょうから「にじわんこ」が登場！ 落ちたところで、となりの子に変身するよ。':''):'どこまで大きく育てられるかな？',[['スタート',wanStart,true]]);
@@ -6137,7 +6137,7 @@ function wanRender(fx={}){
   const sbox=(label,val)=>{const d=document.createElement('div');d.className='sbox';const sm=document.createElement('small');sm.textContent=label;const b=document.createElement('b');b.textContent=val;d.append(sm,b);stats.push(d);};
   sbox('ステージ',wan.mode==='challenge'?wan.stage:'気軽に');
   sbox('自己ベスト',wan.mode==='challenge'?(wanData.stageBest?.[wan.stage]||0):Math.max(wanData.best,wan.score));
-  sbox('スコア',wan.score);sbox('いちばん大きい子',wan.top+1);
+  sbox('スコア',wan.score);sbox('一番大きい子',wan.top+1);
   stats[0].classList.add('sbox-stage');get('wan-stats').replaceChildren(...stats);
   const goalT=wan.mode==='challenge'?wan.conf.target:Math.min(WAN_TOP,wan.top+1);
   const tag=document.createElement('b');tag.className='orders-tag';tag.textContent='お題';
@@ -6251,7 +6251,7 @@ function wanCelebrate(top,chain,record){
   if(top<0) return;
   const el=get('wan-born');el.className='wan-born'+(record?' record':'');
   const c=document.createElement('canvas');wanPaint(c,top);
-  const b=document.createElement('b');b.textContent=record?`${dogs[top].name} はじめて誕生！`:chain>=3?`${chain}れんさ！ ${dogs[top].name}！`:`${dogs[top].name} 誕生！`;
+  const b=document.createElement('b');b.textContent=record?`${dogs[top].name} 初めて誕生！`:chain>=3?`${chain}連鎖！ ${dogs[top].name}！`:`${dogs[top].name} 誕生！`;
   el.replaceChildren(c,b);el.hidden=false;
   clearTimeout(wanCelebrate.t);wanCelebrate.t=setTimeout(()=>{el.hidden=true;},1400);
 }
@@ -6264,7 +6264,7 @@ function wanRise(done){
   // the rising row never holds a にじわんこ (it only exists as the dog you drop)
   for(let c=0;c<WAN_COLS;c++){let t=wanSpawn();if(t===WAN_RAINBOW) t=0;wan.grid[base+c]=Math.random()<.55?WAN_BONE:t;}
   try {if(!muted&&audio&&audio.state==='running'){const t=audio.currentTime;chip(38,t,.12,.25,'triangle',audio.destination);chip(43,t+.08,.08,.2,'triangle',audio.destination);}} catch {}
-  wanStatus.textContent='ほねがせり上がってきた！ となりで合体するとほねがくだけるよ。';
+  wanStatus.textContent='ほねがせり上がってきた！ 隣で合体するとほねが砕けるよ。';
   const area=wanBoard.parentElement;area.classList.add('rise');
   wanBusy=true;wanRender();setTimeout(()=>area.classList.remove('rise'),320);
   wanResolve(-1,()=>done());
@@ -6288,14 +6288,14 @@ function wanRiseDraw(){
   el.replaceChildren(...dots);el.classList.toggle('soon',wan.riseIn<=1);
 }
 function wanAfter(chain){
-  if(chain>1) wanStatus.textContent=`${chain}れんさ！ ボーナスがふえたよ。`;
+  if(chain>1) wanStatus.textContent=`${chain}連鎖！ ボーナスが増えたよ。`;
   else if(chain===1&&!wanStatus.textContent.includes('ごほうび')) wanStatus.textContent='わん！ 大きくなったよ。';
   else if(!chain) wanStatus.textContent='';
-  if(wan.bonesMsg){wanStatus.textContent+=` ほねが${wan.bonesMsg}こくだけた！`;wan.bonesMsg=0;}
+  if(wan.bonesMsg){wanStatus.textContent+=` ほねが${wan.bonesMsg}こ砕けた！`;wan.bonesMsg=0;}
   if(wan.mode==='challenge'&&wan.top>=wan.conf.target) return wanClear();
   const full=[...Array(WAN_COLS).keys()].every(c=>wan.grid[c]!=null);
   if(full) return wanEnd('もう置けないよ…');
-  if(wan.mode==='challenge'&&wan.left<=0) return wanEnd('のこりの回数がなくなったよ…');
+  if(wan.mode==='challenge'&&wan.left<=0) return wanEnd('残りの回数がなくなったよ…');
   wan.riseIn--;
   if(wan.riseIn<=0){
     wan.riseIn=wanRiseEvery();
@@ -6335,7 +6335,7 @@ function wanClear(){
   wanData.stage=Math.min(wanData.highest+1,n+1);wanSave();
   document.dispatchEvent(new Event('nyan:data-changed'));
   try {playVoice(dogs[wan.conf.target]);} catch {}
-  wanShowResult('ステージクリア！',`${'★'.repeat(stars)}${'☆'.repeat(3-stars)}　スコア${wan.score}　コイン＋${coins}`+(first?'（はじめてクリア＋30）':'')+(tickets?`　ガチャチケット＋${tickets}`:''),[
+  wanShowResult('ステージクリア！',`${'★'.repeat(stars)}${'☆'.repeat(3-stars)}　スコア${wan.score}　コイン＋${coins}`+(first?'（初めてクリア＋30）':'')+(tickets?`　ガチャチケット＋${tickets}`:''),[
     ['次のステージ',()=>{wanData.stage=n+1;wanSave();wanNew();},true],
     ['もう一度',()=>{wanData.stage=n;wanSave();wanNew();}],
     ['レベルマップ',openLevelMap],
@@ -6433,11 +6433,11 @@ get('open-home').onclick=()=>{
     wan2:{text:'わんパズを2回クリア',need:2,on:'wan'},
     star3:{text:'どちらかのパズルで★3クリア',need:1,on:'star3'},
     gacha:{text:'ガチャを1回まわす',need:1,on:'gacha'},
-    stamp:{text:'ほかの飼い主にスタンプをおくる',need:1,on:'stamp'},
+    stamp:{text:'ほかの飼い主にスタンプを送る',need:1,on:'stamp'},
     save:{text:'着せ替えかお部屋を保存する',need:1,on:'save'},
     photo:{text:'写真館で写真をとる',need:1,on:'photo',go:()=>openStudio(false)},
     coord:{text:'みんなのコーデにコーデを飾る',need:1,on:'coord',go:()=>openStudio(false)},
-    love:{text:'みんなのコーデで♡を2つおくる',need:2,on:'love',go:()=>openStudio(true)}};
+    love:{text:'みんなのコーデで♡を2つ送る',need:2,on:'love',go:()=>openStudio(true)}};
   // one 写真館 / みんなのコーデ mission every day, so new players find those places
   const GROUPS=[['nyan1','nyan2','nyan1'],['wan1','wan2','star3','gacha','stamp','save'],['photo','coord','love']];
   const today=()=>{const d=new Date();return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;};
@@ -6462,7 +6462,7 @@ get('open-home').onclick=()=>{
   }
   function claim(id){
     load();if(!ready(id)) return;st.got[id]=true;ownerAvatar.addCoins(30,'今日のミッション');let msg='30コインを受け取ったよ！';
-    if(!st.all&&st.ids.every(x=>st.got[x])){st.all=true;prog().tickets++;saveProgress(false);msg+=' 3つぜんぶクリア！ ガチャチケット＋1まい！';}
+    if(!st.all&&st.ids.every(x=>st.got[x])){st.all=true;prog().tickets++;saveProgress(false);msg+=' 3つ全部クリア！ ガチャチケット＋1まい！';}
     save();render();get('mission-status').textContent=msg;window.nyanShowNavCoins?.();
   }
   window.nyanMission=(kind,count=1,stars=0)=>{
@@ -6513,8 +6513,10 @@ window.nyanCheckFans=function(){
 };
 setInterval(showFans,3000);document.addEventListener('visibilitychange',showFans);
 const NEWS=[
-  {d:'2026-12-11',t:'ガチャのかくりつが見られるようになったよ',b:'ガチャの画面の「かくりつ」から、レア度ごとと、1つずつのかくりつが見られるよ。'},
-  {d:'2026-12-11',t:'お知らせができたよ',b:'新しいガチャがはじまったときや、できることがふえたときは、ここでお知らせするよ。'}
+  {d:'2026-12-12',t:'♡を送るとコインがもらえるようになったよ',b:'みんなのコーデで♡を1回送るごとに5コイン（1日50コインまで）もらえるよ。'},
+  {d:'2026-12-12',t:'フレンドのお知らせができたよ',b:'だれかがあなたをフレンドに追加すると、ゲームを開いたときにお知らせが出るよ。'},
+  {d:'2026-12-11',t:'ガチャの確率が見られるようになったよ',b:'ガチャの画面の「確率」から、レア度ごとと、1つずつの確率が見られるよ。'},
+  {d:'2026-12-11',t:'お知らせができたよ',b:'新しいガチャが始まったときや、できることが増えたときは、ここでお知らせするよ。'}
 ];
 (()=>{
   const md=t=>`${t.getMonth()+1}/${t.getDate()}`, iso=t=>`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`;
@@ -6522,7 +6524,7 @@ const NEWS=[
     const now=new Date(), out=[];
     for(const t of GACHA_THEMES){if(t.draft) continue;const run=themeRun(t,now);if(!run) continue;
       const kind=t.mixed?'服も家具も出るよ！':'服ガチャと家具ガチャがあるよ。';
-      out.push({d:iso(run.start),t:run.revival?`「${t.title}」が復刻中！`:`期間限定ガチャ「${t.title}」がはじまったよ！`,b:`${kind}${md(run.end)}までだよ。`,gacha:1});}
+      out.push({d:iso(run.start),t:run.revival?`「${t.title}」が復刻中！`:`期間限定ガチャ「${t.title}」が始まったよ！`,b:`${kind}${md(run.end)}までだよ。`,gacha:1});}
     for(const n of NEWS){const a=dayOf(n.d);if(a<=now&&now-a<60*864e5) out.push(n);}
     const fans=fanStore.get();
     for(const [id,d] of Object.entries(fans)){const a=dayOf(d);if(social.owners.has(id)&&!isHiddenOwner(id)&&now-a<30*864e5) out.push({d,t:`${fanName(id)} さんがフレンドに追加しました`,b:'会いに行ってみましょう。',fan:id});}
@@ -6538,7 +6540,7 @@ const NEWS=[
       const b=document.createElement('b');b.textContent=n.t;const sp=document.createElement('span');sp.textContent=n.b;li.append(tm,b,sp);
       if(n.gacha){const g=document.createElement('button');g.type='button';g.className='pill';g.textContent='ガチャを見る';g.onclick=()=>{get('news').close();openGachaHub();};li.append(document.createElement('br'),g);}
       if(n.fan){const g=document.createElement('button');g.type='button';g.className='pill';g.textContent='会いに行く';g.onclick=()=>{get('news').close();openVisit(n.fan);};li.append(document.createElement('br'),g);}
-      return li;}):[Object.assign(document.createElement('li'),{textContent:'いまはお知らせがないよ'})]));
+      return li;}):[Object.assign(document.createElement('li'),{textContent:'今はお知らせがないよ'})]));
     const top=list[0]?.d||'';if(top>last){try{localStorage.setItem(seenKey,top);}catch{}prog().newsSeen=top;saveProgress();}
     dot();get('news').showModal();
   }
