@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="70a56b7">
+<meta name="nyawa-build" content="2bb1bfd">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -6771,7 +6771,9 @@ const NEWS=[
       if(n.fan){const g=document.createElement('button');g.type='button';g.className='pill';g.textContent='会いに行く';g.onclick=()=>{get('news').close();openVisit(n.fan);};li.append(document.createElement('br'),g);}
       return li;}):[Object.assign(document.createElement('li'),{textContent:'今はお知らせがないよ'})]));
     const top=list[0]?.d||'';if(top>last){try{localStorage.setItem(seenKey,top);}catch{}prog().newsSeen=top;saveProgress();}
-    dot();get('news').showModal();
+    dot();const nd=get('news');nd.showModal();
+    // open at the newest (top): don't let the first button's focus scroll the list down
+    nd.querySelector('form button')?.focus({preventScroll:true});const toTop=()=>{get('news-list').scrollTop=0;nd.scrollTop=0;};toTop();requestAnimationFrame(toTop);
   }
   get('welcome-news').onclick=open;
   dot();setInterval(()=>{if(!document.hidden) dot();},60000);
