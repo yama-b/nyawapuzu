@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="5297cbe">
+<meta name="nyawa-build" content="c0790ff">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -1561,6 +1561,7 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
 .foot-list .foot-cam{margin-left:auto;display:grid;justify-items:center;gap:1px;flex:none;padding:6px 10px;border:0;border-radius:14px;background:#fbeef4;color:#c0729a;font:inherit;font-size:11px;font-weight:800;cursor:pointer;box-shadow:none!important;min-height:0!important}.foot-list .foot-cam svg{width:20px;height:20px}.foot-list .foot-cam span{color:inherit;font-weight:800}.foot-photo-hint{margin:0 0 6px}
 .bonus-days li.bonus-last .bonus-ticket{display:flex;align-items:center;justify-content:center;gap:2px;font-size:13px;margin-top:-2px;font-weight:800;color:#c0729a;white-space:nowrap}.bonus-days li.bonus-last .bonus-ticket .tk-ic{width:20px;height:20px}
 .room-place .spot-line{display:flex;align-items:center;gap:8px;flex:0 0 100%;padding-left:8px}.room-place .spot-line>span{min-width:3.2em}.room-place .spot-line>div{display:flex;gap:6px}
+.room-options:has(.spot-panel){display:block!important}.room-options .spot-panel{display:grid;align-content:start;gap:12px;padding:4px 2px}.spot-card{background:#fff;border-radius:18px;padding:12px;box-shadow:0 4px 14px #8fbfe022;border:1.5px solid #e3eef7}.spot-card>b{display:block;margin:0 2px 10px;font-size:15px;font-weight:900;color:#52758e}.spot-btns{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px}.spot-btn{display:grid;justify-items:center;gap:4px;padding:12px 4px;border:1.5px solid #dbe9f4;border-radius:14px;background:#f4f9fd;font:inherit;font-size:14px;font-weight:800;color:#6f90a9;cursor:pointer;box-shadow:none!important;min-height:0!important}.spot-btn svg{width:24px;height:24px}.spot-btn[aria-pressed=true]{background:#fbeef4;border-color:#e2a6c2;color:#c0729a}
 </style>
 </head>
 <body data-screen="home">
@@ -3764,6 +3765,23 @@ function renderRoomSaves(){
   });
   get('room-options').replaceChildren(note,box);
 }
+// 立ち位置: big buttons in the options area (owner 12/12: use the empty space below)
+function spotPanel(){
+  const SPOT_IC=['M15 6l-6 6 6 6','M12 5v14M5 12h14','M9 6l6 6-6 6'];
+  const card=(title,key,extra)=>{
+    const c=document.createElement('div');c.className='spot-card';
+    const h=document.createElement('b');h.textContent=title;c.append(h);
+    const g=document.createElement('div');g.className='spot-btns';
+    for(const [lbl,v] of [['左',0],['真ん中',1],['右',2],...(extra?[['なし',3]]:[])]){
+      const b=document.createElement('button');b.type='button';b.className='spot-btn';b.setAttribute('aria-pressed',String(roomDraft[key]===v));
+      b.innerHTML=(v===3?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M6.5 17.5 17.5 6.5"/></svg>':`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${v===1?'M12 7v10M8 13l4 4 4-4':SPOT_IC[v]}"/></svg>`)+`<span>${lbl}</span>`;
+      b.onclick=()=>{roomDraft[key]=v;syncRoomSave();renderRoomEditor();};g.append(b);
+    }
+    c.append(g);return c;};
+  const wrap=document.createElement('div');wrap.className='spot-panel';
+  wrap.append(card('自分の立ち位置','meX'),card('ペット','petX',true));
+  return [wrap];
+}
 function renderRoomEditor(){
   renderRoom(get('my-room'),roomDraft,ownerAvatar.look(),player.favorite);
   if(roomMoving&&!roomDraft[roomMoving]) roomMoving=null;
@@ -3779,7 +3797,7 @@ function renderRoomEditor(){
   get('room-tabs').querySelector('[aria-pressed=true]')?.scrollIntoView({block:'nearest',inline:'nearest'});
   if(roomTab==='saves'){get('room-place').hidden=true;renderRoomSaves();return;}
   const opts=roomTab==='spot'?[]:roomTab==='wall'||roomTab==='floor'?ROOM[roomTab].map(([n])=>n):ROOM.slots[roomTab].items;
-  const place=get('room-place');place.hidden=!(roomTab==='spot'||groupOf(roomTab)||PLACED.includes(roomTab)&&roomDraft[roomTab]);
+  const place=get('room-place');place.hidden=!(groupOf(roomTab)||PLACED.includes(roomTab)&&roomDraft[roomTab]);
   if(!place.hidden){
     // 左・真ん中・右 put a piece back on a ready-made spot (a spot moved by finger is dropped)
     const mk=(lbl,key,val)=>{const b=document.createElement('button');b.type='button';b.className='pill';b.textContent=lbl;const free=PLACED.includes(key.slice(0,-1))&&roomDraft[key.slice(0,-1)+'P'];b.setAttribute('aria-pressed',String(!free&&roomDraft[key]===val));b.onclick=()=>{roomDraft[key]=val;if(PLACED.includes(key.slice(0,-1))) delete roomDraft[key.slice(0,-1)+'P'];syncRoomSave();renderRoomEditor();};return b;};
@@ -3795,7 +3813,7 @@ function renderRoomEditor(){
     // furniture moved by finger needs no 左・真ん中・右 (owner); only windows keep their choices
     else place.replaceChildren(...(PLACED.includes(roomTab)?[hint()]:[lab('置く場所'),row(roomTab+'X'),hint()]));
   }
-  get('room-options').replaceChildren(...opts.map((name,i)=>[name,i]).sort((a,b)=>furnitureRank(roomTab,a[1])-furnitureRank(roomTab,b[1])).map(([name,i])=>{
+  get('room-options').replaceChildren(...(roomTab==='spot'?spotPanel():[]),...opts.map((name,i)=>[name,i]).sort((a,b)=>furnitureRank(roomTab,a[1])-furnitureRank(roomTab,b[1])).map(([name,i])=>{
     const b=document.createElement('button');b.type='button';b.className='room-option';b.setAttribute('aria-pressed',String(roomDraft[roomTab]===i));
     const pic=document.createElement('div');pic.className='room-option-pic';
     const art=roomItemSvg(roomTab,i);
