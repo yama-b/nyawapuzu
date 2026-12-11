@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="fdaac46">
+<meta name="nyawa-build" content="0836aa0">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -1498,6 +1498,7 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
 .sc-simple .tk-ic{width:17px;height:17px}#shop-ticket .tk-big{width:24px;height:24px;flex:none}
 .play-home{display:none}main:has(#play-area:not([hidden])) .play-home{display:flex;position:absolute;top:10px;left:10px;z-index:5;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:44px;height:44px;min-height:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:#ec82ad;cursor:pointer;filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 3px #fff)}.play-home span{display:none}.play-home svg{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.play-home:active{transform:scale(.93)}
 #my-room,#my-room *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#my-room img{-webkit-user-drag:none}
+.fan-list{display:grid;gap:8px;margin:12px 0;max-height:min(50vh,380px);overflow:auto}.fan-row{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px;padding:8px 10px;border-radius:16px;background:#ffffffc8;box-shadow:0 0 0 2px #f6c9dc;color:#46708f;font-size:13px;font-weight:800;text-align:left}.fan-row b{flex:1 1 100%;min-width:0;line-height:1.4}.fan-row b span{display:block;font-size:15px;color:#c4618d;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fan-row .pill{font-size:12px;padding:5px 10px;min-height:0;flex:none}
 </style>
 </head>
 <body data-screen="home">
@@ -1777,6 +1778,7 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
       <li>お散歩マップの<b>写真館</b>の「みんなのコーデ」タブで、みんなのコーデが見られるよ。</li>
       <li>「<b>新着</b>」で新しい順、「<b>人気</b>」で♡の多い順、「<b>じぶん</b>」で自分の飾ったコーデが見られるよ。</li>
       <li>すてきなコーデには<b>♡</b>をおくろう。もう一度押すと取り消せるよ。自分のコーデには♡はおくれないよ。</li>
+      <li>♡を1回おくるごとに<b>5コイン</b>もらえるよ（<b>1日50コインまで</b>）。同じコーデへの♡は1日1回だけ数えるよ。</li>
       <li><b>お手本</b>のコーデもいつも並んでいるよ（みんなのコーデの後ろのほう）。お手本にも♡をおくれるよ。</li>
       <li>写真を押すと大きく見られるよ。名前を押すと、その人の<b>プロフィールカード</b>が見られるよ。</li>
       <li>下の<b>ガチャへ</b>から、そのままガチャのページに行けるよ。</li>
@@ -1807,6 +1809,7 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
     <li>お散歩マップの<b>ほかの飼い主</b>で、みんなのプロフィールとお部屋を見に行けるよ。</li>
         <li>自分の<b>フレンドID</b>（6文字）は<b>プロフィールカード</b>にのってるよ（飼い主プロフィールの「公開プロフィールカードを見る」から）。友だちに教えてね。</li>
     <li>ほかの飼い主のページで<b>フレンドIDで探す</b>と、その人に会いに行けるよ。<b>フレンドになる</b>を押すと、一覧のいちばん上に出るよ。</li>
+    <li>だれかがあなたを<b>フレンドに追加</b>すると、ゲームを開いたときにお知らせが出るよ。「フレンドになる」でフレンドを返したり、「会いに行く」でその人の部屋を見に行けるよ。<b>お知らせ</b>（ベルのボタン）にも30日のこるよ。</li>
     <li>行った先で<b>スタンプ</b>を押して、足あとを残せるよ。</li>
     <li>いやなことをされたら、その人のプロフィールカードかお部屋の下にある<b>ブロック</b>・<b>通報する</b>を押してね。ブロックすると、その人のコーデ・カード・お部屋・足あとが見えなくなるよ。</li>
     <li><b>通報</b>は理由をえらんで送るよ（いっしょにブロックもできるよ）。通報はにゃわパズの運営にとどくよ。何人もから通報された人は、みんなから見えなくなるよ。</li>
@@ -2139,6 +2142,11 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
   <ul class="news-list" id="news-list"></ul>
   <div class="bonus-buttons"><form method="dialog"><button class="pill">とじる</button></form></div>
 </dialog>
+<dialog class="settings profile bonus-dialog mission-dialog fan-dialog" id="fan-pop" aria-labelledby="fan-title">
+  <h2 id="fan-title">フレンドに追加されました</h2>
+  <div class="fan-list" id="fan-list"></div>
+  <div class="bonus-buttons"><form method="dialog"><button class="pill">閉じる</button></form></div>
+</dialog>
 <dialog class="settings profile bonus-dialog mission-dialog" id="rates" aria-labelledby="rates-title">
   <h2 id="rates-title">ガチャのかくりつ</h2>
   <p id="rates-name" style="margin:4px 0 0;font-weight:900"></p>
@@ -2170,7 +2178,7 @@ window.nyanAsk=(onYes,text='保存されていませんが大丈夫ですか？'
   if(!d.open) d.showModal();
 };
 </script>
-<script src="owner-avatar.js?v=271"></script>
+<script src="owner-avatar.js?v=272"></script>
 <script>
 const cats = [
   {name:'茶トラ', tile:'#ffaca3', fur:'#ffc894', ink:'#b76741', ear:'#ffe3bd'},
@@ -3210,6 +3218,8 @@ function applySaveData(data){
     if(Number.isSafeInteger(data.progress.tickets)&&data.progress.tickets>=0) pr.tickets=data.progress.tickets;
     if(Number.isSafeInteger(data.progress.dupes)&&data.progress.dupes>=0) pr.dupes=data.progress.dupes;
     if(typeof data.progress.newsSeen==='string'&&data.progress.newsSeen.length<12&&data.progress.newsSeen>(pr.newsSeen||'')) pr.newsSeen=data.progress.newsSeen;
+    if(data.progress.likeCoin&&typeof data.progress.likeCoin==='object'&&Array.isArray(data.progress.likeCoin.keys)&&data.progress.likeCoin.day===new Date().toDateString()&&(!pr.likeCoin||pr.likeCoin.day!==data.progress.likeCoin.day||pr.likeCoin.keys.length<data.progress.likeCoin.keys.length)) pr.likeCoin={day:data.progress.likeCoin.day,keys:data.progress.likeCoin.keys.filter(k=>typeof k==='string').slice(0,20)};
+    if(data.progress.fans&&typeof data.progress.fans==='object'){if(!pr.fans||typeof pr.fans!=='object') pr.fans={};for(const [k,v] of Object.entries(data.progress.fans)) if(typeof v==='string'&&v.length<12&&k.length<80&&!pr.fans[k]) pr.fans[k]=v;}
     if(Array.isArray(data.progress.coach)){if(!Array.isArray(pr.coach)) pr.coach=[];for(const k of data.progress.coach) if(typeof k==='string'&&k.length<40&&!pr.coach.includes(k)) pr.coach.push(k);}
     saveProgress(false);
   }
@@ -3310,7 +3320,7 @@ const visitList=get('visit-list'), visitCard=get('visit-card');
 function publicProfile(){
   return {name:(player.name||'').slice(0,20),comment:'',favorite:player.favorite||'cat:shiro',
     stage:player.highest||0,look:ownerAvatar.look(),room:validRoom(player.room),coords:myCoords(),
-    icon:player.icon||'cat:shiro',frame:player.frame||'f01',badge:ownerAvatar.badgeInfo?.()||null,pub:validPub(player.pub||{})};
+    icon:player.icon||'cat:shiro',frame:player.frame||'f01',badge:ownerAvatar.badgeInfo?.()||null,pub:validPub(player.pub||{}),fr:(player.friends||[]).slice(0,200)};
 }
 async function publishProfile(){
   if(!social.db||!social.me) return;
@@ -3431,7 +3441,7 @@ function friendCode(id){
 }
 const isFriend=id=>(player.friends||[]).includes(id);
 function toggleFriend(id){
-  const f=new Set(player.friends||[]);f.has(id)?f.delete(id):f.add(id);player.friends=[...f];saveProfile();
+  const f=new Set(player.friends||[]);f.has(id)?f.delete(id):f.add(id);player.friends=[...f];saveProfile();publishSoon();
 }
 function visitTile(id,o){
   const b=document.createElement('button'), c=document.createElement('canvas'), name=document.createElement('span'), count=document.createElement('small');
@@ -4466,6 +4476,7 @@ document.addEventListener('nyan:owner-saved',publishSoon);
   get('open-walk').hidden=false;
   db.collection('owners').onSnapshot(snap=>{
     social.owners=new Map(snap.docs.map(d=>[d.id,d.data()]));
+    window.nyanCheckFans?.();
     restoreCoords();if(get('photo-studio').open) renderBoard();
     if(visitList.open) renderVisitList(); if(visitCard.open) renderVisit(); if(walk.open||footprints.open) renderMyStamps();
   },()=>{});
@@ -4740,21 +4751,40 @@ get('studio-post').onclick=async()=>{
   studio.busy=false;setTimeout(()=>{studio.sort='new';studioTab(true);},700);
 };
 const likeKey=(owner,id)=>owner+'~'+id;
+// ♡ をおくると5コイン（1日50コインまで）。同じコーデへの♡は1日1回だけ数える（取り消して押し直しても増えない）
+const LIKE_COIN=5, LIKE_COIN_MAX=50;
+function likeCoinState(){
+  const today=new Date().toDateString();let st=null;
+  try{st=JSON.parse(localStorage.getItem('nyan-like-coin')||'null');}catch{}
+  const p=prog().likeCoin;if(p&&p.day===today&&(!st||st.day!==today||p.keys.length>st.keys.length)) st=p;
+  if(!st||st.day!==today||!Array.isArray(st.keys)) st={day:today,keys:[]};
+  return st;
+}
+function likeReward(k){
+  const st=likeCoinState();
+  if(st.keys.includes(k)) return '';
+  if(st.keys.length*LIKE_COIN>=LIKE_COIN_MAX) return '今日の♡コインは上限（50コイン）に達しました。';
+  st.keys.push(k);try{localStorage.setItem('nyan-like-coin',JSON.stringify(st));}catch{}prog().likeCoin=st;saveProgress();
+  ownerAvatar.addCoins(LIKE_COIN,'♡をおくった');
+  const left=(LIKE_COIN_MAX-st.keys.length*LIKE_COIN)/LIKE_COIN;
+  return `♡をおくりました！ ＋${LIKE_COIN}コイン（今日はあと${left}回）`;
+}
+function likeNote(t){if(!t) return;const n=get('board-note');n.textContent=t;clearTimeout(likeNote.t);likeNote.t=setTimeout(()=>{if(get('photo-studio').open) renderBoard();},2600);}
 function likeCount(owner,id){const k=likeKey(owner,id);let n=0;for(const [from,l] of social.likes) if(from!==owner&&l[k]) n++;return n;}
 async function toggleLike(owner,id){
   if(!social.db||!social.me||owner===social.me) return;
   const k=likeKey(owner,id), mine={...(social.likes.get(social.me)||{})};
-  if(mine[k]) delete mine[k]; else {mine[k]=Date.now();window.nyanMission?.('love');}
+  let note='';if(mine[k]) delete mine[k]; else {mine[k]=Date.now();window.nyanMission?.('love');note=likeReward(k);}
   // forget ♡ for posts that are gone, so the doc stays small
   for(const key of Object.keys(mine)){const [o,p]=key.split('~');if(!(social.owners.get(o)?.coords||[]).some(c=>c&&c.id===p)) delete mine[key];}
-  social.likes.set(social.me,mine);renderBoard();
+  social.likes.set(social.me,mine);renderBoard();likeNote(note);
   try {await social.db.doc('stamps/'+social.me).set(stampDoc({likes:mine}));} catch {get('board-note').textContent='♡をおくれなかったよ。';}
 }
 function sampleLikes(){try {return JSON.parse(localStorage.getItem('nyan-sample-likes')||'{}')||{};} catch {return {};}}
 function toggleSampleLike(id){
-  const l=sampleLikes();if(l[id]) delete l[id]; else {l[id]=1;window.nyanMission?.('love');}
+  const l=sampleLikes();let note='';if(l[id]) delete l[id]; else {l[id]=1;window.nyanMission?.('love');note=likeReward(SAMPLE_OWNER+'~'+id);}
   try {localStorage.setItem('nyan-sample-likes',JSON.stringify(l));} catch {}
-  renderBoard();
+  renderBoard();likeNote(note);
 }
 async function removeCoord(id){
   saveCoords(myCoords().filter(c=>c.id!==id));social.lastProfile='';renderBoard();await publishProfile();
@@ -6455,6 +6485,33 @@ get('open-home').onclick=()=>{
 })();
 // ---- お知らせ: new gacha themes (from GACHA_THEMES, only once they have started — never ahead) + the NEWS list below.
 // Add a line to NEWS when something new comes to the game: {d:'YYYY-MM-DD', t:'title', b:'text'}. Each shows for 60 days.
+// ---- フレンド通知: someone added me as a friend (their public profile lists my id in `fr`) ----
+const fanStore={get(){let a={};try{a=JSON.parse(localStorage.getItem('nyan-fans')||'{}')||{};}catch{}const p=prog().fans;if(p&&typeof p==='object') for(const k in p) if(!a[k]||p[k]<a[k]) a[k]=p[k];return a;},
+  set(a){try{localStorage.setItem('nyan-fans',JSON.stringify(a));}catch{}prog().fans=a;saveProgress();}};
+let fanQueue=[];
+function fanName(id){const o=social.owners.get(id);return (o&&o.name)||'名無しの飼い主';}
+function showFans(){
+  if(!fanQueue.length||document.querySelector('dialog[open]')||!get('play-area').hidden||document.hidden) return;
+  const ids=fanQueue.filter(id=>social.owners.has(id)&&!isHiddenOwner(id));fanQueue=[];if(!ids.length) return;
+  get('fan-list').replaceChildren(...ids.map(id=>{const row=document.createElement('div');row.className='fan-row';
+    const b=document.createElement('b');const n=document.createElement('span');n.textContent=fanName(id)+' さん';b.append(n,'があなたをフレンドに追加しました');
+    const go=document.createElement('button');go.type='button';go.className='pill';go.textContent='会いに行く';go.onclick=()=>{get('fan-pop').close();openVisit(id);};
+    row.append(b);
+    if(!isFriend(id)){const add=document.createElement('button');add.type='button';add.className='pill';add.textContent='フレンドになる';add.onclick=()=>{toggleFriend(id);add.textContent='フレンド ✓';add.disabled=true;};row.append(add);}
+    row.append(go);return row;}));
+  get('fan-pop').showModal();
+}
+window.nyanCheckFans=function(){
+  if(!social.me) return;
+  const known=fanStore.get(), now=new Date().toISOString().slice(0,10);let changed=false;
+  for(const [id,o] of social.owners){
+    if(id===social.me||!o||!Array.isArray(o.fr)||!o.fr.includes(social.me)||known[id]) continue;
+    known[id]=now;changed=true;fanQueue.push(id);
+  }
+  if(changed){fanStore.set(known);document.dispatchEvent(new Event('nyan:data-changed'));}
+  showFans();
+};
+setInterval(showFans,3000);document.addEventListener('visibilitychange',showFans);
 const NEWS=[
   {d:'2026-12-11',t:'ガチャのかくりつが見られるようになったよ',b:'ガチャの画面の「かくりつ」から、レア度ごとと、1つずつのかくりつが見られるよ。'},
   {d:'2026-12-11',t:'お知らせができたよ',b:'新しいガチャがはじまったときや、できることがふえたときは、ここでお知らせするよ。'}
@@ -6467,6 +6524,8 @@ const NEWS=[
       const kind=t.mixed?'服も家具も出るよ！':'服ガチャと家具ガチャがあるよ。';
       out.push({d:iso(run.start),t:run.revival?`「${t.title}」が復刻中！`:`期間限定ガチャ「${t.title}」がはじまったよ！`,b:`${kind}${md(run.end)}までだよ。`,gacha:1});}
     for(const n of NEWS){const a=dayOf(n.d);if(a<=now&&now-a<60*864e5) out.push(n);}
+    const fans=fanStore.get();
+    for(const [id,d] of Object.entries(fans)){const a=dayOf(d);if(social.owners.has(id)&&!isHiddenOwner(id)&&now-a<30*864e5) out.push({d,t:`${fanName(id)} さんがフレンドに追加しました`,b:'会いに行ってみましょう。',fan:id});}
     return out.sort((a,b)=>b.d.localeCompare(a.d));
   }
   const seenKey='nyan-news-seen';
@@ -6478,6 +6537,7 @@ const NEWS=[
       const tm=document.createElement('time');tm.textContent=n.d.replace(/^\d+-0?(\d+)-0?(\d+)$/,'$1/$2');
       const b=document.createElement('b');b.textContent=n.t;const sp=document.createElement('span');sp.textContent=n.b;li.append(tm,b,sp);
       if(n.gacha){const g=document.createElement('button');g.type='button';g.className='pill';g.textContent='ガチャを見る';g.onclick=()=>{get('news').close();openGachaHub();};li.append(document.createElement('br'),g);}
+      if(n.fan){const g=document.createElement('button');g.type='button';g.className='pill';g.textContent='会いに行く';g.onclick=()=>{get('news').close();openVisit(n.fan);};li.append(document.createElement('br'),g);}
       return li;}):[Object.assign(document.createElement('li'),{textContent:'いまはお知らせがないよ'})]));
     const top=list[0]?.d||'';if(top>last){try{localStorage.setItem(seenKey,top);}catch{}prog().newsSeen=top;saveProgress();}
     dot();get('news').showModal();
