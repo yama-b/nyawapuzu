@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="8be9e83">
+<meta name="nyawa-build" content="98366c8">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -163,7 +163,7 @@ body[data-stage-scene=lake]{--stage-art:url(stage-lake.webp)}body[data-stage-sce
 @keyframes clear-burst{0%{opacity:0;transform:translate(-50%,-50%) scale(.25)}16%{opacity:1}72%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) rotate(var(--spin)) scale(.8)}}
 @keyframes clear-pop{0%{opacity:0;transform:scale(.76)}19%{opacity:1;transform:scale(1.045)}28%,82%{opacity:1;transform:scale(1)}100%{opacity:0;transform:translateY(-10px) scale(1)}}
 @media(prefers-reduced-motion:reduce){.clear-particle{display:none}.clear-message{animation:none}}
-.tile.tutorial-target{position:relative;z-index:1}.tutorial-target::after{content:'👆';position:absolute;top:46%;left:56%;font-size:clamp(24px,7vw,43px);line-height:1;pointer-events:none;filter:grayscale(1) brightness(1.6) drop-shadow(1px 2px 1px #2474ad);animation:tutorial-tap .9s ease-in-out infinite alternate;transform-origin:top left}
+.tile.tutorial-target{position:relative;z-index:1}.tutorial-target::after{content:'';position:absolute;top:46%;left:56%;width:clamp(24px,7vw,43px);height:clamp(24px,7vw,43px);background:#fff;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222.2%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M8 3.5v13l3.2-3 2.6 5.8 2.2-1-2.6-5.7H18z%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222.2%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M8 3.5v13l3.2-3 2.6 5.8 2.2-1-2.6-5.7H18z%22/%3E%3C/svg%3E") center/contain no-repeat;pointer-events:none;filter:drop-shadow(1px 2px 1px #2474ad);animation:tutorial-tap .9s ease-in-out infinite alternate;transform-origin:top left}
 @keyframes tutorial-tap{from{transform:translate(16%,18%) rotate(-18deg)}to{transform:translate(-10%,-3%) rotate(-18deg)}}@media(prefers-reduced-motion:reduce){.tutorial-target::after{animation:none}}
 .tile.hinted{position:relative;z-index:1;outline:2px solid #f4bf4a;outline-offset:-2px;background:#fff4ad85;animation:hint-glow .8s ease-in-out infinite alternate}#hint:disabled{opacity:.48;cursor:default}
 @keyframes hint-glow{from{box-shadow:0 0 2px #fff3b2}to{box-shadow:0 0 11px #ffe58a}}@media(prefers-reduced-motion:reduce){.tile.hinted{animation:none}}
@@ -238,7 +238,7 @@ body[data-animal] h1{display:flex;align-items:center;justify-content:center;gap:
   text-shadow:0 3px 0 #fff,0 -3px 0 #fff,3px 0 0 #fff,-3px 0 0 #fff,2px 2px 0 #fff,-2px 2px 0 #fff,2px -2px 0 #fff,-2px -2px 0 #fff,0 6px 0 #cce7fa}
 body[data-animal] h1 span{color:#8cc6f0}
 body[data-animal] h1 .title-animal{position:relative}
-body[data-animal] h1 .title-animal::after{content:'👑';position:absolute;right:-.15em;top:-.42em;font-size:.32em;text-shadow:none}
+body[data-animal] h1 .title-animal::after{content:'';position:absolute;right:-.15em;top:-.42em;width:.36em;height:.36em;background:#e7b84a;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M3.5 8l4.2 4 4.3-6.5 4.3 6.5 4.2-4-1.6 10h-13.8z%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M3.5 8l4.2 4 4.3-6.5 4.3 6.5 4.2-4-1.6 10h-13.8z%22/%3E%3C/svg%3E") center/contain no-repeat;text-shadow:none}
 body[data-animal] h1::before{content:'';width:.62em;height:.62em;flex:none;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23f59fc0'><ellipse cx='5.5' cy='10' rx='2.4' ry='3'/><ellipse cx='9.6' cy='5.6' rx='2.4' ry='3.1'/><ellipse cx='14.4' cy='5.6' rx='2.4' ry='3.1'/><ellipse cx='18.5' cy='10' rx='2.4' ry='3'/><path d='M12 11.2c-3.6 0-6.3 3.7-6.3 6.4 0 2 1.6 2.9 3.1 2.9 1.3 0 2.1-.7 3.2-.7s1.9.7 3.2.7c1.5 0 3.1-.9 3.1-2.9 0-2.7-2.7-6.4-6.3-6.4z'/></svg>") center/contain no-repeat;order:1}
 body[data-animal] .wan-mascot{display:block;width:1.5em;height:1.5em;flex:none;margin-right:2px;filter:drop-shadow(0 2px 2px #7faed055)}
 body[data-animal] h1 .title-animal{order:2}body[data-animal] h1 span{order:3}
@@ -1067,7 +1067,7 @@ body[data-animal] #legend #instructions{text-align:left!important}
 .wardrobe-option.plain canvas{width:100%!important;height:100%!important;max-width:none!important;background:none!important;border:0!important;box-shadow:none!important}fieldset:has(>.plain-grid)>legend{display:none}
 .wardrobe-option.plain[aria-pressed=true]{border-color:#3e9be8!important;background:#eef7ff!important}
 .wardrobe-option.plain .none-mark{font-size:40px;line-height:1;color:#9aa3ad;font-weight:300}
-.wardrobe-option.plain.locked canvas{opacity:.45}.wardrobe-option.plain .lock-tag{position:absolute;right:2px;bottom:2px;font-size:0;line-height:1}.wardrobe-option.plain .lock-tag::before{content:'🔒';font-size:14px}
+.wardrobe-option.plain.locked canvas{opacity:.45}.wardrobe-option.plain .lock-tag{position:absolute;right:2px;bottom:2px;font-size:0;line-height:1}.wardrobe-option.plain .lock-tag::before{content:'';display:inline-block;width:14px;height:14px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M6 11h12v9H6z M8.5 11V8a3.5 3.5 0 0 1 7 0v3 M12 14.5v2%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M6 11h12v9H6z M8.5 11V8a3.5 3.5 0 0 1 7 0v3 M12 14.5v2%22/%3E%3C/svg%3E") center/contain no-repeat}
 .try-room{width:100%;margin:0!important;border-radius:0!important}
 .shop-dialog[data-kind=furniture] .shop-item .prize-pic{aspect-ratio:1}.shop-dialog[data-kind=mixed] .shop-item .prize-pic{width:100%!important;height:auto!important;aspect-ratio:3/4}.shop-dialog[data-kind=mixed] .shop-item .prize-pic canvas{object-fit:contain}.shop-dialog[data-kind=mixed][data-try=clothes] .try-room,.shop-dialog[data-kind=mixed][data-try=furniture] .try-stage>canvas{display:none!important}.shop-dialog[data-kind=mixed][data-try=furniture] .try-stage{background:#eaf4ff}.shop-top>.shop-lineup h3{margin:0 0 6px}
 .try-stage>canvas{display:block;width:100%;height:clamp(220px,38dvh,380px);object-fit:contain}
@@ -1546,6 +1546,8 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
 #update-bar{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9999;padding:9px 16px;border:0;border-radius:99px;background:#f59fc0;color:#fff;font:900 13px "M PLUS Rounded 1c",sans-serif;box-shadow:0 4px 14px #d0588b55;white-space:nowrap;cursor:pointer}
 .tut-card{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 10px;width:min(88vw,380px);margin:0 auto;padding:10px 14px;border-radius:18px;background:#fffffff0;box-shadow:0 0 0 2px #f6c9dc,0 4px 12px #e98fb444;text-align:left;color:#46708f}.tut-card[hidden]{display:none!important}.tut-card small{grid-column:1;font-size:11px;font-weight:900;color:#e0568f}.tut-card b{grid-column:1;font-size:14px;line-height:1.4;color:#3f6d93}.tut-card span{grid-column:1;font-size:11px;font-weight:800;color:#c99a2e}.tut-card .pill{grid-column:2;grid-row:1/4;background:#f59fc0!important;color:#fff!important;border:0!important;font-weight:900;padding:8px 14px;min-height:0}.tut-pop-msg{white-space:pre-line;font-weight:800;color:#46708f;line-height:1.6;margin:10px 0}
 .guide-tut{font-size:13px;font-weight:700;color:#46708f;line-height:1.6;margin:8px 4px}.guide-tut .pill{font-size:12px;padding:4px 10px;min-height:0;margin-top:4px}
+.ic{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;margin-right:.15em;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat;flex:none}.ic-gift{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M3.5 8h17v4h-17z M5 12v8h14v-8 M12 8v12 M12 8C10.5 4.5 7 4.5 7 6.5S10 8 12 8z M12 8c1.5-3.5 5-3.5 5-1.5S14 8 12 8z%22/%3E%3C/svg%3E")}.ic-trophy{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M7.5 4h9v5.5a4.5 4.5 0 0 1-9 0z M7.5 6H4.5a3 3 0 0 0 3 4 M16.5 6h3a3 3 0 0 1-3 4 M12 14v3.5 M8.5 20.5h7l-.8-3h-5.4z%22/%3E%3C/svg%3E")}.ic-lock{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M6 11h12v9H6z M8.5 11V8a3.5 3.5 0 0 1 7 0v3 M12 14.5v2%22/%3E%3C/svg%3E")}.ic-camera{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M4 8h3l1.5-2h7L17 8h3v11H4z M12 10.5a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4z%22/%3E%3C/svg%3E")}.ic-bag{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M5 8h14l-1 12H6z M9 10V7a3 3 0 0 1 6 0v3%22/%3E%3C/svg%3E")}.ic-sofa{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M5 11V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3 M3 12a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v5H3z M5 17v2 M19 17v2%22/%3E%3C/svg%3E")}.ic-picture{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M4 5h16v14H4z M4 16l5-5 4 4 2-2 5 5 M15.5 9.5h.01%22/%3E%3C/svg%3E")}.ic-person{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 12a3.8 3.8 0 1 0 0-7.6 3.8 3.8 0 0 0 0 7.6z M5 20c.8-3.8 3.6-6 7-6s6.2 2.2 7 6%22/%3E%3C/svg%3E")}.ic-map{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M9 5 3.5 7v12L9 17l6 2 5.5-2V5L15 7z M9 5v12 M15 7v12%22/%3E%3C/svg%3E")}.ic-dress{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M9 3h6l-1 4 4 13H6l4-13z M9 3c1 1.5 5 1.5 6 0%22/%3E%3C/svg%3E")}.ic-hat{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M3 17c3 2 15 2 18 0 M6 16.5c0-6 2.5-9.5 6-9.5s6 3.5 6 9.5 M6.5 13.5h11%22/%3E%3C/svg%3E")}.ic-ribbon{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 11 5 7v8z M12 11l7-4v8z M12 11l-2.5 8 M12 11l2.5 8%22/%3E%3C/svg%3E")}.ic-ticket{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M3.5 8a1.5 1.5 0 0 0 1.5-1.5h14A1.5 1.5 0 0 0 20.5 8v2a2 2 0 0 0 0 4v2a1.5 1.5 0 0 0-1.5 1.5H5A1.5 1.5 0 0 0 3.5 16v-2a2 2 0 0 0 0-4z M10 7.5v9%22/%3E%3C/svg%3E")}.ic-gear{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z M12 3v2.5 M12 18.5V21 M3 12h2.5 M18.5 12H21 M5.6 5.6l1.8 1.8 M16.6 16.6l1.8 1.8 M5.6 18.4l1.8-1.8 M16.6 7.4l1.8-1.8%22/%3E%3C/svg%3E")}.ic-clock{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16z M12 8v4l3 2%22/%3E%3C/svg%3E")}.ic-cat{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M5 5.5l3.5 4h7L19 5.5V14a7 7 0 0 1-14 0z M9.5 13.5h.01 M14.5 13.5h.01 M11 16.3q1 1 2 0%22/%3E%3C/svg%3E")}.ic-dog{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M7 7.5c-2 0-3.5 2-3 5l2 1 M17 7.5c2 0 3.5 2 3 5l-2 1 M7 7.5c1.5-1.5 8.5-1.5 10 0 1 1.5 1 6 1 8a6 6 0 0 1-12 0c0-2 0-6.5 1-8z M10 12.5h.01 M14 12.5h.01 M11 15.5h2%22/%3E%3C/svg%3E")}.ic-chair{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M7 4h10v8H7z M5.5 12h13v3h-13z M7 15v5 M17 15v5%22/%3E%3C/svg%3E")}.ic-warn{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 4 3 20h18z M12 10v4 M12 17h.01%22/%3E%3C/svg%3E")}.ic-crown{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M3.5 8l4.2 4 4.3-6.5 4.3 6.5 4.2-4-1.6 10h-13.8z%22/%3E%3C/svg%3E")}.ic-pointer{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M8 3.5v13l3.2-3 2.6 5.8 2.2-1-2.6-5.7H18z%22/%3E%3C/svg%3E")}.ic-house{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M3.5 11.5 12 4l8.5 7.5 M5.5 10v9.5h5v-5.5h3v5.5h5V10%22/%3E%3C/svg%3E")}.ic-link{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1 M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1%22/%3E%3C/svg%3E")}.ic-cake{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M4 12h16v8H4z M4 15.5c2 1.5 4 1.5 6 0s4-1.5 6 0 4 1.5 4 0 M12 12V8.5 M12 5.5v.01%22/%3E%3C/svg%3E")}.ic-star{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z%22/%3E%3C/svg%3E")}.ic-sparkle{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 3c.6 4.2 2.8 6.4 7 7-4.2.6-6.4 2.8-7 7-.6-4.2-2.8-6.4-7-7 4.2-.6 6.4-2.8 7-7z%22/%3E%3C/svg%3E")}
+.pet-now{background:#fff;border-radius:20px;padding:10px 12px 12px;box-shadow:0 4px 14px #8fbfe022;margin:0 0 14px}.pet-now>small{display:block;font-size:12px;color:#7d97ab;font-weight:700;margin:0 2px 6px;text-align:left}.pet-now-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pet-now-tile{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 6px 8px;border:2px solid transparent;border-radius:16px;background:#f2f7fc;font:inherit;color:#6d8aa3;cursor:pointer}.pet-now-tile b{font-size:13px;font-weight:800}.pet-now-tile canvas{width:62px;height:62px}.pet-now-tile span{font-size:12px;font-weight:700}.pet-now-tile[aria-selected=true]{background:#fbeef4;border-color:#e9b3cb;color:#b86d92}.pet-pick-title{margin:4px 4px 2px!important;font-size:16px;font-weight:900;color:#52758e;text-align:left}.pet-pick-note{margin:0 4px 10px;font-size:12px;color:#8aa0b3;text-align:left}.pet-kind-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:999px;background:#e3eef7;margin:0 0 12px}.pet-kind-tabs[hidden]{display:none}.pet-kind-tabs button{border:0;border-radius:999px;padding:8px 4px;background:none;font:inherit;font-size:14px;font-weight:800;color:#7d97ab;cursor:pointer}.pet-kind-tabs button em{font-style:normal;margin-left:6px}.pet-kind-tabs button[aria-selected=true]{background:#fff;color:#52758e;box-shadow:0 2px 6px #8fbfe033}#owner-card .pet-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}#owner-card .pet-grid .card-pet-choice{position:relative;background:#fff;border:2px solid transparent;box-shadow:0 3px 10px #8fbfe01f;border-radius:18px;padding:10px 4px 8px;gap:4px}#owner-card .pet-grid .card-pet-choice canvas{width:74%}#owner-card .pet-grid .card-pet-choice span{font-size:13px;letter-spacing:0;color:#6d8aa3}#owner-card .pet-grid .card-pet-choice[aria-pressed=true]{background:#fbeef4!important;border-color:#e9b3cb!important;box-shadow:0 3px 10px #e9b3cb33!important;transform:none;animation:none}#owner-card .pet-grid .card-pet-choice[aria-pressed=true]::after{content:"";position:absolute;top:7px;right:7px;width:18px;height:18px;border-radius:50%;box-shadow:0 0 0 1.6px #d98bb0 inset;background:no-repeat center/12px url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23d98bb0%27 stroke-width=%273%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M5 12.5l4.5 4.5L19 7.5%27/%3E%3C/svg%3E")}#owner-card .pet-grid .card-pet-choice[aria-pressed=true] span{color:#b86d92}
 </style>
 </head>
 <body data-screen="home">
@@ -1557,7 +1559,7 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
   <button class="pill launch-skip" id="launch-skip" type="button">スキップ</button>
 </div>
 <main id="game-main" inert>
-<header class="top"><button class="brand brand-home" id="open-home" type="button" aria-label="にゃわパズのホームへ"><span class="brand-mark" aria-hidden="true"><img src="nyan-emblem.webp" alt=""></span> にゃわパズ<small class="trial-tag">試作版</small></button><div class="header-actions"><button class="pill profile-button" id="open-profile" type="button" aria-label="プロフィールを開く"><span class="avatar" id="header-avatar"><canvas aria-hidden="true"></canvas></span><span>プロフィール</span></button><button class="pill" id="open-settings" type="button">⚙ 設定</button></div></header>
+<header class="top"><button class="brand brand-home" id="open-home" type="button" aria-label="にゃわパズのホームへ"><span class="brand-mark" aria-hidden="true"><img src="nyan-emblem.webp" alt=""></span> にゃわパズ<small class="trial-tag">試作版</small></button><div class="header-actions"><button class="pill profile-button" id="open-profile" type="button" aria-label="プロフィールを開く"><span class="avatar" id="header-avatar"><canvas aria-hidden="true"></canvas></span><span>プロフィール</span></button><button class="pill" id="open-settings" type="button"><i class="ic ic-gear" aria-hidden="true"></i>設定</button></div></header>
 <section class="welcome" id="welcome" aria-label="にゃわパズのホーム">
   <div class="welcome-wordmark"><h1 class="nyawa-title"><img class="nyawa-logo" src="nyawa-logo2.webp" width="900" height="465" alt="にゃわパズ"></h1></div>
   <div class="animal-choice" id="animal-choice" role="group" aria-label="遊ぶパズルを選ぶ"><button class="animal-option" type="button" data-animal="cat" aria-pressed="true"><img class="animal-face" src="ui/face-cat.webp" alt="" aria-hidden="true"><img class="animal-logo" src="nyan-logo.webp?l2" alt="にゃんパズ"></button><button class="animal-option" type="button" data-animal="dog" aria-pressed="false"><img class="animal-face" src="ui/face-dog.webp" alt="" aria-hidden="true"><img class="animal-logo" src="wan-logo.webp?l2" alt="わんパズ"></button></div>
@@ -1621,7 +1623,7 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
 <dialog class="settings coin-shop" id="coin-shop" aria-labelledby="coin-shop-title">
   <h2 id="coin-shop-title"><i class="coin-ic" aria-hidden="true"></i> コインショップ</h2>
   <p class="coin-shop-have">今のコイン <b id="coin-shop-have">0</b> 枚</p>
-  <div class="coin-shop-wip"><span aria-hidden="true">🚧</span><b>ただいま準備中</b><small>今のにゃわパズは<b>試作版</b>だよ。<br><b>正式リリース</b>したら、ここで<b>コインを買える</b>ようになるよ。<br>お楽しみに！</small></div>
+  <div class="coin-shop-wip"><span aria-hidden="true"><i class="ic ic-clock" aria-hidden="true"></i></span><b>ただいま準備中</b><small>今のにゃわパズは<b>試作版</b>だよ。<br><b>正式リリース</b>したら、ここで<b>コインを買える</b>ようになるよ。<br>お楽しみに！</small></div>
   <button class="link-btn" type="button" id="coin-shop-log">コインの記録を見る ›</button>
   <button class="pill" type="button" id="coin-shop-close">閉じる</button>
 </dialog>
@@ -1692,7 +1694,7 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
     </ul>
     <h4 class="how-sub">【応援する子】</h4>
     <ul>
-      <li>プロフィールの<b>「パズルで応援する子」</b>で選んだねこが、画面の上の左の枠で応援してくれるよ。</li>
+      <li>プロフィールの<b>「お気に入りの子」</b>で、上の<b>にゃんパズ</b>をタップして選んだねこが、画面の上の左の枠で応援してくれるよ。</li>
       <li>子を消すとゲージがたまるよ（右に何％たまったか出るよ）。<b>応援する子と同じ子</b>を消すと2倍たまるよ。</li>
       <li>ゲージがいっぱいになると光るよ。<b>タップでお手伝い</b>！（手数は減らないよ）</li>
       <li>お手伝いは子によって違うよ。
@@ -1764,30 +1766,30 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
     <li><b>男の子と女の子</b>は、それぞれのコーデを別々に覚えているよ。切り替えても前に保存したコーデは消えないから、両方で楽しんでね。</li>
     <li>髪・毛先・前髪のグラデーション・肌・目（カラコン）・服の<b>色</b>は、それぞれの項目の中で変えられるよ。</li>
     <li>お気に入りの組み合わせは<b>コーデ</b>に保存して、いつでも呼び出せるよ。</li>
-    <li>変えたら<b>保存する</b>を押してね。🔒の服は服ガチャで手に入るよ。</li>
+    <li>変えたら<b>保存する</b>を押してね。<i class="ic ic-lock" aria-hidden="true"></i>の服は服ガチャで手に入るよ。</li>
     <li>間違えたときは、左下の<b>↶（1つ前に戻る）</b>ボタンで、1つ前の姿に戻せるよ。何回でも戻れるよ。</li>
-    <li>着せ替えの画面の右がわに、上から<b>ガチャ</b>・<b>🛍ショップ</b>・<b>🛋模様替え</b>・<b>🖼写真館</b>・<b>📷カメラ</b>のアイコンと<b>保存</b>ボタンがあるよ。<b>👤プロフィール</b>は左下（↶の上）にあるよ。<b>🖼写真館</b>を押すと、そのまま写真がとれるよ（保存していないときは、先に聞いてくれるよ）。</li>
+    <li>着せ替えの画面の右がわに、上から<b>ガチャ</b>・<b><i class="ic ic-bag" aria-hidden="true"></i>ショップ</b>・<b><i class="ic ic-sofa" aria-hidden="true"></i>模様替え</b>・<b><i class="ic ic-picture" aria-hidden="true"></i>写真館</b>・<b><i class="ic ic-camera" aria-hidden="true"></i>カメラ</b>のアイコンと<b>保存</b>ボタンがあるよ。<b><i class="ic ic-person" aria-hidden="true"></i>プロフィール</b>は左下（↶の上）にあるよ。<b><i class="ic ic-picture" aria-hidden="true"></i>写真館</b>を押すと、そのまま写真がとれるよ（保存していないときは、先に聞いてくれるよ）。</li>
   </ol></details>
   <details class="how-to"><summary>お部屋・家具</summary><ol>
     <li>プロフィールの<b>お部屋</b>（またはお散歩の「お部屋」）で模様替えができるよ。</li>
     <li>模様替えでも、お部屋の絵の左下の<b>↶（1つ前に戻る）</b>ボタンで、1つ前のお部屋に戻せるよ。</li>
     <li>模様替えの一番右の<b>ルーム保存</b>（おうちのマーク）で、今のお部屋を<b>ルーム1〜ルーム10</b>に保存できるよ。<b>呼び出す</b>と、その部屋から続けて模様替えできるよ。お部屋に反映するときは「保存する」を押してね。</li>
-    <li>模様替えの画面（お部屋の右）と着せ替えの画面（保存ボタンの上）の<b>📷カメラ</b>ボタンで、今の画面を<b>スクショ</b>できるよ。とった画像は保存したり、シェアしたりできるよ。</li>
+    <li>模様替えの画面（お部屋の右）と着せ替えの画面（保存ボタンの上）の<b><i class="ic ic-camera" aria-hidden="true"></i>カメラ</b>ボタンで、今の画面を<b>スクショ</b>できるよ。とった画像は保存したり、シェアしたりできるよ。</li>
     <li><b>アイコン・フレーム</b>を選ぶ画面（右下）と、<b>写真館</b>の写真（右上）にも↶ボタンがあるよ。選び直す前のものに戻せるよ。</li>
-    <li>模様替えの画面の<b>👗</b>アイコン（カメラの上）、着せ替えの画面の<b>🛋</b>アイコンで、行ったり来たりできるよ。</li>
+    <li>模様替えの画面の<b><i class="ic ic-dress" aria-hidden="true"></i></b>アイコン（カメラの上）、着せ替えの画面の<b><i class="ic ic-sofa" aria-hidden="true"></i></b>アイコンで、行ったり来たりできるよ。</li>
     <li>模様替えの<b>季節</b>（ツリーのマーク）には、<b>ツリー</b>・<b>飾り</b>（雪だるま・門松など）・<b>こたつ</b>など、季節の家具が入るよ。</li>
     <li>模様替えで<b>新しく増えたカテゴリー</b>には、<b style="color:#ff4d6d">●</b>赤い点がつくよ。1回開くと消えるよ。</li>
-    <li>模様替えの画面の右がわには、上から<b>ガチャ</b>・<b>👤プロフィール</b>・<b>🗺マップ</b>・<b>👗着せ替え</b>・<b>📷カメラ</b>のアイコンがあるよ。</li>
+    <li>模様替えの画面の右がわには、上から<b>ガチャ</b>・<b><i class="ic ic-person" aria-hidden="true"></i>プロフィール</b>・<b><i class="ic ic-map" aria-hidden="true"></i>マップ</b>・<b><i class="ic ic-dress" aria-hidden="true"></i>着せ替え</b>・<b><i class="ic ic-camera" aria-hidden="true"></i>カメラ</b>のアイコンがあるよ。</li>
     <li><b>壁紙・床・外の景色・まど</b>を選べるよ。窓は「左・真ん中・右」を選んでから変えてね。窓のある壁紙は、外の景色が窓に映るよ。</li>
     <li><b>ルームセット</b>は、壁と床がセットになったお部屋だよ（全部で17種類。★3の<b>宮殿</b>は窓から外の景色が見えるよ）。どのお部屋でも家具は同じ場所に置けるよ。ルームセットにも<b>まど</b>を付けられるよ。</li>
     <li><b>照明</b>は、天井からさげる<b>シャンデリア・ペンダントライト</b>と、床に立てる<b>スタンドライト</b>があるよ（各20種類）。スタンドライトは指で好きな所へ動かせるよ。</li>
     <li>ベッド・ソファ・収納家具（ドレッサー・キャビネット・チェスト）・ラグ・スタンドライトは、お部屋の中の家具を<b>タップ</b>すると光って動かせるようになるよ。<b>指でなぞると好きな所へ動かせる</b>よ。置きたい所で<b>もう1回タップすると置ける</b>よ。次の家具もタップして動かしてね。手前に置くほど大きく見えるよ。<b>2本指で広げる・つまむ</b>と大きさが変わるよ。</li>
     <li>ソファやベッドは、同じくらいの位置にある収納家具より手前に見えるよ。</li>
     <li><b>立ち位置</b>で、自分とペットが立つ場所も左・真ん中・右から選べるよ。</li>
-    <li>🔒のものはガチャで手に入るよ（今のガチャに入っていなくて、<b>これからのガチャ</b>で出るものもあるよ）。持っていない家具も<b>試し置き</b>して見られるけど、保存はできないよ。変えたらお部屋の下の<b>保存</b>を押してね。</li>
+    <li><i class="ic ic-lock" aria-hidden="true"></i>のものはガチャで手に入るよ（今のガチャに入っていなくて、<b>これからのガチャ</b>で出るものもあるよ）。持っていない家具も<b>試し置き</b>して見られるけど、保存はできないよ。変えたらお部屋の下の<b>保存</b>を押してね。</li>
   </ol></details>
   <details class="how-to"><summary>ガチャ・ショップ</summary><ol>
-    <li><b>ショップ</b>：お散歩マップの<b>ショップ</b>や、着せ替えの画面の<b>🛍</b>、ガチャの画面の右上の<b>🛍</b>から行けるよ。いつもの服・壁紙・床・家具を、<b>コインで1つずつ買える</b>よ。★1は400コイン・★2は1000コイン・★3は3000コイン。タップすると<b>お試し試着・試し置き</b>できるよ。</li>
+    <li><b>ショップ</b>：お散歩マップの<b>ショップ</b>や、着せ替えの画面の<b><i class="ic ic-bag" aria-hidden="true"></i></b>、ガチャの画面の右上の<b><i class="ic ic-bag" aria-hidden="true"></i></b>から行けるよ。いつもの服・壁紙・床・家具を、<b>コインで1つずつ買える</b>よ。★1は400コイン・★2は1000コイン・★3は3000コイン。タップすると<b>お試し試着・試し置き</b>できるよ。</li>
     <li>プロフィールの<b>ガチャ</b>ボタンや、お散歩マップのまん中の<b>ガチャマシン</b>から、ガチャのページに行けるよ。みんなのコーデの<b>ガチャへ</b>からも行けるよ。</li>
     <li>ガチャはバナーで並んでいるよ。押すとそのガチャのお店に行けるよ。<b>服ガチャ</b>で服、<b>家具ガチャ</b>で壁紙・床・ルームセット・景色・家具・照明が出るよ。</li>
     <li><b>期間限定ガチャ</b>：テーマごとに<b>服ガチャ</b>と<b>家具ガチャ</b>があって、それぞれ<b>8〜10種類</b>くらい入っているよ。<b>毎月15日</b>に新しいテーマが出るよ。季節のテーマは1ヶ月早めに出るよ（クリスマスは11月、お正月は12月）。新しいテーマが<b>一番上</b>で、いつも3テーマ並んでいるよ。期間は出てから<b>2ヶ月後の14日 23:59</b>まで（12月15日に出たら2月14日まで）。バナーに<b>いつまでか</b>と<b>あと何日</b>が出るよ。終わりが近いと「もうすぐ終わり！」になるよ。</li>
@@ -1797,20 +1799,20 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
     <li><b>期間がすぎると、そのガチャの服や家具はもう手に入らないよ。</b>手に入れたものは、ずっと使えるよ。</li>
     <li>ガチャは<b>期間限定ガチャ</b>と<b>特別なガチャ</b>だけだよ。いつもの服や家具は<b>ショップ</b>で買ってね。</li>
     <li>服ガチャは<b>女の子と男の子の服</b>がどちらも出るよ。</li>
-    <li>ガチャの中身は、最初から<b>全部見える</b>よ（レア度の★つき）。服ガチャでは、ラインナップの服を<b>タップするとお試し試着</b>できるよ。家具ガチャでは、タップすると上のお部屋に<b>試し置き</b>して見られるよ。一覧の上のアイコンで、<b>種類ごと</b>（女の子・男の子、ベッド・ソファ・照明など）にしぼって見られるよ。試着中のアバターは<b>2本指で大きく</b>できるよ（ダブルタップで元に戻る）。おまけの帽子は「👒 帽子を動かす」（髪飾りのときは「髪飾りを動かす」）を押すと、<b>指で位置・大きさ・角度</b>を変えられるよ（着せ替えにも覚えておくよ）。名前は出た時にわかるよ。</li>
+    <li>ガチャの中身は、最初から<b>全部見える</b>よ（レア度の★つき）。服ガチャでは、ラインナップの服を<b>タップするとお試し試着</b>できるよ。家具ガチャでは、タップすると上のお部屋に<b>試し置き</b>して見られるよ。一覧の上のアイコンで、<b>種類ごと</b>（女の子・男の子、ベッド・ソファ・照明など）にしぼって見られるよ。試着中のアバターは<b>2本指で大きく</b>できるよ（ダブルタップで元に戻る）。おまけの帽子は「<i class="ic ic-hat" aria-hidden="true"></i>帽子を動かす」（髪飾りのときは「髪飾りを動かす」）を押すと、<b>指で位置・大きさ・角度</b>を変えられるよ（着せ替えにも覚えておくよ）。名前は出た時にわかるよ。</li>
     <li>1回<b>300コイン</b>、または<b>ガチャチケット</b>1枚で引けるよ。チケットはどのガチャでも使えるよ。</li>
     <li>カプセルは3種類。<b>ピンク＝★3 超レア</b>、<b>水色＝★2 レア</b>、<b>黄色＝★1 普通</b>だよ。出る確率は、どのガチャも★3 10%・★2 20%・★1 70%。ラインナップで、どれが何★かわかるよ。</li>
     <li>ガチャのお店の左下（コインの隣）の<b>「確率」</b>を押すと、そのガチャのレア度ごとの確率と、<b>1つずつの確率</b>が見られるよ。</li>
     <li>出るものは、もう持っているものも同じ確率で選ばれるよ。持っているものが出たら<b>ダブり</b>だよ。集めるほどダブりが出やすくなって、全部集めたあとはダブりだけが出るよ。バナーとラインナップで集めた数がわかるよ。</li>
     <li>そのガチャの最後の1種類が出て<b>全部そろう</b>と、<b>コンプリート！</b>のお祝いが出るよ。バナーにも「コンプリート！」と出るよ。</li>
     <li>ガチャの結果画面の<b>もう1回まわす</b>で、そのまま続けて引けるよ（チケットで引いたときは、チケットがあるあいだはチケットを使うよ）。</li>
-    <li>ガチャのページの<b>🎫チケット</b>を押すと、残りのチケットとダブりの数が見られるよ。ダブりが<b>5こ</b>たまると、そこの<b>チケットと交換</b>ボタンでガチャチケット1枚にできるよ。ダブりは全部のガチャの合計で数えるよ。</li>
+    <li>ガチャのページの<b><i class="ic ic-ticket" aria-hidden="true"></i>チケット</b>を押すと、残りのチケットとダブりの数が見られるよ。ダブりが<b>5こ</b>たまると、そこの<b>チケットと交換</b>ボタンでガチャチケット1枚にできるよ。ダブりは全部のガチャの合計で数えるよ。</li>
   </ol></details>
   <details class="how-to"><summary>写真館・みんなのコーデ</summary>
     <h4 class="how-sub">【写真館】</h4>
     <ul>
       <li>お散歩マップの<b>写真館</b>で、今のコーデの写真がとれるよ。</li>
-      <li>写真の下の<b>着せ替え</b>で、すぐ着がえられるよ。着せ替えの画面の<b>🖼</b>アイコンで、また写真館に戻れるよ。</li>
+      <li>写真の下の<b>着せ替え</b>で、すぐ着がえられるよ。着せ替えの画面の<b><i class="ic ic-picture" aria-hidden="true"></i></b>アイコンで、また写真館に戻れるよ。</li>
       <li><b>背景</b>は「水色」「むらさき」「お部屋（自分のお部屋）」から選べるよ。</li>
       <li>「<b>好きな子も一緒に写す</b>」にチェックすると、好きな子も一緒に写るよ。</li>
       <li><b>画像を保存</b>でスマホに保存、<b>SNSでシェア</b>でそのまま送れるよ。</li>
@@ -1818,7 +1820,7 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
     <h4 class="how-sub">【みんなのコーデに飾る】</h4>
     <ul>
       <li>テーマ（かわいい・クール・ゆめかわ・おでかけ・パーティー・おうち・きせつ・おきにいり）を選んで<b>飾る</b>を押すと、みんなのコーデに並ぶよ。</li>
-      <li>お部屋の<b>📷</b>でスクショを撮って<b>写真館に飾る</b>を押すと、<b>お部屋の写真</b>もみんなのコーデに飾れるよ（🔒の試し置き家具があると飾れないよ）。お部屋の写真にも♡がもらえるよ。</li>
+      <li>お部屋の<b><i class="ic ic-camera" aria-hidden="true"></i></b>でスクショを撮って<b>写真館に飾る</b>を押すと、<b>お部屋の写真</b>もみんなのコーデに飾れるよ（<i class="ic ic-lock" aria-hidden="true"></i>の試し置き家具があると飾れないよ）。お部屋の写真にも♡がもらえるよ。</li>
       <li>飾れるのは、コーデとお部屋あわせて<b>6こ</b>まで。それより多いと古いものからはずれるよ。「じぶん」の中の<b>はずす</b>で自分ではずすこともできるよ。</li>
     </ul>
     <h4 class="how-sub">【みんなのコーデ】</h4>
@@ -1860,9 +1862,9 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
     <li>フレンドがまだいないときは、<b>お友だちを招待する</b>で、自分のフレンドIDとゲームのリンクを友だちに送れるよ。</li>
     <li>だれかがあなたを<b>フレンドに追加</b>すると、ゲームを開いたときにお知らせが出るよ。「フレンドになる」でフレンドを返したり、「会いに行く」でその人の部屋を見に行けるよ。<b>お知らせ</b>（ベルのボタン）にも30日残るよ。</li>
     <li>行った先で<b>スタンプ</b>を押して、足あとを残せるよ。お部屋に行くだけでも、相手の「来てくれた人」に名前が残るよ。</li>
-    <li><b>🎁 プレゼント</b>：フレンド1人に1日1回送れるよ（フレンド一覧の「送る」か「みんなにプレゼント」）。送ると1人5コイン（1日50コインまで）、届いた人は1つ20コイン（1日10個まで）もらえるよ。</li>
+    <li><b><i class="ic ic-gift" aria-hidden="true"></i>プレゼント</b>：フレンド1人に1日1回送れるよ（フレンド一覧の「送る」か「みんなにプレゼント」）。送ると1人5コイン（1日50コインまで）、届いた人は1つ20コイン（1日10個まで）もらえるよ。</li>
     <li><b>お部屋訪問ボーナス</b>：フレンドのお部屋に遊びに行くと、1人につき1日1回10コイン（1日5人まで）もらえるよ。</li>
-    <li><b>🏆 今週のランキング</b>：月曜日から日曜日までに、にゃんパズ・わんパズをクリアした点数の合計を、フレンドと比べられるよ。毎週月曜日にリセットされるよ。<br>フレンドに<b>抜かれると</b>お知らせが出るよ。<br>月曜日に先週の<b>ごほうび</b>がもらえるよ：1位 300コイン＋ガチャチケット1枚・2位 200コイン・3位 100コイン・それ以外も参加賞 50コイン（1〜3位のごほうびは、フレンドも先週遊んでいたときだけ）。</li>
+    <li><b><i class="ic ic-trophy" aria-hidden="true"></i>今週のランキング</b>：月曜日から日曜日までに、にゃんパズ・わんパズをクリアした点数の合計を、フレンドと比べられるよ。毎週月曜日にリセットされるよ。<br>フレンドに<b>抜かれると</b>お知らせが出るよ。<br>月曜日に先週の<b>ごほうび</b>がもらえるよ：1位 300コイン＋ガチャチケット1枚・2位 200コイン・3位 100コイン・それ以外も参加賞 50コイン（1〜3位のごほうびは、フレンドも先週遊んでいたときだけ）。</li>
     <li>いやなことをされたら、その人のプロフィールカードかお部屋の下にある<b>ブロック</b>・<b>通報する</b>を押してね。ブロックすると、その人のコーデ・カード・お部屋・足あとが見えなくなるよ。</li>
     <li><b>通報</b>は理由を選んで送るよ（一緒にブロックもできるよ）。通報はにゃわパズの運営にとどくよ。何人もから通報された人は、みんなから見えなくなるよ。</li>
     <li>ブロックした人は、アイコン・フレーム・名前の画面の<b>ブロックした人</b>から解除できるよ。</li>
@@ -2004,7 +2006,7 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
   <h3 class="pr-head">プレイ記録<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><rect x="4" y="11" width="4" height="9" rx="1.5"/><rect x="10" y="5" width="4" height="15" rx="1.5"/><rect x="16" y="9" width="4" height="11" rx="1.5"/></svg></h3>
   <div class="pr-card">
     <div class="pr-best"><small>ベストスコアの合計</small><b id="card-best">0</b><span>点</span></div>
-    <div class="pr-modes"><div><span>🐱 にゃんパズ</span><b id="card-stage-cat">0</b><small>面</small></div><div><span>🐶 わんパズ</span><b id="card-stage-dog">0</b><small>面</small></div></div>
+    <div class="pr-modes"><div><span><i class="ic ic-cat" aria-hidden="true"></i>にゃんパズ</span><b id="card-stage-cat">0</b><small>面</small></div><div><span><i class="ic ic-dog" aria-hidden="true"></i>わんパズ</span><b id="card-stage-dog">0</b><small>面</small></div></div>
     <span id="card-stage" hidden></span>
     <dl class="pr-grid">
       <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M9 13.5 7.5 21l4.5-2.5 4.5 2.5-1.5-7.5"/></svg><span><dt>ごほうび</dt><dd id="card-rewards"></dd></span></div>
@@ -2013,15 +2015,21 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
       <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.3a4.2 4.2 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/></svg><span><dt>飼い主歴</dt><dd id="card-since"></dd></span></div>
     </dl>
   </div>
-  <h3 class="card-fav-head">好きな子</h3>
-  <p class="card-cheer-note">プロフィールとお部屋に出る子だよ（ねこでも犬でもOK）</p>
-  <div class="card-pets" id="card-pets" role="group" aria-label="好きな子を選ぶ"></div>
-  <h3 class="card-fav-head">パズルで応援する子</h3>
-  <p class="card-cheer-note">パズルの下で応援してくれる子だよ</p>
-  <h4 class="card-cheer-sub">にゃんパズ</h4>
-  <div class="card-pets" id="card-cheer-cat" role="group" aria-label="にゃんパズで応援する子を選ぶ"></div>
-  <h4 class="card-cheer-sub" style="display:none">わんパズ</h4>
-  <div class="card-pets" id="card-cheer-dog" style="display:none" role="group" aria-label="わんパズで応援する子を選ぶ"></div>
+  <h3 class="pr-head">お気に入りの子<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="7" cy="9" rx="1.8" ry="2.3"/><ellipse cx="11" cy="5.8" rx="1.8" ry="2.3"/><ellipse cx="15.5" cy="6.5" rx="1.8" ry="2.3"/><ellipse cx="18.5" cy="10.5" rx="1.7" ry="2.1"/><path d="M8.5 17c0-3 2.3-5.5 4.8-5.5s4.2 2.3 4.2 4.6c0 2.4-2 3.4-4.3 3.4S8.5 19 8.5 17z"/></svg></h3>
+  <div class="pet-now">
+    <small>今の設定</small>
+    <div class="pet-now-row" role="tablist" aria-label="選ぶ子を切り替える">
+      <button type="button" class="pet-now-tile" id="pet-mode-fav" role="tab" data-mode="fav"><b>好きな子</b><canvas></canvas><span></span></button>
+      <button type="button" class="pet-now-tile" id="pet-mode-cat" role="tab" data-mode="cat"><b>にゃんパズ</b><canvas></canvas><span></span></button>
+    </div>
+  </div>
+  <h4 class="pet-pick-title" id="pet-pick-title"></h4>
+  <p class="pet-pick-note" id="pet-pick-note"></p>
+  <div class="pet-kind-tabs" id="pet-kind-tabs" role="tablist">
+    <button type="button" id="pet-kind-cat" role="tab"><i class="ic ic-cat" aria-hidden="true"></i>ねこ <em></em></button>
+    <button type="button" id="pet-kind-dog" role="tab"><i class="ic ic-dog" aria-hidden="true"></i>いぬ <em></em></button>
+  </div>
+  <div class="card-pets pet-grid" id="card-pets" role="group" aria-label="子を選ぶ"></div>
   <div class="owner-footer card-footer"><form method="dialog"><button class="primary">閉じる</button></form></div>
 </dialog>
 <dialog class="settings owner-card room-dialog" id="room-editor" aria-labelledby="room-title">
@@ -2061,7 +2069,7 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
   <h2 id="shop-title">服ガチャ</h2>
   <p class="shop-until" id="shop-until" hidden></p>
   <div class="shop-top">
-    <div class="try-stage" id="try-stage"><canvas id="try-canvas" width="840" height="900" role="img" aria-label="お試し試着"></canvas><div class="room try-room" id="try-room"></div><span class="try-tag" id="try-tag" hidden>👗 お試し試着中<br>2本指で拡大</span><button type="button" class="try-prof" id="try-prof" aria-label="プロフィール" onclick="window.nyanJump('profile')"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.4" y="5" width="19.2" height="14" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="5.4" y="8.2" width="6.4" height="7.6" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8.6" cy="10.9" r="1.35" fill="currentColor"/><path d="M6.4 15.1c.3-1.4 1.1-2.1 2.2-2.1s1.9.7 2.2 2.1z" fill="currentColor"/><path d="M14.2 10.2h4.6M14.2 13.6h4.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></i></button><button type="button" class="try-prof try-shop" id="try-shop" aria-label="ショップ" onclick="window.nyanJump('store')"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.6 9.2h18.8l-.8 9.9a1.6 1.6 0 0 1-1.6 1.5H5a1.6 1.6 0 0 1-1.6-1.5z" fill="currentColor"/><path d="M8.6 11.2V7.6a3.4 3.4 0 0 1 6.8 0v3.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="8.6" cy="11.8" r="1.1" fill="#fff"/><circle cx="15.4" cy="11.8" r="1.1" fill="#fff"/></svg></i></button><button type="button" class="try-hat" id="try-hat" hidden>👒 帽子を動かす</button></div>
+    <div class="try-stage" id="try-stage"><canvas id="try-canvas" width="840" height="900" role="img" aria-label="お試し試着"></canvas><div class="room try-room" id="try-room"></div><span class="try-tag" id="try-tag" hidden><i class="ic ic-dress" aria-hidden="true"></i>お試し試着中<br>2本指で拡大</span><button type="button" class="try-prof" id="try-prof" aria-label="プロフィール" onclick="window.nyanJump('profile')"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.4" y="5" width="19.2" height="14" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="5.4" y="8.2" width="6.4" height="7.6" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8.6" cy="10.9" r="1.35" fill="currentColor"/><path d="M6.4 15.1c.3-1.4 1.1-2.1 2.2-2.1s1.9.7 2.2 2.1z" fill="currentColor"/><path d="M14.2 10.2h4.6M14.2 13.6h4.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></i></button><button type="button" class="try-prof try-shop" id="try-shop" aria-label="ショップ" onclick="window.nyanJump('store')"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.6 9.2h18.8l-.8 9.9a1.6 1.6 0 0 1-1.6 1.5H5a1.6 1.6 0 0 1-1.6-1.5z" fill="currentColor"/><path d="M8.6 11.2V7.6a3.4 3.4 0 0 1 6.8 0v3.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="8.6" cy="11.8" r="1.1" fill="#fff"/><circle cx="15.4" cy="11.8" r="1.1" fill="#fff"/></svg></i></button><button type="button" class="try-hat" id="try-hat" hidden><i class="ic ic-hat" aria-hidden="true"></i>帽子を動かす</button></div>
     <div class="gacha-machine" id="gacha-machine" aria-hidden="true"><img class="gm-art" id="gm-art" src="gacha-machine-pink.webp" alt="" width="520" height="494"><div class="gm-capsule" id="gm-capsule"></div></div>
     <div class="shop-side">
       <p class="shop-coins sc-simple"><span class="sc-item shop-tickets" aria-label="チケット"><i class="tk-ic" aria-hidden="true"></i><b id="shop-tickets">0</b></span><button type="button" class="sc-item" id="shop-coins-btn" aria-label="コインショップを開く"><i class="coin-ic" aria-hidden="true"></i><b id="shop-coins">0</b></button><button type="button" class="sc-item sc-rates" id="shop-rates-btn" aria-label="ガチャの確率を見る">確率</button></p>
@@ -2112,7 +2120,7 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
   <section class="vl-pane" id="vl-pane-fr">
     <div class="vl-card" id="vl-fr-card">
       <div class="fr-list" id="friends-grid"></div>
-      <button class="vl-gift-all" id="gift-all" type="button">🎁 みんなにプレゼント</button>
+      <button class="vl-gift-all" id="gift-all" type="button"><i class="ic ic-gift" aria-hidden="true"></i>みんなにプレゼント</button>
       <p class="visit-status" id="gift-status" role="status"></p>
     </div>
     <div class="vl-card vl-empty" id="vl-fr-empty" hidden><svg class="vl-empty-pic" viewBox="0 0 200 130" aria-hidden="true"><circle cx="100" cy="68" r="58" fill="#eef5fb"/><path d="M34 52 L36 96 Q38 110 60 110 L96 110 Q118 110 118 92 L118 74 Q118 62 108 56 L92 38 L84 58 Q70 54 56 58 Z" fill="#e3eef8" stroke="#9fbad3" stroke-width="2.5" stroke-linejoin="round"/><circle cx="66" cy="80" r="3.6" fill="#6f8fb0"/><circle cx="92" cy="80" r="3.6" fill="#6f8fb0"/><path d="M74 89 q5 5 10 0" fill="none" stroke="#6f8fb0" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="56" cy="89" rx="6" ry="3.5" fill="#f7bcd3"/><ellipse cx="101" cy="89" rx="6" ry="3.5" fill="#f7bcd3"/><ellipse cx="132" cy="88" rx="30" ry="25" fill="#fbe6ef" stroke="#e5a9c3" stroke-width="2.5"/><path d="M106 74 q-14 4 -10 26 q12 0 14-14z M158 74 q14 4 10 26 q-12 0-14-14z" fill="#fbe6ef" stroke="#e5a9c3" stroke-width="2.5" stroke-linejoin="round"/><circle cx="122" cy="87" r="3.4" fill="#8f6177"/><circle cx="142" cy="87" r="3.4" fill="#8f6177"/><path d="M127 96 q5 5 10 0" fill="none" stroke="#8f6177" stroke-width="2.4" stroke-linecap="round"/><path d="M114 30 c-6-8-18-2-12 8 l12 12 l12-12 c6-10-6-16-12-8z" fill="#efb2c9"/></svg><b>フレンドをつくろう！</b><p>フレンドIDを検索して、お友だちのお部屋へ遊びに行こう。</p><button class="vl-invite" id="vl-invite" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="17.5" cy="6" r="2.5"/><circle cx="6.5" cy="12" r="2.5"/><circle cx="17.5" cy="18" r="2.5"/><path d="m8.7 10.8 6.6-3.6M8.7 13.2l6.6 3.6"/></svg>お友だちを招待する</button><p class="visit-status" id="invite-status" role="status"></p></div>
@@ -2132,7 +2140,7 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
     </div>
   </div>
   <p class="visit-comment" id="visit-comment" hidden></p>
-  <div class="friend-row"><button class="pill" id="friend-toggle" type="button">フレンドになる</button><button class="pill gift-btn" id="visit-gift" type="button" hidden>🎁 送る</button><small id="visit-friend-id"></small></div>
+  <div class="friend-row"><button class="pill" id="friend-toggle" type="button">フレンドになる</button><button class="pill gift-btn" id="visit-gift" type="button" hidden><i class="ic ic-gift" aria-hidden="true"></i>送る</button><small id="visit-friend-id"></small></div>
   <dl class="card-stats visit-stats"><div><dt>最高ステージ</dt><dd id="visit-stage"></dd></div><div><dt>もらったスタンプ</dt><dd id="visit-received"></dd></div></dl>
   <h3>スタンプを送る</h3>
   <div class="stamp-buttons" id="stamp-buttons"></div>
@@ -2221,7 +2229,7 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
   <div class="bonus-buttons"><form method="dialog"><button class="pill">閉じる</button></form></div>
 </dialog>
 <dialog class="settings profile bonus-dialog mission-dialog fan-dialog" id="gift-pop" aria-labelledby="gift-title">
-  <h2 id="gift-title">🎁 プレゼントが届きました</h2>
+  <h2 id="gift-title"><i class="ic ic-gift" aria-hidden="true"></i>プレゼントが届きました</h2>
   <div class="fan-list" id="gift-list"></div>
   <div class="bonus-buttons"><form method="dialog"><button class="pill">閉じる</button></form></div>
 </dialog>
@@ -2898,28 +2906,37 @@ let renderOwnerCard=function(){
   get('card-tickets').textContent=`${prog().tickets}枚`;
   get('card-streak').textContent=st.streak?`${st.streak}日`:'-';
   get('card-since').textContent=`${days}日目`;
-  const box=get('card-pets');
-  box.replaceChildren(...[...nyanCats,...dogs].map(piece=>{
+  renderPetPicker();
+};
+// お気に入りの子: tiles at the top switch between 好きな子 and にゃんパズ (応援する子)
+const petPick={mode:'fav',kind:null};
+function renderPetPicker(){
+  const fav=player.favorite||'cat:shiro', cheer=cheerKey('cat');
+  const find=k=>{const [kind,id]=k.split(':');return (kind==='dog'?dogs:nyanCats).find(x=>x.id===id)||nyanCats[0];};
+  for(const [mode,key] of [['fav',fav],['cat',cheer]]){
+    const t=get('pet-mode-'+mode), pc=find(key);
+    drawSpriteFitted(t.querySelector('canvas'),pc,true);t.querySelector('span').textContent=pc.name;
+    t.setAttribute('aria-selected',String(petPick.mode===mode));t.onclick=()=>{petPick.mode=mode;renderPetPicker();};
+  }
+  const isFav=petPick.mode==='fav';
+  get('pet-pick-title').textContent=isFav?'好きな子を選ぼう':'にゃんパズで応援する子';
+  get('pet-pick-note').textContent=isFav?'プロフィールとお部屋に出る子だよ（ねこでも犬でもOK）':'パズルの下で応援してくれる子だよ';
+  const tabs=get('pet-kind-tabs');tabs.hidden=!isFav;
+  if(!petPick.kind) petPick.kind=fav.startsWith('dog:')?'dog':'cat';
+  const kind=isFav?petPick.kind:'cat', cur=isFav?fav:cheer;
+  for(const k of ['cat','dog']){const b=get('pet-kind-'+k);b.setAttribute('aria-selected',String(k===kind));b.querySelector('em').textContent=(k==='dog'?dogs:nyanCats).length;b.onclick=()=>{petPick.kind=k;renderPetPicker();};}
+  get('card-pets').replaceChildren(...(kind==='dog'?dogs:nyanCats).map(piece=>{
     const key=`${piece.kind}:${piece.id}`, b=document.createElement('button'), c=document.createElement('canvas');
     b.type='button';b.className='card-pet-choice';b.title=piece.name;b.setAttribute('aria-label',piece.name);
-    b.setAttribute('aria-pressed',String(key===(player.favorite||'cat:shiro')));
+    b.setAttribute('aria-pressed',String(key===cur));
     drawSpriteFitted(c,piece,true);const nm=document.createElement('span');nm.textContent=piece.name;b.append(c,nm);
-    b.onclick=()=>{player.favorite=key;saveProfile();renderOwnerCard();};
+    b.onclick=()=>{
+      if(isFav) player.favorite=key; else player.cheerCat=key;
+      saveProfile();renderOwnerCard();if(!isFav&&typeof renderCheer==='function') renderCheer();
+    };
     return b;
   }));
-  // パズルで応援する子: one cat for にゃんパズ, one dog for わんパズ
-  for(const [kind,list,id] of [['cat',nyanCats,'card-cheer-cat'],['dog',dogs,'card-cheer-dog']]){
-    const cur=cheerKey(kind);
-    get(id).replaceChildren(...list.map(piece=>{
-      const key=`${piece.kind}:${piece.id}`, b=document.createElement('button'), c=document.createElement('canvas');
-      b.type='button';b.className='card-pet-choice';b.title=piece.name;b.setAttribute('aria-label',piece.name);
-      b.setAttribute('aria-pressed',String(key===cur));
-      drawSpriteFitted(c,piece,true);const nm=document.createElement('span');nm.textContent=piece.name;b.append(c,nm);
-      b.onclick=()=>{player[kind==='dog'?'cheerDog':'cheerCat']=key;saveProfile();renderOwnerCard();if(typeof renderCheer==='function') renderCheer();};
-      return b;
-    }));
-  }
-};
+}
 // the puzzle cheer pet: chosen per game; until chosen, the profile's 好きな子 if it fits, else the first one
 function cheerKey(kind){
   const list=kind==='dog'?dogs:nyanCats, saved=kind==='dog'?player.cheerDog:player.cheerCat;
@@ -3387,7 +3404,7 @@ async function readMoveCode(code){
       st.textContent=ok?'コピーしたよ！引っ越し先に貼りつけてね。':'コードを長押しして「すべてを選択」→「コピー」してね。';};
   };
   get('move-in').onclick=()=>{
-    get('move-text').innerHTML='引っ越し元でコピーした<b>引っ越しコード</b>を貼りつけてね。<br><small>⚠ いまこの場所にあるデータは、引っ越してきたデータに置き換わるよ。</small>';
+    get('move-text').innerHTML='引っ越し元でコピーした<b>引っ越しコード</b>を貼りつけてね。<br><small><i class="ic ic-warn" aria-hidden="true"></i>いまこの場所にあるデータは、引っ越してきたデータに置き換わるよ。</small>';
     ta.value='';ta.readOnly=false;ta.placeholder='ここに貼りつける';st.textContent='';go.textContent='データを受け取る';go.disabled=false;dlg.showModal();
     go.onclick=async()=>{
       let data;try{data=await readMoveCode(ta.value);}catch{st.textContent='コードが読めなかったよ。最後までコピーできているか見てね。';return;}
@@ -3565,6 +3582,9 @@ get('friend-search').onsubmit=e=>{
   if(!hit||isHiddenOwner(hit)){out.textContent=hit&&blockedIds().includes(hit)?'ブロック中の人だよ。プロフィールの「ブロックした人」で解除できるよ。':'見つからなかったよ。IDをもう一度確かめてね。';return;}
   out.textContent='';get('friend-search-input').value='';openVisit(hit);
 };
+const IC_PATHS={"cake": "M4 12h16v8H4z M4 15.5c2 1.5 4 1.5 6 0s4-1.5 6 0 4 1.5 4 0 M12 12V8.5 M12 5.5v.01", "star": "M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"};
+function drawIc(c,k,x,y,size,color){c.save();c.translate(x,y);c.scale(size/24,size/24);c.strokeStyle=color;c.lineWidth=2.2;c.lineCap='round';c.lineJoin='round';c.stroke(new Path2D(IC_PATHS[k]));c.restore();}
+const IC=k=>`<i class="ic ic-${k}" aria-hidden="true"></i>`;
 const GIFT_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="8" width="17" height="4" rx="1.2"/><path d="M5 12v7.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V12M12 8v12.5M12 8C10.5 4.5 7 4.5 7 6.5S10 8 12 8zm0 0c1.5-3.5 5-3.5 5-1.5S14 8 12 8z"/></svg>';
 function friendRow(id,o){
   const row=document.createElement('div');row.className='fr-row';row.setAttribute('role','button');row.tabIndex=0;
@@ -3593,7 +3613,7 @@ function renderVisitList(){
   get('vl-fr-card').hidden=!fr.length;get('vl-fr-empty').hidden=!!fr.length;
   get('friends-grid').replaceChildren(...fr.map(id=>friendRow(id,social.owners.get(id))));
   const others=[...social.owners.entries()].filter(([id])=>id!==social.me&&!isHiddenOwner(id)&&!fr.includes(id)).sort((a,b)=>(b[1].updated||0)-(a[1].updated||0));
-  const ga=get('gift-all'), left=fr.filter(id=>!giftedToday(id));ga.disabled=!left.length;ga.textContent=!left.length?'✓ 今日のプレゼント完了':`🎁 みんなにプレゼント（${left.length}人）`;
+  const ga=get('gift-all'), left=fr.filter(id=>!giftedToday(id));ga.disabled=!left.length;ga.innerHTML=!left.length?'✓ 今日のプレゼント完了':`${IC('gift')}みんなにプレゼント（${left.length}人）`;
   ga.onclick=async()=>{ga.disabled=true;try{giftNote(await sendGifts(left),get('gift-status'));}catch{get('gift-status').textContent='プレゼントを送れなかったよ。';}renderVisitList();};
   get('rank-open').onclick=openRanking;
   get('visit-note').textContent=others.length?'気になる飼い主さんのお部屋へ遊びに行こう♪':'まだほかの飼い主さんがいないよ。お友だちを招待してね。';
@@ -3629,7 +3649,7 @@ function renderVisit(){
   }));
 }
 function openVisit(id){if(isHiddenOwner(id)) return;visiting=id;get('visit-status').textContent='';visitList.close();visitCard.showModal();renderVisit();
-  recordVisit(id).then(m=>{if(m&&visiting===id&&visitCard.open) get('visit-status').textContent=m;});}
+  recordVisit(id).then(m=>{if(m&&visiting===id&&visitCard.open) get('visit-status').innerHTML=m;});}
 let sending=false;
 async function sendStamp(st){
   if(!social.db||!social.me||!visiting||sending) return;
@@ -3638,7 +3658,7 @@ async function sendStamp(st){
   try {
     await social.db.doc('stamps/'+social.me).set(stampDoc({sent}));
     social.sent.set(social.me,sent);window.nyanMission?.('stamp');
-    get('visit-status').textContent=`${st.mark} 「${st.text}」を送ったよ！`;
+    get('visit-status').replaceChildren(stampIcon(st),` 「${st.text}」を送ったよ！`);
     renderVisit();
   } catch {
     get('visit-status').textContent='スタンプを送れなかったよ。このページを書き込める権限で共有してもらってね。';
@@ -3672,7 +3692,7 @@ function renderRoomSaves(){
     const store=document.createElement('button'), call=document.createElement('button');
     store.type=call.type='button';store.className=call.className='pill';
     store.textContent=saved?'上書き':'保存';call.textContent='呼び出す';call.disabled=!saved;
-    store.onclick=()=>{if(roomTrial().length){note.textContent='🔒の家具は試し置きだけ。手に入れると保存できるよ';return;}
+    store.onclick=()=>{if(roomTrial().length){note.innerHTML=IC('lock')+'の家具は試し置きだけ。手に入れると保存できるよ';return;}
       const go=()=>{player.roomSaves[i]=validRoom(roomDraft);saveProfile();renderRoomEditor();};
       if(saved&&window.nyanAsk) window.nyanAsk(go,`ルーム${i+1}に上書きする？`);else go();};
     call.onclick=()=>{roomDraft=validRoom({...saved});roomMoving=null;get('room-save-status').textContent=`ルーム${i+1}を呼び出したよ`;renderRoomEditor();};
@@ -3719,7 +3739,7 @@ function renderRoomEditor(){
     pic.innerHTML=art||'<svg class="none-mark" viewBox="0 0 48 48" fill="none" stroke="#9aa6b2" stroke-width="3.6" stroke-linecap="round"><circle cx="24" cy="24" r="17"/><path d="M12 36 36 12"/></svg>';
     if(art) {const t=document.createElement('span');t.textContent=name;b.append(pic,t);}else{b.classList.add('is-none');b.setAttribute('aria-label','なし');b.append(pic);}
     // not owned yet: it can still be tried in the room, but not saved
-    if(!ownsFurniture(roomTab,i)){b.classList.add('locked');const tag=document.createElement('small');tag.className='lock-tag';tag.textContent=i===roomDraft[roomTab]?'🔒 試し置き中':'🔒 試し置きできるよ';b.append(tag);}
+    if(!ownsFurniture(roomTab,i)){b.classList.add('locked');const tag=document.createElement('small');tag.className='lock-tag';tag.innerHTML=IC('lock')+(i===roomDraft[roomTab]?'試し置き中':'試し置きできるよ');b.append(tag);}
     b.onclick=()=>{roomDraft[roomTab]=i;roomMoving=PLACED.includes(roomTab)&&i?roomTab:null;
       // a centre window and side windows don't go together
       if(roomTab==='window3'&&i){roomDraft.window=0;roomDraft.window2=0;}
@@ -3735,7 +3755,7 @@ function renderRoomEditor(){
 }
 get('card-room').onclick=()=>{roomDraft=validRoom(player.room);roomResetHist();roomTab='wall';roomMoving=null;get('room-save-status').textContent='';ownerCard.close();roomEditor.showModal();renderRoomEditor();preloadSets();};
 const roomTrial=()=>['wall','floor',...Object.keys(ROOM.slots)].filter(sl=>!ownsFurniture(sl,roomDraft[sl]));
-get('room-save').onclick=()=>{if(roomTrial().length){get('room-save-status').textContent='🔒の家具は試し置きだけ。家具ガチャで手に入れると保存できるよ';return;}player.room=validRoom(roomDraft);saveProfile();publishSoon();syncRoomSave();window.nyanMission?.('save');get('room-save-status').textContent='保存したよ！';};
+get('room-save').onclick=()=>{if(roomTrial().length){get('room-save-status').innerHTML=IC('lock')+'の家具は試し置きだけ。家具ガチャで手に入れると保存できるよ';return;}player.room=validRoom(roomDraft);saveProfile();publishSoon();syncRoomSave();window.nyanMission?.('save');get('room-save-status').textContent='保存したよ！';};
 get('room-dress').onclick=()=>window.nyanJump('dress');
 get('owner-studio').onclick=()=>{const go=()=>{window.nyanEditorGoing=true;get('owner-editor').close();openStudio(false);};if(!get('owner-save').disabled) window.nyanAsk(go); else go();};
 // はじめてだけ: circle each icon button on the dress-up / room screens and say what it does
@@ -3815,7 +3835,7 @@ get('shot-post').onclick=async()=>{
   const b=get('shot-post'), st=get('shot-status'), room=shotRoomData;
   if(!room||b.disabled) return;
   if(!social.db||!social.me){st.textContent='みんなのコーデは、オンラインのときに飾れるよ。';return;}
-  if(['wall','floor',...Object.keys(ROOM.slots)].some(sl=>!ownsFurniture(sl,room[sl]))){st.textContent='🔒の家具（試し置き）があると飾れないよ。';return;}
+  if(['wall','floor',...Object.keys(ROOM.slots)].some(sl=>!ownsFurniture(sl,room[sl]))){st.innerHTML=IC('lock')+'の家具（試し置き）があると飾れないよ。';return;}
   b.disabled=true;b.textContent='飾っています…';
   const post={id:Date.now().toString(36),kind:'room',room,look:ownerAvatar.look(),tag:'お部屋',pet:player.favorite||'cat:shiro',at:Date.now()};
   saveCoords([post,...myCoords()].slice(0,6));social.lastProfile='';
@@ -4005,7 +4025,7 @@ function openRates(){
       const em=document.createElement('em');em.textContent=it.slot?'家具':it.folder==='boy'?'男の子':'女の子';sp.append(em);
       const b=document.createElement('b');b.textContent=pct(each);li.append(sp,b);rows.push(li);}}
   get('rates-list').replaceChildren(...rows);
-  get('rates-note').textContent='1回引くと、まずレア度がきまって、そのレア度の中からどれか1つが同じ確率で出るよ。もう持っているもの（ダブり）も同じ確率で出るよ。'+(shopTheme?.bonus?' 🎁おそろいの帽子・髪飾りは、その服が出たときのおまけだよ。':'');
+  get('rates-note').textContent='1回引くと、まずレア度がきまって、そのレア度の中からどれか1つが同じ確率で出るよ。もう持っているもの（ダブり）も同じ確率で出るよ。'+(shopTheme?.bonus?' おそろいの帽子・髪飾りは、その服が出たときのおまけだよ。':'');
   get('rates').showModal();
 }
 get('shop-rates-btn').onclick=openRates;
@@ -4030,7 +4050,7 @@ function renderShop(){
    u.append(n,d,sh);}
   
   shop.dataset.kind=shopKind==='store'?'mixed':shopKind;shop.dataset.store=shopKind==='store'?'1':'';
-  {const r=get('shop-rates');r.dataset.orig??=r.innerHTML;r.innerHTML=shopTheme?.bonus?r.dataset.orig+'・'+(Object.values(shopTheme.bonus)[0].includes('-hat-')?'🎁おそろいの帽子つき':'🎁おそろいの髪飾りつき'):r.dataset.orig;}
+  {const r=get('shop-rates');r.dataset.orig??=r.innerHTML;r.innerHTML=shopTheme?.bonus?r.dataset.orig+'・'+(Object.values(shopTheme.bonus)[0].includes('-hat-')?IC('gift')+'おそろいの帽子つき':IC('gift')+'おそろいの髪飾りつき'):r.dataset.orig;}
   const pool=shopPool(), left=pool.filter(x=>!x.owned).length, coins=ownerAvatar.stats().coins;
   get('shop-coins').textContent=coins.toLocaleString('ja-JP');get('shop-tickets').textContent=prog().tickets;
   get('shop-left').textContent=shopKind==='store'?`もってる ${pool.length-left} / ${pool.length} 種類`:left?`残り ${left} / ${pool.length} 種類`:'ぜんぶ集めたよ!（ここからはダブりが出るよ）';
@@ -4078,8 +4098,8 @@ function tryFolder(){return ownerAvatar.look().gender===1?'boy':'girl';}
 function tryOn(item){
   tryKey=item.key;if(shopKind==='store') storeButton(item);shop.dataset.try=item.slot?'furniture':'clothes';
   for(const c of get('shop-items').children) c.classList.toggle('trying',c.dataset.key===item.key);
-  if(item.slot){const hb=get('try-hat');hb.hidden=true;hb.setAttribute('aria-pressed','false');hb.textContent='👒 帽子を動かす';}
-  get('try-tag').innerHTML=item.slot?'🪑 試し置き中':'👗 お試し試着中<br>2本指で拡大';
+  if(item.slot){const hb=get('try-hat');hb.hidden=true;hb.setAttribute('aria-pressed','false');hb.innerHTML=IC('hat')+'帽子を動かす';}
+  get('try-tag').innerHTML=item.slot?IC('chair')+'試し置き中':IC('dress')+'お試し試着中<br>2本指で拡大';
   if(item.slot){
     // ためし置き: the player's room with this piece put in (a wall / floor shows without a room set)
     const r={...validRoom(player.room)};
@@ -4095,8 +4115,8 @@ function tryOn(item){
    if(!cv.dataset.wired){cv.dataset.wired=1;
      ownerAvatar.zoomable(cv,()=>hb.getAttribute('aria-pressed')!=='true');
      ownerAvatar.hatAdjust(cv,()=>hb.getAttribute('aria-pressed')==='true',(l,kd)=>kd&&ownerAvatar.setHatPos(l.gender,l[kd],l[kd+'Pos'][l[kd]],kd));
-     hb.onclick=()=>{const on=hb.getAttribute('aria-pressed')!=='true', what=hb.dataset.what||'帽子';hb.setAttribute('aria-pressed',String(on));hb.textContent=on?`✓ ${what}を動かし中`:`${what==='帽子'?'👒':'🎀'} ${what}を動かす`;if(on&&cv.zoom){cv.zoom={z:1,px:0,py:0};}if(cv.lastLook) ownerAvatar.paintLook(cv,cv.lastLook,'stage');};}
-   {const what=hat?'帽子':'髪飾り';if(hb.dataset.what!==what||!(hat||ha)){hb.dataset.what=what;hb.setAttribute('aria-pressed','false');hb.textContent=`${hat?'👒':'🎀'} ${what}を動かす`;}}hb.hidden=!(hat||ha);
+     hb.onclick=()=>{const on=hb.getAttribute('aria-pressed')!=='true', what=hb.dataset.what||'帽子';hb.setAttribute('aria-pressed',String(on));hb.innerHTML=on?`✓ ${what}を動かし中`:`${IC(what==='帽子'?'hat':'ribbon')}${what}を動かす`;if(on&&cv.zoom){cv.zoom={z:1,px:0,py:0};}if(cv.lastLook) ownerAvatar.paintLook(cv,cv.lastLook,'stage');};}
+   {const what=hat?'帽子':'髪飾り';if(hb.dataset.what!==what||!(hat||ha)){hb.dataset.what=what;hb.setAttribute('aria-pressed','false');hb.innerHTML=`${IC(hat?'hat':'ribbon')}${what}を動かす`;}}hb.hidden=!(hat||ha);
    paintSoon(cv,look,'stage');}
 }
 function openShop(kind,fromHub=false,theme=null,sub=null){shopKind=kind;tryKey=null;shopCat='all';shopTheme=typeof theme==='string'?themeById(theme):theme;shopSub=!shopTheme&&kind==='furniture'?(sub||'items'):null;{const t=typeof theme==='string'?themeById(theme):theme;machineUrls(kind,t).forEach(bgLoad);}shopFromHub=fromHub;get('shop-back').textContent=fromHub?'ガチャに戻る':'お散歩に戻る';get('shop-result').hidden=true;walk.close();get('gacha-hub').close();shop.showModal();renderShop();}
@@ -4172,7 +4192,7 @@ function buyStoreItem(){
 }
 get('shop-ticket').onclick=()=>drawGacha(true);
 get('shop-draw').onclick=()=>{if(shopKind==="store") buyStoreItem(); else drawGacha(false);};
-get('shop-trade').onclick=()=>{const p=prog();if(p.dupes<DUPES_PER_TICKET) return;p.dupes-=DUPES_PER_TICKET;p.tickets++;saveProgress();renderShop();get('shop-left').textContent='ダブり5こを🎫チケット1枚に交換したよ!';};
+get('shop-trade').onclick=()=>{const p=prog();if(p.dupes<DUPES_PER_TICKET) return;p.dupes-=DUPES_PER_TICKET;p.tickets++;saveProgress();renderShop();get('shop-left').innerHTML='ダブり5こを'+IC('ticket')+'チケット1枚に交換したよ!';};
 
 function openTicketInfo(){
   const d=get('ticket-info'),pr=prog();
@@ -4217,7 +4237,7 @@ function drawGacha(useTicket){
     // はじめて出たもの: a big bouncing, sparkling NEW! mark
     if(!item.dup){const n=document.createElement('b');n.className='new-badge';n.innerHTML='<span>N</span><span>E</span><span>W</span><span>!</span>';get('shop-prize').append(n);}
     get('shop-prize-text').textContent=item.dup?`${starsOf(item.r)}「${item.name}」が出たよ! ダブりだよ（ダブり ${prog().dupes} / ${DUPES_PER_TICKET}）。${DUPES_PER_TICKET}こたまると、ガチャページのチケットからチケット1枚と交換できるよ。`:`${starsOf(item.r)}「${item.name}」が出たよ! ${item.slot?'お部屋の模様替え':'着せ替え'}で使えるよ。`;
-    if(bonusKey) get('shop-prize-text').textContent+=` 🎁おまけ：おそろいの${bonusKey.includes('-hat-')?'帽子':'髪飾り'}${bonusNew?'もプレゼント！':'（もう持っているよ）'}`;
+    if(bonusKey) get('shop-prize-text').insertAdjacentHTML('beforeend',` ${IC('gift')}おまけ：おそろいの${bonusKey.includes('-hat-')?'帽子':'髪飾り'}${bonusNew?'もプレゼント！':'（もう持っているよ）'}`);
     const use=get('shop-use');use.textContent=item.slot?'模様替えする':'着せ替えする';
     use.onclick=()=>{
       shop.close();
@@ -4237,7 +4257,7 @@ function showComplete(name,n){
   for(let i=0;i<46;i++){const c=document.createElement('i');c.className='comp-bit';
     c.style.cssText=`left:${Math.random()*100}%;background:${cols[i%cols.length]};animation-delay:${(Math.random()*1.2).toFixed(2)}s;animation-duration:${(2.2+Math.random()*1.6).toFixed(2)}s;--r:${Math.round(Math.random()*720-360)}deg;--x:${Math.round(Math.random()*80-40)}px;${i%3?'':'border-radius:50%;'}`;o.append(c);}
   const card=document.createElement('div');card.className='comp-card';
-  card.innerHTML=`<div class="comp-crown">👑</div><div class="comp-title">コンプリート！</div><div class="comp-name"></div><div class="comp-sub"></div><div class="comp-tap">タップで閉じる</div>`;
+  card.innerHTML=`<div class="comp-crown"><i class="ic ic-crown" aria-hidden="true"></i></div><div class="comp-title">コンプリート！</div><div class="comp-name"></div><div class="comp-sub"></div><div class="comp-tap">タップで閉じる</div>`;
   card.querySelector('.comp-name').textContent=name;card.querySelector('.comp-sub').textContent=`全部 ${n}種類 そろったよ！ おめでとう！`;
   o.append(card);host.append(o);
   try{gachaSfx(3);}catch{}
@@ -4690,7 +4710,7 @@ function renderLevelMap(){
     if(!stars&&lv<=pr.highest) stars=best>=g*2?3:best>=g*1.5?2:best>=g?1:0;
     const num=document.createElement('span');num.textContent=lv;
     const st=document.createElement('small');
-    if(!open) st.textContent='🔒';
+    if(!open) st.innerHTML=IC('lock');
     else if(lv>pr.highest){st.textContent='NEW';st.className='lv-new';}
     else st.textContent='★'.repeat(stars)+'☆'.repeat(3-stars);
     b.append(num,st);b.disabled=!open;
@@ -4943,7 +4963,7 @@ function renderBoard(){
   if(studio.sort==='mine') list=list.filter(c=>c.owner===social.me);
   list.sort((a,b)=>(a.sample?1:0)-(b.sample?1:0)||(studio.sort==='love'?b.love-a.love||(b.at||0)-(a.at||0):(b.at||0)-(a.at||0)));
   list=list.slice(0,60);
-  get('board-note').textContent=!social.db?'オンラインのときに見られるよ。':list.length?(studio.sort==='mine'?'じぶんが飾ったコーデやお部屋だよ（あわせて6こまで）。':'すてきなコーデに♡を送ろう！'):(studio.sort==='mine'?'まだ飾っていないよ。コーデは「写真を撮る」から、お部屋は模様替えの📷から飾ってね。':'まだだれも飾っていないよ。一番乗りしよう！');
+  get('board-note').textContent=!social.db?'オンラインのときに見られるよ。':list.length?(studio.sort==='mine'?'じぶんが飾ったコーデやお部屋だよ（あわせて6こまで）。':'すてきなコーデに♡を送ろう！'):(studio.sort==='mine'?'まだ飾っていないよ。コーデは「写真を撮る」から、お部屋は模様替えのカメラから飾ってね。':'まだだれも飾っていないよ。一番乗りしよう！');
   const myLikes=social.likes.get(social.me)||{};
   grid.replaceChildren(...list.map(c=>{
     const card=document.createElement('div');card.className='board-card';
@@ -4957,7 +4977,7 @@ function renderBoard(){
     pic.append(bgc,av);
     if(c.pet){const pc=document.createElement('canvas');pc.className='board-petpic';drawRibbonPet(pc,petOf(c.pet));pic.append(pc);}
     pic.onclick=()=>openAvatarZoom(c.look,social.owners.get(c.owner)?.room||player.room,c.pet||'');}
-    const tag=document.createElement('span');tag.className='board-tag';tag.textContent=isRoom?'🏠 お部屋':(c.sample?'お手本・':'')+(COORD_TAGS.includes(c.tag)?c.tag:'コーデ');if(c.sample) tag.classList.add('is-sample');
+    const tag=document.createElement('span');tag.className='board-tag';tag.textContent=isRoom?'お部屋':(c.sample?'お手本・':'')+(COORD_TAGS.includes(c.tag)?c.tag:'コーデ');if(c.sample) tag.classList.add('is-sample');
     const who=document.createElement('button');who.type='button';who.className='board-who';who.textContent=String(c.name).slice(0,20);
     if(c.sample){who.disabled=true;who.textContent='にゃわパズのお手本';} else who.onclick=()=>openPubCard(c.owner===social.me?'__me':c.owner);
     const row=document.createElement('div');row.className='board-row';
@@ -5023,7 +5043,7 @@ function openPubCard(id){
   if(p.x) links.push(mk('X',`https://x.com/${p.x}`,'@'+p.x));
   if(p.insta) links.push(mk('Instagram',`https://www.instagram.com/${p.insta}/`,'@'+p.insta));
   if(p.tiktok) links.push(mk('TikTok',`https://www.tiktok.com/@${p.tiktok}`,'@'+p.tiktok));
-  if(p.url){let host=p.url;try {host=new URL(p.url).host;} catch {}links.push(mk('🔗 サイト',p.url,host));}
+  if(p.url){let host=p.url;try {host=new URL(p.url).host;} catch {}links.push(mk('サイト',p.url,host));}
   get('pc-sns').replaceChildren(...links);
   get('pc-empty').hidden=!!(p.bday||p.bio||links.length);
   get('pc-room').hidden=mine;get('pc-friend').hidden=mine;get('pc-edit').hidden=!mine;get('pc-share').hidden=!mine;
@@ -5053,8 +5073,8 @@ async function cardImage(){
   c.fillStyle='#46708f';c.font=F(900,56);c.fillText(get('pc-name').textContent,rx,360,W-rx-90);
   c.font=F(800,36);c.fillStyle='#6f8fb0';c.fillText(get('pc-pet-name').textContent.replace(/\n/g,''),rx,450,W-rx-90);
   let ry=540;
-  if(!get('pc-bday-row').hidden&&get('pc-bday').textContent){c.font=F(900,44);c.fillStyle='#46708f';c.fillText('🎂 '+get('pc-bday').textContent,rx,ry,W-rx-90);ry+=90;}
-  c.font=F(900,44);c.fillStyle='#46708f';c.fillText('⭐ '+get('pc-stage').textContent,rx,ry,W-rx-90);
+  if(!get('pc-bday-row').hidden&&get('pc-bday').textContent){c.font=F(900,44);c.fillStyle='#46708f';drawIc(c,'cake',rx,ry-38,44,'#e58fb3');c.fillText(get('pc-bday').textContent,rx+58,ry,W-rx-148);ry+=90;}
+  c.font=F(900,44);c.fillStyle='#46708f';drawIc(c,'star',rx,ry-38,44,'#e7b84a');c.fillText(get('pc-stage').textContent,rx+58,ry,W-rx-148);
   // にゃわパズ logo in the space under the stage
   {const lg=await loadImg('nyawa-logo2.webp');if(lg){const r=lg.width/lg.height, lw=Math.min(380,W-rx-70,(826-ry-42)*r), lh=lw/r, ly=ry+42+Math.max(0,(826-ry-42-lh)/2);c.drawImage(lg,rx+(W-rx-70-lw)/2,ly,lw,lh);}}
   // friend ID, bio, SNS
@@ -6537,7 +6557,7 @@ function renderWanMap(){
     const open=lv<=wanData.highest+1, stars=wanData.stars[lv]||0;
     const num=document.createElement('span');num.textContent=lv;
     const st=document.createElement('small');
-    if(!open) st.textContent='🔒';else if(lv>wanData.highest){st.textContent='NEW';st.className='lv-new';}else st.textContent='★'.repeat(stars)+'☆'.repeat(3-stars);
+    if(!open) st.innerHTML=IC('lock');else if(lv>wanData.highest){st.textContent='NEW';st.className='lv-new';}else st.textContent='★'.repeat(stars)+'☆'.repeat(3-stars);
     b.append(num,st);b.disabled=!open;
     b.setAttribute('aria-label',`ステージ ${lv}`+(open?'':'（まだ遊べないよ）'));
     b.onclick=()=>{levelMap.close();wanData.mode='challenge';wanData.stage=lv;wanSave();wanNew();if(get('play-area').hidden) get('start-puzzle').click();};
@@ -6711,10 +6731,10 @@ async function sendGifts(ids){
   if(coins){ownerAvatar.addCoins(coins,'フレンドにプレゼント');window.nyanShowNavCoins?.();}
   return {n:ids.length,coins};
 }
-function giftNote(r,el){if(!r||!el) return;el.textContent=`🎁 ${r.n===1?'':r.n+'人に'}プレゼントを送りました！`+(r.coins?` ＋${r.coins}コイン`:'（今日の送ったボーナスはおしまい）');}
+function giftNote(r,el){if(!r||!el) return;el.innerHTML=`${IC('gift')}${r.n===1?'':r.n+'人に'}プレゼントを送りました！`+(r.coins?` ＋${r.coins}コイン`:'（今日の送ったボーナスはおしまい）');}
 function giftButton(id,statusEl){
   const b=document.createElement('button');b.type='button';b.className='pill gift-btn';
-  const done=giftedToday(id);b.textContent=done?'🎁 送った':'🎁 送る';b.disabled=done;
+  const done=giftedToday(id);b.innerHTML=IC('gift')+(done?'送った':'送る');b.disabled=done;
   b.onclick=async e=>{e.stopPropagation();b.disabled=true;
     try{giftNote(await sendGifts([id]),statusEl);}catch{statusEl.textContent='プレゼントを送れなかったよ。';}
     if(visitList.open) renderVisitList();if(visitCard.open) renderVisit();};
@@ -6739,7 +6759,7 @@ function showGifts(){
   const list=giftQueue;giftQueue=[];
   get('gift-list').replaceChildren(...list.map(({from,coins})=>{const row=document.createElement('div');row.className='fan-row';
     const b=document.createElement('b');const n=document.createElement('span');n.textContent=fanName(from)+' さん';b.append(n,'からプレゼントが届きました '+(coins?`＋${coins}コイン`:'（今日のコインは受け取り済み）'));row.append(b);
-    if(isFriend(from)&&!giftedToday(from)){const r=document.createElement('button');r.type='button';r.className='pill';r.textContent='🎁 お返しする';
+    if(isFriend(from)&&!giftedToday(from)){const r=document.createElement('button');r.type='button';r.className='pill';r.innerHTML=IC('gift')+'お返しする';
       r.onclick=async()=>{r.disabled=true;try{const x=await sendGifts([from]);r.textContent='送りました'+(x?.coins?` ＋${x.coins}コイン`:'');}catch{r.textContent='送れなかったよ';}};row.append(r);}
     else if(!isFriend(from)&&social.owners.has(from)){const a=document.createElement('button');a.type='button';a.className='pill';a.textContent='フレンドになる';a.onclick=()=>{toggleFriend(from);a.textContent='フレンド ✓';a.disabled=true;};row.append(a);}
     if(social.owners.has(from)){const go=document.createElement('button');go.type='button';go.className='pill';go.textContent='会いに行く';go.onclick=()=>{get('gift-pop').close();openVisit(from);};row.append(go);}
@@ -6755,7 +6775,7 @@ async function recordVisit(id){
   try{await social.db.doc('stamps/'+social.me).set(stampDoc({visits:v}));}catch{}
   if(!isFriend(id)||dayCount('visitDay').n>=VISIT_COIN_MAX) return '';
   const n=bumpDay('visitDay');ownerAvatar.addCoins(VISIT_COIN,'フレンドのお部屋に遊びに行った');window.nyanShowNavCoins?.();
-  return `🏠 遊びに来たボーナス ＋${VISIT_COIN}コイン（今日はあと${VISIT_COIN_MAX-n}回）`;
+  return `${IC('house')}遊びに来たボーナス ＋${VISIT_COIN}コイン（今日はあと${VISIT_COIN_MAX-n}回）`;
 }
 // this week's points (Monday to Sunday), shown to friends through the public profile
 function weekKey(back=0){const d=new Date(), m=new Date(d.getFullYear(),d.getMonth(),d.getDate()-((d.getDay()+6)%7)-7*back);return `${m.getFullYear()}-${m.getMonth()+1}-${m.getDate()}`;}
@@ -6773,7 +6793,7 @@ function rankMsg(m){rankQueue.push(m);showRankMsg();}
 function showRankMsg(){
   if(!rankQueue.length||document.querySelector('dialog[open]')||!get('play-area').hidden||document.hidden) return;
   const m=rankQueue.shift();
-  get('rank-msg-title').textContent=m.title;get('rank-msg-text').textContent=m.text;
+  get('rank-msg-title').innerHTML=m.title;get('rank-msg-text').textContent=m.text;
   const go=get('rank-msg-go');go.textContent=m.go;go.onclick=()=>{get('rank-msg').close();m.act();};
   get('rank-msg').showModal();
 }
@@ -6803,7 +6823,7 @@ window.nyanCheckRank=function(){
       const coins=prize?prize.coins:RANK_JOIN, tickets=prize?prize.tickets:0;
       ownerAvatar.addCoins(coins,'先週のランキング');if(tickets){p.tickets+=tickets;saveProgress(false);}window.nyanShowNavCoins?.();
       const got=`${coins}コイン`+(tickets?`・ガチャチケット${tickets}枚`:'');
-      rankMsg({title:'🏆 先週のランキング結果',text:(others.length?`先週は${others.length+1}人中 ${pos}位でした！（${my.toLocaleString('ja-JP')}点）\n`:`先週は ${my.toLocaleString('ja-JP')}点 でした！\n`)+`ごほうび：${got}をもらったよ。`+(others.length?'':'\n（フレンドと一緒に遊ぶと、1〜3位のごほうびがもらえるよ）'),go:'今週のランキングを見る',act:()=>openRanking()});
+      rankMsg({title:IC('trophy')+'先週のランキング結果',text:(others.length?`先週は${others.length+1}人中 ${pos}位でした！（${my.toLocaleString('ja-JP')}点）\n`:`先週は ${my.toLocaleString('ja-JP')}点 でした！\n`)+`ごほうび：${got}をもらったよ。`+(others.length?'':'\n（フレンドと一緒に遊ぶと、1〜3位のごほうびがもらえるよ）'),go:'今週のランキングを見る',act:()=>openRanking()});
     }
   }
 };
@@ -6838,7 +6858,7 @@ function openRanking(){
 const NEWS=[
   {d:'2026-12-12',t:'正式リリースでコインが買えるようになるよ',b:'今のにゃわパズは試作版です。正式リリースしたら、コインショップでコインを買えるようになるよ。お楽しみに！'},
   {d:'2026-12-12',t:'ランキングのごほうびができたよ',b:'毎週月曜日に、先週のフレンドランキングの順位でコインやガチャチケットがもらえるよ。フレンドに抜かれたときもお知らせが出るよ。'},
-  {d:'2026-12-12',t:'フレンドと遊べることが増えたよ',b:'フレンドに毎日🎁プレゼントを送れるようになったよ（送っても届いてもコインがもらえるよ）。フレンドのお部屋に遊びに行くとボーナスコイン、「今週のランキング」でフレンドと点数を比べられるよ。'},
+  {d:'2026-12-12',t:'フレンドと遊べることが増えたよ',b:'フレンドに毎日プレゼントを送れるようになったよ（送っても届いてもコインがもらえるよ）。フレンドのお部屋に遊びに行くとボーナスコイン、「今週のランキング」でフレンドと点数を比べられるよ。'},
   {d:'2026-12-12',t:'♡を送るとコインがもらえるようになったよ',b:'みんなのコーデで♡を1回送るごとに5コイン（1日50コインまで）もらえるよ。'},
   {d:'2026-12-12',t:'フレンドのお知らせができたよ',b:'だれかがあなたをフレンドに追加すると、ゲームを開いたときにお知らせが出るよ。'},
   {d:'2026-12-11',t:'ガチャの確率が見られるようになったよ',b:'ガチャの画面の「確率」から、レア度ごとと、1つずつの確率が見られるよ。'},
@@ -6883,7 +6903,7 @@ const NEWS=[
   let busy=false;
   function showUpdateBar(v){
     let b=document.getElementById('update-bar');
-    if(!b){b=document.createElement('button');b.id='update-bar';b.type='button';b.textContent='✨ 新しいバージョンがあります（タップで更新）';document.body.append(b);}
+    if(!b){b=document.createElement('button');b.id='update-bar';b.type='button';b.innerHTML=IC('sparkle')+'新しいバージョンがあります（タップで更新）';document.body.append(b);}
     b.onclick=()=>go(v);
     // keep it above open dialogs (top layer)
     const top=[...document.querySelectorAll('dialog[open]')].pop();if(top&&b.parentNode!==top) top.append(b);else if(!top&&b.parentNode!==document.body) document.body.append(b);
