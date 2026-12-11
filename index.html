@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="56566a5">
+<meta name="nyawa-build" content="fdaac46">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -4377,7 +4377,10 @@ for(const b of document.querySelectorAll('.zoom-save')) b.onclick=async e=>{
   };
   box.addEventListener('pointerdown',e=>{
     if(!roomMoving) return;
-    if(!pts.size){k=roomMoving;cur=furnSpot(roomDraft,k);moved=false;}
+    // a new touch starts fresh (iPhone sometimes never reports a lifted finger, which then looked like a pinch and shrank the piece)
+    if(e.isPrimary) pts.clear();
+    if(!pts.size){const hit=roomPieceAt(box,e.clientX,e.clientY);if(hit&&hit!==roomMoving){k=null;return;}k=roomMoving;cur=furnSpot(roomDraft,k);moved=false;}
+    if(!k) return;
     pts.set(e.pointerId,{x:e.clientX,y:e.clientY});try{box.setPointerCapture(e.pointerId);}catch{}begin();
   });
   box.addEventListener('pointermove',e=>{
@@ -4395,6 +4398,16 @@ for(const b of document.querySelectorAll('.zoom-save')) b.onclick=async e=>{
   };
   box.addEventListener('pointerup',end);box.addEventListener('pointercancel',end);
 })();
+// is the sprite (one frame of a sheet set as background) solid at u,v? null = can't tell yet
+const spriteImgs=new Map();
+function spriteSolid(el,u,v){
+  const m=/url\(["']?([^"')]+)/.exec(el.style.backgroundImage||el.style.background||'');if(!m) return null;
+  let img=spriteImgs.get(m[1]);if(!img){img=new Image();img.src=m[1];spriteImgs.set(m[1],img);}
+  if(!img.complete||!img.naturalWidth) return null;
+  const n=Math.round(parseFloat(el.style.backgroundSize)/100)||1, pos=parseFloat(el.style.backgroundPositionX)||0, i=n>1?Math.round(pos/100*(n-1)):0;
+  const c=spriteSolid.c||(spriteSolid.c=document.createElement('canvas'));c.width=c.height=1;const g=c.getContext('2d',{willReadFrequently:true});
+  try{g.clearRect(0,0,1,1);g.drawImage(img,(i+u)*img.naturalWidth/n,v*img.naturalHeight,1,1,0,0,1,1);return g.getImageData(0,0,1,1).data[3]>30;}catch{return null;}
+}
 // which piece is under the finger (see-through parts of a picture don't count)
 function roomPieceAt(box,x,y){
   const els=[...box.querySelectorAll('[data-k]')].map((el,i)=>[el,i]).sort((a,b)=>(parseInt(b[0].style.zIndex)||0)-(parseInt(a[0].style.zIndex)||0)||b[1]-a[1]).map(a=>a[0]);
@@ -4407,7 +4420,7 @@ function roomPieceAt(box,x,y){
       const u=(px-R.left)/R.width, v=(py-R.top)/R.height;
       if(el.tagName==='CANVAS'){if(solid(el,u*el.width,v*el.height)) return el.dataset.k;}
       else if(el.tagName==='IMG'){if(!el.complete||solid(el,(getComputedStyle(el).transform.includes('-1')?1-u:u)*el.naturalWidth,v*el.naturalHeight)) return el.dataset.k;}
-      else return el.dataset.k;
+      else{const sp=spriteSolid(el,getComputedStyle(el).transform.includes('-1')?1-u:u,v);if(sp!==false) return el.dataset.k;}
     }
   }
   return null;
