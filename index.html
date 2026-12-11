@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="3209056">
+<meta name="nyawa-build" content="3547ca6">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -1499,24 +1499,43 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
 .play-home{display:none}main:has(#play-area:not([hidden])) .play-home{display:flex;position:absolute;top:10px;left:10px;z-index:5;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:44px;height:44px;min-height:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:#ec82ad;cursor:pointer;filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 3px #fff)}.play-home span{display:none}.play-home svg{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.play-home:active{transform:scale(.93)}
 #my-room,#my-room *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#my-room img{-webkit-user-drag:none}
 #visit-list .visit-status:empty{display:none}#visit-list .visit-status{min-height:0;margin:8px 0 0;font-size:12.5px;font-weight:700}
-.vl-panel{margin:0 0 16px;text-align:left}
-.vl-head{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin:0 4px 8px}
-.vl-head .visit-sec{margin:0;font-size:17px;font-weight:900;color:#52758e;display:flex;align-items:baseline;gap:6px}.vl-head .visit-sec small{font-size:13px;font-weight:600;color:#8aa6bb}
-.vl-chip{flex:none;border:0;border-radius:999px;padding:7px 13px;background:#fff3d2;color:#a5762a;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}.vl-chip:active{opacity:.7}
-.vl-card{padding:4px 14px;border-radius:22px;background:#fff;box-shadow:0 4px 14px #8fbfe022}
-.vl-gift-all{display:block;width:100%;margin:10px 0 10px;border:0;border-radius:16px;padding:10px 12px;background:#f3bfd4;color:#fff;font:inherit;font-size:14.5px;font-weight:800;cursor:pointer}.vl-gift-all:active{opacity:.8}
-.vl-gift-all:disabled{background:#e6f5ee;color:#4f9b7c;font-weight:700;cursor:default}
-.fr-list{display:grid}.fr-list .visit-note{margin:12px 4px;text-align:center;color:#8aa6bb}
-.fr-row{display:flex;align-items:center;gap:12px;padding:12px 2px;cursor:pointer}.fr-row+.fr-row{border-top:1px solid #e9f1f7}
+#visit-list #visit-list-title{display:grid!important;justify-items:center;gap:2px;background:none!important;aspect-ratio:auto!important;width:auto!important;padding:0!important;margin:0 auto 14px!important;-webkit-text-stroke:0;text-shadow:none!important;filter:none}
+#visit-list #visit-list-title span{font-family:"Quicksand","M PLUS Rounded 1c",sans-serif;font-size:30px;font-weight:800;letter-spacing:.01em;color:#52758e}#visit-list #visit-list-title small{font-size:13px;font-weight:600;color:#8aa6bb}
+#visit-list .friend-search{display:flex;align-items:center;gap:8px;margin:0 0 12px;padding:5px 5px 5px 14px;border-radius:999px;background:#fff;box-shadow:0 4px 14px #8fbfe022}#visit-list .friend-search>svg{flex:none;width:18px;height:18px;color:#8aa6bb}
+#visit-list .friend-search input{flex:1;min-width:0;border:0!important;background:none;padding:6px 0;font-size:15px;letter-spacing:1px;outline:0;box-shadow:none!important}#visit-list .friend-search .pill{border:0;border-radius:999px;background:#f3bfd4;color:#fff;box-shadow:none;font-weight:800;padding:8px 16px}
+.vl-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px}
+.vl-stat{display:grid;justify-items:center;align-content:center;gap:2px;padding:14px 8px;border:0;border-radius:22px;background:#fff;box-shadow:0 4px 14px #8fbfe022;color:#7f9db5;font:inherit;text-align:center}
+.vl-stat svg{width:28px;height:28px;color:#7fa6c8;margin-bottom:2px}.vl-stat span{font-size:13px;font-weight:700}.vl-stat b{font-size:28px;line-height:1.1;color:#52758e;font-weight:800}.vl-stat small{font-size:11px;color:#8aa6bb}
+.vl-stat-rank{background:#fff7e6;color:#b08a3e;cursor:pointer}.vl-stat-rank svg{color:#c9a24f}.vl-stat-rank small{font-size:12px;color:#b08a3e;font-weight:600;margin-top:4px}.vl-stat-rank:active{opacity:.75}
+.vl-tabs{display:grid;grid-template-columns:1fr 1fr;padding:4px;margin:0 0 12px;border-radius:999px;background:#dfeaf5}.vl-tabs button{border:0;border-radius:999px;padding:9px 4px;background:none;color:#8aa6bb;font:inherit;font-size:14px;font-weight:700;cursor:pointer}.vl-tabs button[aria-selected=true]{background:#fff;color:#52758e;box-shadow:0 2px 6px #8fbfe033}
+.vl-pane[hidden]{display:none}.vl-pane{text-align:left;margin-bottom:12px}
+.vl-card{padding:4px 14px;border-radius:22px;background:#fff;box-shadow:0 4px 14px #8fbfe022}.vl-card[hidden]{display:none}
+.vl-empty{display:grid;justify-items:center;text-align:center;padding:16px 16px 18px}.vl-empty-pic{width:170px;height:auto}.vl-empty b{font-size:17px;color:#52758e;margin:6px 0 4px}.vl-empty p{margin:0 0 14px;font-size:13px;color:#8aa6bb;line-height:1.6}
+.vl-invite{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:999px;padding:12px;background:#f3d3e0;color:#a0587b;font:inherit;font-size:14.5px;font-weight:700;cursor:pointer}.vl-invite svg{width:18px;height:18px}.vl-invite:active{opacity:.75}
+.vl-gift-all{display:block;width:100%;margin:10px 0 10px;border:0;border-radius:16px;padding:10px 12px;background:#f3bfd4;color:#fff;font:inherit;font-size:14.5px;font-weight:800;cursor:pointer}.vl-gift-all:active{opacity:.8}.vl-gift-all:disabled{background:#e6f5ee;color:#4f9b7c;font-weight:700;cursor:default}
+.fr-list{display:grid}.fr-row{display:flex;align-items:center;gap:12px;padding:12px 2px;cursor:pointer}.fr-row+.fr-row{border-top:1px solid #e9f1f7}
 .fr-row canvas{flex:none;width:54px;height:54px;border-radius:50%;background:#e8f3fc}
 .fr-text{flex:1;min-width:0;display:grid;gap:2px}.fr-text b{font-size:15.5px;font-weight:800;color:#52758e;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fr-text small{font-size:12px;color:#8aa6bb;font-weight:500;display:flex;align-items:center;gap:3px}.fr-text small .stamp-ico{width:1.5em;height:1.5em}
-.fr-row .fr-gift{flex:none;display:flex;align-items:center;gap:4px;padding:6px 10px!important;min-height:0;border:0;border-radius:999px;background:#fdeef4;color:#e07aa5;font:inherit;font-size:12.5px!important;font-weight:800;box-shadow:none;cursor:pointer}.fr-row .fr-gift svg{width:18px;height:18px}
-.fr-row .fr-gift:disabled{opacity:1;background:none;color:#a9bccb;font-weight:600;cursor:default}
+.fr-row .fr-gift{flex:none;display:flex;align-items:center;gap:4px;padding:6px 10px!important;min-height:0;border:0;border-radius:999px;background:#fdeef4;color:#e07aa5;font:inherit;font-size:12.5px!important;font-weight:800;box-shadow:none;cursor:pointer}.fr-row .fr-gift svg{width:18px;height:18px}.fr-row .fr-gift:disabled{opacity:1;background:none;color:#a9bccb;font-weight:600;cursor:default}
 .vl-all{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0}
-.vl-all .visit-tile{padding:10px 4px 10px;border:0;border-radius:20px;background:#fff;box-shadow:0 4px 14px #8fbfe022;gap:4px}.vl-all .visit-tile canvas{width:64px;height:64px;background:#e8f3fc}.vl-all .visit-tile span{font-size:12.5px;font-weight:800;color:#52758e;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.vl-all .visit-tile small{display:block;font-size:11px;color:#8aa6bb;font-weight:500}.vl-all .visit-tile small::after{content:'お部屋へ'}.vl-all .visit-tile small>*{display:none}.vl-all .visit-tile small{font-size:0}.vl-all .visit-tile small::after{font-size:11px}
-#visit-list .friend-search{margin:0 0 16px;padding:5px 5px 5px 14px;border-radius:999px;background:#fff;box-shadow:0 4px 14px #8fbfe022;align-items:center}#visit-list .friend-search input{border:0!important;background:none;padding:6px 0;font-size:15px;letter-spacing:1px;outline:0}#visit-list .friend-search .pill{border:0;border-radius:999px;background:#f3bfd4;color:#fff;box-shadow:none;font-weight:800;padding:8px 16px}
+.vl-all .visit-tile{padding:10px 4px;border:0;border-radius:20px;background:#fff;box-shadow:0 4px 14px #8fbfe022;gap:4px}.vl-all .visit-tile canvas{width:64px;height:64px;background:#e8f3fc}.vl-all .visit-tile span{font-size:12.5px;font-weight:800;color:#52758e;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.vl-all .visit-tile small{display:block;font-size:0;color:#8aa6bb;font-weight:500}.vl-all .visit-tile small>*{display:none}.vl-all .visit-tile small::after{content:'お部屋へ';font-size:11px}
 #visit-list .visit-note{font-size:12.5px;color:#8aa6bb;font-weight:500;margin:0 4px 10px;padding:0}
 .friend-row{flex-wrap:wrap}.friend-row .pill{white-space:nowrap}.friend-tools{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 0 4px}.friend-tools .pill{font-size:13px;padding:6px 12px}.friend-cell{display:grid;gap:4px;align-content:start}.gift-btn{font-size:12px!important;padding:4px 8px!important;min-height:0}.gift-btn:disabled{opacity:.55}
+.rank-dialog{width:min(380px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow-y:auto;border:0;border-radius:30px;padding:22px 18px 18px;background:#fff;box-shadow:0 0 0 8px #eaf3fb,0 18px 40px #4f7aa033;color:#52758e;text-align:center}.rank-dialog::backdrop{background:#cfe4f466;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.rk-x-form{position:absolute;right:14px;top:12px;margin:0}.rk-x{border:0;background:none;font-size:24px;line-height:1;color:#8aa6bb;padding:6px;cursor:pointer}
+.rk-head{display:grid;justify-items:center;gap:2px;margin:0 0 14px}.rk-head>svg{width:36px;height:36px;color:#c9a24f}.rk-head h2{margin:2px 0 0;font-family:"Quicksand","M PLUS Rounded 1c",sans-serif;font-size:26px;font-weight:800;color:#52758e;background:none!important;padding:0!important;aspect-ratio:auto!important;filter:none!important;text-shadow:none!important}.rk-head small{font-size:13px;color:#8aa6bb}.rk-chip{margin-top:6px;padding:4px 14px;border-radius:999px;background:#eef4fa;font-size:12px;color:#7f9db5}
+.rk-podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:8px;margin:0 0 12px}
+.pod{display:grid;justify-items:center;gap:3px;min-width:0}.pod-crown{width:24px;height:24px}.pod-av{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;overflow:hidden}.pod-av canvas{width:100%;height:100%}.pod-av svg{width:26px;height:26px}
+.pod-name{max-width:100%;font-size:11.5px;font-weight:700;color:#8aa6bb;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pod-block{width:100%;border-radius:14px;display:grid;align-content:start;justify-items:center;padding:6px 2px 8px;gap:2px}.pod-block b{font-family:"Quicksand",sans-serif;font-size:30px;line-height:1;font-weight:800}.pod-block small{font-size:11px;line-height:1.3;font-weight:600}
+.pod-1 .pod-crown,.pod-1 .pod-block b,.pod-1 .pod-block small{color:#c9a24f}.pod-1 .pod-av{background:#fbefc8;color:#c9a24f}.pod-1 .pod-block{background:#fdf5df;min-height:92px}
+.pod-2 .pod-crown,.pod-2 .pod-block b,.pod-2 .pod-block small{color:#9fb6cb}.pod-2 .pod-av{background:#e7eef6;color:#9fb6cb}.pod-2 .pod-block{background:#eef3f9;min-height:74px}
+.pod-3 .pod-crown,.pod-3 .pod-block b,.pod-3 .pod-block small{color:#c39b88}.pod-3 .pod-av{background:#f6e7df;color:#c39b88}.pod-3 .pod-block{background:#f8eee9;min-height:62px}
+.pod.has .pod-name{color:#52758e}
+.rk-me{display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:20px;background:#fbeef3;margin:0 0 8px;text-align:left}.rk-me .rk{width:1.6em;font-size:18px;font-weight:800;color:#c4618d;text-align:center}.rk-me canvas{width:46px;height:46px;border-radius:50%;background:#fff}.rk-me div{flex:1;min-width:0;display:grid}.rk-me div b{font-size:16px;color:#8f5a74}.rk-me div small{font-size:11.5px;color:#c08aa5}.rk-me .sc{font-size:22px;font-weight:800;color:#c4618d}
+.rank-dialog .rank-list{list-style:none;margin:0 0 6px;padding:0;display:grid;gap:4px}.rank-dialog .rank-list:empty{display:none}.rank-dialog .rank-list li{display:flex;align-items:center;gap:10px;padding:6px 12px;border-radius:14px;background:#f5f9fc;text-align:left;cursor:pointer}.rank-dialog .rank-list .rk{width:1.6em;text-align:center;font-weight:800;color:#8aa6bb}.rank-dialog .rank-list canvas{width:36px;height:36px;border-radius:50%;background:#e8f3fc}.rank-dialog .rank-list .nm{flex:1;min-width:0;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rank-dialog .rank-list .sc{font-weight:800;color:#7f9db5}
+.rk-sub{white-space:pre-line;margin:8px 0 6px;font-size:12.5px;line-height:1.7;color:#8aa6bb}
+.rk-about{margin:0 0 12px;font-size:13px;color:#8aa6bb}.rk-about summary{display:inline-flex;align-items:center;gap:6px;cursor:pointer;list-style:none}.rk-about summary::-webkit-details-marker{display:none}.rk-about summary::after{content:'⌄';font-size:14px;margin-left:4px;transform:translateY(-3px)}.rk-about[open] summary::after{content:'⌃';transform:translateY(3px)}.rk-about summary svg{width:16px;height:16px}.rk-about p{margin:8px 0 0;padding:10px 12px;border-radius:14px;background:#f5f9fc;text-align:left;line-height:1.7;font-size:12px}
+.rk-close{width:100%;border:0;border-radius:999px;padding:13px;background:#dfeaf5;color:#52758e;font:inherit;font-size:15px;font-weight:700;cursor:pointer}.rk-close:active{opacity:.75}
 .rank-note{white-space:pre-line;margin:4px 0 8px;font-size:12px;color:#6f90a9;line-height:1.5}.rank-list{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:6px;max-height:min(52vh,420px);overflow:auto}.rank-list li{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:16px;background:#ffffffc8;box-shadow:0 0 0 2px #d8eefa;color:#46708f;font-weight:800;text-align:left}.rank-list li.me{box-shadow:0 0 0 3px #f59fc0;background:#fff6fa}.rank-list .rk{width:2em;text-align:center;font-size:17px;color:#d1648f;flex:none}.rank-list canvas{width:40px;height:40px;border-radius:50%;background:#e4f2ff;flex:none}.rank-list .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rank-list .sc{flex:none;color:#c4618d}
 .fan-list{display:grid;gap:8px;margin:12px 0;max-height:min(50vh,380px);overflow:auto}.fan-row{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px;padding:8px 10px;border-radius:16px;background:#ffffffc8;box-shadow:0 0 0 2px #f6c9dc;color:#46708f;font-size:13px;font-weight:800;text-align:left}.fan-row b{flex:1 1 100%;min-width:0;line-height:1.4}.fan-row b span{display:block;font-size:15px;color:#c4618d;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fan-row .pill{font-size:12px;padding:5px 10px;min-height:0;flex:none}
 #update-bar{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9999;padding:9px 16px;border:0;border-radius:99px;background:#f59fc0;color:#fff;font:900 13px "M PLUS Rounded 1c",sans-serif;box-shadow:0 4px 14px #d0588b55;white-space:nowrap;cursor:pointer}
@@ -1832,7 +1851,8 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
   <details class="how-to"><summary>交流（ほかの飼い主）</summary><ol>
     <li>お散歩マップの<b>ほかの飼い主</b>で、みんなのプロフィールとお部屋を見に行けるよ。</li>
         <li>自分の<b>フレンドID</b>（6文字）は<b>プロフィールカード</b>にのってるよ（飼い主プロフィールの「公開プロフィールカードを見る」から）。友だちに教えてね。</li>
-    <li>ほかの飼い主のページで<b>フレンドIDで探す</b>と、その人に会いに行けるよ。<b>フレンドになる</b>を押すと、一覧の一番上に出るよ。</li>
+    <li>ほかの飼い主のページで<b>フレンドIDで探す</b>と、その人に会いに行けるよ。<b>フレンドになる</b>を押すと、「フレンド」のタブに出るよ。ほかのみんなは「みんなの広場」のタブにいるよ。</li>
+    <li>フレンドがまだいないときは、<b>お友だちを招待する</b>で、自分のフレンドIDとゲームのリンクを友だちに送れるよ。</li>
     <li>だれかがあなたを<b>フレンドに追加</b>すると、ゲームを開いたときにお知らせが出るよ。「フレンドになる」でフレンドを返したり、「会いに行く」でその人の部屋を見に行けるよ。<b>お知らせ</b>（ベルのボタン）にも30日残るよ。</li>
     <li>行った先で<b>スタンプ</b>を押して、足あとを残せるよ。お部屋に行くだけでも、相手の「来てくれた人」に名前が残るよ。</li>
     <li><b>🎁 プレゼント</b>：フレンド1人に1日1回送れるよ（フレンド一覧の「送る」か「みんなにプレゼント」）。送ると1人5コイン（1日50コインまで）、届いた人は1つ20コイン（1日10個まで）もらえるよ。</li>
@@ -2072,19 +2092,23 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
   <div class="owner-footer card-footer"><form method="dialog"><button class="primary">お散歩に戻る</button></form></div>
 </dialog>
 <dialog class="settings owner-card visit-dialog" id="visit-list" aria-labelledby="visit-list-title">
-  <h2 id="visit-list-title">ほかの飼い主</h2>
-  <form class="friend-search" id="friend-search"><input id="friend-search-input" type="text" maxlength="8" placeholder="フレンドIDで探す" autocomplete="off" autocapitalize="characters" aria-label="フレンドID"><button class="pill" type="submit">さがす</button></form>
+  <h2 id="visit-list-title"><span>Friends</span><small>ほかの飼い主</small></h2>
+  <form class="friend-search" id="friend-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><input id="friend-search-input" type="text" maxlength="8" placeholder="フレンドIDで探す" autocomplete="off" autocapitalize="characters" aria-label="フレンドID"><button class="pill" type="submit">さがす</button></form>
   <p class="visit-status" id="friend-search-status" role="status"></p>
-  <section class="vl-panel vl-friends">
-    <div class="vl-head"><h3 class="visit-sec" id="friends-title">フレンド</h3><button class="vl-chip" id="rank-open" type="button">🏆 今週のランキング</button></div>
-    <div class="vl-card">
+  <div class="vl-stats">
+    <div class="vl-stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><circle cx="16.5" cy="9" r="2.6"/><path d="M3.5 19c.6-3.2 2.9-5 5.5-5s4.9 1.8 5.5 5M15 14.3c2.6-.4 4.9 1.1 5.5 4.2"/></svg><span>フレンド</span><b id="fr-count">0</b><small>人</small></div>
+    <button class="vl-stat vl-stat-rank" id="rank-open" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4h9v5.5a4.5 4.5 0 0 1-9 0z"/><path d="M7.5 6H4.5a3 3 0 0 0 3 4M16.5 6h3a3 3 0 0 1-3 4M12 14v3.5M8.5 20.5h7l-.8-3h-5.4z"/></svg><span>今週のランキング</span><small>ランキングを見る ›</small></button>
+  </div>
+  <div class="vl-tabs" role="tablist"><button type="button" role="tab" id="vl-tab-fr" aria-selected="true">フレンド</button><button type="button" role="tab" id="vl-tab-all" aria-selected="false">みんなの広場</button></div>
+  <section class="vl-pane" id="vl-pane-fr">
+    <div class="vl-card" id="vl-fr-card">
       <div class="fr-list" id="friends-grid"></div>
       <button class="vl-gift-all" id="gift-all" type="button">🎁 みんなにプレゼント</button>
       <p class="visit-status" id="gift-status" role="status"></p>
     </div>
+    <div class="vl-card vl-empty" id="vl-fr-empty" hidden><svg class="vl-empty-pic" viewBox="0 0 200 130" aria-hidden="true"><circle cx="100" cy="68" r="58" fill="#eef5fb"/><path d="M34 52 L36 96 Q38 110 60 110 L96 110 Q118 110 118 92 L118 74 Q118 62 108 56 L92 38 L84 58 Q70 54 56 58 Z" fill="#e3eef8" stroke="#9fbad3" stroke-width="2.5" stroke-linejoin="round"/><circle cx="66" cy="80" r="3.6" fill="#6f8fb0"/><circle cx="92" cy="80" r="3.6" fill="#6f8fb0"/><path d="M74 89 q5 5 10 0" fill="none" stroke="#6f8fb0" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="56" cy="89" rx="6" ry="3.5" fill="#f7bcd3"/><ellipse cx="101" cy="89" rx="6" ry="3.5" fill="#f7bcd3"/><ellipse cx="132" cy="88" rx="30" ry="25" fill="#fbe6ef" stroke="#e5a9c3" stroke-width="2.5"/><path d="M106 74 q-14 4 -10 26 q12 0 14-14z M158 74 q14 4 10 26 q-12 0-14-14z" fill="#fbe6ef" stroke="#e5a9c3" stroke-width="2.5" stroke-linejoin="round"/><circle cx="122" cy="87" r="3.4" fill="#8f6177"/><circle cx="142" cy="87" r="3.4" fill="#8f6177"/><path d="M127 96 q5 5 10 0" fill="none" stroke="#8f6177" stroke-width="2.4" stroke-linecap="round"/><path d="M114 30 c-6-8-18-2-12 8 l12 12 l12-12 c6-10-6-16-12-8z" fill="#efb2c9"/></svg><b>フレンドをつくろう！</b><p>フレンドIDを検索して、お友だちのお部屋へ遊びに行こう。</p><button class="vl-invite" id="vl-invite" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="17.5" cy="6" r="2.5"/><circle cx="6.5" cy="12" r="2.5"/><circle cx="17.5" cy="18" r="2.5"/><path d="m8.7 10.8 6.6-3.6M8.7 13.2l6.6 3.6"/></svg>お友だちを招待する</button><p class="visit-status" id="invite-status" role="status"></p></div>
   </section>
-  <section class="vl-panel">
-    <div class="vl-head"><h3 class="visit-sec">みんなの広場</h3></div>
+  <section class="vl-pane" id="vl-pane-all" hidden>
     <p class="visit-note" id="visit-note">気になる飼い主さんのお部屋へ遊びに行こう♪</p>
     <div class="visit-grid vl-all" id="visit-grid"></div>
   </section>
@@ -2192,11 +2216,15 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
   <div class="fan-list" id="gift-list"></div>
   <div class="bonus-buttons"><form method="dialog"><button class="pill">閉じる</button></form></div>
 </dialog>
-<dialog class="settings profile bonus-dialog mission-dialog fan-dialog" id="rank-pop" aria-labelledby="rank-title">
-  <h2 id="rank-title">🏆 今週のランキング</h2>
-  <p class="rank-note" id="rank-note"></p>
+<dialog class="rank-dialog" id="rank-pop" aria-labelledby="rank-title">
+  <form method="dialog" class="rk-x-form"><button class="rk-x" aria-label="閉じる">×</button></form>
+  <div class="rk-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4h9v5.5a4.5 4.5 0 0 1-9 0z"/><path d="M7.5 6H4.5a3 3 0 0 0 3 4M16.5 6h3a3 3 0 0 1-3 4M12 14v3.5M8.5 20.5h7l-.8-3h-5.4z"/></svg><h2 id="rank-title">Weekly Ranking</h2><small>今週のランキング</small><span class="rk-chip">毎週月曜日リセット</span></div>
+  <div class="rk-podium" id="rk-podium"></div>
+  <div class="rk-me" id="rk-me"></div>
   <ol class="rank-list" id="rank-list"></ol>
-  <div class="bonus-buttons"><form method="dialog"><button class="pill">閉じる</button></form></div>
+  <p class="rk-sub" id="rank-note"></p>
+  <details class="rk-about"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5" stroke-linecap="round"/></svg>ランキングについて</summary><p>月曜日から日曜日までに、にゃんパズ・わんパズをクリアした点数の合計で、フレンドと比べるよ。毎週月曜日にリセットされて、先週の順位でごほうびがもらえるよ。<br>1位 300コイン＋ガチャチケット1枚・2位 200コイン・3位 100コイン・それ以外も参加賞 50コイン。<br>1〜3位のごほうびは、フレンドも先週遊んでいたときだけ。フレンドに抜かれると、お知らせが出るよ。</p></details>
+  <form method="dialog"><button class="rk-close">とじる</button></form>
 </dialog>
 <dialog class="settings profile bonus-dialog mission-dialog" id="rank-msg" aria-labelledby="rank-msg-title">
   <h2 id="rank-msg-title"></h2>
@@ -3541,16 +3569,27 @@ function friendRow(id,o){
   row.append(c,t,g);row.onclick=()=>openVisit(id);row.onkeydown=e=>{if(e.key==='Enter') openVisit(id);};
   return row;
 }
+let vlTab='fr';
+function setVlTab(t){vlTab=t;get('vl-tab-fr').setAttribute('aria-selected',String(t==='fr'));get('vl-tab-all').setAttribute('aria-selected',String(t==='all'));get('vl-pane-fr').hidden=t!=='fr';get('vl-pane-all').hidden=t!=='all';}
+get('vl-tab-fr').onclick=()=>setVlTab('fr');get('vl-tab-all').onclick=()=>setVlTab('all');
+const siteUrl=()=>window.claude?.selfHosted?'https://yama-b.github.io/nyawapuzu/':'https://claude.ai/artifact/2asQCRNeYuvT9fhf8dfDmA';
+get('vl-invite').onclick=async()=>{
+  const code=social.me?friendCode(social.me):'', text='にゃわパズで一緒に遊ぼう！🐾'+(code?`\n私のフレンドID：${code}`:''), url=siteUrl(), st=get('invite-status');
+  if(navigator.share){try{await navigator.share({text,url});return;}catch(e){if(e&&e.name==='AbortError') return;}}
+  try{await navigator.clipboard.writeText(text+'\n'+url);st.textContent='招待メッセージをコピーしたよ。LINEなどに貼りつけてね！';}catch{st.textContent=`フレンドID ${code} を友だちに教えてね！`;}
+};
 function renderVisitList(){
   const fr=(player.friends||[]).filter(id=>social.owners.has(id)&&id!==social.me&&!isHiddenOwner(id));
-  get('friends-title').replaceChildren('フレンド',Object.assign(document.createElement('small'),{textContent:`${fr.length}人`}));
-  get('friends-grid').replaceChildren(...(fr.length?fr.map(id=>friendRow(id,social.owners.get(id))):[Object.assign(document.createElement('p'),{className:'visit-note',textContent:'フレンドIDで探して、フレンドになろう！'})]));
+  get('fr-count').textContent=fr.length;
+  get('vl-fr-card').hidden=!fr.length;get('vl-fr-empty').hidden=!!fr.length;
+  get('friends-grid').replaceChildren(...fr.map(id=>friendRow(id,social.owners.get(id))));
   const others=[...social.owners.entries()].filter(([id])=>id!==social.me&&!isHiddenOwner(id)&&!fr.includes(id)).sort((a,b)=>(b[1].updated||0)-(a[1].updated||0));
-  const ga=get('gift-all'), left=fr.filter(id=>!giftedToday(id));ga.disabled=!left.length;ga.hidden=!fr.length;ga.textContent=!left.length?'✓ 今日のプレゼント完了':`🎁 みんなにプレゼント（${left.length}人）`;
+  const ga=get('gift-all'), left=fr.filter(id=>!giftedToday(id));ga.disabled=!left.length;ga.textContent=!left.length?'✓ 今日のプレゼント完了':`🎁 みんなにプレゼント（${left.length}人）`;
   ga.onclick=async()=>{ga.disabled=true;try{giftNote(await sendGifts(left),get('gift-status'));}catch{get('gift-status').textContent='プレゼントを送れなかったよ。';}renderVisitList();};
   get('rank-open').onclick=openRanking;
-  get('visit-note').textContent=others.length?'気になる飼い主さんのお部屋へ遊びに行こう♪':'まだほかの飼い主さんがいないよ。友だちにこのページを共有してね。';
+  get('visit-note').textContent=others.length?'気になる飼い主さんのお部屋へ遊びに行こう♪':'まだほかの飼い主さんがいないよ。お友だちを招待してね。';
   get('visit-grid').replaceChildren(...others.map(([id,o])=>visitTile(id,o)));
+  setVlTab(vlTab);
 }
 let visiting=null, retryTimer=0;
 function retrySoon(){clearTimeout(retryTimer);retryTimer=setTimeout(()=>{if(visitList.open) renderVisitList();if(visitCard.open) renderVisit();},400);}
@@ -6759,21 +6798,33 @@ window.nyanCheckRank=function(){
     }
   }
 };
+const RK_PERSON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c.8-3.8 3.6-6 7-6s6.2 2.2 7 6"/></svg>', RK_CROWN='<svg class="pod-crown" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8l4.2 4 4.3-6.5 4.3 6.5 4.2-4-1.6 10h-13.8z"/></svg>';
+function paintRetry(c,look){let tries=0;const paint=()=>{if(!ownerAvatar.paintLook(c,look,'icon-bust')&&++tries<15) setTimeout(paint,300);};paint();}
+function rkAvatar(look,box){const c=document.createElement('canvas');c.width=c.height=120;paintRetry(c,look);box.replaceChildren(c);}
 function openRanking(){
   const w=weekKey();
   const ids=[social.me,...(player.friends||[]).filter(id=>id&&id!==social.me&&social.owners.has(id)&&!isHiddenOwner(id))].filter(Boolean);
-  const rows=ids.map(id=>{const me=id===social.me, o=me?null:social.owners.get(id);return {id,me,o,s:me?weekScore():(o?.wk?.w===w?Math.max(0,Number(o.wk.s)||0):0)};}).sort((a,b)=>b.s-a.s||(b.me?1:0)-(a.me?1:0));
+  const rows=ids.map(id=>{const me=id===social.me, o=me?null:social.owners.get(id);return {id,me,o,s:me?weekScore():friendWeek(o,w)};}).sort((a,b)=>b.s-a.s||(b.me?1:0)-(a.me?1:0));
   if(!rows.length) rows.push({me:true,s:weekScore()});
-  let rank=0,prev=-1;
-  get('rank-list').replaceChildren(...rows.map((r,i)=>{if(r.s!==prev){rank=i+1;prev=r.s;}
-    const li=document.createElement('li');if(r.me) li.className='me';
-    const rk=document.createElement('b');rk.className='rk';rk.textContent=r.s?(['🥇','🥈','🥉'][rank-1]||rank):'－';
-    const c=document.createElement('canvas');c.width=c.height=120;{const lk=r.me?ownerAvatar.look():(r.o?.look||{});let tries=0;const paint=()=>{if(!ownerAvatar.paintLook(c,lk,'icon-bust')&&++tries<15) setTimeout(paint,300);};paint();}
-    const nm=document.createElement('span');nm.className='nm';nm.textContent=r.me?'あなた':(r.o?.name||'名無しの飼い主');
-    const sc=document.createElement('span');sc.className='sc';sc.textContent=r.s.toLocaleString('ja-JP')+'点';
-    li.append(rk,c,nm,sc);if(!r.me) li.onclick=()=>{get('rank-pop').close();openVisit(r.id);};return li;}));
-  get('rank-note').textContent='月曜日から今日までに、にゃんパズ・わんパズをクリアした点数の合計だよ。毎週月曜日にリセット。\n次の月曜日にごほうび：1位 300コイン＋ガチャチケット1枚・2位 200コイン・3位 100コイン・参加 50コイン'+(rows.length<2?'\nフレンドを増やすと、一緒に競えるよ！':'');
-  get('rank-pop').showModal();
+  let rank=0,prev=-1;for(const [i,r] of rows.entries()){if(r.s!==prev){rank=i+1;prev=r.s;}r.rank=r.s?rank:0;}
+  const ranked=rows.filter(r=>r.s>0);
+  const lookOf=r=>r.me?ownerAvatar.look():(r.o?.look||{}), nameOf=r=>r.me?'あなた':(r.o?.name||'名無しの飼い主');
+  const prize=['300コイン\n＋ガチャ券1枚','200コイン','100コイン'];
+  get('rk-podium').replaceChildren(...[1,0,2].map(i=>{const r=ranked[i], d=document.createElement('div');d.className=`pod pod-${i+1}`+(r?' has':'');
+    d.insertAdjacentHTML('beforeend',RK_CROWN);const av=document.createElement('div');av.className='pod-av';if(r) rkAvatar(lookOf(r),av);else av.innerHTML=RK_PERSON;
+    const nm=document.createElement('span');nm.className='pod-name';nm.textContent=r?nameOf(r):'未ランクイン';
+    const bl=document.createElement('div');bl.className='pod-block';const n=document.createElement('b');n.textContent=i+1;const sm=document.createElement('small');sm.style.whiteSpace='pre-line';sm.textContent=r?`${r.s.toLocaleString('ja-JP')}点`:prize[i];bl.append(n,sm);
+    d.append(av,nm,bl);if(r&&!r.me) d.onclick=()=>{get('rank-pop').close();openVisit(r.id);};return d;}));
+  const me=rows.find(r=>r.me)||{me:true,s:weekScore(),rank:0};
+  const mb=get('rk-me');mb.replaceChildren();{const rk=document.createElement('b');rk.className='rk';rk.textContent=me.rank||'－';const c=document.createElement('canvas');c.width=c.height=120;const t=document.createElement('div');t.innerHTML='<b>あなた</b><small>今週のスコア</small>';const sc=document.createElement('span');sc.className='sc';sc.textContent=`${me.s.toLocaleString('ja-JP')} 点`;mb.append(rk,c,t,sc);paintRetry(c,ownerAvatar.look());}
+  get('rank-list').replaceChildren(...ranked.slice(3).filter(r=>!r.me).map(r=>{const li=document.createElement('li');
+    const rk=document.createElement('b');rk.className='rk';rk.textContent=r.rank;const c=document.createElement('canvas');c.width=c.height=120;
+    const nm=document.createElement('span');nm.className='nm';nm.textContent=nameOf(r);const sc=document.createElement('span');sc.className='sc';sc.textContent=r.s.toLocaleString('ja-JP')+'点';
+    li.append(rk,c,nm,sc);paintRetry(c,lookOf(r));li.onclick=()=>{get('rank-pop').close();openVisit(r.id);};return li;}));
+  const myPrize=me.rank>=1&&me.rank<=3&&ranked.length>1?prize[me.rank-1].replace('\n',''):'参加賞 50コイン';
+  get('rank-note').textContent=(me.s>0?`今の順位なら ${myPrize}`:'参加賞 50コイン')+'\nごほうびは次の月曜日に届くよ'+(rows.length<2?'\nフレンドを増やすと、一緒に競えるよ！':'');
+  for(const d of get('rank-pop').querySelectorAll('details')) d.open=false;
+  get('rank-pop').showModal();get('rank-pop').scrollTop=0;
 }
 const NEWS=[
   {d:'2026-12-12',t:'正式リリースでコインが買えるようになるよ',b:'今のにゃわパズは試作版です。正式リリースしたら、コインショップでコインを買えるようになるよ。お楽しみに！'},
