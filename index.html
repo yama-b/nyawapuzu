@@ -11,6 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
+<meta name="nyawa-build" content="87062a7">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -6460,6 +6461,20 @@ const NEWS=[
   get('welcome-news').onclick=open;
   dot();setInterval(()=>{if(!document.hidden) dot();},60000);
   document.addEventListener('nyan:data-changed',()=>setTimeout(dot,50));
+})();
+// ---- アプリ版: when a newer version is on the site, load it (phones keep the old page for a while) ----
+(()=>{
+  if(!window.claude?.selfHosted) return;
+  const mine=document.querySelector('meta[name=nyawa-build]')?.content||'';
+  let busy=false;
+  async function check(){
+    if(busy||document.hidden) return;busy=true;
+    try{const t=await (await fetch('./index.html?check='+Date.now(),{cache:'no-store'})).text();
+      const v=(/name="nyawa-build" content="([^"]+)"/.exec(t)||[])[1];
+      if(v&&v!==mine&&!document.querySelector('dialog[open]')&&get('play-area').hidden) location.replace('./?v='+v);
+    }catch{}busy=false;
+  }
+  setTimeout(check,4000);document.addEventListener('visibilitychange',()=>{if(!document.hidden) check();});setInterval(check,5*60000);
 })();
 </script>
 </body>
