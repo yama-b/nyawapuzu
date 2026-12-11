@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="b7a7d1a">
+<meta name="nyawa-build" content="fc87ded">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -1498,6 +1498,8 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
 .sc-simple .tk-ic{width:17px;height:17px}#shop-ticket .tk-big{width:24px;height:24px;flex:none}
 .play-home{display:none}main:has(#play-area:not([hidden])) .play-home{display:flex;position:absolute;top:10px;left:10px;z-index:5;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:44px;height:44px;min-height:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:#ec82ad;cursor:pointer;filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 3px #fff)}.play-home span{display:none}.play-home svg{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.play-home:active{transform:scale(.93)}
 #my-room,#my-room *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#my-room img{-webkit-user-drag:none}
+.friend-row{flex-wrap:wrap}.friend-row .pill{white-space:nowrap}.friend-tools{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 0 4px}.friend-tools .pill{font-size:13px;padding:6px 12px}.friend-cell{display:grid;gap:4px;align-content:start}.gift-btn{font-size:12px!important;padding:4px 8px!important;min-height:0}.gift-btn:disabled{opacity:.55}
+.rank-note{white-space:pre-line;margin:4px 0 8px;font-size:12px;color:#6f90a9;line-height:1.5}.rank-list{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:6px;max-height:min(52vh,420px);overflow:auto}.rank-list li{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:16px;background:#ffffffc8;box-shadow:0 0 0 2px #d8eefa;color:#46708f;font-weight:800;text-align:left}.rank-list li.me{box-shadow:0 0 0 3px #f59fc0;background:#fff6fa}.rank-list .rk{width:2em;text-align:center;font-size:17px;color:#d1648f;flex:none}.rank-list canvas{width:40px;height:40px;border-radius:50%;background:#e4f2ff;flex:none}.rank-list .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rank-list .sc{flex:none;color:#c4618d}
 .fan-list{display:grid;gap:8px;margin:12px 0;max-height:min(50vh,380px);overflow:auto}.fan-row{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px;padding:8px 10px;border-radius:16px;background:#ffffffc8;box-shadow:0 0 0 2px #f6c9dc;color:#46708f;font-size:13px;font-weight:800;text-align:left}.fan-row b{flex:1 1 100%;min-width:0;line-height:1.4}.fan-row b span{display:block;font-size:15px;color:#c4618d;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fan-row .pill{font-size:12px;padding:5px 10px;min-height:0;flex:none}
 #update-bar{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9999;padding:9px 16px;border:0;border-radius:99px;background:#f59fc0;color:#fff;font:900 13px "M PLUS Rounded 1c",sans-serif;box-shadow:0 4px 14px #d0588b55;white-space:nowrap;cursor:pointer}
 .tut-card{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 10px;width:min(88vw,380px);margin:0 auto;padding:10px 14px;border-radius:18px;background:#fffffff0;box-shadow:0 0 0 2px #f6c9dc,0 4px 12px #e98fb444;text-align:left;color:#46708f}.tut-card[hidden]{display:none!important}.tut-card small{grid-column:1;font-size:11px;font-weight:900;color:#e0568f}.tut-card b{grid-column:1;font-size:14px;line-height:1.4;color:#3f6d93}.tut-card span{grid-column:1;font-size:11px;font-weight:800;color:#c99a2e}.tut-card .pill{grid-column:2;grid-row:1/4;background:#f59fc0!important;color:#fff!important;border:0!important;font-weight:900;padding:8px 14px;min-height:0}.tut-pop-msg{white-space:pre-line;font-weight:800;color:#46708f;line-height:1.6;margin:10px 0}
@@ -1814,7 +1816,10 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
         <li>自分の<b>フレンドID</b>（6文字）は<b>プロフィールカード</b>にのってるよ（飼い主プロフィールの「公開プロフィールカードを見る」から）。友だちに教えてね。</li>
     <li>ほかの飼い主のページで<b>フレンドIDで探す</b>と、その人に会いに行けるよ。<b>フレンドになる</b>を押すと、一覧の一番上に出るよ。</li>
     <li>だれかがあなたを<b>フレンドに追加</b>すると、ゲームを開いたときにお知らせが出るよ。「フレンドになる」でフレンドを返したり、「会いに行く」でその人の部屋を見に行けるよ。<b>お知らせ</b>（ベルのボタン）にも30日残るよ。</li>
-    <li>行った先で<b>スタンプ</b>を押して、足あとを残せるよ。</li>
+    <li>行った先で<b>スタンプ</b>を押して、足あとを残せるよ。お部屋に行くだけでも、相手の「来てくれた人」に名前が残るよ。</li>
+    <li><b>🎁 プレゼント</b>：フレンド1人に1日1回送れるよ（フレンド一覧の「送る」か「みんなにプレゼント」）。送ると1人5コイン（1日50コインまで）、届いた人は1つ20コイン（1日10個まで）もらえるよ。</li>
+    <li><b>お部屋訪問ボーナス</b>：フレンドのお部屋に遊びに行くと、1人につき1日1回10コイン（1日5人まで）もらえるよ。</li>
+    <li><b>🏆 今週のランキング</b>：月曜日から日曜日までに、にゃんパズ・わんパズをクリアした点数の合計を、フレンドと比べられるよ。毎週月曜日にリセットされるよ。</li>
     <li>いやなことをされたら、その人のプロフィールカードかお部屋の下にある<b>ブロック</b>・<b>通報する</b>を押してね。ブロックすると、その人のコーデ・カード・お部屋・足あとが見えなくなるよ。</li>
     <li><b>通報</b>は理由を選んで送るよ（一緒にブロックもできるよ）。通報はにゃわパズの運営にとどくよ。何人もから通報された人は、みんなから見えなくなるよ。</li>
     <li>ブロックした人は、アイコン・フレーム・名前の画面の<b>ブロックした人</b>から解除できるよ。</li>
@@ -2053,6 +2058,8 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
   <form class="friend-search" id="friend-search"><input id="friend-search-input" type="text" maxlength="8" placeholder="フレンドIDで探す" autocomplete="off" autocapitalize="characters" aria-label="フレンドID"><button class="pill" type="submit">さがす</button></form>
   <p class="visit-status" id="friend-search-status" role="status"></p>
   <h3 class="visit-sec" id="friends-title">フレンド</h3>
+  <div class="friend-tools"><button class="pill" id="gift-all" type="button">🎁 みんなにプレゼント</button><button class="pill" id="rank-open" type="button">🏆 今週のランキング</button></div>
+  <p class="visit-status" id="gift-status" role="status"></p>
   <div class="visit-grid" id="friends-grid"></div>
   <h3 class="visit-sec">みんな</h3>
   <p class="visit-note" id="visit-note">遊びに行きたい飼い主さんを選んでね。</p>
@@ -2068,7 +2075,7 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
     </div>
   </div>
   <p class="visit-comment" id="visit-comment" hidden></p>
-  <div class="friend-row"><button class="pill" id="friend-toggle" type="button">フレンドになる</button><small id="visit-friend-id"></small></div>
+  <div class="friend-row"><button class="pill" id="friend-toggle" type="button">フレンドになる</button><button class="pill gift-btn" id="visit-gift" type="button" hidden>🎁 送る</button><small id="visit-friend-id"></small></div>
   <dl class="card-stats visit-stats"><div><dt>最高ステージ</dt><dd id="visit-stage"></dd></div><div><dt>もらったスタンプ</dt><dd id="visit-received"></dd></div></dl>
   <h3>スタンプを送る</h3>
   <div class="stamp-buttons" id="stamp-buttons"></div>
@@ -2154,6 +2161,17 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
 <dialog class="settings profile bonus-dialog mission-dialog fan-dialog" id="fan-pop" aria-labelledby="fan-title">
   <h2 id="fan-title">フレンドに追加されました</h2>
   <div class="fan-list" id="fan-list"></div>
+  <div class="bonus-buttons"><form method="dialog"><button class="pill">閉じる</button></form></div>
+</dialog>
+<dialog class="settings profile bonus-dialog mission-dialog fan-dialog" id="gift-pop" aria-labelledby="gift-title">
+  <h2 id="gift-title">🎁 プレゼントが届きました</h2>
+  <div class="fan-list" id="gift-list"></div>
+  <div class="bonus-buttons"><form method="dialog"><button class="pill">閉じる</button></form></div>
+</dialog>
+<dialog class="settings profile bonus-dialog mission-dialog fan-dialog" id="rank-pop" aria-labelledby="rank-title">
+  <h2 id="rank-title">🏆 今週のランキング</h2>
+  <p class="rank-note" id="rank-note"></p>
+  <ol class="rank-list" id="rank-list"></ol>
   <div class="bonus-buttons"><form method="dialog"><button class="pill">閉じる</button></form></div>
 </dialog>
 <dialog class="settings profile bonus-dialog mission-dialog" id="rates" aria-labelledby="rates-title">
@@ -3230,6 +3248,9 @@ function applySaveData(data){
     if(data.progress.likeCoin&&typeof data.progress.likeCoin==='object'&&Array.isArray(data.progress.likeCoin.keys)&&data.progress.likeCoin.day===new Date().toDateString()&&(!pr.likeCoin||pr.likeCoin.day!==data.progress.likeCoin.day||pr.likeCoin.keys.length<data.progress.likeCoin.keys.length)) pr.likeCoin={day:data.progress.likeCoin.day,keys:data.progress.likeCoin.keys.filter(k=>typeof k==='string').slice(0,20)};
     if(data.progress.tut&&typeof data.progress.tut.step==='number'&&(!pr.tut||data.progress.tut.step>pr.tut.step)) pr.tut={step:data.progress.tut.step,paid:Array.isArray(data.progress.tut.paid)?data.progress.tut.paid.filter(Number.isInteger):[]};
     if(data.progress.fans&&typeof data.progress.fans==='object'){if(!pr.fans||typeof pr.fans!=='object') pr.fans={};for(const [k,v] of Object.entries(data.progress.fans)) if(typeof v==='string'&&v.length<12&&k.length<80&&!pr.fans[k]) pr.fans[k]=v;}
+    if(data.progress.week&&typeof data.progress.week==='object'&&data.progress.week.w===weekKey()&&(Number(data.progress.week.s)||0)>((pr.week&&pr.week.w===weekKey())?pr.week.s:0)) pr.week={w:weekKey(),s:Math.round(Number(data.progress.week.s))};
+    if(data.progress.giftGot&&typeof data.progress.giftGot==='object'){if(!pr.giftGot||typeof pr.giftGot!=='object') pr.giftGot={};for(const [k,v] of Object.entries(data.progress.giftGot)) if(typeof v==='number'&&k.length<80&&v>(pr.giftGot[k]||0)) pr.giftGot[k]=v;}
+    for(const k of ['giftDay','visitDay']){const v=data.progress[k];if(v&&typeof v==='object'&&v.day===new Date().toDateString()&&(!pr[k]||pr[k].day!==v.day||pr[k].n<v.n)) pr[k]={day:v.day,n:Math.min(99,Number(v.n)||0)};}
     if(Array.isArray(data.progress.coach)){if(!Array.isArray(pr.coach)) pr.coach=[];for(const k of data.progress.coach) if(typeof k==='string'&&k.length<40&&!pr.coach.includes(k)) pr.coach.push(k);}
     saveProgress(false);
   }
@@ -3325,12 +3346,12 @@ const STAMPS=[
   {id:'arigato',mark:'💐',text:'ありがとう'},{id:'matakuru',mark:'🏠',text:'またくるね'}
 ];
 function stampIcon(st){const e=document.createElement('span');e.className='stamp-ico';e.style.backgroundPositionX=(STAMPS.indexOf(st)*20)+'%';e.setAttribute('aria-label',st.text);return e;}
-const social={db:null,me:null,owners:new Map(),sent:new Map(),likes:new Map(),reports:new Map(),lastProfile:''};
+const social={db:null,me:null,owners:new Map(),sent:new Map(),likes:new Map(),reports:new Map(),gifts:new Map(),visits:new Map(),lastProfile:''};
 const visitList=get('visit-list'), visitCard=get('visit-card');
 function publicProfile(){
   return {name:(player.name||'').slice(0,20),comment:'',favorite:player.favorite||'cat:shiro',
     stage:player.highest||0,look:ownerAvatar.look(),room:validRoom(player.room),coords:myCoords(),
-    icon:player.icon||'cat:shiro',frame:player.frame||'f01',badge:ownerAvatar.badgeInfo?.()||null,pub:validPub(player.pub||{}),fr:(player.friends||[]).slice(0,200)};
+    icon:player.icon||'cat:shiro',frame:player.frame||'f01',badge:ownerAvatar.badgeInfo?.()||null,pub:validPub(player.pub||{}),fr:(player.friends||[]).slice(0,200),wk:{w:weekKey(),s:weekScore()}};
 }
 async function publishProfile(){
   if(!social.db||!social.me) return;
@@ -3352,7 +3373,7 @@ function setBlocked(a){try {localStorage.setItem('nyan-blocked',JSON.stringify([
 function reportCount(id){let n=0;for(const [from,r] of social.reports||[]) if(from!==id&&r&&r[id]) n++;return n;}
 function isHiddenOwner(id){return !!id&&id!==social.me&&(blockedIds().includes(id)||reportCount(id)>=REPORT_HIDE);}
 function stampDoc(over){
-  return {sent:social.sent.get(social.me)||{},likes:social.likes.get(social.me)||{},reports:social.reports?.get(social.me)||{},...over};
+  return {sent:social.sent.get(social.me)||{},likes:social.likes.get(social.me)||{},reports:social.reports?.get(social.me)||{},gifts:social.gifts.get(social.me)||{},visits:social.visits.get(social.me)||{},...over};
 }
 function refreshSocialViews(){
   if(get('photo-studio').open) renderBoard();
@@ -3413,8 +3434,12 @@ function receivedFor(id){
     if(!hit||from===id||!STAMPS.some(st=>st.id===hit.stamp)||(id===social.me&&isHiddenOwner(from))) continue;
     counts[hit.stamp]=(counts[hit.stamp]||0)+1;visitors.push({from,at:hit.at||0});
   }
+  const total=visitors.length, seen=new Map(visitors.map(v=>[v.from,v]));
+  // a visit without a stamp leaves a footprint too
+  for(const [from,v] of social.visits){const t=Number(v?.[id]);if(!t||from===id||(id===social.me&&isHiddenOwner(from))) continue;
+    const s=seen.get(from);if(s) s.at=Math.max(s.at,t);else{const x={from,at:t};visitors.push(x);seen.set(from,x);}}
   visitors.sort((a,b)=>b.at-a.at);
-  return {counts,visitors,total:visitors.length};
+  return {counts,visitors,total};
 }
 function ownerName(id){return social.owners.get(id)?.name||'ななしの飼い主';}
 function renderMyStamps(){
@@ -3475,8 +3500,11 @@ get('friend-search').onsubmit=e=>{
 function renderVisitList(){
   const fr=(player.friends||[]).filter(id=>social.owners.has(id)&&id!==social.me&&!isHiddenOwner(id));
   get('friends-title').textContent=`フレンド（${fr.length}）`;
-  get('friends-grid').replaceChildren(...(fr.length?fr.map(id=>visitTile(id,social.owners.get(id))):[Object.assign(document.createElement('p'),{className:'visit-note',textContent:'フレンドIDで探して、フレンドになろう！'})]));
+  get('friends-grid').replaceChildren(...(fr.length?fr.map(id=>{const c=document.createElement('div');c.className='friend-cell';c.append(visitTile(id,social.owners.get(id)),giftButton(id,get('gift-status')));return c;}):[Object.assign(document.createElement('p'),{className:'visit-note',textContent:'フレンドIDで探して、フレンドになろう！'})]));
   const others=[...social.owners.entries()].filter(([id])=>id!==social.me&&!isHiddenOwner(id)).sort((a,b)=>(b[1].updated||0)-(a[1].updated||0));
+  const ga=get('gift-all'), left=fr.filter(id=>!giftedToday(id));ga.disabled=!left.length;ga.textContent=fr.length&&!left.length?'🎁 今日は全員に送った':'🎁 みんなにプレゼント';
+  ga.onclick=async()=>{ga.disabled=true;try{giftNote(await sendGifts(left),get('gift-status'));}catch{get('gift-status').textContent='プレゼントを送れなかったよ。';}renderVisitList();};
+  get('rank-open').onclick=openRanking;
   get('visit-note').textContent=others.length?'遊びに行きたい飼い主さんを選んでね。':'まだほかの飼い主さんがいないよ。友だちにこのページを共有してね。';
   get('visit-grid').replaceChildren(...others.map(([id,o])=>visitTile(id,o)));
 }
@@ -3487,6 +3515,7 @@ function renderVisit(){
   get('visit-card-name').textContent=o.name||'ななしの飼い主';
   const ft=get('friend-toggle');ft.textContent=isFriend(visiting)?'フレンド ✓（解除する）':'フレンドになる';
   ft.onclick=()=>{toggleFriend(visiting);renderVisit();};
+  {const vg=get('visit-gift'), b=giftButton(visiting,get('visit-status'));vg.hidden=!isFriend(visiting);vg.textContent=b.textContent;vg.disabled=b.disabled;vg.onclick=b.onclick;}
   get('visit-friend-id').textContent='ID '+friendCode(visiting);
   get('visit-safety').replaceChildren(safetyRow(visiting));
   renderRoom(get('visit-room'),o.room,o.look||{},o.favorite);
@@ -3507,7 +3536,8 @@ function renderVisit(){
     b.append(m,t);b.onclick=()=>sendStamp(st);return b;
   }));
 }
-function openVisit(id){if(isHiddenOwner(id)) return;visiting=id;get('visit-status').textContent='';visitList.close();visitCard.showModal();renderVisit();}
+function openVisit(id){if(isHiddenOwner(id)) return;visiting=id;get('visit-status').textContent='';visitList.close();visitCard.showModal();renderVisit();
+  recordVisit(id).then(m=>{if(m&&visiting===id&&visitCard.open) get('visit-status').textContent=m;});}
 let sending=false;
 async function sendStamp(st){
   if(!social.db||!social.me||!visiting||sending) return;
@@ -4494,6 +4524,9 @@ document.addEventListener('nyan:owner-saved',publishSoon);
     social.sent=new Map(snap.docs.map(d=>[d.id,d.data().sent||{}]));
     social.likes=new Map(snap.docs.map(d=>{const l=d.data().likes;return [d.id,l&&typeof l==='object'?l:{}];}));
     social.reports=new Map(snap.docs.map(d=>{const r=d.data().reports;return [d.id,r&&typeof r==='object'?r:{}];}));
+    const obj=x=>x&&typeof x==='object'?x:{};
+    social.gifts=new Map(snap.docs.map(d=>[d.id,obj(d.data().gifts)]));social.visits=new Map(snap.docs.map(d=>[d.id,obj(d.data().visits)]));
+    window.nyanCheckGifts?.();
     if(get('photo-studio').open) renderBoard();
     if(visitList.open) renderVisitList(); if(visitCard.open) renderVisit(); if(walk.open||footprints.open) renderMyStamps();
   },()=>{});
@@ -5730,7 +5763,7 @@ function afterMove(previous,messages,i,keyboard){
     const gotTickets=recordModeClear(stage);if(gotTickets) messages.push(`ガチャチケット＋${gotTickets}！`);
     // coins: ★1=20 ★2=30 ★3=50, plus 30 the first time a stage is cleared
     const coinStars=starsNow(), hard=animal==='cat'&&isHardStage(stage), coins=([0,20,30,50][coinStars]+(firstClear?30:0))*(hard?2:1);
-    ownerAvatar.addCoins(coins,`ステージ${stage}クリア`);window.nyanMission?.('nyan',1,coinStars);messages.push(`コイン＋${coins}`+(firstClear?'（初めてクリアボーナス＋30）':'')+(hard?'（難しいステージで2倍！）':''));
+    ownerAvatar.addCoins(coins,`ステージ${stage}クリア`);window.nyanMission?.('nyan',1,coinStars);addWeekScore(score);messages.push(`コイン＋${coins}`+(firstClear?'（初めてクリアボーナス＋30）':'')+(hard?'（難しいステージで2倍！）':''));
     if(stage%5===0){flowers++;messages.push('5ステージごとのごほうびに花＋1');}
     if(firstClear){const it=giveItem();messages.push(`アイテム「${itemTag(it)}${it.name}」＋1`);}
     if(coinStars===3){const it=giveItem();messages.push(`★3ボーナス「${itemTag(it)}${it.name}」＋1`);}
@@ -6339,7 +6372,7 @@ function wanClear(){
   if(stars>(wanData.stars[n]||0)) wanData.stars[n]=stars;
   wanData.stageBest=wanData.stageBest||{};if(wan.score>(wanData.stageBest[n]||0)) wanData.stageBest[n]=wan.score;
   const coins=[0,20,30,50][stars]+(first?30:0);
-  ownerAvatar.addCoins(coins,`わんパズ${n}クリア`);window.nyanMission?.('wan',1,stars);
+  ownerAvatar.addCoins(coins,`わんパズ${n}クリア`);window.nyanMission?.('wan',1,stars);addWeekScore(wan.score);
   const tickets=first?Math.floor(n/10)-Math.floor(wanData.highest/10):0;
   if(first) wanData.highest=n;
   if(tickets){prog().tickets+=tickets;saveProgress(false);}
@@ -6566,7 +6599,94 @@ window.nyanCheckFans=function(){
   showFans();
 };
 setInterval(showFans,3000);document.addEventListener('visibilitychange',showFans);
+// ---- フレンド: 毎日のプレゼント・お部屋訪問ボーナス・今週のランキング ----
+// gifts / visits live in the sender's own stamps/<id> doc: gifts:{<to>:time}, visits:{<to>:time}
+const GIFT_COIN=20, GIFT_GET_MAX=10, GIFT_SEND_COIN=5, GIFT_SEND_MAX=10, VISIT_COIN=10, VISIT_COIN_MAX=5;
+const sameDay=t=>!!t&&new Date(t).toDateString()===new Date().toDateString();
+function dayCount(key){const today=new Date().toDateString(), p=prog()[key];return p&&p.day===today?p:{day:today,n:0};}
+function bumpDay(key){const p=dayCount(key);p.n++;prog()[key]=p;saveProgress();return p.n;}
+const myGifts=()=>social.gifts.get(social.me)||{};
+const giftedToday=id=>sameDay(myGifts()[id]);
+const prune=o=>{const now=Date.now(), out={};for(const k in o) if(typeof o[k]==='number'&&now-o[k]<8*864e5) out[k]=o[k];return out;};
+async function sendGifts(ids){
+  ids=ids.filter(id=>id!==social.me&&!giftedToday(id));
+  if(!social.db||!social.me||!ids.length) return null;
+  const before=Object.values(myGifts()).filter(sameDay).length, now=Date.now(), gifts=prune(myGifts());
+  for(const id of ids) gifts[id]=now;
+  await social.db.doc('stamps/'+social.me).set(stampDoc({gifts}));
+  social.gifts.set(social.me,gifts);
+  const coins=Math.max(0,Math.min(ids.length,GIFT_SEND_MAX-before))*GIFT_SEND_COIN;
+  if(coins){ownerAvatar.addCoins(coins,'フレンドにプレゼント');window.nyanShowNavCoins?.();}
+  return {n:ids.length,coins};
+}
+function giftNote(r,el){if(!r||!el) return;el.textContent=`🎁 ${r.n===1?'':r.n+'人に'}プレゼントを送りました！`+(r.coins?` ＋${r.coins}コイン`:'（今日の送ったボーナスはおしまい）');}
+function giftButton(id,statusEl){
+  const b=document.createElement('button');b.type='button';b.className='pill gift-btn';
+  const done=giftedToday(id);b.textContent=done?'🎁 送った':'🎁 送る';b.disabled=done;
+  b.onclick=async e=>{e.stopPropagation();b.disabled=true;
+    try{giftNote(await sendGifts([id]),statusEl);}catch{statusEl.textContent='プレゼントを送れなかったよ。';}
+    if(visitList.open) renderVisitList();if(visitCard.open) renderVisit();};
+  return b;
+}
+// gifts that reached me
+let giftQueue=[];
+window.nyanCheckGifts=function(){
+  if(!social.me) return;
+  const got={...(prog().giftGot&&typeof prog().giftGot==='object'?prog().giftGot:{})}, now=Date.now();let coins=0;
+  for(const [from,g] of social.gifts){
+    const t=g?.[social.me];
+    if(from===social.me||typeof t!=='number'||now-t>7*864e5||t<=(got[from]||0)||isHiddenOwner(from)) continue;
+    got[from]=t;let c=0;if(dayCount('giftDay').n<GIFT_GET_MAX){bumpDay('giftDay');c=GIFT_COIN;coins+=c;}
+    giftQueue.push({from,coins:c});
+  }
+  if(giftQueue.length){prog().giftGot=got;saveProgress();if(coins){ownerAvatar.addCoins(coins,'フレンドからのプレゼント');window.nyanShowNavCoins?.();}}
+  showGifts();
+};
+function showGifts(){
+  if(!giftQueue.length||document.querySelector('dialog[open]')||!get('play-area').hidden||document.hidden) return;
+  const list=giftQueue;giftQueue=[];
+  get('gift-list').replaceChildren(...list.map(({from,coins})=>{const row=document.createElement('div');row.className='fan-row';
+    const b=document.createElement('b');const n=document.createElement('span');n.textContent=fanName(from)+' さん';b.append(n,'からプレゼントが届きました '+(coins?`＋${coins}コイン`:'（今日のコインは受け取り済み）'));row.append(b);
+    if(isFriend(from)&&!giftedToday(from)){const r=document.createElement('button');r.type='button';r.className='pill';r.textContent='🎁 お返しする';
+      r.onclick=async()=>{r.disabled=true;try{const x=await sendGifts([from]);r.textContent='送りました'+(x?.coins?` ＋${x.coins}コイン`:'');}catch{r.textContent='送れなかったよ';}};row.append(r);}
+    else if(!isFriend(from)&&social.owners.has(from)){const a=document.createElement('button');a.type='button';a.className='pill';a.textContent='フレンドになる';a.onclick=()=>{toggleFriend(from);a.textContent='フレンド ✓';a.disabled=true;};row.append(a);}
+    if(social.owners.has(from)){const go=document.createElement('button');go.type='button';go.className='pill';go.textContent='会いに行く';go.onclick=()=>{get('gift-pop').close();openVisit(from);};row.append(go);}
+    return row;}));
+  get('gift-pop').showModal();
+}
+setInterval(showGifts,3000);document.addEventListener('visibilitychange',showGifts);
+// visiting a room leaves a footprint; a friend's room gives coins once a day
+async function recordVisit(id){
+  if(!social.db||!social.me||id===social.me) return '';
+  const mine=social.visits.get(social.me)||{};if(sameDay(mine[id])) return '';
+  const v=prune(mine);v[id]=Date.now();social.visits.set(social.me,v);
+  try{await social.db.doc('stamps/'+social.me).set(stampDoc({visits:v}));}catch{}
+  if(!isFriend(id)||dayCount('visitDay').n>=VISIT_COIN_MAX) return '';
+  const n=bumpDay('visitDay');ownerAvatar.addCoins(VISIT_COIN,'フレンドのお部屋に遊びに行った');window.nyanShowNavCoins?.();
+  return `🏠 遊びに来たボーナス ＋${VISIT_COIN}コイン（今日はあと${VISIT_COIN_MAX-n}回）`;
+}
+// this week's points (Monday to Sunday), shown to friends through the public profile
+function weekKey(){const d=new Date(), m=new Date(d.getFullYear(),d.getMonth(),d.getDate()-((d.getDay()+6)%7));return `${m.getFullYear()}-${m.getMonth()+1}-${m.getDate()}`;}
+function weekScore(){const w=prog().week;return w&&w.w===weekKey()?Number(w.s)||0:0;}
+function addWeekScore(n){n=Math.max(0,Math.round(Number(n)||0));if(!n) return;prog().week={w:weekKey(),s:weekScore()+n};saveProgress();publishSoon();}
+function openRanking(){
+  const w=weekKey();
+  const ids=[social.me,...(player.friends||[]).filter(id=>id&&id!==social.me&&social.owners.has(id)&&!isHiddenOwner(id))].filter(Boolean);
+  const rows=ids.map(id=>{const me=id===social.me, o=me?null:social.owners.get(id);return {id,me,o,s:me?weekScore():(o?.wk?.w===w?Math.max(0,Number(o.wk.s)||0):0)};}).sort((a,b)=>b.s-a.s||(b.me?1:0)-(a.me?1:0));
+  if(!rows.length) rows.push({me:true,s:weekScore()});
+  let rank=0,prev=-1;
+  get('rank-list').replaceChildren(...rows.map((r,i)=>{if(r.s!==prev){rank=i+1;prev=r.s;}
+    const li=document.createElement('li');if(r.me) li.className='me';
+    const rk=document.createElement('b');rk.className='rk';rk.textContent=r.s?(['🥇','🥈','🥉'][rank-1]||rank):'－';
+    const c=document.createElement('canvas');c.width=c.height=120;{const lk=r.me?ownerAvatar.look():(r.o?.look||{});let tries=0;const paint=()=>{if(!ownerAvatar.paintLook(c,lk,'icon-bust')&&++tries<15) setTimeout(paint,300);};paint();}
+    const nm=document.createElement('span');nm.className='nm';nm.textContent=r.me?'あなた':(r.o?.name||'名無しの飼い主');
+    const sc=document.createElement('span');sc.className='sc';sc.textContent=r.s.toLocaleString('ja-JP')+'点';
+    li.append(rk,c,nm,sc);if(!r.me) li.onclick=()=>{get('rank-pop').close();openVisit(r.id);};return li;}));
+  get('rank-note').textContent='月曜日から今日までに、にゃんパズ・わんパズをクリアした点数の合計だよ。毎週月曜日にリセットされるよ。'+(rows.length<2?'\nフレンドを増やすと、一緒に競えるよ！':'');
+  get('rank-pop').showModal();
+}
 const NEWS=[
+  {d:'2026-12-12',t:'フレンドと遊べることが増えたよ',b:'フレンドに毎日🎁プレゼントを送れるようになったよ（送っても届いてもコインがもらえるよ）。フレンドのお部屋に遊びに行くとボーナスコイン、「今週のランキング」でフレンドと点数を比べられるよ。'},
   {d:'2026-12-12',t:'♡を送るとコインがもらえるようになったよ',b:'みんなのコーデで♡を1回送るごとに5コイン（1日50コインまで）もらえるよ。'},
   {d:'2026-12-12',t:'フレンドのお知らせができたよ',b:'だれかがあなたをフレンドに追加すると、ゲームを開いたときにお知らせが出るよ。'},
   {d:'2026-12-11',t:'ガチャの確率が見られるようになったよ',b:'ガチャの画面の「確率」から、レア度ごとと、1つずつの確率が見られるよ。'},
