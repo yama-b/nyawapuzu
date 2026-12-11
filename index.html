@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="c0790ff">
+<meta name="nyawa-build" content="a17407a">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -1562,6 +1562,8 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
 .bonus-days li.bonus-last .bonus-ticket{display:flex;align-items:center;justify-content:center;gap:2px;font-size:13px;margin-top:-2px;font-weight:800;color:#c0729a;white-space:nowrap}.bonus-days li.bonus-last .bonus-ticket .tk-ic{width:20px;height:20px}
 .room-place .spot-line{display:flex;align-items:center;gap:8px;flex:0 0 100%;padding-left:8px}.room-place .spot-line>span{min-width:3.2em}.room-place .spot-line>div{display:flex;gap:6px}
 .room-options:has(.spot-panel){display:block!important}.room-options .spot-panel{display:grid;align-content:start;gap:12px;padding:4px 2px}.spot-card{background:#fff;border-radius:18px;padding:12px;box-shadow:0 4px 14px #8fbfe022;border:1.5px solid #e3eef7}.spot-card>b{display:block;margin:0 2px 10px;font-size:15px;font-weight:900;color:#52758e}.spot-btns{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px}.spot-btn{display:grid;justify-items:center;gap:4px;padding:12px 4px;border:1.5px solid #dbe9f4;border-radius:14px;background:#f4f9fd;font:inherit;font-size:14px;font-weight:800;color:#6f90a9;cursor:pointer;box-shadow:none!important;min-height:0!important}.spot-btn svg{width:24px;height:24px}.spot-btn[aria-pressed=true]{background:#fbeef4;border-color:#e2a6c2;color:#c0729a}
+.pr-rank{display:flex;align-items:center;gap:8px;width:100%;margin-top:12px;padding:11px 14px;border:0;border-radius:14px;background:#fdf6e3;font:inherit;font-size:14px;font-weight:800;color:#a98a3c;cursor:pointer;box-shadow:none!important;min-height:0!important}.pr-rank svg{width:20px;height:20px;flex:none}.pr-rank span{flex:1;text-align:left}.pr-rank i{font-style:normal;font-size:20px}
+#rank-pop .rk-x:focus{outline:none!important;box-shadow:none!important}
 </style>
 </head>
 <body data-screen="home">
@@ -1889,7 +1891,7 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
     <li>行った先で<b>スタンプ</b>を押して、足あとを残せるよ。お部屋に行くだけでも、相手の「来てくれた人」に名前が残るよ。</li>
     <li><b><i class="ic ic-gift" aria-hidden="true"></i>プレゼント</b>：フレンド1人に1日1回送れるよ（フレンド一覧の「送る」か「みんなにプレゼント」）。送ると1人5コイン（1日50コインまで）、届いた人は1つ20コイン（1日10個まで）もらえるよ。</li>
     <li><b>お部屋訪問ボーナス</b>：フレンドのお部屋に遊びに行くと、1人につき1日1回10コイン（1日5人まで）もらえるよ。</li>
-    <li><b><i class="ic ic-trophy" aria-hidden="true"></i>今週のランキング</b>：月曜日から日曜日までに、にゃんパズ・わんパズをクリアした点数の合計を、フレンドと比べられるよ。毎週月曜日にリセットされるよ。<br>フレンドに<b>抜かれると</b>お知らせが出るよ。<br>月曜日に先週の<b>ごほうび</b>がもらえるよ：1位 300コイン＋ガチャチケット1枚・2位 200コイン・3位 100コイン・それ以外も参加賞 50コイン（1〜3位のごほうびは、フレンドも先週遊んでいたときだけ）。</li>
+    <li><b><i class="ic ic-trophy" aria-hidden="true"></i>今週のランキング</b>：月曜日から日曜日までに、にゃんパズ・わんパズをクリアした点数の合計を、フレンドと比べられるよ。毎週月曜日にリセットされるよ。ほかの飼い主のページや、飼い主プロフィールの<b>プレイ記録</b>の「今週のランキングを見る」から見られるよ。<br>フレンドに<b>抜かれると</b>お知らせが出るよ。<br>月曜日に先週の<b>ごほうび</b>がもらえるよ：1位 300コイン＋ガチャチケット1枚・2位 200コイン・3位 100コイン・それ以外も参加賞 50コイン（1〜3位のごほうびは、フレンドも先週遊んでいたときだけ）。</li>
     <li>いやなことをされたら、その人のプロフィールカードかお部屋の下にある<b>ブロック</b>・<b>通報する</b>を押してね。ブロックすると、その人のコーデ・カード・お部屋・足あとが見えなくなるよ。</li>
     <li><b>通報</b>は理由を選んで送るよ（一緒にブロックもできるよ）。通報はにゃわパズの運営にとどくよ。何人もから通報された人は、みんなから見えなくなるよ。</li>
     <li>ブロックした人は、アイコン・フレーム・名前の画面の<b>ブロックした人</b>から解除できるよ。</li>
@@ -2048,6 +2050,7 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
       <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M8 3.5v4M16 3.5v4M4 10h16M9 14.5l2 2 4-4"/></svg><span><dt>連続ログイン</dt><dd id="card-streak"></dd></span></div>
       <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.3a4.2 4.2 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/></svg><span><dt>飼い主歴</dt><dd id="card-since"></dd></span></div>
     </dl>
+    <button type="button" class="pr-rank" id="pr-rank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v4a5 5 0 0 1-10 0z M7 6H4v1.5A3 3 0 0 0 7 10.5 M17 6h3v1.5a3 3 0 0 1-3 3 M12 13v4 M8.5 20h7 M10 17h4v3h-4z"/></svg><span>今週のランキングを見る</span><i aria-hidden="true">›</i></button>
   </div>
   <h3 class="pr-head">お気に入りの子<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="7" cy="9" rx="1.8" ry="2.3"/><ellipse cx="11" cy="5.8" rx="1.8" ry="2.3"/><ellipse cx="15.5" cy="6.5" rx="1.8" ry="2.3"/><ellipse cx="18.5" cy="10.5" rx="1.7" ry="2.1"/><path d="M8.5 17c0-3 2.3-5.5 4.8-5.5s4.2 2.3 4.2 4.6c0 2.4-2 3.4-4.3 3.4S8.5 19 8.5 17z"/></svg></h3>
   <div class="pet-now">
@@ -6975,6 +6978,7 @@ window.nyanCheckRank=function(){
 const RK_PERSON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c.8-3.8 3.6-6 7-6s6.2 2.2 7 6"/></svg>', RK_CROWN='<svg class="pod-crown" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8l4.2 4 4.3-6.5 4.3 6.5 4.2-4-1.6 10h-13.8z"/></svg>';
 function paintRetry(c,look){let tries=0;const paint=()=>{if(!ownerAvatar.paintLook(c,look,'icon-bust')&&++tries<15) setTimeout(paint,300);};paint();}
 function rkAvatar(look,box){const c=document.createElement('canvas');c.width=c.height=120;paintRetry(c,look);box.replaceChildren(c);}
+get('pr-rank').onclick=()=>openRanking();
 function openRanking(){
   const w=weekKey();
   const ids=[social.me,...(player.friends||[]).filter(id=>id&&id!==social.me&&social.owners.has(id)&&!isHiddenOwner(id))].filter(Boolean);
