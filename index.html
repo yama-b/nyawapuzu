@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="5bda63c">
+<meta name="nyawa-build" content="b7a7d1a">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -1500,6 +1500,8 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
 #my-room,#my-room *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#my-room img{-webkit-user-drag:none}
 .fan-list{display:grid;gap:8px;margin:12px 0;max-height:min(50vh,380px);overflow:auto}.fan-row{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px;padding:8px 10px;border-radius:16px;background:#ffffffc8;box-shadow:0 0 0 2px #f6c9dc;color:#46708f;font-size:13px;font-weight:800;text-align:left}.fan-row b{flex:1 1 100%;min-width:0;line-height:1.4}.fan-row b span{display:block;font-size:15px;color:#c4618d;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fan-row .pill{font-size:12px;padding:5px 10px;min-height:0;flex:none}
 #update-bar{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9999;padding:9px 16px;border:0;border-radius:99px;background:#f59fc0;color:#fff;font:900 13px "M PLUS Rounded 1c",sans-serif;box-shadow:0 4px 14px #d0588b55;white-space:nowrap;cursor:pointer}
+.tut-card{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 10px;width:min(88vw,380px);margin:0 auto;padding:10px 14px;border-radius:18px;background:#fffffff0;box-shadow:0 0 0 2px #f6c9dc,0 4px 12px #e98fb444;text-align:left;color:#46708f}.tut-card[hidden]{display:none!important}.tut-card small{grid-column:1;font-size:11px;font-weight:900;color:#e0568f}.tut-card b{grid-column:1;font-size:14px;line-height:1.4;color:#3f6d93}.tut-card span{grid-column:1;font-size:11px;font-weight:800;color:#c99a2e}.tut-card .pill{grid-column:2;grid-row:1/4;background:#f59fc0!important;color:#fff!important;border:0!important;font-weight:900;padding:8px 14px;min-height:0}.tut-pop-msg{white-space:pre-line;font-weight:800;color:#46708f;line-height:1.6;margin:10px 0}
+.guide-tut{font-size:13px;font-weight:700;color:#46708f;line-height:1.6;margin:8px 4px}.guide-tut .pill{font-size:12px;padding:4px 10px;min-height:0;margin-top:4px}
 </style>
 </head>
 <body data-screen="home">
@@ -1515,7 +1517,7 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
 <section class="welcome" id="welcome" aria-label="にゃわパズのホーム">
   <div class="welcome-wordmark"><h1 class="nyawa-title"><img class="nyawa-logo" src="nyawa-logo2.webp" width="900" height="465" alt="にゃわパズ"></h1></div>
   <div class="animal-choice" id="animal-choice" role="group" aria-label="遊ぶパズルを選ぶ"><button class="animal-option" type="button" data-animal="cat" aria-pressed="true"><img class="animal-face" src="ui/face-cat.webp" alt="" aria-hidden="true"><img class="animal-logo" src="nyan-logo.webp?l2" alt="にゃんパズ"></button><button class="animal-option" type="button" data-animal="dog" aria-pressed="false"><img class="animal-face" src="ui/face-dog.webp" alt="" aria-hidden="true"><img class="animal-logo" src="wan-logo.webp?l2" alt="わんパズ"></button></div>
-  <div class="welcome-actions"><button class="primary welcome-play" id="start-puzzle" type="button">パズルで遊ぶ</button></div><div class="welcome-tools"><button class="pill img-btn home-tool" id="welcome-guide" type="button" aria-label="遊び方" style="background-image:url(ui/btn-guide.webp?b2)">遊び方</button><button class="pill home-tool home-label" id="welcome-bonus" type="button" aria-label="ログインボーナス"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7h-2.2c.1-.3.2-.7.2-1a3 3 0 0 0-5.5-1.7L12 5l-.5-.7A3 3 0 0 0 6 6c0 .3.1.7.2 1H4a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h7V7h2v5h7a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1zM9 7a1 1 0 1 1 1-1v1H9zm6 0h-1V6a1 1 0 1 1 1 1zM4 13v7a1 1 0 0 0 1 1h6v-8H4zm9 8h6a1 1 0 0 0 1-1v-7h-7v8z"/></svg><span>ログイン<br>ボーナス</span></button><button class="pill home-tool home-label mission-open" id="welcome-mission" type="button" aria-label="今日のミッション"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6a2 2 0 0 1 2 2h1a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h1a2 2 0 0 1 2-2zm0 2v1h6V5H9zm-.7 6.3-1.4 1.4 2.6 2.6 5.1-5.1-1.4-1.4-3.7 3.7-1.2-1.2zM8 17v1.5h8V17H8z"/></svg><span>今日の<br>ミッション</span><b class="mission-dot" id="mission-dot" hidden></b></button><button class="pill home-tool home-label" id="welcome-news" type="button" aria-label="お知らせ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a2.4 2.4 0 0 0 2.4-2.3H9.6A2.4 2.4 0 0 0 12 22zm7-5.6-1.6-1.7V10c0-2.9-1.6-5.3-4.3-6V3.4a1.1 1.1 0 0 0-2.2 0V4c-2.7.7-4.3 3.1-4.3 6v4.7L5 16.4V18h14z"/></svg><span>お知らせ</span><b class="mission-dot" id="news-dot" hidden></b></button></div>
+  <div class="tut-card" id="tut-card" hidden><small id="tut-step"></small><b id="tut-text"></b><span id="tut-reward"></span><button class="pill" id="tut-go" type="button"></button></div><div class="welcome-actions"><button class="primary welcome-play" id="start-puzzle" type="button">パズルで遊ぶ</button></div><div class="welcome-tools"><button class="pill img-btn home-tool" id="welcome-guide" type="button" aria-label="遊び方" style="background-image:url(ui/btn-guide.webp?b2)">遊び方</button><button class="pill home-tool home-label" id="welcome-bonus" type="button" aria-label="ログインボーナス"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7h-2.2c.1-.3.2-.7.2-1a3 3 0 0 0-5.5-1.7L12 5l-.5-.7A3 3 0 0 0 6 6c0 .3.1.7.2 1H4a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h7V7h2v5h7a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1zM9 7a1 1 0 1 1 1-1v1H9zm6 0h-1V6a1 1 0 1 1 1 1zM4 13v7a1 1 0 0 0 1 1h6v-8H4zm9 8h6a1 1 0 0 0 1-1v-7h-7v8z"/></svg><span>ログイン<br>ボーナス</span></button><button class="pill home-tool home-label mission-open" id="welcome-mission" type="button" aria-label="今日のミッション"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6a2 2 0 0 1 2 2h1a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h1a2 2 0 0 1 2-2zm0 2v1h6V5H9zm-.7 6.3-1.4 1.4 2.6 2.6 5.1-5.1-1.4-1.4-3.7 3.7-1.2-1.2zM8 17v1.5h8V17H8z"/></svg><span>今日の<br>ミッション</span><b class="mission-dot" id="mission-dot" hidden></b></button><button class="pill home-tool home-label" id="welcome-news" type="button" aria-label="お知らせ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a2.4 2.4 0 0 0 2.4-2.3H9.6A2.4 2.4 0 0 0 12 22zm7-5.6-1.6-1.7V10c0-2.9-1.6-5.3-4.3-6V3.4a1.1 1.1 0 0 0-2.2 0V4c-2.7.7-4.3 3.1-4.3 6v4.7L5 16.4V18h14z"/></svg><span>お知らせ</span><b class="mission-dot" id="news-dot" hidden></b></button></div>
   <div class="first-steps" id="first-steps" hidden><img src="ui/first-steps.webp" width="900" height="442" alt="初めての方へ　1. パズルで遊んでコインをためよう　2. コインでガチャを回して、服や家具をゲット　3. 着せ替えやお部屋を、好きなように飾ろう"></div>
   <img class="home-team-logo" src="ui/chomu-banner.webp" width="800" height="183" alt="ちょむGAMES">
 </section>
@@ -1611,6 +1613,7 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
 <dialog class="settings owner-card guide-dialog" id="guide" aria-labelledby="guide-title">
   <h2 id="guide-title">遊び方・できること</h2>
   <img class="guide-first" src="ui/first-steps.webp" width="900" height="442" alt="はじめての方へ　1. パズルで遊んでコインをためよう　2. コインでガチャを回して、服や家具をゲット　3. 着せ替えやお部屋を、好きなように飾ろう">
+  <p class="guide-tut">初めて遊ぶときは、ホーム画面に<b>はじめての案内</b>（3ステップ）が出るよ。パズルをクリア → ガチャを回す → 着せ替えで保存、の順にやってみてね。できるとコインがもらえるよ（1回だけ）。 <button class="pill" id="tut-replay" type="button">案内をもう一度見る</button></p>
   <p class="visit-note">にゃわパズでできることだよ。気になるところをタップしてね。</p>
   <details class="how-to"><summary>ボタンの説明（画面ごと）</summary><ol>
     <li>パズル・着せ替え・模様替え・写真館・ガチャの画面を初めて開いたときだけ、ボタンを丸でかこんで、何のボタンか教えてくれるよ（2回目からは出ないよ）。</li>
@@ -2142,6 +2145,11 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
   <h2 id="news-title">お知らせ</h2>
   <ul class="news-list" id="news-list"></ul>
   <div class="bonus-buttons"><form method="dialog"><button class="pill">閉じる</button></form></div>
+</dialog>
+<dialog class="settings profile bonus-dialog mission-dialog" id="tut-pop" aria-labelledby="tut-pop-title">
+  <h2 id="tut-pop-title">できた！</h2>
+  <p class="tut-pop-msg" id="tut-pop-msg"></p>
+  <div class="bonus-buttons"><button class="pill primary" id="tut-pop-go" type="button"></button><form method="dialog"><button class="pill">閉じる</button></form></div>
 </dialog>
 <dialog class="settings profile bonus-dialog mission-dialog fan-dialog" id="fan-pop" aria-labelledby="fan-title">
   <h2 id="fan-title">フレンドに追加されました</h2>
@@ -3220,6 +3228,7 @@ function applySaveData(data){
     if(Number.isSafeInteger(data.progress.dupes)&&data.progress.dupes>=0) pr.dupes=data.progress.dupes;
     if(typeof data.progress.newsSeen==='string'&&data.progress.newsSeen.length<12&&data.progress.newsSeen>(pr.newsSeen||'')) pr.newsSeen=data.progress.newsSeen;
     if(data.progress.likeCoin&&typeof data.progress.likeCoin==='object'&&Array.isArray(data.progress.likeCoin.keys)&&data.progress.likeCoin.day===new Date().toDateString()&&(!pr.likeCoin||pr.likeCoin.day!==data.progress.likeCoin.day||pr.likeCoin.keys.length<data.progress.likeCoin.keys.length)) pr.likeCoin={day:data.progress.likeCoin.day,keys:data.progress.likeCoin.keys.filter(k=>typeof k==='string').slice(0,20)};
+    if(data.progress.tut&&typeof data.progress.tut.step==='number'&&(!pr.tut||data.progress.tut.step>pr.tut.step)) pr.tut={step:data.progress.tut.step,paid:Array.isArray(data.progress.tut.paid)?data.progress.tut.paid.filter(Number.isInteger):[]};
     if(data.progress.fans&&typeof data.progress.fans==='object'){if(!pr.fans||typeof pr.fans!=='object') pr.fans={};for(const [k,v] of Object.entries(data.progress.fans)) if(typeof v==='string'&&v.length<12&&k.length<80&&!pr.fans[k]) pr.fans[k]=v;}
     if(Array.isArray(data.progress.coach)){if(!Array.isArray(pr.coach)) pr.coach=[];for(const k of data.progress.coach) if(typeof k==='string'&&k.length<40&&!pr.coach.includes(k)) pr.coach.push(k);}
     saveProgress(false);
@@ -4965,10 +4974,11 @@ get('share-img-room').onclick=()=>{get('share-pick').close();openRoomZoom(validR
   // checked again after the cloud save comes back (a new link or browser starts with empty storage)
   const check=()=>{let seen=false;try {seen=!!localStorage.getItem('nyan-first-steps');} catch {}
     try {const pr=prog();if((player.highest||0)>0||(pr.cat?.highest||0)>0||(pr.dog?.highest||0)>0||(JSON.parse(localStorage.getItem('nyan-wan')||'{}').highest||0)>0) seen=true;} catch {}
-    if(seen) done(); else {card.hidden=false;card.parentElement.classList.add('has-steps');}};
+    if(seen){done();window.nyanTutSkip?.();} else {card.hidden=false;card.parentElement.classList.add('has-steps');window.nyanTutStart?.(true);}};
   window.nyanCheckFirstSteps=check;check();
   get('start-puzzle').addEventListener('click',done);})();
 get('welcome-guide').onclick=openGuide;
+get('tut-replay').onclick=()=>{window.nyanTutStart?.(false);get('guide').close();};
 // わんパズ full-screen: bottom menu bar
 (()=>{const g=id=>document.getElementById(id);
 
@@ -6467,6 +6477,7 @@ get('open-home').onclick=()=>{
     save();render();get('mission-status').textContent=msg;window.nyanShowNavCoins?.();
   }
   window.nyanMission=(kind,count=1,stars=0)=>{
+    window.nyanTut?.(kind);
     load();
     for(const id of st.ids){const m=POOL[id];if(st.got[id]) continue;
       if(m.on===kind||(m.on==='star3'&&stars>=3&&(kind==='nyan'||kind==='wan'))) st.n[id]=(st.n[id]||0)+count;}
@@ -6486,6 +6497,48 @@ get('open-home').onclick=()=>{
 })();
 // ---- お知らせ: new gacha themes (from GACHA_THEMES, only once they have started — never ahead) + the NEWS list below.
 // Add a line to NEWS when something new comes to the game: {d:'YYYY-MM-DD', t:'title', b:'text'}. Each shows for 60 days.
+// ---- 最初の案内: 3 steps for new players (パズルをクリア → ガチャ → 着せ替えを保存), each with a coin reward (once) ----
+(()=>{
+  const STEPS=[
+    {text:'にゃんパズかわんパズを1回クリアしよう',go:'パズルで遊ぶ',coins:300,on:k=>k==='nyan'||k==='wan',open:()=>get('start-puzzle').click(),next:'コインがたまったね！ 次はガチャを回してみよう。'},
+    {text:'コインでガチャを1回まわそう',go:'ガチャへ',coins:100,on:k=>k==='gacha',open:()=>openGachaHub(),next:'服や家具が手に入ったね！ 次は着せ替えで着てみよう。'},
+    {text:'着せ替えで服を着て「保存する」を押そう',go:'着せ替えへ',coins:300,on:k=>k==='dress',open:()=>get('open-owner').click(),next:'これで案内はおしまい！ お部屋の模様替えや写真館、お散歩でほかの飼い主さんに会うこともできるよ。わからないときは「遊び方」を見てね。'}];
+  const load=()=>{let a=null;try{a=JSON.parse(localStorage.getItem('nyan-tut')||'null');}catch{}const p=prog().tut;if(p&&(!a||p.step>a.step)) a=p;return a&&typeof a.step==='number'?a:null;};
+  const store=t=>{try{localStorage.setItem('nyan-tut',JSON.stringify(t));}catch{}prog().tut=t;saveProgress();};
+  let popQueue=null;
+  function render(){
+    const t=load(), card=get('tut-card');
+    if(!t||t.step<1||t.step>STEPS.length){card.hidden=true;return;}
+    const st=STEPS[t.step-1];card.hidden=false;
+    get('tut-step').textContent=`はじめての案内 ${t.step} / ${STEPS.length}`;get('tut-text').textContent=st.text;
+    get('tut-reward').textContent=(t.paid||[]).includes(t.step)?'':`できたら ＋${st.coins}コイン`;
+    get('tut-go').textContent=st.go;get('tut-go').onclick=st.open;
+  }
+  function showPop(){
+    if(!popQueue||document.querySelector('dialog[open]')||!get('play-area').hidden) return;
+    const {msg,step}=popQueue;popQueue=null;
+    get('tut-pop-msg').textContent=msg;
+    const nx=STEPS[step];const b=get('tut-pop-go');b.hidden=!nx;
+    if(nx){b.textContent=nx.go;b.onclick=()=>{get('tut-pop').close();nx.open();};}
+    get('tut-pop').showModal();
+  }
+  window.nyanTut=kind=>{
+    const t=load();if(!t||t.step<1||t.step>STEPS.length) return;
+    const st=STEPS[t.step-1];if(!st.on(kind)) return;
+    t.paid=t.paid||[];let got='';
+    if(!t.paid.includes(t.step)){t.paid.push(t.step);ownerAvatar.addCoins(st.coins,'はじめての案内');got=`＋${st.coins}コイン！\n`;}
+    const done=t.step;t.step++;store(t);render();
+    popQueue={msg:got+st.next,step:done};setTimeout(showPop,600);
+  };
+  window.nyanTutStart=(fresh)=>{const t=load()||{step:0,paid:[]};if(fresh&&t.step!==0) return;t.step=1;store(t);render();};
+  document.addEventListener('nyan:owner-saved',()=>window.nyanTut('dress'));
+  setInterval(showPop,1500);
+  document.addEventListener('nyan:data-changed',()=>setTimeout(render,50));
+  // someone who already played (found after the cloud save comes back) skips an untouched guide
+  window.nyanTutSkip=()=>{const t=load();if(t&&t.step===1&&!(t.paid||[]).length){t.step=0;store(t);render();}};
+  if(!get('first-steps').hidden) window.nyanTutStart(true);
+  window.nyanTutRender=render;render();
+})();
 // ---- フレンド通知: someone added me as a friend (their public profile lists my id in `fr`) ----
 const fanStore={get(){let a={};try{a=JSON.parse(localStorage.getItem('nyan-fans')||'{}')||{};}catch{}const p=prog().fans;if(p&&typeof p==='object') for(const k in p) if(!a[k]||p[k]<a[k]) a[k]=p[k];return a;},
   set(a){try{localStorage.setItem('nyan-fans',JSON.stringify(a));}catch{}prog().fans=a;saveProgress();}};
