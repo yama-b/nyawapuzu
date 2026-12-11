@@ -18,7 +18,9 @@
 (()=>{
   const H=location.hostname;
   if(window.claude||!(/\.github\.io$/.test(H)||/[?&]selfhost\b/.test(location.search))) return;
-  const FIREBASE_CONFIG=null; // ← Firebase のプロジェクトを作ったら、ここに設定を入れる
+  // Firebase の設定（ページに書いて公開するもの。パスワードではない）
+  const FIREBASE_CONFIG={apiKey:"AIzaSyAZIHT4JrM41b_0eiNqT0Q0WXwi2SdF4rw",authDomain:"nyawapuzu.firebaseapp.com",projectId:"nyawapuzu",
+    storageBucket:"nyawapuzu.firebasestorage.app",messagingSenderId:"107040792125",appId:"1:107040792125:web:f10554b4a0287629009454"};
   let ready=null;
   const fb=()=>!FIREBASE_CONFIG?Promise.resolve(null):ready||(ready=(async()=>{
     const B='https://www.gstatic.com/firebasejs/10.12.2/';
