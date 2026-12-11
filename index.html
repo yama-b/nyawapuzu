@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="b065510">
+<meta name="nyawa-build" content="44dddac">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -2504,8 +2504,10 @@ function chip(note,time,level,decay,type,bus){
   const o=audio.createOscillator();o.type=type;o.frequency.value=440*2**((note-69)/12);
   o.connect(v);o.start(time);o.stop(time+decay+.02);
 }
+// notes are booked this far ahead, so a busy moment on the phone (animations, saving) does not leave gaps
+const BGM_AHEAD=.7;
 function scheduleWanMusic(){
-  while(noteTime<audio.currentTime+.16){
+  while(noteTime<audio.currentTime+BGM_AHEAD){
     const bar=Math.floor(musicStep/8)%8, slot=musicStep%8, chord=wanChords[bar];
     const note=wanMelody[bar][slot];
     if(note) chip(note,noteTime,.022,.2,'square',musicBus);
@@ -2550,7 +2552,7 @@ function scheduleMusic(){
   if(audio.state!=='running') return;
   if(noteTime<audio.currentTime) noteTime=audio.currentTime+.04;
   if(musicSong==='wan') return scheduleWanMusic();
-  while(noteTime<audio.currentTime+.16){
+  while(noteTime<audio.currentTime+BGM_AHEAD){
     const bar=Math.floor(musicStep/8), slot=musicStep%8, chord=chords[bar];
     const note=melody[bar][slot];
     if(note) pluck(note,noteTime,.027,.53,true,musicBus);
@@ -2569,7 +2571,7 @@ function startMusic(){
   musicBus.connect(audio.destination);
   musicStep=0;noteTime=audio.currentTime+.06;
   scheduleMusic();
-  musicTimer=setInterval(scheduleMusic,70);
+  musicTimer=setInterval(scheduleMusic,120);
 }
 function stopMusic(){
   if(musicTimer===undefined) return;
