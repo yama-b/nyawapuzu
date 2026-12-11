@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="3547ca6">
+<meta name="nyawa-build" content="8be9e83">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -413,6 +413,11 @@ body[data-animal] h1:has(.mode-logo){width:100%;justify-content:center;align-sel
 .card-pet canvas{width:32px;height:32px;flex:none}
 .card-comment-label{display:grid!important;gap:4px;font-size:13px;margin:0 0 10px}
 .card-comment-label input{width:100%!important;font-size:16px;padding:8px 12px;border:2px solid #d3edfa;border-radius:14px;background:#fff;color:#46708f;font-family:inherit}
+#owner-card .pr-head{justify-content:flex-start!important;gap:6px}#owner-card .pr-head svg{margin-left:auto}.pr-head{display:flex!important;align-items:center;justify-content:space-between;margin:14px 4px 8px!important;font-size:18px!important;font-weight:900;color:#52758e!important;background:none!important;border:0!important;padding:0!important;text-align:left}.pr-head svg{width:22px;height:22px;color:#8fb0cb}
+.pr-card{margin:0 0 14px;padding:14px;border-radius:24px;background:#fff;box-shadow:0 4px 14px #8fbfe022;color:#52758e;text-align:center}
+.pr-best{display:grid;justify-items:center;padding:14px 8px 12px;border-radius:18px;background:#edf4fb}.pr-best small{font-size:12.5px;color:#8aa6bb;font-weight:600}.pr-best b{font-family:"Quicksand","M PLUS Rounded 1c",sans-serif;font-size:36px;line-height:1.15;font-weight:800;color:#52758e}.pr-best span{font-size:12px;color:#7f9db5;font-weight:700}
+.pr-modes{display:grid;grid-template-columns:1fr 1fr;padding:12px 0 12px;border-bottom:1px solid #e9f1f7}.pr-modes div{display:grid;justify-items:center}.pr-modes span{font-size:13px;color:#8aa6bb;font-weight:600}.pr-modes b{font-family:"Quicksand","M PLUS Rounded 1c",sans-serif;font-size:28px;line-height:1.15;font-weight:800;color:#5f86a6}.pr-modes small{font-size:11.5px;color:#7f9db5;font-weight:700}
+.pr-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 8px;margin:12px 0 0;text-align:left}.pr-grid>div{display:flex;align-items:center;gap:8px;min-width:0}.pr-grid svg{flex:none;width:24px;height:24px;color:#9db7cd}.pr-grid span{display:grid;min-width:0}.pr-grid dt{font-size:11.5px;color:#8aa6bb;font-weight:600}.pr-grid dd{margin:0;font-size:17px;font-weight:800;color:#52758e;white-space:nowrap}
 .card-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:0 0 12px}
 .card-stats div{background:linear-gradient(#ffffff,#eef7ff);border:2px solid #fff;box-shadow:0 0 0 2px #d8eefa;border-radius:16px;padding:6px 4px;text-align:center}
 .card-stats dt{font-size:11px;color:#6f90a9}.card-stats dd{margin:2px 0 0;font-size:15px;font-weight:800;color:#46708f}
@@ -1996,14 +2001,18 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
   <button class="card-pubopen" id="card-pubopen" type="button"><span class="cpo-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.4" y="5" width="19.2" height="14" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="5.4" y="8.2" width="6.4" height="7.6" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8.6" cy="10.9" r="1.35" fill="currentColor"/><path d="M6.4 15.1c.3-1.4 1.1-2.1 2.2-2.1s1.9.7 2.2 2.1z" fill="currentColor"/><path d="M14.2 10.2h4.6M14.2 13.6h4.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><span>公開プロフィールカードを見る</span><span class="cpo-go" aria-hidden="true">›</span></button>
   <label class="card-comment-label" hidden>ひとこと<input id="card-comment" type="text" maxlength="30" placeholder="ひとことを書いてね"></label>
   <div class="card-save-row" hidden><span class="card-save-status" id="card-save-status" role="status"></span><button class="pill card-save" id="card-save" type="button" disabled>保存済み ✓</button></div>
-  <dl class="card-stats">
-    <div><dt>最高ステージ</dt><dd id="card-stage"></dd></div>
-    <div><dt>ベストの合計</dt><dd id="card-best"></dd></div>
-    <div><dt>ごほうび</dt><dd id="card-rewards"></dd></div>
-    <div><dt>ガチャチケット</dt><dd id="card-tickets"></dd></div>
-    <div><dt>連続ログイン</dt><dd id="card-streak"></dd></div>
-    <div><dt>飼い主歴</dt><dd id="card-since"></dd></div>
-  </dl>
+  <h3 class="pr-head">プレイ記録<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><rect x="4" y="11" width="4" height="9" rx="1.5"/><rect x="10" y="5" width="4" height="15" rx="1.5"/><rect x="16" y="9" width="4" height="11" rx="1.5"/></svg></h3>
+  <div class="pr-card">
+    <div class="pr-best"><small>ベストスコアの合計</small><b id="card-best">0</b><span>点</span></div>
+    <div class="pr-modes"><div><span>🐱 にゃんパズ</span><b id="card-stage-cat">0</b><small>面</small></div><div><span>🐶 わんパズ</span><b id="card-stage-dog">0</b><small>面</small></div></div>
+    <span id="card-stage" hidden></span>
+    <dl class="pr-grid">
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M9 13.5 7.5 21l4.5-2.5 4.5 2.5-1.5-7.5"/></svg><span><dt>ごほうび</dt><dd id="card-rewards"></dd></span></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8a1.5 1.5 0 0 0 1.5-1.5h14A1.5 1.5 0 0 0 20.5 8v2a2 2 0 0 0 0 4v2a1.5 1.5 0 0 0-1.5 1.5H5A1.5 1.5 0 0 0 3.5 16v-2a2 2 0 0 0 0-4z"/><path d="M10 10l1.5 2-1.5 2M14 10l-1.5 2 1.5 2" stroke-width="1.5"/></svg><span><dt>ガチャチケット</dt><dd id="card-tickets"></dd></span></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M8 3.5v4M16 3.5v4M4 10h16M9 14.5l2 2 4-4"/></svg><span><dt>連続ログイン</dt><dd id="card-streak"></dd></span></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.3a4.2 4.2 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/></svg><span><dt>飼い主歴</dt><dd id="card-since"></dd></span></div>
+    </dl>
+  </div>
   <h3 class="card-fav-head">好きな子</h3>
   <p class="card-cheer-note">プロフィールとお部屋に出る子だよ（ねこでも犬でもOK）</p>
   <div class="card-pets" id="card-pets" role="group" aria-label="好きな子を選ぶ"></div>
@@ -2884,7 +2893,7 @@ let renderOwnerCard=function(){
   const today=new Date(), start=new Date(player.since+'T00:00:00');
   const days=Math.max(1,Math.floor((new Date(today.getFullYear(),today.getMonth(),today.getDate())-start)/86400000)+1);
   get('card-stage').textContent=player.highest?`にゃん ${prog().cat.highest} ／ わん ${prog().dog.highest}`:'まだこれから';
-  get('card-best').textContent=best.toLocaleString('ja-JP')+'点';
+  get('card-best').textContent=best.toLocaleString('ja-JP');get('card-stage-cat').textContent=prog().cat.highest||0;get('card-stage-dog').textContent=prog().dog.highest||0;
   get('card-rewards').textContent=`${rewards.filter(r=>r.stage<=player.highest).length} / ${rewards.length}`;
   get('card-tickets').textContent=`${prog().tickets}枚`;
   get('card-streak').textContent=st.streak?`${st.streak}日`:'-';
