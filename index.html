@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="95709de">
+<meta name="nyawa-build" content="5bda63c">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -1499,6 +1499,7 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
 .play-home{display:none}main:has(#play-area:not([hidden])) .play-home{display:flex;position:absolute;top:10px;left:10px;z-index:5;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:44px;height:44px;min-height:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:#ec82ad;cursor:pointer;filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 3px #fff)}.play-home span{display:none}.play-home svg{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.play-home:active{transform:scale(.93)}
 #my-room,#my-room *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#my-room img{-webkit-user-drag:none}
 .fan-list{display:grid;gap:8px;margin:12px 0;max-height:min(50vh,380px);overflow:auto}.fan-row{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px;padding:8px 10px;border-radius:16px;background:#ffffffc8;box-shadow:0 0 0 2px #f6c9dc;color:#46708f;font-size:13px;font-weight:800;text-align:left}.fan-row b{flex:1 1 100%;min-width:0;line-height:1.4}.fan-row b span{display:block;font-size:15px;color:#c4618d;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fan-row .pill{font-size:12px;padding:5px 10px;min-height:0;flex:none}
+#update-bar{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9999;padding:9px 16px;border:0;border-radius:99px;background:#f59fc0;color:#fff;font:900 13px "M PLUS Rounded 1c",sans-serif;box-shadow:0 4px 14px #d0588b55;white-space:nowrap;cursor:pointer}
 </style>
 </head>
 <body data-screen="home">
@@ -6553,14 +6554,24 @@ const NEWS=[
   if(!window.claude?.selfHosted) return;
   const mine=document.querySelector('meta[name=nyawa-build]')?.content||'';
   let busy=false;
+  function showUpdateBar(v){
+    let b=document.getElementById('update-bar');
+    if(!b){b=document.createElement('button');b.id='update-bar';b.type='button';b.textContent='✨ 新しいバージョンがあります（タップで更新）';document.body.append(b);}
+    b.onclick=()=>location.replace('./?v='+v);
+    // keep it above open dialogs (top layer)
+    const top=[...document.querySelectorAll('dialog[open]')].pop();if(top&&b.parentNode!==top) top.append(b);else if(!top&&b.parentNode!==document.body) document.body.append(b);
+  }
   async function check(){
     if(busy||document.hidden) return;busy=true;
     try{const t=await (await fetch('./index.html?check='+Date.now(),{cache:'no-store'})).text();
       const v=(/name="nyawa-build" content="([^"]+)"/.exec(t)||[])[1];
-      if(v&&v!==mine&&!document.querySelector('dialog[open]')&&get('play-area').hidden) location.replace('./?v='+v);
+      if(v&&v!==mine){
+        if(!document.querySelector('dialog[open]')&&get('play-area').hidden) location.replace('./?v='+v);
+        else showUpdateBar(v);   // busy (a screen is open / playing): let the player choose when
+      }
     }catch{}busy=false;
   }
-  setTimeout(check,4000);document.addEventListener('visibilitychange',()=>{if(!document.hidden) check();});setInterval(check,5*60000);
+  setTimeout(check,4000);document.addEventListener('visibilitychange',()=>{if(!document.hidden) check();});setInterval(check,2*60000);
 })();
 </script>
 </body>
