@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="fc87ded">
+<meta name="nyawa-build" content="e750ca6">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -1819,7 +1819,7 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
     <li>行った先で<b>スタンプ</b>を押して、足あとを残せるよ。お部屋に行くだけでも、相手の「来てくれた人」に名前が残るよ。</li>
     <li><b>🎁 プレゼント</b>：フレンド1人に1日1回送れるよ（フレンド一覧の「送る」か「みんなにプレゼント」）。送ると1人5コイン（1日50コインまで）、届いた人は1つ20コイン（1日10個まで）もらえるよ。</li>
     <li><b>お部屋訪問ボーナス</b>：フレンドのお部屋に遊びに行くと、1人につき1日1回10コイン（1日5人まで）もらえるよ。</li>
-    <li><b>🏆 今週のランキング</b>：月曜日から日曜日までに、にゃんパズ・わんパズをクリアした点数の合計を、フレンドと比べられるよ。毎週月曜日にリセットされるよ。</li>
+    <li><b>🏆 今週のランキング</b>：月曜日から日曜日までに、にゃんパズ・わんパズをクリアした点数の合計を、フレンドと比べられるよ。毎週月曜日にリセットされるよ。<br>フレンドに<b>抜かれると</b>お知らせが出るよ。<br>月曜日に先週の<b>ごほうび</b>がもらえるよ：1位 300コイン＋ガチャチケット1枚・2位 200コイン・3位 100コイン・それ以外も参加賞 50コイン（1〜3位のごほうびは、フレンドも先週遊んでいたときだけ）。</li>
     <li>いやなことをされたら、その人のプロフィールカードかお部屋の下にある<b>ブロック</b>・<b>通報する</b>を押してね。ブロックすると、その人のコーデ・カード・お部屋・足あとが見えなくなるよ。</li>
     <li><b>通報</b>は理由を選んで送るよ（一緒にブロックもできるよ）。通報はにゃわパズの運営にとどくよ。何人もから通報された人は、みんなから見えなくなるよ。</li>
     <li>ブロックした人は、アイコン・フレーム・名前の画面の<b>ブロックした人</b>から解除できるよ。</li>
@@ -2173,6 +2173,11 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
   <p class="rank-note" id="rank-note"></p>
   <ol class="rank-list" id="rank-list"></ol>
   <div class="bonus-buttons"><form method="dialog"><button class="pill">閉じる</button></form></div>
+</dialog>
+<dialog class="settings profile bonus-dialog mission-dialog" id="rank-msg" aria-labelledby="rank-msg-title">
+  <h2 id="rank-msg-title"></h2>
+  <p class="tut-pop-msg" id="rank-msg-text"></p>
+  <div class="bonus-buttons"><button class="pill primary" id="rank-msg-go" type="button"></button><form method="dialog"><button class="pill">閉じる</button></form></div>
 </dialog>
 <dialog class="settings profile bonus-dialog mission-dialog" id="rates" aria-labelledby="rates-title">
   <h2 id="rates-title">ガチャの確率</h2>
@@ -3250,6 +3255,8 @@ function applySaveData(data){
     if(data.progress.fans&&typeof data.progress.fans==='object'){if(!pr.fans||typeof pr.fans!=='object') pr.fans={};for(const [k,v] of Object.entries(data.progress.fans)) if(typeof v==='string'&&v.length<12&&k.length<80&&!pr.fans[k]) pr.fans[k]=v;}
     if(data.progress.week&&typeof data.progress.week==='object'&&data.progress.week.w===weekKey()&&(Number(data.progress.week.s)||0)>((pr.week&&pr.week.w===weekKey())?pr.week.s:0)) pr.week={w:weekKey(),s:Math.round(Number(data.progress.week.s))};
     if(data.progress.giftGot&&typeof data.progress.giftGot==='object'){if(!pr.giftGot||typeof pr.giftGot!=='object') pr.giftGot={};for(const [k,v] of Object.entries(data.progress.giftGot)) if(typeof v==='number'&&k.length<80&&v>(pr.giftGot[k]||0)) pr.giftGot[k]=v;}
+    if(data.progress.weekPrev&&typeof data.progress.weekPrev==='object'&&data.progress.weekPrev.w===weekKey(1)&&(!pr.weekPrev||pr.weekPrev.w!==weekKey(1)||pr.weekPrev.s<data.progress.weekPrev.s)) pr.weekPrev={w:weekKey(1),s:Math.round(Number(data.progress.weekPrev.s)||0)};
+    if(data.progress.rankPaid===weekKey(1)) pr.rankPaid=data.progress.rankPaid;
     for(const k of ['giftDay','visitDay']){const v=data.progress[k];if(v&&typeof v==='object'&&v.day===new Date().toDateString()&&(!pr[k]||pr[k].day!==v.day||pr[k].n<v.n)) pr[k]={day:v.day,n:Math.min(99,Number(v.n)||0)};}
     if(Array.isArray(data.progress.coach)){if(!Array.isArray(pr.coach)) pr.coach=[];for(const k of data.progress.coach) if(typeof k==='string'&&k.length<40&&!pr.coach.includes(k)) pr.coach.push(k);}
     saveProgress(false);
@@ -3351,7 +3358,7 @@ const visitList=get('visit-list'), visitCard=get('visit-card');
 function publicProfile(){
   return {name:(player.name||'').slice(0,20),comment:'',favorite:player.favorite||'cat:shiro',
     stage:player.highest||0,look:ownerAvatar.look(),room:validRoom(player.room),coords:myCoords(),
-    icon:player.icon||'cat:shiro',frame:player.frame||'f01',badge:ownerAvatar.badgeInfo?.()||null,pub:validPub(player.pub||{}),fr:(player.friends||[]).slice(0,200),wk:{w:weekKey(),s:weekScore()}};
+    icon:player.icon||'cat:shiro',frame:player.frame||'f01',badge:ownerAvatar.badgeInfo?.()||null,pub:validPub(player.pub||{}),fr:(player.friends||[]).slice(0,200),wk:{w:weekKey(),s:weekScore()},wkp:{w:weekKey(1),s:lastWeekScore()}};
 }
 async function publishProfile(){
   if(!social.db||!social.me) return;
@@ -4516,7 +4523,7 @@ document.addEventListener('nyan:owner-saved',publishSoon);
   get('open-walk').hidden=false;
   db.collection('owners').onSnapshot(snap=>{
     social.owners=new Map(snap.docs.map(d=>[d.id,d.data()]));
-    window.nyanCheckFans?.();
+    window.nyanCheckFans?.();window.nyanCheckRank?.();
     restoreCoords();if(get('photo-studio').open) renderBoard();
     if(visitList.open) renderVisitList(); if(visitCard.open) renderVisit(); if(walk.open||footprints.open) renderMyStamps();
   },()=>{});
@@ -6666,9 +6673,55 @@ async function recordVisit(id){
   return `🏠 遊びに来たボーナス ＋${VISIT_COIN}コイン（今日はあと${VISIT_COIN_MAX-n}回）`;
 }
 // this week's points (Monday to Sunday), shown to friends through the public profile
-function weekKey(){const d=new Date(), m=new Date(d.getFullYear(),d.getMonth(),d.getDate()-((d.getDay()+6)%7));return `${m.getFullYear()}-${m.getMonth()+1}-${m.getDate()}`;}
+function weekKey(back=0){const d=new Date(), m=new Date(d.getFullYear(),d.getMonth(),d.getDate()-((d.getDay()+6)%7)-7*back);return `${m.getFullYear()}-${m.getMonth()+1}-${m.getDate()}`;}
+// keep last week's points when a new week starts (friends read them for the weekly reward)
+function rollWeek(){const p=prog(), w=p.week;if(w&&w.w!==weekKey()){if(w.w===weekKey(1)) p.weekPrev={w:w.w,s:Number(w.s)||0};p.week={w:weekKey(),s:0};saveProgress();}}
 function weekScore(){const w=prog().week;return w&&w.w===weekKey()?Number(w.s)||0:0;}
-function addWeekScore(n){n=Math.max(0,Math.round(Number(n)||0));if(!n) return;prog().week={w:weekKey(),s:weekScore()+n};saveProgress();publishSoon();}
+function lastWeekScore(){const w=prog().week, v=prog().weekPrev, k=weekKey(1);return w&&w.w===k?Number(w.s)||0:v&&v.w===k?Number(v.s)||0:0;}
+function addWeekScore(n){n=Math.max(0,Math.round(Number(n)||0));if(!n) return;rollWeek();prog().week={w:weekKey(),s:weekScore()+n};saveProgress();publishSoon();setTimeout(()=>window.nyanCheckRank?.(),50);}
+const friendWeek=(o,k)=>o?.wk?.w===k?Math.max(0,Number(o.wk.s)||0):o?.wkp?.w===k?Math.max(0,Number(o.wkp.s)||0):0;
+const rankFriends=()=>(player.friends||[]).filter(id=>id&&id!==social.me&&social.owners.has(id)&&!isHiddenOwner(id));
+// ---- 抜かれたらお知らせ・先週のごほうび ----
+const RANK_PRIZE=[{coins:300,tickets:1},{coins:200,tickets:0},{coins:100,tickets:0}], RANK_JOIN=50;
+let rankQueue=[];
+function rankMsg(m){rankQueue.push(m);showRankMsg();}
+function showRankMsg(){
+  if(!rankQueue.length||document.querySelector('dialog[open]')||!get('play-area').hidden||document.hidden) return;
+  const m=rankQueue.shift();
+  get('rank-msg-title').textContent=m.title;get('rank-msg-text').textContent=m.text;
+  const go=get('rank-msg-go');go.textContent=m.go;go.onclick=()=>{get('rank-msg').close();m.act();};
+  get('rank-msg').showModal();
+}
+setInterval(showRankMsg,3000);document.addEventListener('visibilitychange',showRankMsg);
+window.nyanCheckRank=function(){
+  if(!social.me||!social.owners.size) return;
+  rollWeek();
+  const p=prog(), k=weekKey(), mine=weekScore();
+  // 1) overtaken: a friend I was ahead of now has more points than me this week
+  const seen=p.rankSeen&&p.rankSeen.w===k?p.rankSeen:{w:k,ahead:[]};
+  const now=rankFriends().map(id=>({id,s:friendWeek(social.owners.get(id),k)}));
+  const passed=now.filter(f=>seen.ahead.includes(f.id)&&f.s>mine);
+  const ahead=mine>0?now.filter(f=>f.s<mine).map(f=>f.id):[];
+  if(passed.length){
+    const pos=1+now.filter(f=>f.s>mine).length;
+    rankMsg({title:'抜かれました！',text:`${passed.map(f=>fanName(f.id)+' さん').join('・')}に抜かれました！\n今週のあなたは${pos}位（${mine.toLocaleString('ja-JP')}点）。\nパズルで取り返そう！`,go:'パズルで取り返す',act:()=>get('start-puzzle').click()});
+  }
+  if(passed.length||JSON.stringify(ahead.slice().sort())!==JSON.stringify(seen.ahead.slice().sort())){p.rankSeen={w:k,ahead};saveProgress();}
+  // 2) last week's reward, once per week (needs at least one friend who played too)
+  const lk=weekKey(1);
+  if(p.rankPaid!==lk){
+    const my=lastWeekScore();
+    p.rankPaid=lk;saveProgress();
+    if(my>0){
+      const others=rankFriends().map(id=>friendWeek(social.owners.get(id),lk)).filter(s=>s>0);
+      const pos=1+others.filter(s=>s>my).length, prize=others.length?RANK_PRIZE[pos-1]:null;
+      const coins=prize?prize.coins:RANK_JOIN, tickets=prize?prize.tickets:0;
+      ownerAvatar.addCoins(coins,'先週のランキング');if(tickets){p.tickets+=tickets;saveProgress(false);}window.nyanShowNavCoins?.();
+      const got=`${coins}コイン`+(tickets?`・ガチャチケット${tickets}枚`:'');
+      rankMsg({title:'🏆 先週のランキング結果',text:(others.length?`先週は${others.length+1}人中 ${pos}位でした！（${my.toLocaleString('ja-JP')}点）\n`:`先週は ${my.toLocaleString('ja-JP')}点 でした！\n`)+`ごほうび：${got}をもらったよ。`+(others.length?'':'\n（フレンドと一緒に遊ぶと、1〜3位のごほうびがもらえるよ）'),go:'今週のランキングを見る',act:()=>openRanking()});
+    }
+  }
+};
 function openRanking(){
   const w=weekKey();
   const ids=[social.me,...(player.friends||[]).filter(id=>id&&id!==social.me&&social.owners.has(id)&&!isHiddenOwner(id))].filter(Boolean);
@@ -6682,10 +6735,11 @@ function openRanking(){
     const nm=document.createElement('span');nm.className='nm';nm.textContent=r.me?'あなた':(r.o?.name||'名無しの飼い主');
     const sc=document.createElement('span');sc.className='sc';sc.textContent=r.s.toLocaleString('ja-JP')+'点';
     li.append(rk,c,nm,sc);if(!r.me) li.onclick=()=>{get('rank-pop').close();openVisit(r.id);};return li;}));
-  get('rank-note').textContent='月曜日から今日までに、にゃんパズ・わんパズをクリアした点数の合計だよ。毎週月曜日にリセットされるよ。'+(rows.length<2?'\nフレンドを増やすと、一緒に競えるよ！':'');
+  get('rank-note').textContent='月曜日から今日までに、にゃんパズ・わんパズをクリアした点数の合計だよ。毎週月曜日にリセット。\n次の月曜日にごほうび：1位 300コイン＋ガチャチケット1枚・2位 200コイン・3位 100コイン・参加 50コイン'+(rows.length<2?'\nフレンドを増やすと、一緒に競えるよ！':'');
   get('rank-pop').showModal();
 }
 const NEWS=[
+  {d:'2026-12-12',t:'ランキングのごほうびができたよ',b:'毎週月曜日に、先週のフレンドランキングの順位でコインやガチャチケットがもらえるよ。フレンドに抜かれたときもお知らせが出るよ。'},
   {d:'2026-12-12',t:'フレンドと遊べることが増えたよ',b:'フレンドに毎日🎁プレゼントを送れるようになったよ（送っても届いてもコインがもらえるよ）。フレンドのお部屋に遊びに行くとボーナスコイン、「今週のランキング」でフレンドと点数を比べられるよ。'},
   {d:'2026-12-12',t:'♡を送るとコインがもらえるようになったよ',b:'みんなのコーデで♡を1回送るごとに5コイン（1日50コインまで）もらえるよ。'},
   {d:'2026-12-12',t:'フレンドのお知らせができたよ',b:'だれかがあなたをフレンドに追加すると、ゲームを開いたときにお知らせが出るよ。'},
