@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="2bb1bfd">
+<meta name="nyawa-build" content="2188933">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -1508,7 +1508,7 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
 </head>
 <body data-screen="home">
 <div class="team-splash" id="team-splash" role="img" aria-label="ちょむGAMES"><div class="ts-box"><div class="ts-halo"></div><span class="ts-spark">✦</span><span class="ts-spark">✦</span><span class="ts-spark">✧</span><span class="ts-spark">✦</span><img src="ui/chomu-logo.webp" width="527" height="608" alt="ちょむゲ"><p>PRESENTS</p></div></div>
-<script>(()=>{const t=document.getElementById('team-splash');let done=false;const end=()=>{if(done)return;done=true;t.classList.add('out');setTimeout(()=>t.remove(),700);};t.addEventListener('click',end);setTimeout(end,2600);})();</script>
+<script>(()=>{const t=document.getElementById('team-splash');let skip=false;try{skip=sessionStorage.getItem('nyan-upd')==='1';sessionStorage.removeItem('nyan-upd');}catch{}if(skip){t.remove();return;}let done=false;const end=()=>{if(done)return;done=true;t.classList.add('out');setTimeout(()=>t.remove(),700);};t.addEventListener('click',end);setTimeout(end,2600);})();</script>
 <div class="launch" id="launch">
   <div class="launch-wordmark" id="launch-logo"><img class="nyawa-logo" src="nyawa-logo2.webp" width="900" height="465" alt="にゃわパズ"></div>
   <div class="launch-scene" id="launch-scene" hidden><img id="launch-art" src="nyan-portrait.webp" width="810" height="1440" alt="水色のフリルを着たアバターが三毛猫とハイタッチするイラスト"><div class="launch-ribbon" role="status"><strong lang="en">Now Loading…</strong><div class="launch-track" aria-hidden="true"><span class="launch-fill"></span></div></div></div>
@@ -6787,7 +6787,7 @@ const NEWS=[
   function showUpdateBar(v){
     let b=document.getElementById('update-bar');
     if(!b){b=document.createElement('button');b.id='update-bar';b.type='button';b.textContent='✨ 新しいバージョンがあります（タップで更新）';document.body.append(b);}
-    b.onclick=()=>location.replace('./?v='+v);
+    b.onclick=()=>go(v);
     // keep it above open dialogs (top layer)
     const top=[...document.querySelectorAll('dialog[open]')].pop();if(top&&b.parentNode!==top) top.append(b);else if(!top&&b.parentNode!==document.body) document.body.append(b);
   }
@@ -6796,12 +6796,16 @@ const NEWS=[
     try{const t=await (await fetch('./index.html?check='+Date.now(),{cache:'no-store'})).text();
       const v=(/name="nyawa-build" content="([^"]+)"/.exec(t)||[])[1];
       if(v&&v!==mine){
-        if(!document.querySelector('dialog[open]')&&get('play-area').hidden) location.replace('./?v='+v);
+        // still on the ちょむGAMES logo: reload now (it looks like one logo screen)
+        if(document.getElementById('team-splash')) location.replace('./?v='+v);
+        else if(!document.querySelector('dialog[open]')&&get('play-area').hidden) go(v);
         else showUpdateBar(v);   // busy (a screen is open / playing): let the player choose when
       }
     }catch{}busy=false;
   }
-  setTimeout(check,4000);document.addEventListener('visibilitychange',()=>{if(!document.hidden) check();});setInterval(check,2*60000);
+  // after the logo has gone, the new version opens without showing the logo again
+  function go(v){try{sessionStorage.setItem('nyan-upd','1');}catch{}location.replace('./?v='+v);}
+  check();document.addEventListener('visibilitychange',()=>{if(!document.hidden) check();});setInterval(check,2*60000);
 })();
 </script>
 </body>
