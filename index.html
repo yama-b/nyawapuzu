@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="a17407a">
+<meta name="nyawa-build" content="71f7b67">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -1564,6 +1564,32 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
 .room-options:has(.spot-panel){display:block!important}.room-options .spot-panel{display:grid;align-content:start;gap:12px;padding:4px 2px}.spot-card{background:#fff;border-radius:18px;padding:12px;box-shadow:0 4px 14px #8fbfe022;border:1.5px solid #e3eef7}.spot-card>b{display:block;margin:0 2px 10px;font-size:15px;font-weight:900;color:#52758e}.spot-btns{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px}.spot-btn{display:grid;justify-items:center;gap:4px;padding:12px 4px;border:1.5px solid #dbe9f4;border-radius:14px;background:#f4f9fd;font:inherit;font-size:14px;font-weight:800;color:#6f90a9;cursor:pointer;box-shadow:none!important;min-height:0!important}.spot-btn svg{width:24px;height:24px}.spot-btn[aria-pressed=true]{background:#fbeef4;border-color:#e2a6c2;color:#c0729a}
 .pr-rank{display:flex;align-items:center;gap:8px;width:100%;margin-top:12px;padding:11px 14px;border:0;border-radius:14px;background:#fdf6e3;font:inherit;font-size:14px;font-weight:800;color:#a98a3c;cursor:pointer;box-shadow:none!important;min-height:0!important}.pr-rank svg{width:20px;height:20px;flex:none}.pr-rank span{flex:1;text-align:left}.pr-rank i{font-style:normal;font-size:20px}
 #rank-pop .rk-x:focus{outline:none!important;box-shadow:none!important}
+#visit-card.settings{background:linear-gradient(#eef6fd,#e3f0fa)!important;outline:0!important;border:0!important;box-shadow:0 14px 40px #6fb7dc44!important}
+#visit-card #visit-room{border:7px solid #fff;border-radius:26px;box-shadow:0 4px 14px #8fbfe033;overflow:hidden}
+#visit-card .vc-hint{width:max-content;max-width:100%;margin:10px auto 12px;padding:6px 14px;border-radius:999px;background:#fff8;color:#52758e;font-size:12.5px;position:relative}
+#visit-card .vc-hint svg{color:#e08bb0}
+#visit-card .vc-hint::before,#visit-card .vc-hint::after{content:"";position:absolute;top:50%;width:14px;height:14px;margin-top:-7px;background:radial-gradient(circle,#f6c27a 0 2px,transparent 2.5px),conic-gradient(from 0deg,transparent 0 20deg,#f6c27a 20deg 30deg,transparent 30deg 80deg,#f6c27a 80deg 90deg,transparent 90deg 140deg,#f6c27a 140deg 150deg,transparent 150deg);-webkit-mask:radial-gradient(circle,#000 0 7px,transparent 7.5px);mask:radial-gradient(circle,#000 0 7px,transparent 7.5px)}
+#visit-card .vc-hint::before{left:-10px}#visit-card .vc-hint::after{right:-10px;transform:scaleX(-1)}
+#visit-card .visit-hero{display:block!important;position:relative;background:#fff;border-radius:22px;padding:26px 14px 14px;min-height:0!important;margin:6px 0 12px;box-shadow:0 4px 14px #8fbfe022;border:1.5px solid #e3eef7}
+#visit-card .visit-hero .card-name{display:grid;gap:8px;justify-items:start;width:100%!important;max-width:none!important;flex:1 1 auto}
+#visit-card .vc-ribbon{position:absolute;left:-6px;top:-10px;padding:5px 20px 5px 14px;background:linear-gradient(#7fbde8,#5aa5dc)!important;color:#fff!important;font-size:13px!important;font-weight:900;border:0!important;border-radius:6px 2px 2px 6px!important;clip-path:polygon(0 0,100% 0,88% 50%,100% 100%,0 100%);box-shadow:none!important;transform:rotate(-4deg)}
+#visit-card .visit-hero #visit-card-name{display:block!important;font-size:15px!important;font-weight:800;color:#52758e!important;margin:-20px 0 0 118px!important;min-height:18px;width:auto!important;max-width:calc(100% - 170px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transform:none!important}#visit-card #visit-pet-name{white-space:nowrap!important}#visit-card #visit-pet-name::first-line{}
+#visit-card .visit-hero .card-pet{display:flex!important;align-items:center;gap:8px;padding:6px 22px 6px 8px;border-radius:999px;background:#f1f6fb;width:max-content!important;min-width:62%;max-width:78%!important;margin-top:4px}
+#visit-card .visit-hero .card-pet span{white-space:normal!important;font-weight:800;color:#52758e}
+#visit-card .vc-paw-big{position:absolute;right:20px;top:50%;width:34px;height:34px;color:#8cc4ec;margin-top:-10px}
+#visit-card .friend-row{display:flex;align-items:center;gap:8px;margin:0 0 12px}
+#visit-card .friend-row .pill{border:1.5px solid #cfe2f1!important;background:#fff!important;color:#52758e!important;box-shadow:0 2px 8px #8fbfe022!important;border-radius:999px!important}
+#visit-card .friend-row .gift-btn:disabled{color:#a9bccb!important}
+#visit-card #visit-friend-id{margin-left:auto;font-size:14px;font-weight:800;color:#52758e}
+#visit-card .visit-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 6px}
+#visit-card .visit-stats>div{background:#fff!important;border:1.5px solid #e3eef7!important;border-radius:18px!important;box-shadow:0 4px 14px #8fbfe022!important;padding:10px 8px!important;text-align:center}
+#visit-card .visit-stats dt{display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;color:#6f90a9}
+#visit-card .visit-stats dd{margin:4px 0 0;font-size:22px;font-weight:900;color:#52758e}
+#visit-card .vc-crown{width:20px;height:20px;color:#f1c65b}#visit-card .vc-paw-pink{width:18px;height:18px;color:#f0a6c4}
+#visit-card .vc-sh{display:flex!important;align-items:center;justify-content:center;gap:12px;margin:16px 0 12px!important;font-size:20px!important;font-weight:900;color:#52758e!important;background:none!important;padding:0!important;border:0!important}
+#visit-card .vc-sh::before,#visit-card .vc-sh::after{content:none!important;display:none!important}
+#visit-card .vc-sh .vc-paw{width:20px;height:20px;color:#8cc4ec}
+#visit-card .vc-clouds{height:44px;margin:14px -14px -14px;background:radial-gradient(60px 34px at 15% 100%,#fff 98%,transparent),radial-gradient(70px 40px at 50% 100%,#fff 98%,transparent),radial-gradient(60px 34px at 85% 100%,#fff 98%,transparent);opacity:.9}
 </style>
 </head>
 <body data-screen="home">
@@ -2177,21 +2203,21 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
 </dialog>
 <dialog class="settings owner-card visit-dialog" id="visit-card" aria-labelledby="visit-card-name">
   <div class="room" id="visit-room"></div>
-  <p class="visit-photo-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.6-2h6.8L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.4"/></svg>お部屋をタップすると、2人で記念撮影できるよ</p>
+  <p class="visit-photo-hint vc-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.6-2h6.8L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.4"/></svg>お部屋をタップすると、2人で記念撮影できるよ</p>
   <canvas id="visit-avatar" width="400" height="510" hidden></canvas>
   <div class="card-hero visit-hero">
-    <div class="card-name"><span class="card-label">飼い主</span><strong id="visit-card-name"></strong>
+    <div class="card-name"><span class="card-label vc-ribbon">飼い主</span><strong id="visit-card-name"></strong>
       <div class="card-pet"><canvas id="visit-pet" aria-hidden="true"></canvas><span id="visit-pet-name"></span></div>
-    </div>
+    </div><svg class="vc-paw vc-paw-big" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="6.5" cy="10" rx="2.1" ry="2.6"/><ellipse cx="10.5" cy="6.5" rx="2.1" ry="2.7"/><ellipse cx="15" cy="6.8" rx="2.1" ry="2.7"/><ellipse cx="18.5" cy="10.5" rx="2" ry="2.5"/><path d="M12.5 11.5c3 0 6 3.6 6 6.2 0 1.9-1.6 2.6-3.2 2.2-1.2-.3-1.8-.8-2.8-.8s-1.6.5-2.8.8c-1.6.4-3.2-.3-3.2-2.2 0-2.6 3-6.2 6-6.2z"/></svg>
   </div>
   <p class="visit-comment" id="visit-comment" hidden></p>
   <div class="friend-row"><button class="pill" id="friend-toggle" type="button">フレンドになる</button><button class="pill gift-btn" id="visit-gift" type="button" hidden><i class="ic ic-gift" aria-hidden="true"></i>送る</button><small id="visit-friend-id"></small></div>
-  <dl class="card-stats visit-stats"><div><dt>最高ステージ</dt><dd id="visit-stage"></dd></div><div><dt>もらったスタンプ</dt><dd id="visit-received"></dd></div></dl>
-  <h3>スタンプを送る</h3>
+  <dl class="card-stats visit-stats"><div><dt><svg class="vc-crown" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.5 8.5l4.2 3.3L12 5.5l4.3 6.3 4.2-3.3-1.7 9.5H5.2z"/><rect x="5.2" y="18.8" width="13.6" height="2" rx="1"/></svg>最高ステージ</dt><dd id="visit-stage"></dd></div><div><dt><svg class="vc-paw vc-paw-pink" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="6.5" cy="10" rx="2.1" ry="2.6"/><ellipse cx="10.5" cy="6.5" rx="2.1" ry="2.7"/><ellipse cx="15" cy="6.8" rx="2.1" ry="2.7"/><ellipse cx="18.5" cy="10.5" rx="2" ry="2.5"/><path d="M12.5 11.5c3 0 6 3.6 6 6.2 0 1.9-1.6 2.6-3.2 2.2-1.2-.3-1.8-.8-2.8-.8s-1.6.5-2.8.8c-1.6.4-3.2-.3-3.2-2.2 0-2.6 3-6.2 6-6.2z"/></svg>もらったスタンプ</dt><dd id="visit-received"></dd></div></dl>
+  <h3 class="vc-sh"><svg class="vc-paw" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="6.5" cy="10" rx="2.1" ry="2.6"/><ellipse cx="10.5" cy="6.5" rx="2.1" ry="2.7"/><ellipse cx="15" cy="6.8" rx="2.1" ry="2.7"/><ellipse cx="18.5" cy="10.5" rx="2" ry="2.5"/><path d="M12.5 11.5c3 0 6 3.6 6 6.2 0 1.9-1.6 2.6-3.2 2.2-1.2-.3-1.8-.8-2.8-.8s-1.6.5-2.8.8c-1.6.4-3.2-.3-3.2-2.2 0-2.6 3-6.2 6-6.2z"/></svg><span>スタンプを送る</span><svg class="vc-paw" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="6.5" cy="10" rx="2.1" ry="2.6"/><ellipse cx="10.5" cy="6.5" rx="2.1" ry="2.7"/><ellipse cx="15" cy="6.8" rx="2.1" ry="2.7"/><ellipse cx="18.5" cy="10.5" rx="2" ry="2.5"/><path d="M12.5 11.5c3 0 6 3.6 6 6.2 0 1.9-1.6 2.6-3.2 2.2-1.2-.3-1.8-.8-2.8-.8s-1.6.5-2.8.8c-1.6.4-3.2-.3-3.2-2.2 0-2.6 3-6.2 6-6.2z"/></svg></h3>
   <div class="stamp-buttons" id="stamp-buttons"></div>
   <p class="visit-status" id="visit-status" role="status"></p>
   <div id="visit-safety"></div>
-  <div class="owner-footer card-footer"><form method="dialog"><button class="primary">一覧に戻る</button></form></div>
+  <div class="vc-clouds" aria-hidden="true"></div>
 </dialog>
 <dialog class="settings owner-card studio-dialog" id="photo-studio" aria-labelledby="studio-title">
   <h2 id="studio-title">写真館</h2>
@@ -3021,7 +3047,7 @@ function fitName(el){
   let fs=parseFloat(getComputedStyle(el).fontSize);
   while(el.scrollWidth>room&&fs>8){fs-=.5;el.style.setProperty('font-size',fs+'px','important');}
 }
-for(const id of ['card-name','visit-card-name']){const el=get(id);if(!el) continue;
+for(const id of ['card-name']){const el=get(id);if(!el) continue;
   new MutationObserver(()=>requestAnimationFrame(()=>fitName(el))).observe(el,{childList:true,characterData:true,subtree:true});
   new ResizeObserver(()=>fitName(el)).observe(el.closest('.card-name'));}
 // プロフィールカード: the name is centred, so it may use the whole column
@@ -3703,7 +3729,7 @@ function renderVisit(){
   get('visit-room').onclick=()=>openRoomZoom(o.room,o.look||{},o.favorite,ownerAvatar.look());
   const [kind,pid]=String(o.favorite||'cat:shiro').split(':');
   const fav=(kind==='dog'?dogs:nyanCats).find(pc=>pc.id===pid)||nyanCats[0];
-  drawSpriteFitted(get('visit-pet'),fav,true);get('visit-pet-name').textContent=fav.name+'\nが好き';
+  drawSpriteFitted(get('visit-pet'),fav,true);get('visit-pet-name').textContent=fav.name+' が好き';
   get('visit-comment').textContent=o.comment?`「${o.comment}」`:'';
   get('visit-stage').textContent=o.stage?`ステージ ${o.stage}`:'まだこれから';
   get('visit-received').textContent=receivedFor(visiting).total;
