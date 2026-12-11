@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="2188933">
+<meta name="nyawa-build" content="afbbb4f">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -1498,6 +1498,24 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
 .sc-simple .tk-ic{width:17px;height:17px}#shop-ticket .tk-big{width:24px;height:24px;flex:none}
 .play-home{display:none}main:has(#play-area:not([hidden])) .play-home{display:flex;position:absolute;top:10px;left:10px;z-index:5;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:44px;height:44px;min-height:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:#ec82ad;cursor:pointer;filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 3px #fff)}.play-home span{display:none}.play-home svg{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.play-home:active{transform:scale(.93)}
 #my-room,#my-room *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#my-room img{-webkit-user-drag:none}
+#visit-list .visit-status:empty{display:none}#visit-list .visit-status{min-height:0;margin:2px 0 6px;font-size:13px}
+.vl-panel{margin:0 0 12px;padding:10px 10px 12px;border-radius:22px;background:#ffffffb8;box-shadow:0 0 0 2px #fff,0 0 0 4px #d8eefa,0 6px 14px #8fbfe02e;text-align:left}
+.vl-friends{box-shadow:0 0 0 2px #fff,0 0 0 4px #f6c9dc,0 6px 14px #e98fb42e}
+.vl-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 2px 8px}
+.vl-head .visit-sec{margin:0;font-size:16px;color:#3f6d93;display:flex;align-items:center;gap:6px}.vl-head .visit-sec::before{content:'';width:8px;height:18px;border-radius:4px;background:linear-gradient(#f9b5d0,#ec82ad)}
+.vl-panel:not(.vl-friends) .vl-head .visit-sec::before{background:linear-gradient(#a8dcf7,#6fb5e6)}
+.vl-chip{flex:none;border:0;border-radius:999px;padding:6px 12px;background:linear-gradient(#fffbe8,#fff0bd);box-shadow:0 0 0 2px #f6dc8f,0 3px 0 #ecd078;color:#a5762a;font:inherit;font-size:12px;font-weight:900;cursor:pointer}.vl-chip:active{transform:translateY(2px);box-shadow:0 0 0 2px #f6dc8f,0 1px 0 #ecd078}
+.vl-gift-all{display:block;width:100%;margin:0 0 8px;border:0;border-radius:999px;padding:10px 12px;background:linear-gradient(#ffb3d1,#f287b3);box-shadow:0 0 0 2px #fff inset,0 4px 0 #dd6f9c;color:#fff;font:inherit;font-size:15px;font-weight:900;letter-spacing:.04em;text-shadow:0 1px 2px #c44f8066;cursor:pointer}
+.vl-gift-all:active{transform:translateY(3px);box-shadow:0 0 0 2px #fff inset,0 1px 0 #dd6f9c}.vl-gift-all:disabled{background:linear-gradient(#e3f7ee,#c9eedc);box-shadow:0 0 0 2px #fff inset,0 3px 0 #a6dcc2;color:#3c9a73;text-shadow:none;cursor:default}
+.fr-list{display:grid;gap:8px}.fr-list .visit-note{margin:4px;text-align:center;color:#6f90a9}
+.fr-row{display:flex;align-items:center;gap:10px;padding:6px 8px 6px 6px;border-radius:18px;background:linear-gradient(#fff,#fff6fa);box-shadow:0 0 0 2px #fbe0ec;cursor:pointer}
+.fr-row canvas{flex:none;width:54px;height:54px;border-radius:50%;background:#e4f2ff;box-shadow:0 0 0 2px #fff,0 0 0 4px #f9c6db}
+.fr-text{flex:1;min-width:0;display:grid;gap:1px}.fr-text b{font-size:15px;color:#3f6d93;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fr-text small{font-size:11px;color:#8aa6bb;font-weight:700;display:flex;align-items:center;gap:3px}.fr-text small .stamp-ico{width:1.5em;height:1.5em}
+.fr-row .fr-gift{flex:none;display:grid;place-items:center;width:58px;height:46px;padding:0!important;border:0;border-radius:16px;background:linear-gradient(#ffd0e3,#f8a9c9);box-shadow:0 3px 0 #e58fb3;color:#fff;font-size:11px!important;font-weight:900;line-height:1.15;white-space:pre-line}.fr-row .fr-gift:disabled{opacity:1;background:#eef6fb;box-shadow:0 0 0 2px #dcecf7;color:#8aa6bb}
+.vl-all{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0}
+.vl-all .visit-tile{padding:6px 2px 8px;border-radius:16px;box-shadow:0 0 0 2px #e2f0fa}.vl-all .visit-tile canvas{width:62px;height:62px}.vl-all .visit-tile span{font-size:12px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.vl-all .visit-tile small{display:none}
+#visit-list .friend-search{margin:0 0 10px}#visit-list .friend-search .pill{background:linear-gradient(#ffb3d1,#f287b3);color:#fff;border:0;box-shadow:0 3px 0 #dd6f9c;font-weight:900}
+#visit-list .visit-note{font-size:12px;color:#6f90a9;margin:0 2px 8px;padding:0}
 .friend-row{flex-wrap:wrap}.friend-row .pill{white-space:nowrap}.friend-tools{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 0 4px}.friend-tools .pill{font-size:13px;padding:6px 12px}.friend-cell{display:grid;gap:4px;align-content:start}.gift-btn{font-size:12px!important;padding:4px 8px!important;min-height:0}.gift-btn:disabled{opacity:.55}
 .rank-note{white-space:pre-line;margin:4px 0 8px;font-size:12px;color:#6f90a9;line-height:1.5}.rank-list{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:6px;max-height:min(52vh,420px);overflow:auto}.rank-list li{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:16px;background:#ffffffc8;box-shadow:0 0 0 2px #d8eefa;color:#46708f;font-weight:800;text-align:left}.rank-list li.me{box-shadow:0 0 0 3px #f59fc0;background:#fff6fa}.rank-list .rk{width:2em;text-align:center;font-size:17px;color:#d1648f;flex:none}.rank-list canvas{width:40px;height:40px;border-radius:50%;background:#e4f2ff;flex:none}.rank-list .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rank-list .sc{flex:none;color:#c4618d}
 .fan-list{display:grid;gap:8px;margin:12px 0;max-height:min(50vh,380px);overflow:auto}.fan-row{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px;padding:8px 10px;border-radius:16px;background:#ffffffc8;box-shadow:0 0 0 2px #f6c9dc;color:#46708f;font-size:13px;font-weight:800;text-align:left}.fan-row b{flex:1 1 100%;min-width:0;line-height:1.4}.fan-row b span{display:block;font-size:15px;color:#c4618d;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fan-row .pill{font-size:12px;padding:5px 10px;min-height:0;flex:none}
@@ -2057,13 +2075,17 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
   <h2 id="visit-list-title">ほかの飼い主</h2>
   <form class="friend-search" id="friend-search"><input id="friend-search-input" type="text" maxlength="8" placeholder="フレンドIDで探す" autocomplete="off" autocapitalize="characters" aria-label="フレンドID"><button class="pill" type="submit">さがす</button></form>
   <p class="visit-status" id="friend-search-status" role="status"></p>
-  <h3 class="visit-sec" id="friends-title">フレンド</h3>
-  <div class="friend-tools"><button class="pill" id="gift-all" type="button">🎁 みんなにプレゼント</button><button class="pill" id="rank-open" type="button">🏆 今週のランキング</button></div>
-  <p class="visit-status" id="gift-status" role="status"></p>
-  <div class="visit-grid" id="friends-grid"></div>
-  <h3 class="visit-sec">みんな</h3>
-  <p class="visit-note" id="visit-note">遊びに行きたい飼い主さんを選んでね。</p>
-  <div class="visit-grid" id="visit-grid"></div>
+  <section class="vl-panel vl-friends">
+    <div class="vl-head"><h3 class="visit-sec" id="friends-title">フレンド</h3><button class="vl-chip" id="rank-open" type="button">🏆 今週のランキング</button></div>
+    <button class="vl-gift-all" id="gift-all" type="button">🎁 みんなにプレゼント</button>
+    <p class="visit-status" id="gift-status" role="status"></p>
+    <div class="fr-list" id="friends-grid"></div>
+  </section>
+  <section class="vl-panel">
+    <div class="vl-head"><h3 class="visit-sec">みんな</h3></div>
+    <p class="visit-note" id="visit-note">遊びに行きたい飼い主さんを選んでね。</p>
+    <div class="visit-grid vl-all" id="visit-grid"></div>
+  </section>
   <div class="owner-footer card-footer"><form method="dialog"><button class="primary">戻る</button></form></div>
 </dialog>
 <dialog class="settings owner-card visit-dialog" id="visit-card" aria-labelledby="visit-card-name">
@@ -3504,12 +3526,24 @@ get('friend-search').onsubmit=e=>{
   if(!hit||isHiddenOwner(hit)){out.textContent=hit&&blockedIds().includes(hit)?'ブロック中の人だよ。プロフィールの「ブロックした人」で解除できるよ。':'見つからなかったよ。IDをもう一度確かめてね。';return;}
   out.textContent='';get('friend-search-input').value='';openVisit(hit);
 };
+function friendRow(id,o){
+  const row=document.createElement('div');row.className='fr-row';row.setAttribute('role','button');row.tabIndex=0;
+  const c=document.createElement('canvas');c.width=c.height=120;if(!ownerAvatar.paintLook(c,o.look||{},'icon-bust')) retrySoon();
+  const t=document.createElement('div');t.className='fr-text';
+  const n=document.createElement('b');n.textContent=o.name||'ななしの飼い主';
+  const sub=document.createElement('small');const wk=friendWeek(o,weekKey()), mine=social.sent.get(social.me)?.[id], st=mine&&STAMPS.find(x=>x.id===mine.stamp);
+  sub.append(...(st?[stampIcon(st)]:[]),(st?'送ったよ・':'')+(wk?`今週 ${wk.toLocaleString('ja-JP')}点`:'今週はまだ遊んでないよ'));
+  t.append(n,sub);
+  const g=giftButton(id,get('gift-status'));g.className='fr-gift';g.textContent=g.disabled?'✓\n送った':'🎁\n送る';
+  row.append(c,t,g);row.onclick=()=>openVisit(id);row.onkeydown=e=>{if(e.key==='Enter') openVisit(id);};
+  return row;
+}
 function renderVisitList(){
   const fr=(player.friends||[]).filter(id=>social.owners.has(id)&&id!==social.me&&!isHiddenOwner(id));
-  get('friends-title').textContent=`フレンド（${fr.length}）`;
-  get('friends-grid').replaceChildren(...(fr.length?fr.map(id=>{const c=document.createElement('div');c.className='friend-cell';c.append(visitTile(id,social.owners.get(id)),giftButton(id,get('gift-status')));return c;}):[Object.assign(document.createElement('p'),{className:'visit-note',textContent:'フレンドIDで探して、フレンドになろう！'})]));
-  const others=[...social.owners.entries()].filter(([id])=>id!==social.me&&!isHiddenOwner(id)).sort((a,b)=>(b[1].updated||0)-(a[1].updated||0));
-  const ga=get('gift-all'), left=fr.filter(id=>!giftedToday(id));ga.disabled=!left.length;ga.textContent=fr.length&&!left.length?'🎁 今日は全員に送った':'🎁 みんなにプレゼント';
+  get('friends-title').textContent=`フレンド ${fr.length}人`;
+  get('friends-grid').replaceChildren(...(fr.length?fr.map(id=>friendRow(id,social.owners.get(id))):[Object.assign(document.createElement('p'),{className:'visit-note',textContent:'フレンドIDで探して、フレンドになろう！'})]));
+  const others=[...social.owners.entries()].filter(([id])=>id!==social.me&&!isHiddenOwner(id)&&!fr.includes(id)).sort((a,b)=>(b[1].updated||0)-(a[1].updated||0));
+  const ga=get('gift-all'), left=fr.filter(id=>!giftedToday(id));ga.disabled=!left.length;ga.hidden=!fr.length;ga.textContent=!left.length?'✓ 今日は全員にプレゼントしたよ':`🎁 みんなにプレゼント（${left.length}人）`;
   ga.onclick=async()=>{ga.disabled=true;try{giftNote(await sendGifts(left),get('gift-status'));}catch{get('gift-status').textContent='プレゼントを送れなかったよ。';}renderVisitList();};
   get('rank-open').onclick=openRanking;
   get('visit-note').textContent=others.length?'遊びに行きたい飼い主さんを選んでね。':'まだほかの飼い主さんがいないよ。友だちにこのページを共有してね。';
