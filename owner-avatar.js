@@ -906,7 +906,7 @@
         chips.append(chip);
       }
       box.append(chips);
-      const sliders=['色相','あざやかさ','明るさ'].map((name,i)=>{
+      const sliders=['色相','鮮やかさ','明るさ'].map((name,i)=>{
         const label=document.createElement('label');label.className='color-slider';
         const text=document.createElement('span');text.textContent=name;
         const input=document.createElement('input');input.type='range';input.min=0;input.max=i?100:359;
@@ -968,7 +968,7 @@
       btn('＋ 大きく',()=>{const p=posOf(kind);setPos(kind,[p[0],p[1],Math.min(2,+(p[2]+.05).toFixed(2)),p[3]]);});
       btn('↺',()=>{const p=posOf(kind);setPos(kind,[p[0],p[1],p[2],turn(p[3]-10)]);});
       btn('↻',()=>{const p=posOf(kind);setPos(kind,[p[0],p[1],p[2],turn(p[3]+10)]);});
-      btn('元にもどす',()=>setPos(kind,[0,0,1,0]));
+      btn('元に戻す',()=>setPos(kind,[0,0,1,0]));
       box.append(hint,row);return box;
     }
     {
@@ -1030,7 +1030,7 @@
         const row=document.createElement('div');row.className='body-actions';row.append(undress,reset);
         mount.append(row,colorControl('肌の色','skinColor',skinPresets));
       }else if(['front','back','eyes','brow','mouth','setup','hairacc','hat','acc','ear','glasses'].includes(active)){
-        if(!list[active].length){const p=document.createElement('p');p.className='outfit-status';p.textContent='じゅんび中だよ。もうすぐ追加されるよ！';mount.append(p);}
+        if(!list[active].length){const p=document.createElement('p');p.className='outfit-status';p.textContent='準備中だよ。もうすぐ追加されるよ！';mount.append(p);}
         else mount.append(optionGrid({front:'前髪',back:'後ろ髪',eyes:'目',brow:'眉毛',mouth:'口',setup:'セットアップ',hairacc:'ヘアアクセ',hat:'帽子',acc:'ネックレス',ear:'ピアス',glasses:'メガネ',top:'トップス',bottom:'ボトムス',outer:'アウター',shoes:'靴'}[active],
           [...(active==='eyes'?[{name:'いつもの目',value:0}]:active==='brow'?[{name:'いつもの眉',value:0}]:active==='mouth'?[{name:'いつもの口',value:0}]:active!=='front'?[{name:'なし',value:0}]:[]),...list[active].map((name,i)=>({name,value:i+1})).filter(item=>!hidden[folder()][active].includes(item.value)).sort((a,b)=>(CLOTH.includes(active)||active==='shoes')&&window.nyanItemRank?window.nyanItemRank(active,folder(),a.value)-window.nyanItemRank(active,folder(),b.value):0)].map(item=>({...item,sample:{...current,illust:false,...(active==='front'||active==='back'||active==='hairacc'||active==='setup'?{hat:0}:{}),/* hair tiles: no hat (owner) */...((active==='top'||active==='bottom')&&item.value?{setup:0}:active==='setup'&&item.value?{top:0,bottom:0}:{}),[active]:item.value}})),
           current[active],{front:'face',back:'hair',eyes:'eyes',brow:'eyes',mouth:'eyes',glasses:'face',hairacc:'hair',hat:'hair',acc:'face',ear:'face',setup:'full',top:'full',bottom:'full',outer:'full',shoes:'feet'}[active],value=>change({...(folder()==='boy'&&active==='front'&&value?{front:value,back:![12,13,14].includes(value)?value:(![12,13,14].includes(current.back)&&current.back?current.back:1)}:active==='setup'&&value?{setup:value,top:0,bottom:0}:(active==='top'||active==='bottom')&&value?{[active]:value,setup:0}:{[active]:value}),...(CLOTH.includes(active)||active==='shoes'?{[active+'Color']:''}:{})},true),CLOTH.includes(active)||active==='shoes'||active==='hat'?active:null));
@@ -1184,7 +1184,7 @@
       stats(){return {coins:state.coins+state.paidCoins,freeCoins:state.coins,paidCoins:state.paidCoins,streak:state.day?state.bonusStep||1:0};},
       addCoins(n,why='もらった'){state.coins+=n;logCoins(n,why);save();},
       // free coins are used first, then paid ones
-      spendCoins(n,why='つかった'){
+      spendCoins(n,why='使った'){
         if(state.coins+state.paidCoins<n) return false;
         const free=Math.min(state.coins,n);state.coins-=free;state.paidCoins-=n-free;
         logCoins(-n,why,n-free);save();return true;

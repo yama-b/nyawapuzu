@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="cd80505">
+<meta name="nyawa-build" content="bfc5be4">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -1515,7 +1515,7 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
   <div class="welcome-wordmark"><h1 class="nyawa-title"><img class="nyawa-logo" src="nyawa-logo2.webp" width="900" height="465" alt="にゃわパズ"></h1></div>
   <div class="animal-choice" id="animal-choice" role="group" aria-label="遊ぶパズルを選ぶ"><button class="animal-option" type="button" data-animal="cat" aria-pressed="true"><img class="animal-face" src="ui/face-cat.webp" alt="" aria-hidden="true"><img class="animal-logo" src="nyan-logo.webp?l2" alt="にゃんパズ"></button><button class="animal-option" type="button" data-animal="dog" aria-pressed="false"><img class="animal-face" src="ui/face-dog.webp" alt="" aria-hidden="true"><img class="animal-logo" src="wan-logo.webp?l2" alt="わんパズ"></button></div>
   <div class="welcome-actions"><button class="primary welcome-play" id="start-puzzle" type="button">パズルで遊ぶ</button></div><div class="welcome-tools"><button class="pill img-btn home-tool" id="welcome-guide" type="button" aria-label="遊び方" style="background-image:url(ui/btn-guide.webp?b2)">遊び方</button><button class="pill home-tool home-label" id="welcome-bonus" type="button" aria-label="ログインボーナス"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7h-2.2c.1-.3.2-.7.2-1a3 3 0 0 0-5.5-1.7L12 5l-.5-.7A3 3 0 0 0 6 6c0 .3.1.7.2 1H4a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h7V7h2v5h7a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1zM9 7a1 1 0 1 1 1-1v1H9zm6 0h-1V6a1 1 0 1 1 1 1zM4 13v7a1 1 0 0 0 1 1h6v-8H4zm9 8h6a1 1 0 0 0 1-1v-7h-7v8z"/></svg><span>ログイン<br>ボーナス</span></button><button class="pill home-tool home-label mission-open" id="welcome-mission" type="button" aria-label="今日のミッション"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6a2 2 0 0 1 2 2h1a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h1a2 2 0 0 1 2-2zm0 2v1h6V5H9zm-.7 6.3-1.4 1.4 2.6 2.6 5.1-5.1-1.4-1.4-3.7 3.7-1.2-1.2zM8 17v1.5h8V17H8z"/></svg><span>今日の<br>ミッション</span><b class="mission-dot" id="mission-dot" hidden></b></button><button class="pill home-tool home-label" id="welcome-news" type="button" aria-label="お知らせ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a2.4 2.4 0 0 0 2.4-2.3H9.6A2.4 2.4 0 0 0 12 22zm7-5.6-1.6-1.7V10c0-2.9-1.6-5.3-4.3-6V3.4a1.1 1.1 0 0 0-2.2 0V4c-2.7.7-4.3 3.1-4.3 6v4.7L5 16.4V18h14z"/></svg><span>お知らせ</span><b class="mission-dot" id="news-dot" hidden></b></button></div>
-  <div class="first-steps" id="first-steps" hidden><img src="ui/first-steps.webp" width="900" height="442" alt="初めての方へ　1. パズルで遊んでコインをためよう　2. コインでガチャを回して、服や家具をゲット　3. 着せかえやお部屋を、すきなようにかざろう"></div>
+  <div class="first-steps" id="first-steps" hidden><img src="ui/first-steps.webp" width="900" height="442" alt="初めての方へ　1. パズルで遊んでコインをためよう　2. コインでガチャを回して、服や家具をゲット　3. 着せ替えやお部屋を、好きなように飾ろう"></div>
   <img class="home-team-logo" src="ui/chomu-banner.webp" width="800" height="183" alt="ちょむGAMES">
 </section>
 <div class="layout" id="play-area" hidden>
@@ -1538,7 +1538,7 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
 <div class="helpers"><div class="nyan-goalrow"><img class="orders-tag tag-img" src="ui/tag-odai.webp" alt="この面のお題"><div class="nyan-goals" id="nyan-goals"></div></div><div class="statpills helper-stats"><div class="sp" id="goal-stat" style="--sp:url(ui/stat-moves-w.webp?w2);--pt:52%"><b id="goal"></b><span id="goal-label" hidden></span></div></div><span class="combo" id="combo" hidden></span></div>
 <div class="toolrow"><button class="item-btn flower-btn" id="flower" type="button" aria-pressed="false" title="1匹だけで孤立しているのを1匹消す"><span class="flower-ic" aria-hidden="true"></span><b>0</b></button><div class="items" id="items" aria-label="アイテム"></div></div>
 <div class="result-banner" id="game-result" hidden><strong>ゲームオーバー</strong><span id="game-result-score"></span><span class="revive-row"><button class="pill revive" id="revive" type="button" hidden>＋5手で続ける</button><button class="pill revive revive-buy" id="revive-buy" type="button" hidden><i class="coin-ic" aria-hidden="true"></i>100で＋5手</button></span></div>
-<div class="board-area"><span class="streak-badge" id="streak-badge" hidden></span><span class="hard-badge" id="hard-badge" hidden>難しい・コイン2倍</span><div class="board" id="board" aria-label="パズル盤" aria-describedby="instructions"></div><div class="blocked-board" id="blocked-board" aria-hidden="true" hidden>手詰まり…</div><div class="tip-card" id="tip-card" role="dialog" aria-labelledby="tip-title" hidden><small>あたらしいこと</small><strong id="tip-title"></strong><p id="tip-text"></p><button class="primary" type="button" id="tip-ok">わかった！</button></div>
+<div class="board-area"><span class="streak-badge" id="streak-badge" hidden></span><span class="hard-badge" id="hard-badge" hidden>難しい・コイン2倍</span><div class="board" id="board" aria-label="パズル盤" aria-describedby="instructions"></div><div class="blocked-board" id="blocked-board" aria-hidden="true" hidden>手詰まり…</div><div class="tip-card" id="tip-card" role="dialog" aria-labelledby="tip-title" hidden><small>新しいこと</small><strong id="tip-title"></strong><p id="tip-text"></p><button class="primary" type="button" id="tip-ok">わかった！</button></div>
 <div class="clear-celebration" id="clear-celebration" aria-hidden="true" hidden>
   <div class="clear-confetti" id="clear-confetti"></div>
   <div class="clear-message"><span class="clear-stage" id="clear-stage"></span><strong>おめでとう！！！！</strong><span class="clear-english" lang="en">Congratulations!!</span></div>
@@ -1609,7 +1609,7 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
 </dialog>
 <dialog class="settings owner-card guide-dialog" id="guide" aria-labelledby="guide-title">
   <h2 id="guide-title">遊び方・できること</h2>
-  <img class="guide-first" src="ui/first-steps.webp" width="900" height="442" alt="はじめての方へ　1. パズルで遊んでコインをためよう　2. コインでガチャを回して、服や家具をゲット　3. 着せかえやお部屋を、すきなようにかざろう">
+  <img class="guide-first" src="ui/first-steps.webp" width="900" height="442" alt="はじめての方へ　1. パズルで遊んでコインをためよう　2. コインでガチャを回して、服や家具をゲット　3. 着せ替えやお部屋を、好きなように飾ろう">
   <p class="visit-note">にゃわパズでできることだよ。気になるところをタップしてね。</p>
   <details class="how-to"><summary>ボタンの説明（画面ごと）</summary><ol>
     <li>パズル・着せ替え・模様替え・写真館・ガチャの画面を初めて開いたときだけ、ボタンを丸でかこんで、何のボタンか教えてくれるよ（2回目からは出ないよ）。</li>
@@ -1770,7 +1770,7 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
     <h4 class="how-sub">【みんなのコーデに飾る】</h4>
     <ul>
       <li>テーマ（かわいい・クール・ゆめかわ・おでかけ・パーティー・おうち・きせつ・おきにいり）を選んで<b>飾る</b>を押すと、みんなのコーデに並ぶよ。</li>
-      <li>お部屋の<b>📷</b>でスクショをとって<b>写真館に飾る</b>を押すと、<b>お部屋の写真</b>もみんなのコーデに飾れるよ（🔒の試し置き家具があると飾れないよ）。お部屋の写真にも♡がもらえるよ。</li>
+      <li>お部屋の<b>📷</b>でスクショを撮って<b>写真館に飾る</b>を押すと、<b>お部屋の写真</b>もみんなのコーデに飾れるよ（🔒の試し置き家具があると飾れないよ）。お部屋の写真にも♡がもらえるよ。</li>
       <li>飾れるのは、コーデとお部屋あわせて<b>6こ</b>まで。それより多いと古いものからはずれるよ。「じぶん」の中の<b>はずす</b>で自分ではずすこともできるよ。</li>
     </ul>
     <h4 class="how-sub">【みんなのコーデ】</h4>
@@ -1824,7 +1824,7 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
   </ol></details>
   <details class="how-to"><summary>データの引っ越し</summary><ol>
     <li>ホーム画面に追加したアプリ版や、ほかのスマホに、今のデータをうつせるよ。</li>
-    <li>引っ越し元で<b>設定 →「引っ越しコードを出す」</b>→<b>「コピーする」</b>。引っ越し先で<b>設定 →「引っ越しコードを入れる」</b>に貼りつけて<b>「データを受けとる」</b>を押してね。</li>
+    <li>引っ越し元で<b>設定 →「引っ越しコードを出す」</b>→<b>「コピーする」</b>。引っ越し先で<b>設定 →「引っ越しコードを入れる」</b>に貼りつけて<b>「データを受け取る」</b>を押してね。</li>
     <li>コイン・ステージ・持っている服や家具・お部屋・プロフィールなどが映るよ。引っ越し先にあったデータは置き換わるよ。</li>
     <li>引っ越しコードは<b>あなたのデータそのもの</b>だから、ほかの人には見せないでね。</li>
   </ol></details>
@@ -1972,7 +1972,7 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
   <h2 id="room-title">お部屋の模様替え</h2>
   <div class="room-head">
   <div class="room" id="my-room"></div>
-  <div class="room-savebar"><button class="undo-btn cam-btn gacha-ico" id="room-gacha" type="button" aria-label="ガチャ" title="ガチャ" onclick="window.nyanJump('gacha')"></button><button class="undo-btn cam-btn" id="room-profile" type="button" aria-label="プロフィール" title="プロフィール" onclick="window.nyanJump('profile')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.4" y="5" width="19.2" height="14" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="5.4" y="8.2" width="6.4" height="7.6" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8.6" cy="10.9" r="1.35" fill="currentColor"/><path d="M6.4 15.1c.3-1.4 1.1-2.1 2.2-2.1s1.9.7 2.2 2.1z" fill="currentColor"/><path d="M14.2 10.2h4.6M14.2 13.6h4.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button><button class="undo-btn cam-btn" id="room-map" type="button" aria-label="マップ" title="マップ" onclick="window.nyanJump('walk')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 6.2 8.6 3.6l6.8 2.8 5.2-2.2a.7.7 0 0 1 .9.6v13.1a1 1 0 0 1-.6.9l-5.5 2.4-6.8-2.8-5.2 2.2a.7.7 0 0 1-.9-.6V7.1a1 1 0 0 1 0-.9z" fill="currentColor"/><path d="M8.6 3.9v14.6M15.4 6.6v14.6" stroke="#fff" stroke-width="1.3"/></svg></button><button class="undo-btn cam-btn" id="room-camera" type="button" aria-label="スクショをとる" title="スクショをとる"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.2 5.5 9.3 3.8h5.4l1.1 1.7H20a1.6 1.6 0 0 1 1.6 1.6v10.6A1.6 1.6 0 0 1 20 19.3H4a1.6 1.6 0 0 1-1.6-1.6V7.1A1.6 1.6 0 0 1 4 5.5z" fill="currentColor"/><circle cx="12" cy="12.3" r="4.3" fill="#fff"/><circle cx="12" cy="12.3" r="2.7" fill="currentColor"/></svg></button><button class="undo-btn" id="room-undo" type="button" aria-label="1つ前に戻る" title="1つ前に戻る" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6.5H14a5.5 5.5 0 0 1 0 11H8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M11 3.5 7.6 6.5 11 9.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="undo-btn cam-btn" id="room-dress" type="button" aria-label="着せ替え" title="着せ替え"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2.8h6l.9 1.3c-.7 1.3-2.2 2.1-3.9 2.1S8.8 5.4 8.1 4.1zM7.6 3.6c.9 2 2.6 3.2 4.4 3.2s3.5-1.2 4.4-3.2l3.9 2.3-1.8 3.6-2-.9-.3 2.8 4.2 9.3a1.2 1.2 0 0 1-1.1 1.7H4.7a1.2 1.2 0 0 1-1.1-1.7l4.2-9.3-.3-2.8-2 .9-1.8-3.6z" fill="currentColor"/></svg></button><span class="owner-save-status" id="room-save-status" role="status"></span><button class="pill owner-save" id="room-save" type="button" disabled>保存済み ✓</button></div>
+  <div class="room-savebar"><button class="undo-btn cam-btn gacha-ico" id="room-gacha" type="button" aria-label="ガチャ" title="ガチャ" onclick="window.nyanJump('gacha')"></button><button class="undo-btn cam-btn" id="room-profile" type="button" aria-label="プロフィール" title="プロフィール" onclick="window.nyanJump('profile')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.4" y="5" width="19.2" height="14" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="5.4" y="8.2" width="6.4" height="7.6" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8.6" cy="10.9" r="1.35" fill="currentColor"/><path d="M6.4 15.1c.3-1.4 1.1-2.1 2.2-2.1s1.9.7 2.2 2.1z" fill="currentColor"/><path d="M14.2 10.2h4.6M14.2 13.6h4.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button><button class="undo-btn cam-btn" id="room-map" type="button" aria-label="マップ" title="マップ" onclick="window.nyanJump('walk')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 6.2 8.6 3.6l6.8 2.8 5.2-2.2a.7.7 0 0 1 .9.6v13.1a1 1 0 0 1-.6.9l-5.5 2.4-6.8-2.8-5.2 2.2a.7.7 0 0 1-.9-.6V7.1a1 1 0 0 1 0-.9z" fill="currentColor"/><path d="M8.6 3.9v14.6M15.4 6.6v14.6" stroke="#fff" stroke-width="1.3"/></svg></button><button class="undo-btn cam-btn" id="room-camera" type="button" aria-label="スクショを撮る" title="スクショを撮る"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.2 5.5 9.3 3.8h5.4l1.1 1.7H20a1.6 1.6 0 0 1 1.6 1.6v10.6A1.6 1.6 0 0 1 20 19.3H4a1.6 1.6 0 0 1-1.6-1.6V7.1A1.6 1.6 0 0 1 4 5.5z" fill="currentColor"/><circle cx="12" cy="12.3" r="4.3" fill="#fff"/><circle cx="12" cy="12.3" r="2.7" fill="currentColor"/></svg></button><button class="undo-btn" id="room-undo" type="button" aria-label="1つ前に戻る" title="1つ前に戻る" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6.5H14a5.5 5.5 0 0 1 0 11H8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M11 3.5 7.6 6.5 11 9.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="undo-btn cam-btn" id="room-dress" type="button" aria-label="着せ替え" title="着せ替え"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2.8h6l.9 1.3c-.7 1.3-2.2 2.1-3.9 2.1S8.8 5.4 8.1 4.1zM7.6 3.6c.9 2 2.6 3.2 4.4 3.2s3.5-1.2 4.4-3.2l3.9 2.3-1.8 3.6-2-.9-.3 2.8 4.2 9.3a1.2 1.2 0 0 1-1.1 1.7H4.7a1.2 1.2 0 0 1-1.1-1.7l4.2-9.3-.3-2.8-2 .9-1.8-3.6z" fill="currentColor"/></svg></button><span class="owner-save-status" id="room-save-status" role="status"></span><button class="pill owner-save" id="room-save" type="button" disabled>保存済み ✓</button></div>
   <nav class="owner-subtabs room-tabs" id="room-tabs" aria-label="変える場所"></nav>
   <div class="room-place owner-subtabs" id="room-place" hidden></div>
   </div>
@@ -2074,9 +2074,9 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
 </dialog>
 <dialog class="settings owner-card studio-dialog" id="photo-studio" aria-labelledby="studio-title">
   <h2 id="studio-title">写真館</h2>
-  <div class="studio-tabs" role="tablist"><button class="pill" id="studio-tab-shoot" type="button" role="tab" aria-selected="true">写真をとる</button><button class="pill" id="studio-tab-board" type="button" role="tab" aria-selected="false">みんなのコーデ</button></div>
+  <div class="studio-tabs" role="tablist"><button class="pill" id="studio-tab-shoot" type="button" role="tab" aria-selected="true">写真を撮る</button><button class="pill" id="studio-tab-board" type="button" role="tab" aria-selected="false">みんなのコーデ</button></div>
   <section id="studio-shoot">
-    <div class="studio-photo"><img id="studio-shot" alt="今のコーデの写真" hidden><p class="studio-wait" id="studio-wait">写真をとっているよ…</p><button class="undo-btn" id="studio-undo" type="button" aria-label="1つ前に戻る" title="1つ前に戻る" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6.5H14a5.5 5.5 0 0 1 0 11H8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M11 3.5 7.6 6.5 11 9.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+    <div class="studio-photo"><img id="studio-shot" alt="今のコーデの写真" hidden><p class="studio-wait" id="studio-wait">写真を撮っているよ…</p><button class="undo-btn" id="studio-undo" type="button" aria-label="1つ前に戻る" title="1つ前に戻る" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6.5H14a5.5 5.5 0 0 1 0 11H8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M11 3.5 7.6 6.5 11 9.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
     <button class="studio-dress" id="studio-dress" type="button" aria-label="着せ替え">着せ替え</button>
     <div class="studio-bgrow"><h3 class="studio-sec">背景</h3><div class="studio-chips" id="studio-bgs"></div></div>
     <label class="studio-pet"><input type="checkbox" id="studio-pet" checked> 好きな子も一緒に写す</label>
@@ -2116,7 +2116,7 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
 <dialog class="settings owner-editor" id="owner-editor" aria-labelledby="owner-title">
   <h2 id="owner-title">飼い主の着せ替え</h2>
   <div class="owner-head">
-  <div class="owner-stage"><canvas class="owner-preview" id="owner-preview" width="800" height="1020" role="img" aria-label="飼い主のプレビュー"></canvas><div class="owner-overlay"><button class="undo-btn cam-btn gacha-ico" id="owner-gacha" type="button" aria-label="ガチャ" title="ガチャ" onclick="window.nyanJump('gacha')"></button><button class="undo-btn cam-btn" id="owner-shop" type="button" aria-label="ショップ" title="ショップ" onclick="window.nyanJump('store')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.6 9.2h18.8l-.8 9.9a1.6 1.6 0 0 1-1.6 1.5H5a1.6 1.6 0 0 1-1.6-1.5z" fill="currentColor"/><path d="M8.6 11.2V7.6a3.4 3.4 0 0 1 6.8 0v3.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="8.6" cy="11.8" r="1.1" fill="#fff"/><circle cx="15.4" cy="11.8" r="1.1" fill="#fff"/></svg></button><button class="undo-btn cam-btn" id="owner-profile" type="button" aria-label="プロフィール" title="プロフィール" onclick="window.nyanJump('profile')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.4" y="5" width="19.2" height="14" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="5.4" y="8.2" width="6.4" height="7.6" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8.6" cy="10.9" r="1.35" fill="currentColor"/><path d="M6.4 15.1c.3-1.4 1.1-2.1 2.2-2.1s1.9.7 2.2 2.1z" fill="currentColor"/><path d="M14.2 10.2h4.6M14.2 13.6h4.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button><button class="undo-btn cam-btn" id="owner-camera" type="button" aria-label="スクショをとる" title="スクショをとる"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.2 5.5 9.3 3.8h5.4l1.1 1.7H20a1.6 1.6 0 0 1 1.6 1.6v10.6A1.6 1.6 0 0 1 20 19.3H4a1.6 1.6 0 0 1-1.6-1.6V7.1A1.6 1.6 0 0 1 4 5.5z" fill="currentColor"/><circle cx="12" cy="12.3" r="4.3" fill="#fff"/><circle cx="12" cy="12.3" r="2.7" fill="currentColor"/></svg></button><button class="undo-btn" id="owner-undo" type="button" aria-label="1つ前に戻る" title="1つ前に戻る" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6.5H14a5.5 5.5 0 0 1 0 11H8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M11 3.5 7.6 6.5 11 9.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="undo-btn cam-btn" id="owner-room" type="button" aria-label="模様替え" title="模様替え"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6h11a2.5 2.5 0 0 1 2.5 2.5V11a2.6 2.6 0 0 0-3 2.5v.5H7v-.5A2.6 2.6 0 0 0 4 11V8.5A2.5 2.5 0 0 1 6.5 6z" fill="currentColor"/><path d="M2 13.3a2 2 0 0 1 4 0V15.5h12v-2.2a2 2 0 0 1 4 0V18a1.6 1.6 0 0 1-1.6 1.6H3.6A1.6 1.6 0 0 1 2 18z" fill="currentColor"/><rect x="4" y="19" width="2.2" height="2.2" rx=".6" fill="currentColor"/><rect x="17.8" y="19" width="2.2" height="2.2" rx=".6" fill="currentColor"/></svg></button><button class="undo-btn cam-btn" id="owner-studio" type="button" aria-label="写真館" title="写真館"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3.5" width="18" height="17" rx="2.6" fill="currentColor"/><rect x="5.4" y="5.9" width="13.2" height="12.2" rx="1.2" fill="#fff"/><circle cx="9.3" cy="9.6" r="1.7" fill="currentColor"/><path d="M5.4 17.2 10 12.6l3 3 2.2-2.2 3.4 3.4v1.3H5.4z" fill="currentColor"/></svg></button><span class="owner-save-status" id="owner-save-status" role="status"></span><button class="pill owner-save" id="owner-save" type="button" disabled>保存済み ✓</button><form method="dialog"><button class="primary" id="owner-back">プロフィールに戻る</button></form></div></div>
+  <div class="owner-stage"><canvas class="owner-preview" id="owner-preview" width="800" height="1020" role="img" aria-label="飼い主のプレビュー"></canvas><div class="owner-overlay"><button class="undo-btn cam-btn gacha-ico" id="owner-gacha" type="button" aria-label="ガチャ" title="ガチャ" onclick="window.nyanJump('gacha')"></button><button class="undo-btn cam-btn" id="owner-shop" type="button" aria-label="ショップ" title="ショップ" onclick="window.nyanJump('store')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.6 9.2h18.8l-.8 9.9a1.6 1.6 0 0 1-1.6 1.5H5a1.6 1.6 0 0 1-1.6-1.5z" fill="currentColor"/><path d="M8.6 11.2V7.6a3.4 3.4 0 0 1 6.8 0v3.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="8.6" cy="11.8" r="1.1" fill="#fff"/><circle cx="15.4" cy="11.8" r="1.1" fill="#fff"/></svg></button><button class="undo-btn cam-btn" id="owner-profile" type="button" aria-label="プロフィール" title="プロフィール" onclick="window.nyanJump('profile')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.4" y="5" width="19.2" height="14" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="5.4" y="8.2" width="6.4" height="7.6" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8.6" cy="10.9" r="1.35" fill="currentColor"/><path d="M6.4 15.1c.3-1.4 1.1-2.1 2.2-2.1s1.9.7 2.2 2.1z" fill="currentColor"/><path d="M14.2 10.2h4.6M14.2 13.6h4.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button><button class="undo-btn cam-btn" id="owner-camera" type="button" aria-label="スクショを撮る" title="スクショを撮る"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.2 5.5 9.3 3.8h5.4l1.1 1.7H20a1.6 1.6 0 0 1 1.6 1.6v10.6A1.6 1.6 0 0 1 20 19.3H4a1.6 1.6 0 0 1-1.6-1.6V7.1A1.6 1.6 0 0 1 4 5.5z" fill="currentColor"/><circle cx="12" cy="12.3" r="4.3" fill="#fff"/><circle cx="12" cy="12.3" r="2.7" fill="currentColor"/></svg></button><button class="undo-btn" id="owner-undo" type="button" aria-label="1つ前に戻る" title="1つ前に戻る" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6.5H14a5.5 5.5 0 0 1 0 11H8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M11 3.5 7.6 6.5 11 9.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="undo-btn cam-btn" id="owner-room" type="button" aria-label="模様替え" title="模様替え"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6h11a2.5 2.5 0 0 1 2.5 2.5V11a2.6 2.6 0 0 0-3 2.5v.5H7v-.5A2.6 2.6 0 0 0 4 11V8.5A2.5 2.5 0 0 1 6.5 6z" fill="currentColor"/><path d="M2 13.3a2 2 0 0 1 4 0V15.5h12v-2.2a2 2 0 0 1 4 0V18a1.6 1.6 0 0 1-1.6 1.6H3.6A1.6 1.6 0 0 1 2 18z" fill="currentColor"/><rect x="4" y="19" width="2.2" height="2.2" rx=".6" fill="currentColor"/><rect x="17.8" y="19" width="2.2" height="2.2" rx=".6" fill="currentColor"/></svg></button><button class="undo-btn cam-btn" id="owner-studio" type="button" aria-label="写真館" title="写真館"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3.5" width="18" height="17" rx="2.6" fill="currentColor"/><rect x="5.4" y="5.9" width="13.2" height="12.2" rx="1.2" fill="#fff"/><circle cx="9.3" cy="9.6" r="1.7" fill="currentColor"/><path d="M5.4 17.2 10 12.6l3 3 2.2-2.2 3.4 3.4v1.3H5.4z" fill="currentColor"/></svg></button><span class="owner-save-status" id="owner-save-status" role="status"></span><button class="pill owner-save" id="owner-save" type="button" disabled>保存済み ✓</button><form method="dialog"><button class="primary" id="owner-back">プロフィールに戻る</button></form></div></div>
   <nav class="owner-tabs" id="owner-tabs" aria-label="着せ替えカテゴリ"></nav>
   </div>
   <div id="owner-scroll" class="owner-scroll" tabindex="0" aria-label="パーツと色の選択">
@@ -2178,7 +2178,7 @@ window.nyanAsk=(onYes,text='保存されていませんが大丈夫ですか？'
   if(!d.open) d.showModal();
 };
 </script>
-<script src="owner-avatar.js?v=272"></script>
+<script src="owner-avatar.js?v=273"></script>
 <script>
 const cats = [
   {name:'茶トラ', tile:'#ffaca3', fur:'#ffc894', ink:'#b76741', ear:'#ffe3bd'},
@@ -3282,26 +3282,26 @@ async function readMoveCode(code){
   const dlg=get('move'), ta=get('move-code'), st=get('move-status'), go=get('move-go');
   get('move-out').onclick=async()=>{
     get('move-text').innerHTML='この<b>引っ越しコード</b>をコピーして、引っ越し先のにゃわパズの<b>設定 →「引っ越しコードを入れる」</b>に貼りつけてね。<br><small>コードはだれにも見せないでね（あなたのデータそのものだよ）。</small>';
-    ta.value='つくっています…';ta.readOnly=true;st.textContent='';go.textContent='コピーする';go.disabled=true;dlg.showModal();
+    ta.value='作っています…';ta.readOnly=true;st.textContent='';go.textContent='コピーする';go.disabled=true;dlg.showModal();
     try{ta.value=await makeMoveCode();go.disabled=false;}catch{ta.value='';st.textContent='コードを作れなかったよ。';}
     go.onclick=async()=>{ta.select();ta.setSelectionRange(0,ta.value.length);let ok=false;try{await navigator.clipboard.writeText(ta.value);ok=true;}catch{try{ok=document.execCommand('copy');}catch{}}
       st.textContent=ok?'コピーしたよ！引っ越し先に貼りつけてね。':'コードを長押しして「すべてを選択」→「コピー」してね。';};
   };
   get('move-in').onclick=()=>{
     get('move-text').innerHTML='引っ越し元でコピーした<b>引っ越しコード</b>を貼りつけてね。<br><small>⚠ いまこの場所にあるデータは、引っ越してきたデータに置き換わるよ。</small>';
-    ta.value='';ta.readOnly=false;ta.placeholder='ここに貼りつける';st.textContent='';go.textContent='データを受けとる';go.disabled=false;dlg.showModal();
+    ta.value='';ta.readOnly=false;ta.placeholder='ここに貼りつける';st.textContent='';go.textContent='データを受け取る';go.disabled=false;dlg.showModal();
     go.onclick=async()=>{
       let data;try{data=await readMoveCode(ta.value);}catch{st.textContent='コードが読めなかったよ。最後までコピーできているか見てね。';return;}
-      if(!confirm('今のデータは、引っ越してきたデータに置き換わるよ。受けとる？')) return;
-      go.disabled=true;st.textContent='受けとっています…';
+      if(!confirm('今のデータは、引っ越してきたデータに置き換わるよ。受け取る？')) return;
+      go.disabled=true;st.textContent='受け取っています…';
       try{
         // coins, looks, tickets… come over as they were; owned things and records are added together
         applySaveData(data);
         try{localStorage.setItem('nyan-save-updated',String(Date.now()));}catch{}
         if(cloud.doc){const body=saveBody();cloud.last=JSON.stringify(body);await cloud.doc.set({...body,updated:Date.now()});}
         document.dispatchEvent(new Event('nyan:data-changed'));
-        st.textContent='引っ越しできたよ！もう一度ひらきなおすね。';setTimeout(()=>location.reload(),1500);
-      }catch{st.textContent='うまく受けとれなかったよ。もう一度試してね。';go.disabled=false;}
+        st.textContent='引っ越しできたよ！もう一度開き直すね。';setTimeout(()=>location.reload(),1500);
+      }catch{st.textContent='うまく受け取れなかったよ。もう一度試してね。';go.disabled=false;}
     };
   };
 }
@@ -3459,7 +3459,7 @@ get('friend-search').onsubmit=e=>{
   if(q.length!==6){out.textContent='フレンドIDは6文字だよ。';return;}
   if(social.me&&friendCode(social.me)===q){out.textContent='それはあなたのIDだよ。';return;}
   const hit=[...social.owners.keys()].find(id=>friendCode(id)===q);
-  if(!hit||isHiddenOwner(hit)){out.textContent=hit&&blockedIds().includes(hit)?'ブロック中の人だよ。プロフィールの「ブロックした人」で解除できるよ。':'見つからなかったよ。IDをもう一度たしかめてね。';return;}
+  if(!hit||isHiddenOwner(hit)){out.textContent=hit&&blockedIds().includes(hit)?'ブロック中の人だよ。プロフィールの「ブロックした人」で解除できるよ。':'見つからなかったよ。IDをもう一度確かめてね。';return;}
   out.textContent='';get('friend-search-input').value='';openVisit(hit);
 };
 function renderVisitList(){
@@ -3509,7 +3509,7 @@ async function sendStamp(st){
     get('visit-status').textContent=`${st.mark} 「${st.text}」を送ったよ！`;
     renderVisit();
   } catch {
-    get('visit-status').textContent='スタンプをおくれなかったよ。このページを書きこめる権限で共有してもらってね。';
+    get('visit-status').textContent='スタンプを送れなかったよ。このページを書き込める権限で共有してもらってね。';
   }
   sending=false;
 }
@@ -3608,9 +3608,9 @@ get('room-dress').onclick=()=>window.nyanJump('dress');
 get('owner-studio').onclick=()=>{const go=()=>{window.nyanEditorGoing=true;get('owner-editor').close();openStudio(false);};if(!get('owner-save').disabled) window.nyanAsk(go); else go();};
 // はじめてだけ: circle each icon button on the dress-up / room screens and say what it does
 const COACH={
-  'owner-editor':[['owner-gacha','ガチャ'],['owner-shop','ショップ'],['owner-profile','プロフィール'],['owner-room','模様替え'],['owner-studio','写真館'],['owner-camera','スクショをとる'],['owner-undo','1つ前に戻る'],['owner-save','保存']],
-  'room-editor':[['room-gacha','ガチャ'],['room-profile','プロフィール'],['room-map','お散歩マップ'],['room-dress','着せ替え'],['room-camera','スクショをとる'],['room-undo','1つ前に戻る'],['room-save','保存']],
-  'photo-studio':[['studio-tab-shoot','写真をとる','below'],['studio-tab-board','みんなのコーデを見る','above'],['studio-undo','1つ前に戻る'],['studio-dress','着せ替えへ'],['studio-bgs','背景を選ぶ','below']],
+  'owner-editor':[['owner-gacha','ガチャ'],['owner-shop','ショップ'],['owner-profile','プロフィール'],['owner-room','模様替え'],['owner-studio','写真館'],['owner-camera','スクショを撮る'],['owner-undo','1つ前に戻る'],['owner-save','保存']],
+  'room-editor':[['room-gacha','ガチャ'],['room-profile','プロフィール'],['room-map','お散歩マップ'],['room-dress','着せ替え'],['room-camera','スクショを撮る'],['room-undo','1つ前に戻る'],['room-save','保存']],
+  'photo-studio':[['studio-tab-shoot','写真を撮る','below'],['studio-tab-board','みんなのコーデを見る','above'],['studio-undo','1つ前に戻る'],['studio-dress','着せ替えへ'],['studio-bgs','背景を選ぶ','below']],
   shop:[['try-stage','お試し試着（指で動かせるよ）'],['.shop-tickets','ガチャチケット','below'],['shop-coins-btn','コイン（押すとコインショップ）','above'],['shop-draw','ガチャを引く','above']],
   'game-section':[['cheer','応援ゲージ','below'],['#nyan-hud .hud-moves','残り手数','above'],['nyan-goals','この面のお題','below2'],['nb-menu','メニュー（ヒントもここ）','above2'],['#nyan-bar .toolrow','アイテム（タップで使う）','above']],
   wan:[['#wan-hud .hud-goal','お題','below'],['#wan-hud .hud-moves','残り手数','above'],['wan-keep','キープ','below'],['.wan-queue .wan-now','今の子','above'],['wb-menu','メニュー','above'],['wb-ladder','育ち順','above']]
@@ -4767,7 +4767,7 @@ function likeReward(k){
   st.keys.push(k);try{localStorage.setItem('nyan-like-coin',JSON.stringify(st));}catch{}prog().likeCoin=st;saveProgress();
   ownerAvatar.addCoins(LIKE_COIN,'♡を送った');
   const left=(LIKE_COIN_MAX-st.keys.length*LIKE_COIN)/LIKE_COIN;
-  return `♡をおくりました！ ＋${LIKE_COIN}コイン（今日はあと${left}回）`;
+  return `♡を送りました！ ＋${LIKE_COIN}コイン（今日はあと${left}回）`;
 }
 function likeNote(t){if(!t) return;const n=get('board-note');n.textContent=t;clearTimeout(likeNote.t);likeNote.t=setTimeout(()=>{if(get('photo-studio').open) renderBoard();},2600);}
 function likeCount(owner,id){const k=likeKey(owner,id);let n=0;for(const [from,l] of social.likes) if(from!==owner&&l[k]) n++;return n;}
@@ -4778,7 +4778,7 @@ async function toggleLike(owner,id){
   // forget ♡ for posts that are gone, so the doc stays small
   for(const key of Object.keys(mine)){const [o,p]=key.split('~');if(!(social.owners.get(o)?.coords||[]).some(c=>c&&c.id===p)) delete mine[key];}
   social.likes.set(social.me,mine);renderBoard();likeNote(note);
-  try {await social.db.doc('stamps/'+social.me).set(stampDoc({likes:mine}));} catch {get('board-note').textContent='♡をおくれなかったよ。';}
+  try {await social.db.doc('stamps/'+social.me).set(stampDoc({likes:mine}));} catch {get('board-note').textContent='♡を送れなかったよ。';}
 }
 function sampleLikes(){try {return JSON.parse(localStorage.getItem('nyan-sample-likes')||'{}')||{};} catch {return {};}}
 function toggleSampleLike(id){
@@ -4808,7 +4808,7 @@ function renderBoard(){
   if(studio.sort==='mine') list=list.filter(c=>c.owner===social.me);
   list.sort((a,b)=>(a.sample?1:0)-(b.sample?1:0)||(studio.sort==='love'?b.love-a.love||(b.at||0)-(a.at||0):(b.at||0)-(a.at||0)));
   list=list.slice(0,60);
-  get('board-note').textContent=!social.db?'オンラインのときに見られるよ。':list.length?(studio.sort==='mine'?'じぶんが飾ったコーデやお部屋だよ（あわせて6こまで）。':'すてきなコーデに♡を送ろう！'):(studio.sort==='mine'?'まだ飾っていないよ。コーデは「写真をとる」から、お部屋は模様替えの📷から飾ってね。':'まだだれも飾っていないよ。一番乗りしよう！');
+  get('board-note').textContent=!social.db?'オンラインのときに見られるよ。':list.length?(studio.sort==='mine'?'じぶんが飾ったコーデやお部屋だよ（あわせて6こまで）。':'すてきなコーデに♡を送ろう！'):(studio.sort==='mine'?'まだ飾っていないよ。コーデは「写真を撮る」から、お部屋は模様替えの📷から飾ってね。':'まだだれも飾っていないよ。一番乗りしよう！');
   const myLikes=social.likes.get(social.me)||{};
   grid.replaceChildren(...list.map(c=>{
     const card=document.createElement('div');card.className='board-card';
@@ -6435,7 +6435,7 @@ get('open-home').onclick=()=>{
     gacha:{text:'ガチャを1回まわす',need:1,on:'gacha'},
     stamp:{text:'ほかの飼い主にスタンプを送る',need:1,on:'stamp'},
     save:{text:'着せ替えかお部屋を保存する',need:1,on:'save'},
-    photo:{text:'写真館で写真をとる',need:1,on:'photo',go:()=>openStudio(false)},
+    photo:{text:'写真館で写真を撮る',need:1,on:'photo',go:()=>openStudio(false)},
     coord:{text:'みんなのコーデにコーデを飾る',need:1,on:'coord',go:()=>openStudio(false)},
     love:{text:'みんなのコーデで♡を2つ送る',need:2,on:'love',go:()=>openStudio(true)}};
   // one 写真館 / みんなのコーデ mission every day, so new players find those places
