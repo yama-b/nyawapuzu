@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="6072637">
+<meta name="nyawa-build" content="5297cbe">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -1560,6 +1560,7 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
 .visit-photo-hint{display:flex;align-items:center;justify-content:center;gap:5px;margin:6px 0 2px;font-size:12.5px;font-weight:700;color:#c0729a}.visit-photo-hint svg{width:17px;height:17px;flex:none}
 .foot-list .foot-cam{margin-left:auto;display:grid;justify-items:center;gap:1px;flex:none;padding:6px 10px;border:0;border-radius:14px;background:#fbeef4;color:#c0729a;font:inherit;font-size:11px;font-weight:800;cursor:pointer;box-shadow:none!important;min-height:0!important}.foot-list .foot-cam svg{width:20px;height:20px}.foot-list .foot-cam span{color:inherit;font-weight:800}.foot-photo-hint{margin:0 0 6px}
 .bonus-days li.bonus-last .bonus-ticket{display:flex;align-items:center;justify-content:center;gap:2px;font-size:13px;margin-top:-2px;font-weight:800;color:#c0729a;white-space:nowrap}.bonus-days li.bonus-last .bonus-ticket .tk-ic{width:20px;height:20px}
+.room-place .spot-line{display:flex;align-items:center;gap:8px;flex:0 0 100%;padding-left:8px}.room-place .spot-line>span{min-width:3.2em}.room-place .spot-line>div{display:flex;gap:6px}
 </style>
 </head>
 <body data-screen="home">
@@ -1805,7 +1806,7 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
     <li><b>照明</b>は、天井からさげる<b>シャンデリア・ペンダントライト</b>と、床に立てる<b>スタンドライト</b>があるよ（各20種類）。スタンドライトは指で好きな所へ動かせるよ。</li>
     <li>ベッド・ソファ・収納家具（ドレッサー・キャビネット・チェスト）・ラグ・スタンドライトは、お部屋の中の家具を<b>タップ</b>すると光って動かせるようになるよ。<b>指でなぞると好きな所へ動かせる</b>よ。置きたい所で<b>もう1回タップすると置ける</b>よ。次の家具もタップして動かしてね。手前に置くほど大きく見えるよ。<b>2本指で広げる・つまむ</b>と大きさが変わるよ。</li>
     <li>ソファやベッドは、同じくらいの位置にある収納家具より手前に見えるよ。</li>
-    <li><b>立ち位置</b>で、自分とペットが立つ場所も左・真ん中・右から選べるよ。</li>
+    <li><b>立ち位置</b>で、自分とペットが立つ場所も左・真ん中・右から選べるよ。ペットの<b>なし</b>を選ぶと、お部屋からペットを消せるよ。</li>
     <li><i class="ic ic-lock" aria-hidden="true"></i>のものはガチャで手に入るよ（今のガチャに入っていなくて、<b>これからのガチャ</b>で出るものもあるよ）。持っていない家具も<b>試し置き</b>して見られるけど、保存はできないよ。変えたらお部屋の下の<b>保存</b>を押してね。</li>
   </ol></details>
   <details class="how-to"><summary><span class="gd-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8h17v4h-17z M5 12v8h14v-8 M12 8v12 M12 8C10.5 4.5 7 4.5 7 6.5S10 8 12 8z M12 8c1.5-3.5 5-3.5 5-1.5S14 8 12 8z"/></svg></span><span class="gd-t"><b>ガチャ・ショップ</b><small>服や家具を集めよう</small></span><i class="gd-chev" aria-hidden="true"></i></summary><ol>
@@ -3206,6 +3207,7 @@ function validRoom(r){
   for(const k of PLACED){const P=r&&r[k+'P'];if(Array.isArray(P)&&P.length===3&&P.every(Number.isFinite)) out[k+'P']=clampSpot(k,P);}
   // where the owner and the pet stand: 0=左 1=真ん中 2=右
   for(const k of ['meX','petX']) out[k]=r&&[0,1,2].includes(r[k])?r[k]:1;
+  if(r&&r.petX===3) out.petX=3;   // 3 = ペットなし (模様替えでペットを消す)
   return out;
 }
 // Each item is a small SVG drawn from fixed shapes only (no outside data).
@@ -3332,7 +3334,7 @@ function renderRoom(box,room,look,favorite,guest){
   const SPOT=[24,50,76], mx=SPOT[room.meX??1], px0=SPOT[room.petX??1];
   const px=(room.petX??1)===(room.meX??1)?px0+((room.meX??1)===2?-15:15):px0;
   me.style.left=mx+'%';pet.style.left=px+'%';pet.style.transform='translateX(-50%)';
-  box.append(me,pet);
+  box.append(me);if(room.petX!==3) box.append(pet);
   // お友だちのお部屋に遊びに行ったとき: 自分も並んで立つ（ペットは連れていかない）. host left, me right, host's pet at the far left
   if(guest){
     const g=document.createElement('canvas');g.className='room-avatar room-guest';g.width=me.width;g.height=me.height;paintSoon(g,guest,'full');
@@ -3789,7 +3791,7 @@ function renderRoomEditor(){
     const g=groupOf(roomTab);
     if(g){const r=document.createElement('div');for(const [lbl,sl] of GROUP[g][2]){const b=document.createElement('button');b.type='button';b.className='pill';b.textContent=lbl;b.setAttribute('aria-pressed',String(roomTab===sl));b.onclick=()=>{roomTab=sl;renderRoomEditor();};r.append(b);}
       place.replaceChildren(lab(GROUP[g][1]),r,...(PLACED.includes(roomTab)&&roomDraft[roomTab]?[hint()]:[]));}
-    else if(roomTab==='spot') place.replaceChildren(lab('自分'),row('meX'),lab('ペット'),row('petX'));
+    else if(roomTab==='spot'){const pr=row('petX');pr.append(mk('なし','petX',3));const line=(...k)=>{const d=document.createElement('div');d.className='spot-line';d.append(...k);return d;};place.replaceChildren(line(lab('自分'),row('meX')),line(lab('ペット'),pr));}
     // furniture moved by finger needs no 左・真ん中・右 (owner); only windows keep their choices
     else place.replaceChildren(...(PLACED.includes(roomTab)?[hint()]:[lab('置く場所'),row(roomTab+'X'),hint()]));
   }
