@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="eda17c8">
+<meta name="nyawa-build" content="64516c3">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -3646,7 +3646,7 @@ function friendRow(id,o){
 let vlTab='fr';
 function setVlTab(t){vlTab=t;get('vl-tab-fr').setAttribute('aria-selected',String(t==='fr'));get('vl-tab-all').setAttribute('aria-selected',String(t==='all'));get('vl-pane-fr').hidden=t!=='fr';get('vl-pane-all').hidden=t!=='all';}
 get('vl-retry').onclick=()=>location.reload();get('vl-tab-fr').onclick=()=>setVlTab('fr');get('vl-tab-all').onclick=()=>setVlTab('all');
-const siteUrl=()=>window.claude?.selfHosted?'https://yama-b.github.io/nyawapuzu/':'https://claude.ai/artifact/2asQCRNeYuvT9fhf8dfDmA';
+const siteUrl=()=>'https://yama-b.github.io/nyawapuzu/';   // players always go to the own site (no login needed)
 get('vl-invite').onclick=async()=>{
   const code=social.me?friendCode(social.me):'', text='にゃわパズで一緒に遊ぼう！🐾'+(code?`\n私のフレンドID：${code}`:''), url=siteUrl(), st=get('invite-status');
   if(navigator.share){try{await navigator.share({text,url});return;}catch(e){if(e&&e.name==='AbortError') return;}}
@@ -4858,7 +4858,7 @@ get('card-guide').onclick=openGuide;get('card-pubopen').onclick=()=>{ownerCard.c
 const shareInfo=()=>{
   const stage=(get('card-stage')?.textContent||'').replace(/\s+/g,' ').trim();
   const text=(stage&&!/これから/.test(stage)?`にゃわパズで遊んでるよ！ 最高ステージ ${stage} 🐾`:'にゃわパズで遊んでるよ！ 🐾')+'\n#にゃわパズ #ちょむGAMES';
-  return {text,url:'https://claude.ai/artifact/2asQCRNeYuvT9fhf8dfDmA'};
+  return {text,url:siteUrl()};
 };
 const openSharePick=()=>{
   const {text,url}=shareInfo(),t=encodeURIComponent(text),u=encodeURIComponent(url);
