@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="338435f">
+<meta name="nyawa-build" content="99c133e">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -1264,7 +1264,7 @@ main:has(#play-area:not([hidden])):has(#wan[hidden]) #game-section .helpers .che
 .nb-tools .items{display:flex;gap:4px;flex-wrap:nowrap}
 .nb-tools .item-btn{min-width:0!important;padding:3px 7px!important;font-size:11px!important}
 .nyan-bar>button{flex:0 0 58px}
-.nyan-bar .wan-menu{grid-template-columns:repeat(3,64px)}
+.nyan-bar .wan-menu,#wan-menu{grid-template-columns:repeat(3,64px)}
 main:has(#play-area:not([hidden])):has(#wan[hidden]) #game-section .board-area{width:min(calc(100% - 6px),460px,calc((100dvh - var(--nyan-above,294px) - env(safe-area-inset-bottom,0px)) * var(--bc,8) / var(--br,9)))!important;max-width:none!important;margin:0 auto!important}
 
 #wan .wan-helpers{margin:0 auto 12px!important}
@@ -1496,6 +1496,7 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
 /* gacha ticket: simple pink ticket icon (owner), like the coin icon */
 .tk-ic{display:inline-block;width:1.2em;height:1.2em;vertical-align:-.25em;flex:none;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23ffb3cf%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f27aa6%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg%20transform%3D%22rotate%28-12%2024%2024%29%22%3E%3Cpath%20d%3D%22M6%2013h36a2%202%200%200%201%202%202v5a4%204%200%200%200%200%208v5a2%202%200%200%201-2%202H6a2%202%200%200%201-2-2v-5a4%204%200%200%200%200-8v-5a2%202%200%200%201%202-2z%22%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%23e0628f%22%20stroke-width%3D%221.6%22/%3E%3Cpath%20d%3D%22M32%2015.5v17%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.8%22%20stroke-dasharray%3D%222.4%202.2%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M18%2017.2l2%204.1%204.5.6-3.3%203.1.8%204.5-4-2.2-4%202.2.8-4.5-3.3-3.1%204.5-.6z%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%2238%22%20cy%3D%2224%22%20r%3D%222.2%22%20fill%3D%22%23fff%22/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
 .sc-simple .tk-ic{width:17px;height:17px}#shop-ticket .tk-big{width:24px;height:24px;flex:none}
+.play-home{display:none}main:has(#play-area:not([hidden])) .play-home{display:flex;position:absolute;top:10px;left:10px;z-index:5;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:52px;height:52px;min-height:0;padding:0;border:0;border-radius:15px;background:linear-gradient(#fff,#eef5fb);box-shadow:0 0 0 2px #d9e9f6,0 3px 6px #8fb3d655;color:#5b7fa6;font-size:11px;font-weight:900;cursor:pointer}.play-home svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.play-home:active{transform:scale(.93)}
 </style>
 </head>
 <body data-screen="home">
@@ -1518,7 +1519,7 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
 <div class="layout" id="play-area" hidden>
 <section class="intro">
 <div class="hero" aria-hidden="true"><canvas data-cat="0"></canvas><canvas data-cat="3"></canvas><span class="note">♪</span><span class="spark">✦</span></div>
-<div class="puzzle-nav"><button class="pill puzzle-home" id="puzzle-home" type="button">トップへ</button><button class="pill puzzle-home" id="puzzle-map" type="button">レベルマップ</button><button type="button" class="card-coins nav-coins" id="nav-coins-btn" aria-label="コイン（コインショップをひらく）"><i class="coin-ic" aria-hidden="true"></i> <b id="nav-coins">0</b></button></div>
+<button type="button" class="play-home" id="play-home" aria-label="トップへ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 10v9.5h5v-6h3v6h5V10"/></svg><span>トップ</span></button><div class="puzzle-nav"><button class="pill puzzle-home" id="puzzle-home" type="button">トップへ</button><button class="pill puzzle-home" id="puzzle-map" type="button">レベルマップ</button><button type="button" class="card-coins nav-coins" id="nav-coins-btn" aria-label="コイン（コインショップをひらく）"><i class="coin-ic" aria-hidden="true"></i> <b id="nav-coins">0</b></button></div>
 <h1><canvas class="wan-mascot" aria-hidden="true"></canvas><img class="mode-logo" data-mode="dog" src="wan-logo.webp?l2" width="900" height="296" alt="わんパズ"><img class="mode-logo" data-mode="cat" src="nyan-logo.webp?l2" width="900" height="278" alt="にゃんパズ"><b class="title-animal" style="font-weight:inherit">にゃん</b><span>パズ</span></h1>
 <p class="description" id="instructions">同じ柄が上下左右に2匹以上つながったらタップすると、鳴いて消えるよ。（設定で「光らせてからもう一度タップで消す」にもできるよ）<br>手数のうちに<b>おねがい</b>をかなえよう。<br>5匹以上まとめて消すと<b>おもちゃ</b>が出るよ。<br>同じ子を続けて消すと<b>なかよしコンボ</b>！<br><b>好きな子</b>のゲージがたまったらタップでお手伝い。<span class="item-help"><b class="item-help-title">アイテム（手数は減らない・無い時はコインで買える）</b><span><i class="item-pic" style="--i:0"></i>毛糸玉：置いたマスの縦と横を消す（<i class="coin-ic" aria-hidden="true"></i>50）</span><span><i class="item-pic" style="--i:1"></i>鈴：置いたマスと同じ子を全部消す（<i class="coin-ic" aria-hidden="true"></i>80）</span><span><i class="item-pic" style="--i:2"></i>まぜる：盤の子を混ぜる（<i class="coin-ic" aria-hidden="true"></i>30）</span><span><i class="item-pic" style="--i:3"></i>＋5手：手数が5増える（<i class="coin-ic" aria-hidden="true"></i>100）</span></span></p>
 <div class="legend" id="legend" aria-label="遊び方"></div>
@@ -1541,7 +1542,7 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
   <div class="clear-message"><span class="clear-stage" id="clear-stage"></span><strong>おめでとう！！！！</strong><span class="clear-english" lang="en">Congratulations!!</span></div>
 </div></div>
 <div class="footer"><p class="status" id="status" role="status" tabindex="-1"></p><div class="actions"><button class="pill" id="hint" type="button">ヒント</button><button class="pill" id="undo" type="button" disabled>1手戻す</button><button class="pill" id="reset" type="button">やり直す</button><button class="primary" id="next" type="button" hidden>次へ</button></div></div>
-<nav class="wan-bar nyan-bar" id="nyan-bar" aria-label="メニュー"><button type="button" id="nb-menu" aria-expanded="false" aria-controls="nyan-menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg><span>メニュー</span></button><div class="nb-tools" id="nb-tools"></div><div class="wan-menu" id="nyan-menu" hidden><button type="button" id="nb-hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg><span>ヒント</span></button><button type="button" id="nb-undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span>1手戻す</span></button><button type="button" id="nb-reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg><span>やり直す</span></button><button type="button" id="nb-home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 10v9.5h5v-6h3v6h5V10"/></svg><span>トップ</span></button><button type="button" id="nb-map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5 9 4.5l6 2 5-2v13l-5 2-6-2-5 2zM9 4.5v13M15 6.5v13"/></svg><span>マップ</span></button><button type="button" id="nb-guide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .9-1 1.6v.6M12 17h.01"/></svg><span>遊び方</span></button><button type="button" id="nb-settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4zM19.4 13.5l1.6 1.2-2 3.4-1.9-.7a7.6 7.6 0 0 1-2 1.2L14.8 21h-4l-.3-2.4a7.6 7.6 0 0 1-2-1.2l-1.9.7-2-3.4 1.6-1.2a7.7 7.7 0 0 1 0-3L4.6 9.3l2-3.4 1.9.7a7.6 7.6 0 0 1 2-1.2L10.8 3h4l.3 2.4a7.6 7.6 0 0 1 2 1.2l1.9-.7 2 3.4-1.6 1.2a7.7 7.7 0 0 1 0 3z"/></svg><span>設定</span></button></div></nav>
+<nav class="wan-bar nyan-bar" id="nyan-bar" aria-label="メニュー"><button type="button" id="nb-menu" aria-expanded="false" aria-controls="nyan-menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg><span>メニュー</span></button><div class="nb-tools" id="nb-tools"></div><div class="wan-menu" id="nyan-menu" hidden><button type="button" id="nb-hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg><span>ヒント</span></button><button type="button" id="nb-undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span>1手戻す</span></button><button type="button" id="nb-reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg><span>やり直す</span></button><button type="button" id="nb-map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5 9 4.5l6 2 5-2v13l-5 2-6-2-5 2zM9 4.5v13M15 6.5v13"/></svg><span>マップ</span></button><button type="button" id="nb-guide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .9-1 1.6v.6M12 17h.01"/></svg><span>遊び方</span></button><button type="button" id="nb-settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4zM19.4 13.5l1.6 1.2-2 3.4-1.9-.7a7.6 7.6 0 0 1-2 1.2L14.8 21h-4l-.3-2.4a7.6 7.6 0 0 1-2-1.2l-1.9.7-2-3.4 1.6-1.2a7.7 7.7 0 0 1 0-3L4.6 9.3l2-3.4 1.9.7a7.6 7.6 0 0 1 2-1.2L10.8 3h4l.3 2.4a7.6 7.6 0 0 1 2 1.2l1.9-.7 2 3.4-1.6 1.2a7.7 7.7 0 0 1 0 3z"/></svg><span>設定</span></button></div></nav>
 </section>
 <section class="wan" id="wan" aria-label="わんこ合体パズル" hidden>
 <div class="statrow" id="wan-stats"></div>
@@ -1563,7 +1564,7 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
 <div class="wan-result" id="wan-result" hidden><strong id="wan-result-title"></strong><span id="wan-result-text"></span><span class="wan-result-actions" id="wan-result-actions"></span></div></div>
 <div class="wan-ladder" id="wan-ladder" aria-label="わんこの育ち順"></div>
 <div class="footer"><div class="actions wan-actions" hidden role="group" aria-label="わんこを動かす"><button class="pill wan-mv" type="button" id="wan-left-btn" aria-label="左へ">◀</button><button class="pill wan-dn" type="button" id="wan-down-btn">すぐ落とす</button><button class="pill wan-mv" type="button" id="wan-right-btn" aria-label="右へ">▶</button><button class="pill wan-rs" id="wan-reset" type="button">やり直す</button></div><p class="status" id="wan-status" role="status"></p></div>
-<nav class="wan-bar" id="wan-bar" aria-label="メニュー"><button type="button" id="wb-menu" aria-expanded="false" aria-controls="wan-menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg><span>メニュー</span></button><div class="wan-rise" id="wan-rise" aria-live="polite"></div><button type="button" id="wb-ladder" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19V13M12 19V9M19 19V5M3 19.5h18"/></svg><span>育ち順</span></button><div class="wan-menu" id="wan-menu" hidden><button type="button" id="wb-home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 10v9.5h5v-6h3v6h5V10"/></svg><span>トップ</span></button><button type="button" id="wb-map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5 9 4.5l6 2 5-2v13l-5 2-6-2-5 2zM9 4.5v13M15 6.5v13"/></svg><span>マップ</span></button><button type="button" id="wb-guide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .9-1 1.6v.6M12 17h.01"/></svg><span>遊び方</span></button><button type="button" id="wb-settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4zM19.4 13.5l1.6 1.2-2 3.4-1.9-.7a7.6 7.6 0 0 1-2 1.2L14.8 21h-4l-.3-2.4a7.6 7.6 0 0 1-2-1.2l-1.9.7-2-3.4 1.6-1.2a7.7 7.7 0 0 1 0-3L4.6 9.3l2-3.4 1.9.7a7.6 7.6 0 0 1 2-1.2L10.8 3h4l.3 2.4a7.6 7.6 0 0 1 2 1.2l1.9-.7 2 3.4-1.6 1.2a7.7 7.7 0 0 1 0 3z"/></svg><span>設定</span></button></div></nav>
+<nav class="wan-bar" id="wan-bar" aria-label="メニュー"><button type="button" id="wb-menu" aria-expanded="false" aria-controls="wan-menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg><span>メニュー</span></button><div class="wan-rise" id="wan-rise" aria-live="polite"></div><button type="button" id="wb-ladder" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19V13M12 19V9M19 19V5M3 19.5h18"/></svg><span>育ち順</span></button><div class="wan-menu" id="wan-menu" hidden><button type="button" id="wb-map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5 9 4.5l6 2 5-2v13l-5 2-6-2-5 2zM9 4.5v13M15 6.5v13"/></svg><span>マップ</span></button><button type="button" id="wb-guide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .9-1 1.6v.6M12 17h.01"/></svg><span>遊び方</span></button><button type="button" id="wb-settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4zM19.4 13.5l1.6 1.2-2 3.4-1.9-.7a7.6 7.6 0 0 1-2 1.2L14.8 21h-4l-.3-2.4a7.6 7.6 0 0 1-2-1.2l-1.9.7-2-3.4 1.6-1.2a7.7 7.7 0 0 1 0-3L4.6 9.3l2-3.4 1.9.7a7.6 7.6 0 0 1 2-1.2L10.8 3h4l.3 2.4a7.6 7.6 0 0 1 2 1.2l1.9-.7 2 3.4-1.6 1.2a7.7 7.7 0 0 1 0 3z"/></svg><span>設定</span></button></div></nav>
 <div class="legend wan-legend"><p class="description wan-desc">わんこが上から落ちてくるよ。<br>盤を<b>指でなぞって</b>動かして、<b>はなすと落ちる</b>よ。<br>同じ子を<b>3匹くっつける</b>と<b>合体</b>！<br>育った子がまたくっつくと<b>れんさ</b>！<br>点数がどんどんアップ。<br><b>つぎ</b>の子を見ながら、<b>キープ</b>も使ってみてね。<span class="item-help"><b class="item-help-title">あそびかた</b><span>お題の子を、残り手数のうちに作るとクリア</span><span>ほね：何回か置くと下からせり上がる</span><span>ほねのとなりで合体すると、ほねがくだける</span><span>キープ：いまの子を取っておける</span><span>にじわんこ：となりの子に変身（ステージ4から）</span><span>手数がなくなったら（<i class="coin-ic" aria-hidden="true"></i>100）で＋5回</span></span></p></div>
 </section>
 </div>
@@ -1618,7 +1619,7 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
       <li>同じ柄の子が上下左右に<b>2匹以上</b>つながっていたら<b>タップで消える</b>よ。設定の<b>「1回タップで消す」</b>を切ると、光らせてからもう一度タップで消すやり方になるよ。</li>
       <li>はじめのステージでは、新しいことが出てくるたびに<b>説明カード</b>が出るよ。</li>
       <li>上に出ている<b>おねがい</b>（この子を○匹消す、5匹以上まとめ消し、おもちゃを使う）を、<b>のこり手数</b>のうちにぜんぶかなえるとクリア！</li>
-      <li>画面の上に、左から<b>応援する子</b>・まんなかの丸に<b>のこり手数</b>（下の★はいまクリアしたときの星の目安）・右に<b>スコア</b>が出るよ。その下の段に<b>お題</b>が大きく出るよ。盤はどのステージも<b>横8マス×たて10マス</b>（わんパズと同じ）だよ。アイテムは画面の下のバーにあるよ。ヒント・1手戻す・やり直す・トップ・レベルマップ・遊び方・設定は、左下の<b>メニュー</b>から。</li>
+      <li>画面の上に、左から<b>応援する子</b>・まんなかの丸に<b>のこり手数</b>（下の★はいまクリアしたときの星の目安）・右に<b>スコア</b>が出るよ。その下の段に<b>お題</b>が大きく出るよ。盤はどのステージも<b>横8マス×たて10マス</b>（わんパズと同じ）だよ。アイテムは画面の下のバーにあるよ。トップへは左上の<b>トップ</b>ボタン。ヒント・1手戻す・やり直す・レベルマップ・遊び方・設定は、左下の<b>メニュー</b>から。</li>
       <li>消すと上から新しい子が落ちてくるよ。1回消すと手数が1へるよ。</li>
       <li>ステージが進むほど、手数が<b>少しずつへって</b>むずかしくなるよ。</li>
       <li><b>5匹以上</b>まとめて消すと<b>おもちゃ</b>が出るよ。タップで使えるよ。
@@ -1689,7 +1690,7 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
     <ul>
       <li><b>お題</b>のわんこを、<b>残り手数</b>のうちに作るとクリア！ ステージが進むほど大きい子がお題になるよ。盤は<b>横8マス×たて10マス</b>だよ。手数がたくさんのこるほど星が増えるよ。失敗したときは、盤の中の<b>やり直す</b>ボタンで、すぐにもう一回あそべるよ。</li>
       <li>画面の上に、左から<b>お題</b>・まんなかの丸に<b>のこり手数</b>・右に<b>スコア</b>が出るよ。丸の下の<b>★</b>は「いまクリアしたら星いくつ」の目安だよ。</li>
-      <li>画面の下のバーのまんなかに「ほねが来るまで あと何回」が出るよ。左の<b>メニュー</b>からトップ・レベルマップ・遊び方・設定、右の<b>育ち順</b>でどの子がどの子に育つかを見られるよ。</li>
+      <li>画面の下のバーのまんなかに「ほねが来るまで あと何回」が出るよ。左上の<b>トップ</b>ボタンでトップにもどれるよ。左下の<b>メニュー</b>からレベルマップ・遊び方・設定、右の<b>育ち順</b>でどの子がどの子に育つかを見られるよ。</li>
       <li>わんこを動かしているとき、<b>落ちる場所のマスがピンク</b>に光るよ。</li>
       <li>手数がなくなったら、<b>コイン100枚で＋5回</b>つづけられるよ（1ステージ1回まで）。</li>
       <li>レベルマップから、クリアしたステージをいつでも遊び直せるよ。</li>
@@ -4921,7 +4922,7 @@ get('share-img-room').onclick=()=>{get('share-pick').close();openRoomZoom(validR
 get('welcome-guide').onclick=openGuide;
 // わんパズ full-screen: bottom menu bar
 (()=>{const g=id=>document.getElementById(id);
-g('wb-home').onclick=()=>g('puzzle-home').click();
+
 g('wb-map').onclick=()=>g('puzzle-map').click();
 g('wb-guide').onclick=()=>openGuide();
 g('wb-settings').onclick=()=>g('open-settings').click();
@@ -4938,7 +4939,7 @@ nb.onclick=e=>{e.stopPropagation();nm.hidden=!nm.hidden;nb.setAttribute('aria-ex
 nm.addEventListener('click',()=>closeN());
 document.addEventListener('pointerdown',e=>{if(!nm.hidden&&!nm.contains(e.target)&&!nb.contains(e.target)) closeN();});
 g('nb-hint').onclick=()=>g('hint').click();g('nb-undo').onclick=()=>g('undo').click();g('nb-reset').onclick=()=>g('reset').click();
-g('nb-home').onclick=()=>g('puzzle-home').click();g('nb-map').onclick=()=>g('puzzle-map').click();
+g('play-home').onclick=()=>g('puzzle-home').click();g('nb-map').onclick=()=>g('puzzle-map').click();
 g('nb-guide').onclick=()=>openGuide();g('nb-settings').onclick=()=>g('open-settings').click();
 const lad=g('wan-ladder'),lb=g('wb-ladder');
 lb.onclick=e=>{e.stopPropagation();const on=lad.classList.toggle('pop');lb.setAttribute('aria-expanded',String(on));};
