@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="86c5d28">
+<meta name="nyawa-build" content="9a5209f">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -1778,7 +1778,7 @@ dialog.settings[open]{overflow-x:hidden!important;overscroll-behavior-x:none}
   </div>
 </dialog>
 <dialog class="settings coin-log" id="coin-log" aria-labelledby="coin-log-title">
-  <h2 id="coin-log-title"><i class="coin-ic" aria-hidden="true"></i> コインの記録</h2>
+  <h2 id="coin-log-title" data-en="COIN LOG"><i class="coin-ic" aria-hidden="true"></i> コインの記録</h2>
   <p class="coin-log-sum" id="coin-log-sum"></p>
   <ol class="coin-log-list" id="coin-log-list"></ol>
   <button class="pill" type="button" id="coin-log-close">閉じる</button>
@@ -1801,7 +1801,7 @@ dialog.settings[open]{overflow-x:hidden!important;overscroll-behavior-x:none}
   </div>
 </dialog>
 <dialog class="settings owner-card level-dialog" id="level-map" aria-labelledby="level-map-title">
-  <h2 id="level-map-title">レベルマップ</h2>
+  <h2 id="level-map-title" data-en="LEVEL MAP">レベルマップ</h2>
   <p class="visit-note" id="level-map-note"></p>
   <div class="level-grid" id="level-grid"></div>
   <div class="owner-footer card-footer"><form method="dialog"><button class="primary">閉じる</button></form></div>
@@ -2046,14 +2046,14 @@ dialog.settings[open]{overflow-x:hidden!important;overscroll-behavior-x:none}
   <form method="dialog"><button class="gd-close">閉じる<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9.5a1.6 2 0 1 0 0-.01z M10.8 6.3a1.6 2 0 1 0 0-.01z M15.2 6.8a1.6 2 0 1 0 0-.01z M18.2 10.6a1.5 1.9 0 1 0 0-.01z M8.8 17c0-2.8 2.1-5 4.4-5s3.9 2.1 3.9 4.2c0 2.2-1.8 3.2-4 3.2s-4.3-.2-4.3-2.4z"/></svg></button></form>
 </dialog>
 <dialog class="settings owner-card zukan-dialog" id="zukan" aria-labelledby="zukan-title">
-  <h2 id="zukan-title">図鑑</h2>
+  <h2 id="zukan-title" data-en="PET BOOK">図鑑</h2>
   <nav class="owner-subtabs zukan-tabs" id="zukan-tabs"><button class="pill" type="button" data-mode="cat">にゃんパズ</button><button class="pill" type="button" data-mode="dog">わんパズ</button></nav>
   <p class="visit-note" id="zukan-note"></p>
   <div class="zukan-grid" id="zukan-grid"></div>
   <div class="owner-footer card-footer"><form method="dialog"><button class="primary">閉じる</button></form></div>
 </dialog>
 <dialog class="settings owner-card gender-dialog" id="gender-pick" aria-labelledby="gender-title">
-  <h2 id="gender-title">どっちにする？</h2>
+  <h2 id="gender-title" data-en="CHOOSE">どっちにする？</h2>
   <p class="visit-note">着せ替えるアバターを選んでね。</p>
   <div class="gender-grid"><button class="gender-option" type="button" data-g="0"><canvas width="400" height="510"></canvas><span>女の子</span></button><button class="gender-option" type="button" data-g="1"><canvas width="400" height="510"></canvas><span>男の子</span></button></div>
   <p class="visit-note gender-note">今と違うほうを選ぶと、この絵の姿から着せ替えるよ（保存するまで今のアバターは変わらないよ）。</p>
@@ -2131,7 +2131,7 @@ dialog.settings[open]{overflow-x:hidden!important;overscroll-behavior-x:none}
   <form method="dialog"><button class="sg-close">閉じる<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9.5a1.6 2 0 1 0 0-.01z M10.8 6.3a1.6 2 0 1 0 0-.01z M15.2 6.8a1.6 2 0 1 0 0-.01z M18.2 10.6a1.5 1.9 0 1 0 0-.01z M8.8 17c0-2.8 2.1-5 4.4-5s3.9 2.1 3.9 4.2c0 2.2-1.8 3.2-4 3.2s-4.3-.2-4.3-2.4z"/></svg></button></form>
 </dialog>
 <dialog class="settings profile" id="profile" aria-labelledby="profile-title">
-  <div class="profile-heading"><h2 id="profile-title">プロフィール</h2><form method="dialog"><button class="pill" id="close-profile" autofocus>閉じる</button></form></div>
+  <div class="profile-heading"><h2 id="profile-title" data-en="MY PROFILE">プロフィール</h2><form method="dialog"><button class="pill" id="close-profile" autofocus>閉じる</button></form></div>
   <div class="profile-summary"><span class="avatar large" id="profile-avatar"><canvas aria-hidden="true"></canvas></span><p id="profile-progress"></p></div>
   <label>プレイヤー名 <input id="player-name" type="text" maxlength="20" placeholder="プレイヤー" autocomplete="nickname"></label>
   <fieldset class="pub-edit"><legend>プロフィールカード</legend>
@@ -2158,7 +2158,7 @@ dialog.settings[open]{overflow-x:hidden!important;overscroll-behavior-x:none}
   <div class="po-sec"><h3 id="frame-label" class="po-ribbon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M5 8a3 3 0 0 1-2-2.5A2.5 2.5 0 0 1 5.5 3 3 3 0 0 1 8 5M19 8a3 3 0 0 0 2-2.5A2.5 2.5 0 0 0 18.5 3 3 3 0 0 0 16 5M5 16a3 3 0 0 0-2 2.5A2.5 2.5 0 0 0 5.5 21 3 3 0 0 0 8 19M19 16a3 3 0 0 1 2 2.5 2.5 2.5 0 0 1-2.5 2.5A3 3 0 0 1 16 19"/></svg><span>フレーム</span></h3></div><div class="profile-options" id="frame-options" role="group" aria-labelledby="frame-label"></div>
 </dialog>
 <dialog class="settings owner-card" id="owner-card" aria-labelledby="owner-card-title">
-  <div class="card-titlebar"><h2 id="owner-card-title">飼い主プロフィール</h2><button type="button" class="card-coins" id="card-coins-btn" aria-label="コインショップを開く"><i class="coin-ic" aria-hidden="true"></i> <b id="card-coins">0</b></button></div>
+  <div class="card-titlebar"><h2 id="owner-card-title" data-en="PROFILE">飼い主プロフィール</h2><button type="button" class="card-coins" id="card-coins-btn" aria-label="コインショップを開く"><i class="coin-ic" aria-hidden="true"></i> <b id="card-coins">0</b></button></div>
   <div class="card-hero">
     <div class="card-left"><div class="owner-stage card-stage"><canvas id="card-avatar" width="800" height="1020" role="img" aria-label="飼い主の全身"></canvas><canvas id="card-stage-pet" class="card-stage-pet" width="256" height="256" aria-hidden="true"></canvas></div></div>
     <div class="card-name"><div class="card-label-row"><span class="card-label">飼い主</span><button class="card-name-pencil" id="card-name-pencil" type="button" aria-label="名前を変える"></button></div><button class="card-name-edit" id="card-name-edit" type="button" aria-label="名前を変える"><strong id="card-name"></strong></button>
@@ -2202,7 +2202,7 @@ dialog.settings[open]{overflow-x:hidden!important;overscroll-behavior-x:none}
   <div class="owner-footer card-footer"><form method="dialog"><button class="primary">閉じる</button></form></div>
 </dialog>
 <dialog class="settings owner-card room-dialog" id="room-editor" aria-labelledby="room-title">
-  <h2 id="room-title">お部屋の模様替え</h2>
+  <h2 id="room-title" data-en="MY ROOM">お部屋の模様替え</h2>
   <div class="room-head">
   <div class="room" id="my-room"></div>
   <div class="room-savebar"><button class="undo-btn cam-btn gacha-ico" id="room-gacha" type="button" aria-label="ガチャ" title="ガチャ" onclick="window.nyanJump('gacha')"></button><button class="undo-btn cam-btn" id="room-profile" type="button" aria-label="プロフィール" title="プロフィール" onclick="window.nyanJump('profile')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.4" y="5" width="19.2" height="14" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="5.4" y="8.2" width="6.4" height="7.6" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8.6" cy="10.9" r="1.35" fill="currentColor"/><path d="M6.4 15.1c.3-1.4 1.1-2.1 2.2-2.1s1.9.7 2.2 2.1z" fill="currentColor"/><path d="M14.2 10.2h4.6M14.2 13.6h4.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button><button class="undo-btn cam-btn" id="room-map" type="button" aria-label="マップ" title="マップ" onclick="window.nyanJump('walk')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 6.2 8.6 3.6l6.8 2.8 5.2-2.2a.7.7 0 0 1 .9.6v13.1a1 1 0 0 1-.6.9l-5.5 2.4-6.8-2.8-5.2 2.2a.7.7 0 0 1-.9-.6V7.1a1 1 0 0 1 0-.9z" fill="currentColor"/><path d="M8.6 3.9v14.6M15.4 6.6v14.6" stroke="#fff" stroke-width="1.3"/></svg></button><button class="undo-btn cam-btn" id="room-camera" type="button" aria-label="スクショを撮る" title="スクショを撮る"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.2 5.5 9.3 3.8h5.4l1.1 1.7H20a1.6 1.6 0 0 1 1.6 1.6v10.6A1.6 1.6 0 0 1 20 19.3H4a1.6 1.6 0 0 1-1.6-1.6V7.1A1.6 1.6 0 0 1 4 5.5z" fill="currentColor"/><circle cx="12" cy="12.3" r="4.3" fill="#fff"/><circle cx="12" cy="12.3" r="2.7" fill="currentColor"/></svg></button><button class="undo-btn" id="room-undo" type="button" aria-label="1つ前に戻る" title="1つ前に戻る" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6.5H14a5.5 5.5 0 0 1 0 11H8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M11 3.5 7.6 6.5 11 9.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="undo-btn cam-btn" id="room-dress" type="button" aria-label="着せ替え" title="着せ替え"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2.8h6l.9 1.3c-.7 1.3-2.2 2.1-3.9 2.1S8.8 5.4 8.1 4.1zM7.6 3.6c.9 2 2.6 3.2 4.4 3.2s3.5-1.2 4.4-3.2l3.9 2.3-1.8 3.6-2-.9-.3 2.8 4.2 9.3a1.2 1.2 0 0 1-1.1 1.7H4.7a1.2 1.2 0 0 1-1.1-1.7l4.2-9.3-.3-2.8-2 .9-1.8-3.6z" fill="currentColor"/></svg></button><span class="owner-save-status" id="room-save-status" role="status"></span><button class="pill owner-save" id="room-save" type="button" disabled>保存済み ✓</button></div>
@@ -2237,7 +2237,7 @@ dialog.settings[open]{overflow-x:hidden!important;overscroll-behavior-x:none}
   <form method="dialog" class="gh-back-f"><button class="gh-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12a3.8 3.8 0 1 0 0-7.6 3.8 3.8 0 0 0 0 7.6z M5 20c.8-3.8 3.6-6 7-6s6.2 2.2 7 6"/></svg>プロフィールに戻る</button></form>
 </dialog>
 <dialog class="settings owner-card shop-dialog" id="shop" aria-labelledby="shop-title">
-  <h2 id="shop-title">服ガチャ</h2>
+  <h2 id="shop-title" data-en="SHOP">服ガチャ</h2>
   <p class="shop-until" id="shop-until" hidden></p>
   <div class="shop-top">
     <div class="try-stage" id="try-stage"><canvas id="try-canvas" width="840" height="900" role="img" aria-label="お試し試着"></canvas><div class="room try-room" id="try-room"></div><span class="try-tag" id="try-tag" hidden><i class="ic ic-dress" aria-hidden="true"></i>お試し試着中<br>2本指で拡大</span><button type="button" class="try-prof" id="try-prof" aria-label="プロフィール" onclick="window.nyanJump('profile')"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.4" y="5" width="19.2" height="14" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="5.4" y="8.2" width="6.4" height="7.6" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8.6" cy="10.9" r="1.35" fill="currentColor"/><path d="M6.4 15.1c.3-1.4 1.1-2.1 2.2-2.1s1.9.7 2.2 2.1z" fill="currentColor"/><path d="M14.2 10.2h4.6M14.2 13.6h4.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></i></button><button type="button" class="try-prof try-shop" id="try-shop" aria-label="ショップ" onclick="window.nyanJump('store')"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.6 9.2h18.8l-.8 9.9a1.6 1.6 0 0 1-1.6 1.5H5a1.6 1.6 0 0 1-1.6-1.5z" fill="currentColor"/><path d="M8.6 11.2V7.6a3.4 3.4 0 0 1 6.8 0v3.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="8.6" cy="11.8" r="1.1" fill="#fff"/><circle cx="15.4" cy="11.8" r="1.1" fill="#fff"/></svg></i></button><button type="button" class="try-hat" id="try-hat" hidden><i class="ic ic-hat" aria-hidden="true"></i>帽子を動かす</button></div>
@@ -2327,7 +2327,7 @@ dialog.settings[open]{overflow-x:hidden!important;overscroll-behavior-x:none}
   <div class="vc-clouds" aria-hidden="true"></div>
 </dialog>
 <dialog class="settings owner-card studio-dialog" id="photo-studio" aria-labelledby="studio-title">
-  <h2 id="studio-title">写真館</h2>
+  <h2 id="studio-title" data-en="PHOTO STUDIO">写真館</h2>
   <div class="studio-tabs" role="tablist"><button class="pill" id="studio-tab-shoot" type="button" role="tab" aria-selected="true">写真を撮る</button><button class="pill" id="studio-tab-board" type="button" role="tab" aria-selected="false">みんなのコーデ</button></div>
   <section id="studio-shoot">
     <div class="studio-photo"><img id="studio-shot" alt="今のコーデの写真" hidden><p class="studio-wait" id="studio-wait">写真を撮っているよ…</p><button class="undo-btn" id="studio-undo" type="button" aria-label="1つ前に戻る" title="1つ前に戻る" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6.5H14a5.5 5.5 0 0 1 0 11H8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M11 3.5 7.6 6.5 11 9.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
@@ -2356,7 +2356,7 @@ dialog.settings[open]{overflow-x:hidden!important;overscroll-behavior-x:none}
 </dialog>
 <dialog class="settings owner-card pub-dialog" id="pub-card" aria-labelledby="pub-card-title">
   <div class="pc-card">
-    <h2 id="pub-card-title">プロフィールカード</h2>
+    <h2 id="pub-card-title" data-en="PROFILE CARD">プロフィールカード</h2>
     <div class="card-hero pc-hero">
       <div class="card-left"><div class="owner-stage card-stage" id="pc-stage-box"><canvas id="pc-avatar" width="800" height="1020" role="img" aria-label="飼い主の全身"></canvas><canvas id="pc-stage-pet" class="card-stage-pet" width="256" height="256" aria-hidden="true"></canvas></div></div>
       <div class="card-name"><span class="card-label">飼い主</span><strong id="pc-name"></strong>
@@ -2373,7 +2373,7 @@ dialog.settings[open]{overflow-x:hidden!important;overscroll-behavior-x:none}
   <div class="owner-footer card-footer"><form method="dialog"><button class="primary">戻る</button></form></div><img class="pc-logo" src="nyawa-logo2.webp" width="900" height="465" alt="にゃわパズ">
 </dialog>
 <dialog class="settings owner-editor" id="owner-editor" aria-labelledby="owner-title">
-  <h2 id="owner-title">飼い主の着せ替え</h2>
+  <h2 id="owner-title" data-en="DRESS UP">飼い主の着せ替え</h2>
   <div class="owner-head">
   <div class="owner-stage"><canvas class="owner-preview" id="owner-preview" width="800" height="1020" role="img" aria-label="飼い主のプレビュー"></canvas><div class="owner-overlay"><button class="undo-btn cam-btn gacha-ico" id="owner-gacha" type="button" aria-label="ガチャ" title="ガチャ" onclick="window.nyanJump('gacha')"></button><button class="undo-btn cam-btn" id="owner-shop" type="button" aria-label="ショップ" title="ショップ" onclick="window.nyanJump('store')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.6 9.2h18.8l-.8 9.9a1.6 1.6 0 0 1-1.6 1.5H5a1.6 1.6 0 0 1-1.6-1.5z" fill="currentColor"/><path d="M8.6 11.2V7.6a3.4 3.4 0 0 1 6.8 0v3.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="8.6" cy="11.8" r="1.1" fill="#fff"/><circle cx="15.4" cy="11.8" r="1.1" fill="#fff"/></svg></button><button class="undo-btn cam-btn" id="owner-profile" type="button" aria-label="プロフィール" title="プロフィール" onclick="window.nyanJump('profile')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.4" y="5" width="19.2" height="14" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="5.4" y="8.2" width="6.4" height="7.6" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8.6" cy="10.9" r="1.35" fill="currentColor"/><path d="M6.4 15.1c.3-1.4 1.1-2.1 2.2-2.1s1.9.7 2.2 2.1z" fill="currentColor"/><path d="M14.2 10.2h4.6M14.2 13.6h4.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button><button class="undo-btn cam-btn" id="owner-camera" type="button" aria-label="スクショを撮る" title="スクショを撮る"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.2 5.5 9.3 3.8h5.4l1.1 1.7H20a1.6 1.6 0 0 1 1.6 1.6v10.6A1.6 1.6 0 0 1 20 19.3H4a1.6 1.6 0 0 1-1.6-1.6V7.1A1.6 1.6 0 0 1 4 5.5z" fill="currentColor"/><circle cx="12" cy="12.3" r="4.3" fill="#fff"/><circle cx="12" cy="12.3" r="2.7" fill="currentColor"/></svg></button><button class="undo-btn" id="owner-undo" type="button" aria-label="1つ前に戻る" title="1つ前に戻る" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6.5H14a5.5 5.5 0 0 1 0 11H8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M11 3.5 7.6 6.5 11 9.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="undo-btn cam-btn" id="owner-room" type="button" aria-label="模様替え" title="模様替え"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6h11a2.5 2.5 0 0 1 2.5 2.5V11a2.6 2.6 0 0 0-3 2.5v.5H7v-.5A2.6 2.6 0 0 0 4 11V8.5A2.5 2.5 0 0 1 6.5 6z" fill="currentColor"/><path d="M2 13.3a2 2 0 0 1 4 0V15.5h12v-2.2a2 2 0 0 1 4 0V18a1.6 1.6 0 0 1-1.6 1.6H3.6A1.6 1.6 0 0 1 2 18z" fill="currentColor"/><rect x="4" y="19" width="2.2" height="2.2" rx=".6" fill="currentColor"/><rect x="17.8" y="19" width="2.2" height="2.2" rx=".6" fill="currentColor"/></svg></button><button class="undo-btn cam-btn" id="owner-studio" type="button" aria-label="写真館" title="写真館"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3.5" width="18" height="17" rx="2.6" fill="currentColor"/><rect x="5.4" y="5.9" width="13.2" height="12.2" rx="1.2" fill="#fff"/><circle cx="9.3" cy="9.6" r="1.7" fill="currentColor"/><path d="M5.4 17.2 10 12.6l3 3 2.2-2.2 3.4 3.4v1.3H5.4z" fill="currentColor"/></svg></button><span class="owner-save-status" id="owner-save-status" role="status"></span><button class="pill owner-save" id="owner-save" type="button" disabled>保存済み ✓</button><form method="dialog"><button class="primary" id="owner-back">プロフィールに戻る</button></form></div></div>
   <nav class="owner-tabs" id="owner-tabs" aria-label="着せ替えカテゴリ"></nav>
@@ -2383,36 +2383,36 @@ dialog.settings[open]{overflow-x:hidden!important;overscroll-behavior-x:none}
   </div>
 </dialog>
 <dialog class="settings profile bonus-dialog mission-dialog" id="mission" aria-labelledby="mission-title">
-  <h2 id="mission-title">今日のミッション</h2>
+  <h2 id="mission-title" data-en="TODAY'S MISSION">今日のミッション</h2>
   <p>1つクリアで<b>30コイン</b>。<br>3つ全部で<b>ガチャチケット1まい</b>！</p>
   <ul class="mission-list" id="mission-list"></ul>
   <p class="bonus-status" id="mission-status" role="status"></p>
   <div class="bonus-buttons"><form method="dialog"><button class="pill">閉じる</button></form></div>
 </dialog>
 <dialog class="settings profile bonus-dialog mission-dialog" id="move" aria-labelledby="move-title">
-  <h2 id="move-title">データの引っ越し</h2>
+  <h2 id="move-title" data-en="DATA TRANSFER">データの引っ越し</h2>
   <p id="move-text"></p>
   <textarea id="move-code" rows="6" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
   <p class="bonus-status" id="move-status" role="status"></p>
   <div class="bonus-buttons move-btns"><button class="primary" id="move-go" type="button"></button><form method="dialog"><button class="pill">閉じる</button></form></div>
 </dialog>
 <dialog class="settings profile bonus-dialog mission-dialog" id="news" aria-labelledby="news-title">
-  <h2 id="news-title">お知らせ</h2>
+  <h2 id="news-title" data-en="NEWS">お知らせ</h2>
   <ul class="news-list" id="news-list"></ul>
   <div class="bonus-buttons"><form method="dialog"><button class="pill">閉じる</button></form></div>
 </dialog>
 <dialog class="settings profile bonus-dialog mission-dialog" id="tut-pop" aria-labelledby="tut-pop-title">
-  <h2 id="tut-pop-title">できた！</h2>
+  <h2 id="tut-pop-title" data-en="NICE!">できた！</h2>
   <p class="tut-pop-msg" id="tut-pop-msg"></p>
   <div class="bonus-buttons"><button class="pill primary" id="tut-pop-go" type="button"></button><form method="dialog"><button class="pill">閉じる</button></form></div>
 </dialog>
 <dialog class="settings profile bonus-dialog mission-dialog fan-dialog" id="fan-pop" aria-labelledby="fan-title">
-  <h2 id="fan-title">フレンドに追加されました</h2>
+  <h2 id="fan-title" data-en="NEW FRIEND">フレンドに追加されました</h2>
   <div class="fan-list" id="fan-list"></div>
   <div class="bonus-buttons"><form method="dialog"><button class="pill">閉じる</button></form></div>
 </dialog>
 <dialog class="settings profile bonus-dialog mission-dialog fan-dialog" id="gift-pop" aria-labelledby="gift-title">
-  <h2 id="gift-title"><i class="ic ic-gift" aria-hidden="true"></i>プレゼントが届きました</h2>
+  <h2 id="gift-title" data-en="PRESENT"><i class="ic ic-gift" aria-hidden="true"></i>プレゼントが届きました</h2>
   <div class="fan-list" id="gift-list"></div>
   <div class="bonus-buttons"><form method="dialog"><button class="pill">閉じる</button></form></div>
 </dialog>
@@ -2427,12 +2427,12 @@ dialog.settings[open]{overflow-x:hidden!important;overscroll-behavior-x:none}
   <form method="dialog"><button class="rk-close">とじる</button></form>
 </dialog>
 <dialog class="settings profile bonus-dialog mission-dialog" id="rank-msg" aria-labelledby="rank-msg-title">
-  <h2 id="rank-msg-title"></h2>
+  <h2 id="rank-msg-title" data-en="RANKING"></h2>
   <p class="tut-pop-msg" id="rank-msg-text"></p>
   <div class="bonus-buttons"><button class="pill primary" id="rank-msg-go" type="button"></button><form method="dialog"><button class="pill">閉じる</button></form></div>
 </dialog>
 <dialog class="settings profile bonus-dialog mission-dialog" id="rates" aria-labelledby="rates-title">
-  <h2 id="rates-title">ガチャの確率</h2>
+  <h2 id="rates-title" data-en="RATES">ガチャの確率</h2>
   <p id="rates-name" style="margin:4px 0 0;font-weight:900"></p>
   <div class="rates-sum" id="rates-sum"></div>
   <ul class="rates-list" id="rates-list"></ul>
@@ -2440,7 +2440,7 @@ dialog.settings[open]{overflow-x:hidden!important;overscroll-behavior-x:none}
   <div class="bonus-buttons"><form method="dialog"><button class="pill">閉じる</button></form></div>
 </dialog>
 <dialog class="settings profile bonus-dialog" id="daily-bonus" aria-labelledby="daily-bonus-title">
-  <h2 id="daily-bonus-title">毎日コインをゲット！</h2>
+  <h2 id="daily-bonus-title" data-en="DAILY BONUS">毎日コインをゲット！</h2>
   <p>連続で受け取ると、コインが増えるよ。</p>
   <ol class="bonus-days" id="daily-bonus-days"></ol>
   <p class="bonus-status" id="daily-bonus-status" role="status"></p>
@@ -7255,5 +7255,12 @@ const NEWS=[
   check();document.addEventListener('visibilitychange',()=>{if(!document.hidden) check();});setInterval(check,2*60000);
 })();
 </script>
+<style id="text-titles">/* 雲のタイトルをやめて、文字だけのタイトルに（小さい英語＋日本語） owner 12/12 */
+dialog#coin-log #coin-log-title,dialog#level-map #level-map-title,dialog#zukan #zukan-title,dialog#gender-pick #gender-title,dialog#profile #profile-title,dialog#owner-card #owner-card-title,dialog#room-editor #room-title,dialog#shop #shop-title,dialog#photo-studio #studio-title,dialog#owner-editor #owner-title{display:block!important;background:none!important;aspect-ratio:auto!important;width:auto!important;min-width:0!important;height:auto!important;padding:0!important;margin-left:auto!important;margin-right:auto!important;border:0!important;box-shadow:none!important;border-radius:0!important;-webkit-text-stroke:0!important;text-shadow:none!important;filter:none!important;color:#52758e!important;font-family:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN",sans-serif!important;font-weight:900!important;letter-spacing:.02em!important;text-align:center!important;white-space:normal;line-height:1.25!important;justify-self:center!important;font-size:24px!important;margin-top:6px!important;margin-bottom:12px!important}
+dialog#pub-card #pub-card-title,dialog#mission #mission-title,dialog#move #move-title,dialog#news #news-title,dialog#tut-pop #tut-pop-title,dialog#fan-pop #fan-title,dialog#gift-pop #gift-title,dialog#rank-msg #rank-msg-title,dialog#rates #rates-title,dialog#daily-bonus #daily-bonus-title{display:block!important;background:none!important;aspect-ratio:auto!important;width:auto!important;min-width:0!important;height:auto!important;padding:0!important;margin-left:auto!important;margin-right:auto!important;border:0!important;box-shadow:none!important;border-radius:0!important;-webkit-text-stroke:0!important;text-shadow:none!important;filter:none!important;color:#52758e!important;font-family:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN",sans-serif!important;font-weight:900!important;letter-spacing:.02em!important;text-align:center!important;white-space:normal;line-height:1.25!important;justify-self:center!important;font-size:19px!important;margin-top:2px!important;margin-bottom:10px!important}
+dialog#coin-log #coin-log-title::before,dialog#level-map #level-map-title::before,dialog#zukan #zukan-title::before,dialog#gender-pick #gender-title::before,dialog#profile #profile-title::before,dialog#owner-card #owner-card-title::before,dialog#room-editor #room-title::before,dialog#shop #shop-title::before,dialog#photo-studio #studio-title::before,dialog#owner-editor #owner-title::before{content:attr(data-en)!important;display:block!important;position:static!important;inset:auto!important;width:auto!important;height:auto!important;background:none!important;-webkit-mask:none!important;mask:none!important;transform:none!important;font-family:"Quicksand","M PLUS Rounded 1c",sans-serif!important;font-weight:600!important;letter-spacing:.32em!important;color:#8aa6bb!important;margin:0 0 2px!important;opacity:1!important;animation:none!important;font-size:11px!important}
+dialog#pub-card #pub-card-title::before,dialog#mission #mission-title::before,dialog#move #move-title::before,dialog#news #news-title::before,dialog#tut-pop #tut-pop-title::before,dialog#fan-pop #fan-title::before,dialog#gift-pop #gift-title::before,dialog#rank-msg #rank-msg-title::before,dialog#rates #rates-title::before,dialog#daily-bonus #daily-bonus-title::before{content:attr(data-en)!important;display:block!important;position:static!important;inset:auto!important;width:auto!important;height:auto!important;background:none!important;-webkit-mask:none!important;mask:none!important;transform:none!important;font-family:"Quicksand","M PLUS Rounded 1c",sans-serif!important;font-weight:600!important;letter-spacing:.32em!important;color:#8aa6bb!important;margin:0 0 2px!important;opacity:1!important;animation:none!important;font-size:10px!important}
+dialog#coin-log #coin-log-title::after,dialog#level-map #level-map-title::after,dialog#zukan #zukan-title::after,dialog#gender-pick #gender-title::after,dialog#profile #profile-title::after,dialog#owner-card #owner-card-title::after,dialog#room-editor #room-title::after,dialog#shop #shop-title::after,dialog#photo-studio #studio-title::after,dialog#owner-editor #owner-title::after,dialog#pub-card #pub-card-title::after,dialog#mission #mission-title::after,dialog#move #move-title::after,dialog#news #news-title::after,dialog#tut-pop #tut-pop-title::after,dialog#fan-pop #fan-title::after,dialog#gift-pop #gift-title::after,dialog#rank-msg #rank-msg-title::after,dialog#rates #rates-title::after,dialog#daily-bonus #daily-bonus-title::after{display:none!important;content:none!important}
+</style>
 </body>
 </html>
