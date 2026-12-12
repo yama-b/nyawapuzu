@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="9ea5cf8">
+<meta name="nyawa-build" content="e85f1ee">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -714,7 +714,7 @@ body:has(#play-area:not([hidden])) .top{margin-bottom:4px}#play-area .puzzle-nav
 #my-room.room-move{touch-action:none;cursor:grab}#my-room .room-tap-tag{position:absolute;top:6px;left:50%;transform:translateX(-50%);z-index:8;white-space:nowrap;padding:3px 11px;border-radius:999px;background:#fffffff0;color:#3f7fae;font-size:12px;font-weight:900;box-shadow:0 0 0 2px #9fd2f3;pointer-events:none;animation:tap-tag 1.4s ease-in-out infinite}@keyframes tap-tag{50%{transform:translateX(-50%) scale(1.06)}}
 #my-room .room-sel:not(canvas){z-index:6!important}
 #my-room .room-sel{animation:sel-glow 1.2s ease-in-out infinite}@keyframes sel-glow{50%{filter:drop-shadow(0 0 4px #fff) drop-shadow(0 0 9px #47aef0)}}#my-room .room-sel{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 5px #7cc8ee)}
-.room-place .flip-row{flex-basis:100%;display:flex;justify-content:flex-start;margin-top:4px}.room-place .flip-btn[aria-pressed=true]{background:#e6f4fd;border-color:#47aef0}.room-clear-row{display:flex;justify-content:flex-end;padding:2px 10px 0}.room-clear-row .room-clear{font-size:12px;padding:5px 12px;min-height:0}.room-move-hint{flex-basis:100%;font-size:11.5px;color:#5b7f9a;line-height:1.4}.room-place .size-btn{min-width:38px;margin-left:4px}
+.room-clear-row .flip-btn{margin-right:auto}.room-clear-row .flip-btn[hidden]{display:none}.room-clear-row .flip-btn[aria-pressed=true]{background:#e6f4fd;border-color:#47aef0}.room-clear-row{display:flex;justify-content:flex-end;gap:6px;padding:2px 10px 0}.room-clear-row .room-clear{font-size:12px;padding:5px 12px;min-height:0}.room-move-hint{flex-basis:100%;font-size:11.5px;color:#5b7f9a;line-height:1.4}.room-place .size-btn{min-width:38px;margin-left:4px}
 .room-rug-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0!important;pointer-events:none}
 /* a smaller owner makes the room feel roomier */
 .room .room-avatar{height:63%!important;bottom:2.5%!important}
@@ -1935,7 +1935,7 @@ dialog.settings[open]{overflow-x:hidden!important;overscroll-behavior-x:none}
   </ol></details>
   <details class="how-to"><summary><span class="gd-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3 M3 12a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v5H3z M5 17v2 M19 17v2"/></svg></span><span class="gd-t"><b>お部屋・家具</b><small>好きなお部屋を作ろう</small></span><i class="gd-chev" aria-hidden="true"></i></summary><ol>
     <li>プロフィールの<b>お部屋</b>（またはお散歩の「お部屋」）で模様替えができるよ。</li>
-    <li>スタンドの照明は、照明の<b>⇆ 左右反転</b>ボタンで向きを反対にできるよ。</li>
+    <li>スタンドの照明は、家具の一覧の上の<b>⇆ 左右反転</b>ボタン（一番左）で向きを反対にできるよ。</li>
     <li>家具の一覧の上の<b>家具を全部外す</b>で、家具・照明・季節のかざりを全部片づけられるよ（壁紙・床・ルームセット・外の景色・まどはそのまま）。間違えたときは↶で戻せるよ。</li>
     <li>模様替えでも、お部屋の絵の左下の<b>↶（1つ前に戻る）</b>ボタンで、1つ前のお部屋に戻せるよ。</li>
     <li>模様替えの一番右の<b>ルーム保存</b>（おうちのマーク）で、今のお部屋を<b>ルーム1〜ルーム10</b>に保存できるよ。<b>呼び出す</b>と、その部屋から続けて模様替えできるよ。お部屋に反映するときは「保存する」を押してね。</li>
@@ -2244,7 +2244,7 @@ dialog.settings[open]{overflow-x:hidden!important;overscroll-behavior-x:none}
   <nav class="owner-subtabs room-tabs" id="room-tabs" aria-label="変える場所"></nav>
   <div class="room-place owner-subtabs" id="room-place" hidden></div>
   </div>
-  <div class="room-clear-row"><button class="pill room-clear" id="room-clear" type="button">家具を全部外す</button></div>
+  <div class="room-clear-row"><button class="pill room-clear flip-btn" id="room-flip" type="button" hidden>⇆ 左右反転</button><button class="pill room-clear" id="room-clear" type="button">家具を全部外す</button></div>
   <div class="room-options" id="room-options"></div>
   <div class="owner-footer"><form method="dialog"><button class="primary" id="room-back">プロフィールに戻る</button></form></div>
 </dialog>
@@ -4110,6 +4110,7 @@ let roomHist=[], roomLast=null;
 function roomTrack(){const s=JSON.stringify(roomDraft);if(roomLast!==null&&s!==roomLast){roomHist.push(roomLast);if(roomHist.length>60) roomHist.shift();}roomLast=s;get('room-undo').disabled=!roomHist.length;}
 function roomResetHist(){roomHist=[];roomLast=null;}
 // 家具を全部外す (owner 12/12): every piece of furniture / light / small decoration off; walls, floor, room set, view and windows stay. 1つ前に戻る brings it back.
+get('room-flip').onclick=()=>{if(roomDraft.lampF===1) delete roomDraft.lampF;else roomDraft.lampF=1;syncRoomSave();renderRoomEditor();};
 get('room-clear').onclick=()=>{
   for(const k of [...PLACED,'ceil','deco','tower','plant']){if(k in roomDraft) roomDraft[k]=0;delete roomDraft[k+'P'];}
   delete roomDraft.lampF;roomMoving=null;syncRoomSave();renderRoomEditor();get('room-save-status').textContent='家具を全部外したよ';
@@ -4187,11 +4188,9 @@ function renderRoomEditor(){
     else if(roomTab==='spot'){const pr=row('petX');pr.append(mk('なし','petX',3));const line=(...k)=>{const d=document.createElement('div');d.className='spot-line';d.append(...k);return d;};place.replaceChildren(line(lab('自分'),row('meX')),line(lab('ペット'),pr));}
     // furniture moved by finger needs no 左・真ん中・右 (owner); only windows keep their choices
     else place.replaceChildren(...(PLACED.includes(roomTab)?[hint()]:[lab('置く場所'),row(roomTab+'X'),hint()]));
-    // スタンドライト: 左右反転 (owner 12/12)
-    if(roomTab==='lamp'&&roomDraft.lamp){const b=document.createElement('button');b.type='button';b.className='pill flip-btn';b.textContent='⇆ 左右反転';b.setAttribute('aria-pressed',String(roomDraft.lampF===1));
-      b.onclick=()=>{if(roomDraft.lampF===1) delete roomDraft.lampF;else roomDraft.lampF=1;syncRoomSave();renderRoomEditor();};
-      const r=document.createElement('div');r.className='flip-row';r.append(b);place.append(r);}
   }
+  // スタンドライト: 左右反転, left of 家具を全部外す (owner 12/12)
+  {const f=get('room-flip');f.hidden=!(roomTab==='lamp'&&roomDraft.lamp);f.setAttribute('aria-pressed',String(roomDraft.lampF===1));}
   get('room-options').replaceChildren(...(roomTab==='spot'?spotPanel():[]),...opts.map((name,i)=>[name,i]).sort((a,b)=>furnitureRank(roomTab,a[1])-furnitureRank(roomTab,b[1])).map(([name,i])=>{
     const b=document.createElement('button');b.type='button';b.className='room-option';b.setAttribute('aria-pressed',String(roomDraft[roomTab]===i));
     const pic=document.createElement('div');pic.className='room-option-pic';
