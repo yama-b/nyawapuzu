@@ -555,8 +555,9 @@
           const W=out.width,H=out.height, full=bodyLayer.getContext('2d').getImageData(0,0,W,H), d=full.data, mk=s.getImageData(0,0,W,H).data, q=preEyes.getContext('2d').getImageData(0,0,W,H).data, top=(folder==='girl'?311:330)*scale*W*4;
           for(let i=0;i<d.length;i+=4){
             if(i<top||mk[i+3]<6){d[i+3]=0;continue;}
-            const df=Math.abs(d[i]-q[i])+Math.abs(d[i+1]-q[i+1])+Math.abs(d[i+2]-q[i+2]);
-            d[i+3]=d[i+3]*Math.max(0,Math.min(1,(df-10)/40));
+            // a change of COLOUR (white, iris) or a much darker pixel (lashes) is eye; skin only shaded a little darker (eyelid) is not
+            const dr=d[i]-q[i], dg=d[i+1]-q[i+1], db=d[i+2]-q[i+2], ch=Math.abs(dr-dg)+Math.abs(db-dg), dark=-(dr+dg+db)/3;
+            d[i+3]=d[i+3]*Math.max(0,Math.min(1,Math.max((ch-22)/30,(dark-70)/50)));
           }
           s.globalCompositeOperation='source-over';s.clearRect(0,0,W,H);s.putImageData(full,0,0);
         }
