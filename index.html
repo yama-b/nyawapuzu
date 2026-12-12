@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="3445f98">
+<meta name="nyawa-build" content="36c16d2">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -2818,29 +2818,14 @@ function pluck(note,time,level,decay,bright,bus){
 const NY_DAYS=(()=>{const n=new Date();return (n.getMonth()===0&&n.getDate()<=3)||/[?&]nysplash/.test(location.search);})();
 const CALM=NY_DAYS?'shogatsu':'calm';
 let musicSong=CALM;
-// 「春の海」風 (owner 12/12): slow, calm sea — rippling koto waves under a breathy 尺八-like flute. Original notes, 都節 scale on D.
-const nyBeat=60/66;
-const nySets=[[50,57,62,63,67,69,70,74],[50,57,62,63,67,69,70,74],[43,55,62,63,67,70,74,75],[45,57,62,63,69,70,74,75],
-  [50,57,62,67,69,70,74,79],[46,58,62,63,67,70,74,75],[45,57,63,67,69,70,75,79],[50,57,62,63,67,69,70,74]];
-const nyFlute=[[[74,0,12],[75,12,4]],[[74,0,6],[70,6,4],[69,10,6]],[[67,0,8],[69,8,4],[70,12,4]],[[69,0,16]],
-  [[74,0,8],[79,8,8]],[[75,0,6],[74,6,4],[70,10,6]],[[69,0,8],[67,8,4],[63,12,4]],[[62,0,16]]];
-let nyNoise;
-function flute(note,time,dur,level,bus){
-  const f=440*2**((note-69)/12),end=time+dur;
-  const v=audio.createGain();v.gain.setValueAtTime(.0001,time);v.gain.linearRampToValueAtTime(level,time+.14);
-  v.gain.setValueAtTime(level,Math.max(time+.15,end-.3));v.gain.linearRampToValueAtTime(.0001,end);v.connect(bus);
-  const lfo=audio.createOscillator(),lg=audio.createGain();lfo.frequency.value=5;lg.gain.setValueAtTime(0,time);lg.gain.linearRampToValueAtTime(f*.007,time+Math.min(.8,dur*.6));lfo.connect(lg);
-  [[1,'sine',1],[1,'triangle',.22],[2,'sine',.08]].forEach(([m,type,g])=>{
-    const o=audio.createOscillator(),og=audio.createGain();o.type=type;
-    o.frequency.setValueAtTime(f*m*.965,time);o.frequency.exponentialRampToValueAtTime(f*m,time+.16); // the 尺八 scoop up into the note
-    lg.connect(o.frequency);og.gain.value=g;o.connect(og).connect(v);o.start(time);o.stop(end+.05);
-  });
-  lfo.start(time);lfo.stop(end+.05);
-  if(!nyNoise){nyNoise=audio.createBuffer(1,audio.sampleRate,audio.sampleRate);const d=nyNoise.getChannelData(0);for(let k=0;k<d.length;k++) d[k]=Math.random()*2-1;}
-  const n=audio.createBufferSource();n.buffer=nyNoise;n.loop=true;const bp=audio.createBiquadFilter();bp.type='bandpass';bp.frequency.value=f*2;bp.Q.value=1.2;
-  const ng=audio.createGain();ng.gain.setValueAtTime(.0001,time);ng.gain.linearRampToValueAtTime(level*.9,time+.05);ng.gain.linearRampToValueAtTime(level*.18,time+.25);ng.gain.setValueAtTime(level*.18,Math.max(time+.26,end-.3));ng.gain.linearRampToValueAtTime(.0001,end);
-  n.connect(bp).connect(ng).connect(bus);n.start(time);n.stop(end+.05);
-}
+const nyBeat=60/84;
+const nyMelody=[
+  [74,0,71,69,71,0,0,0],[69,67,64,67,69,0,0,0],
+  [74,76,74,71,69,0,71,0],[67,0,64,0,62,0,0,0],
+  [62,64,67,69,71,0,69,0],[71,74,76,0,74,0,0,0],
+  [76,74,71,69,67,69,71,0],[69,0,67,64,62,0,0,0]
+];
+const nyBass=[[50,57],[45,52],[50,57],[43,50],[50,57],[43,50],[45,52],[50,57]];
 // koto: a real plucked-string sound (Karplus-Strong) — picked near the end of the string (twangy), a tiny buzz (sawari),
 // and the pitch settles from a hair sharp, like a koto string after the 爪 lets go. Each note is made once and kept.
 const kotoCache=new Map();
@@ -2876,14 +2861,15 @@ function taiko(time,level,bus){
 }
 function scheduleNyMusic(){
   while(noteTime<audio.currentTime+BGM_AHEAD){
-    const bar=Math.floor(musicStep/16)%8, st=musicStep%16, set=nySets[bar];
-    // koto waves: up the strings then back down, swelling in the middle like a wave
-    const k=st<8?st:15-st;
-    if(st!==15) koto(set[k]+(k>0?0:0),noteTime,.022+.012*Math.sin(Math.PI*st/15),.9,musicBus);
-    if(st===0) koto(set[0]-12>=36?set[0]-12:set[0],noteTime,.04,2,musicBus);
-    for(const [n,at,len] of nyFlute[bar]) if(at===st) flute(n,noteTime,len*nyBeat/4,.05,musicBus);
-    musicStep=(musicStep+1)%128;
-    noteTime+=nyBeat/4;
+    const bar=Math.floor(musicStep/8)%8, slot=musicStep%8, note=nyMelody[bar][slot], bs=nyBass[bar];
+    if(note) koto(note,noteTime,.05,.9,musicBus);
+    if(slot===0){koto(bs[0],noteTime,.04,1.4,musicBus);koto(bs[1],noteTime+.05,.03,1.2,musicBus);}
+    if(slot===4) koto(bs[1]+12,noteTime,.02,.8,musicBus);
+    if(slot===0&&bar%2===0) taiko(noteTime,.14,musicBus);
+    if(slot===7&&(bar===3||bar===7)) [62,64,67,69,71].forEach((n,i)=>koto(n+12,noteTime+i*.05,.035,.6,musicBus)); // little koto run into the next phrase
+    if(slot===6&&bar%2===1){taiko(noteTime,.08,musicBus);taiko(noteTime+nyBeat/4,.06,musicBus);}
+    musicStep=(musicStep+1)%64;
+    noteTime+=nyBeat/2;
   }
 }
 // splash jingle: 「てぃん…てぃろりろりろりん」 — one high pluck, then a rippling koto run down the 都節 scale, ending on a ringing note
