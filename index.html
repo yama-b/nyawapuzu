@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="f95c9bc">
+<meta name="nyawa-build" content="f033966">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -4177,12 +4177,12 @@ const GACHA_THEMES=[
    clothes:['girl-setup-34','girl-setup-35','girl-setup-36','girl-setup-37','girl-setup-38','boy-setup-35','boy-setup-36','boy-setup-37','boy-setup-38','boy-setup-39'],
    bonus:{'girl-setup-34':'girl-hairacc-18','girl-setup-35':'girl-hairacc-19','girl-setup-36':'girl-hairacc-20','girl-setup-37':'girl-hairacc-21','girl-setup-38':'girl-hairacc-22'},
    furniture:['set-18','set-19','view-18','view-19','kotatsu-1','kotatsu-2','xdeco-4','xdeco-5']},
-  {id:'snow',title:'雪のおとぎ話',start:'2026-12-01',end:'2027-01-14',again:[],
+  {id:'snow',title:'雪のおとぎ話',tile:{clothes:'ui/banner/tile-snow-clothes.webp',furniture:'ui/banner/tile-snow-furniture.webp'},start:'2026-12-01',end:'2027-01-14',again:[],
    pal:{b1:'#a9dcfb',b2:'#e8f6ff',b3:'#c4d9ff',t1:'#7fb8f0',t2:'#3f74c4',rib:'#7fd0c0',star:'#ffffff'},pet:'cat:shiro',
    look:{gender:0,front:19,back:15,setup:19,eyes:3,brow:14,mouth:2,hairacc:7,illust:false},room:{wall:39,floor:42},
    clothes:['girl-setup-9','girl-setup-18','girl-setup-19','girl-setup-21','boy-setup-16','boy-setup-19','boy-setup-24','boy-setup-25'],
    furniture:['wall-39','wall-38','floor-39','floor-42','set-7','bed-11','ceil-3','sofa-18']},
-  {id:'moon',title:'月夜のおさんぽ',start:'2026-12-01',end:'2026-12-14',again:[],
+  {id:'moon',title:'月夜のおさんぽ',tile:{clothes:'ui/banner/tile-moon-clothes.webp',furniture:'ui/banner/tile-moon-furniture.webp'},start:'2026-12-01',end:'2026-12-14',again:[],
    pal:{b1:'#25306f',b2:'#4456b5',b3:'#2a3a8c',t1:'#ffe07a',t2:'#f39a3a',rib:'#9fd9a8',star:'#ffe58a',moon:1},pet:'cat:yume',
    look:{gender:0,front:17,back:14,setup:14,eyes:6,brow:13,mouth:6,hairacc:3,hairColor:'#f6e3a8',illust:false},room:{wall:34,floor:53,view:14},
    clothes:['girl-setup-10','girl-setup-11','girl-setup-14','girl-setup-17','boy-setup-14','boy-setup-17','boy-setup-18','boy-setup-20'],
@@ -4382,7 +4382,8 @@ function hubTile(t,kind){
   const st=hubStats(t,kind), b=document.createElement('button');b.type='button';b.className='gh-tile';
   const pic=document.createElement('span');pic.className='gh-pic';
   for(const [k,v] of Object.entries(t.pal||{})) pic.style.setProperty('--'+k,v);
-  const art=t.banner&&t.banner[kind];
+  const tileArt=t.tile&&t.tile[kind];if(tileArt) b.classList.add('has-tile');
+  const art=tileArt||(t.banner&&t.banner[kind]);
   if(art){const im=document.createElement('img');im.src=art;im.alt='';pic.append(im);}
   else if(kind==='clothes'){const c=document.createElement('canvas');c.width=600;c.height=765;paintSoon(c,t.look,'full');pic.append(c);}
   else {const r=document.createElement('span');r.className='gh-room';portraitBg(r,t.room);pic.append(r);}
@@ -7292,6 +7293,11 @@ body[data-screen=home] .animal-option{filter:drop-shadow(3px 0 0 #fff) drop-shad
 #gacha-hub .gh-wallet small{font-size:11px;line-height:1.2;white-space:nowrap}
 #gacha-hub .gh-wallet b{font-size:19px;gap:4px;line-height:1.2}
 #gacha-hub .gh-wallet svg{width:18px;height:18px}
+#gacha-hub .gh-tile.has-tile{position:relative;padding:0;background:none;box-shadow:0 3px 10px #6f8fd033}
+.gh-tile.has-tile .gh-pic{aspect-ratio:3/4}
+.gh-tile.has-tile b{display:none}
+.gh-tile.has-tile small{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);white-space:nowrap;padding:3px 11px;border-radius:999px;background:#ffffffe6;box-shadow:0 1px 4px #4a4f9a33;font-weight:800;color:#6d7fae}
+.gh-tile.has-tile small.done{color:#5f9a7c}
 </style>
 </body>
 </html>
