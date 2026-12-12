@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="af566df">
+<meta name="nyawa-build" content="b5e010d">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -2814,7 +2814,55 @@ function pluck(note,time,level,decay,bright,bus){
   }
 }
 // わんパズ's falling game has its own quick, bouncy tune (original melody)
-let musicSong='calm';
+// お正月三が日 (1/1〜1/3, owner 12/12): the calm home/puzzle tune becomes a koto-like お正月 tune (original melody, 陽 scale)
+const NY_DAYS=(()=>{const n=new Date();return (n.getMonth()===0&&n.getDate()<=3)||/[?&]nysplash/.test(location.search);})();
+const CALM=NY_DAYS?'shogatsu':'calm';
+let musicSong=CALM;
+const nyBeat=60/84;
+const nyMelody=[
+  [74,0,71,69,71,0,0,0],[69,67,64,67,69,0,0,0],
+  [74,76,74,71,69,0,71,0],[67,0,64,0,62,0,0,0],
+  [62,64,67,69,71,0,69,0],[71,74,76,0,74,0,0,0],
+  [76,74,71,69,67,69,71,0],[69,0,67,64,62,0,0,0]
+];
+const nyBass=[[50,57],[45,52],[50,57],[43,50],[50,57],[43,50],[45,52],[50,57]];
+// koto: a bright pluck that fades fast, with a little 2nd/3rd overtone
+function koto(note,time,level,decay,bus){
+  const v=audio.createGain();
+  v.gain.setValueAtTime(.0001,time);v.gain.exponentialRampToValueAtTime(level,time+.006);v.gain.exponentialRampToValueAtTime(.0001,time+decay);
+  v.connect(bus);
+  const f=440*2**((note-69)/12);
+  [[1,'triangle',1],[2,'sine',.35],[3,'sine',.12]].forEach(([m,type,g])=>{
+    const o=audio.createOscillator(),og=audio.createGain();o.type=type;o.frequency.value=f*m;
+    og.gain.setValueAtTime(g,time);og.gain.exponentialRampToValueAtTime(.001,time+decay*(m===1?1:.35));
+    o.connect(og).connect(v);o.start(time);o.stop(time+decay+.02);
+  });
+}
+function taiko(time,level,bus){
+  const v=audio.createGain();v.gain.setValueAtTime(level,time);v.gain.exponentialRampToValueAtTime(.0001,time+.35);v.connect(bus);
+  const o=audio.createOscillator();o.type='sine';o.frequency.setValueAtTime(120,time);o.frequency.exponentialRampToValueAtTime(52,time+.25);
+  o.connect(v);o.start(time);o.stop(time+.4);
+}
+function scheduleNyMusic(){
+  while(noteTime<audio.currentTime+BGM_AHEAD){
+    const bar=Math.floor(musicStep/8)%8, slot=musicStep%8, note=nyMelody[bar][slot], bs=nyBass[bar];
+    if(note) koto(note,noteTime,.05,.9,musicBus);
+    if(slot===0){koto(bs[0],noteTime,.04,1.4,musicBus);koto(bs[1],noteTime+.05,.03,1.2,musicBus);}
+    if(slot===4) koto(bs[1]+12,noteTime,.02,.8,musicBus);
+    if(slot===0&&bar%2===0) taiko(noteTime,.14,musicBus);
+    if(slot===6&&bar%2===1){taiko(noteTime,.08,musicBus);taiko(noteTime+nyBeat/4,.06,musicBus);}
+    musicStep=(musicStep+1)%64;
+    noteTime+=nyBeat/2;
+  }
+}
+// splash jingle: a quick koto run up the scale, then a ringing chord
+function nyJingle(){
+  if(!audio||audio.state!=='running'||(muted&&!musicEnabled)) return;
+  const t=audio.currentTime+.02,bus=audio.destination;
+  [62,64,67,69,71,74,76,79,81,83].forEach((n,i)=>koto(n,t+i*.045,.05,.7,bus));
+  [74,79,83,86].forEach((n,i)=>koto(n,t+.5+i*.02,.045,1.8,bus));
+  taiko(t+.5,.18,bus);
+}
 const wanBeat=60/148;
 const wanChords=[[48,55,60,64],[45,52,57,60],[41,48,53,57],[43,50,55,59],[48,55,60,64],[40,47,52,55],[41,48,53,57],[43,50,55,59]];
 const wanMelody=[
@@ -2878,6 +2926,7 @@ function scheduleMusic(){
   if(audio.state!=='running') return;
   if(noteTime<audio.currentTime) noteTime=audio.currentTime+.04;
   if(musicSong==='wan') return scheduleWanMusic();
+  if(musicSong==='shogatsu') return scheduleNyMusic();
   while(noteTime<audio.currentTime+BGM_AHEAD){
     const bar=Math.floor(musicStep/8), slot=musicStep%8, chord=chords[bar];
     const note=melody[bar][slot];
@@ -6576,12 +6625,12 @@ function finishLaunch(){
   if((now.getMonth()===0&&now.getDate()<=3)||/[?&]nysplash/.test(location.search)){
     const d=get('ny-splash');let done=false;
     const end=()=>{if(done) return;done=true;d.classList.add('out');setTimeout(()=>{d.close();d.classList.remove('out','go');document.dispatchEvent(new Event('nyan:home-ready'));},500);};
-    d.onclick=end;d.oncancel=e=>{e.preventDefault();end();};
+    d.onclick=()=>{try{unlock();nyJingle();}catch{}end();};d.oncancel=e=>{e.preventDefault();end();};
     {const sp=get('ny-sp');sp.replaceChildren();const col=['#ffd36b','#ff9cc8','#fff','#ffb3d1'];
      for(let i=0;i<26;i++){const e=document.createElement('i');const fall=i<14;e.className=fall?'f':'p';e.textContent=i%3?'✦':'★';
       e.style.left=(3+Math.random()*94)+'%';if(!fall) e.style.top=(6+Math.random()*86)+'%';e.style.fontSize=(10+Math.random()*16)+'px';
       e.style.setProperty('--c',col[i%4]);e.style.animationDelay=(Math.random()*(fall?2.4:1.4))+'s';e.style.setProperty('--t',(2.6+Math.random()*1.8)+'s');e.style.setProperty('--sw',(Math.random()*60-30)+'px');sp.append(e);}}
-    d.showModal();requestAnimationFrame(()=>d.classList.add('go'));setTimeout(end,3600);
+    d.showModal();requestAnimationFrame(()=>d.classList.add('go'));try{nyJingle();}catch{}setTimeout(end,3600);
     return;
   }
   document.dispatchEvent(new Event('nyan:home-ready'));
@@ -6656,7 +6705,7 @@ function wanNew(){
   [WAN_COLS,WAN_ROWS]=sz;wanBoard.style.setProperty('--columns',WAN_COLS);wanBoard.parentElement.dataset.cols=WAN_COLS;wanBoard.parentElement.style.setProperty('--bc',WAN_COLS);wanBoard.parentElement.style.setProperty('--br',WAN_ROWS);
   wan={mode:wanData.mode,grid:Array(WAN_COLS*WAN_ROWS).fill(null),score:0,top:0,keep:null,keepUsed:false,over:false,chainBest:0};
   if(wan.mode==='challenge'){wan.stage=wanData.stage;wan.conf=wanStage(wan.stage);wan.left=wan.conf.drops;}
-  wan.cur=wanSpawn();wan.queue=[wanSpawn(),wanSpawn()];wan.fall=null;wan.riseIn=wanRiseEvery()+2;wan.danger=false;wanBoard.parentElement.classList.remove('danger');try {setSong('calm');} catch {}
+  wan.cur=wanSpawn();wan.queue=[wanSpawn(),wanSpawn()];wan.fall=null;wan.riseIn=wanRiseEvery()+2;wan.danger=false;wanBoard.parentElement.classList.remove('danger');try {setSong(CALM);} catch {}
   wanResult.hidden=true;wanBusy=false;get('wan-falling').hidden=true;
   wanStatus.textContent='盤を指でなぞると、わんこがついてくるよ。離すと落ちるよ！';
   wanRender();
@@ -6694,7 +6743,7 @@ function wanTick(now){
   if(!wan||!wan.fall){wanLast=0;return;}
   const dt=wanLast?Math.min(.1,(now-wanLast)/1000):0;wanLast=now;
   const paused=document.hidden||wanEl.hidden||get('play-area').hidden||document.querySelector('dialog[open]');
-  setSong(paused?'calm':'wan');
+  setSong(paused?CALM:'wan');
   if(!paused&&!wanBusy){
     wan.fall.y+=dt*wanSpeed();
     if(wan.fall.y>=wanLand(wan.fall.col)){wanLast=0;return wanDrop(wan.fall.col);}
@@ -6933,7 +6982,7 @@ function wanShowResult(title,text,buttons){
   wanResult.querySelector('button')?.focus({preventScroll:true});
 }
 function wanClear(){
-  wan.over=true;wanBoard.parentElement.classList.remove('danger');wan.fall=null;wanFallDraw();setSong('calm');wanRender();
+  wan.over=true;wanBoard.parentElement.classList.remove('danger');wan.fall=null;wanFallDraw();setSong(CALM);wanRender();
   const n=wan.stage, ratio=wan.left/wan.conf.drops;
   const stars=ratio>=.3?3:ratio>=.15?2:1, first=n>wanData.highest;
   if(stars>(wanData.stars[n]||0)) wanData.stars[n]=stars;
@@ -6976,7 +7025,7 @@ function wanDialog({title,stars,coins,score,left,best,msg,buttons}){
 // closed with the back key etc. without choosing: show it again
 window.wanResultReopen=()=>{if(wanDlgOpen&&!get('wan').hidden&&!document.querySelector('dialog[open]')) stageResult.showModal();};
 function wanEnd(why){
-  wan.over=true;wanBoard.parentElement.classList.remove('danger');wan.fall=null;wanFallDraw();setSong('calm');wanRender();
+  wan.over=true;wanBoard.parentElement.classList.remove('danger');wan.fall=null;wanFallDraw();setSong(CALM);wanRender();
   if(wan.mode==='challenge'){
     const buttons=[['やり直す',()=>wanNew(),true],['レベルマップ',openLevelMap]];
     if(wan.left<=0&&!wan.revived) buttons.splice(1,0,['コイン100で＋5回',()=>{
@@ -7362,7 +7411,7 @@ function openRanking(){
   get('rank-pop').showModal();get('rank-pop').scrollTop=0;
 }
 const NEWS=[
-  {d:'2026-12-12',t:'お正月は特別なごあいさつ',b:'1月1日から3日までのお正月三が日は、ゲームを開くと「Happy New Year」のごあいさつが出るよ。お楽しみに！'},
+  {d:'2026-12-12',t:'お正月は特別なごあいさつ',b:'1月1日から3日までのお正月三が日は、ゲームを開くと「Happy New Year」のごあいさつが出て、BGMもお正月の音楽に変わるよ。お楽しみに！'},
   {d:'2026-12-12',t:'ウェルカムコインをプレゼント',b:'にゃわパズを遊んでくれるみんなに、ウェルカムコイン1,000コインをプレゼント！ゲームを開くと1回だけ届くよ。ガチャやショップで使ってね。'},
   {d:'2026-12-12',t:'男の子もチョーカーが付けられるよ',b:'女の子と同じ3つのチョーカー（ブラック・リボン・すみれベルト）を、男の子も着せ替えの「ネックレス」で付けられるようになったよ。iPadの大きな画面でも、パズルが真ん中に見やすく出るようになったよ。'},
   {d:'2026-12-12',t:'季節のプレゼントが届くよ',b:'毎年12月24日はクリスマスプレゼント（300コイン）、1月1日はお年玉（1000コインとガチャチケット2枚）！プロフィールカードに誕生日を登録すると、誕生日に500コインのプレゼントが届くよ。'},
