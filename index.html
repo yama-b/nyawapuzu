@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="7981f9b">
+<meta name="nyawa-build" content="1053b0f">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -1785,7 +1785,7 @@ dialog.settings[open]{overflow-x:hidden!important;overscroll-behavior-x:none}
   <button class="pill" type="button" id="coin-log-close">閉じる</button>
 </dialog>
 <dialog class="stage-result" id="stage-result" aria-labelledby="stage-result-title" aria-describedby="stage-result-stars stage-result-scores">
-  <img src="nyan-emblem.webp" alt="">
+  <img src="nyan-emblem.webp" alt="" id="stage-result-emblem">
   <h2 id="stage-result-title"></h2>
   <div class="stage-result-stars" id="stage-result-stars"></div>
   <p class="stage-result-msg" id="stage-result-msg" hidden></p>
@@ -5931,7 +5931,7 @@ function stageResultMode(mode){
   stageResult.querySelectorAll('#stage-result-scores dt').forEach((dt,i)=>dt.textContent=SR_LABELS[mode==='nyan'?'nyan':'wan'][i]);
   get('stage-result-nyan-actions').hidden=mode!=='nyan';get('stage-result-wan-actions').hidden=mode==='nyan';
   get('stage-result-scores').hidden=mode==='wan-msg';get('stage-result-stars').hidden=mode==='wan-msg';
-  if(mode==='nyan') get('stage-result-msg').hidden=true;
+  if(mode==='nyan'){get('stage-result-msg').hidden=true;get('stage-result-emblem').src='nyan-emblem.webp';}
 }
 function celebrateClear(){
   hideCelebration();
@@ -6958,6 +6958,9 @@ function wanClear(){
 let wanDlgOpen=false;
 function wanDialog({title,stars,coins,score,left,best,msg,buttons}){
   stageResultMode(stars==null?'wan-msg':'wan');
+  // わんパズ shows a puppy face instead of the cat (owner 12/12): the target dog's head from the sheet
+  try {const sh=spriteSheets.dog, i=wan?.conf?.target??7, c=document.createElement('canvas');c.width=c.height=256;
+    if(sh.complete&&sh.naturalWidth){c.getContext('2d').drawImage(sh,i*256,0,256,256,0,0,256,256);get('stage-result-emblem').src=c.toDataURL();}} catch {}
   get('stage-result-title').textContent=title;
   if(stars!=null){const r=get('stage-result-stars');r.textContent='★'.repeat(stars)+'☆'.repeat(3-stars);r.setAttribute('aria-label',`星 ${stars} / 3`);
     get('stage-result-total').textContent=coins;get('stage-result-score').textContent=score;get('stage-result-goal').textContent=left;get('stage-result-best').textContent=best;}
@@ -7572,7 +7575,7 @@ dialog#gender-pick .gender-option{position:relative;display:flex;flex-direction:
 dialog#gender-pick .gp-girl{background:radial-gradient(ellipse at 50% 40%,#fff6fa,#ffe3ee 70%,#ffd5e5)!important;box-shadow:0 0 0 2px #ffc4d9,0 0 16px #ff9cc077,0 4px 10px #f7a7c444!important}
 dialog#gender-pick .gp-boy{background:radial-gradient(ellipse at 50% 40%,#f7fbff,#e2f0fd 70%,#d3e8fb)!important;box-shadow:0 0 0 2px #bcdcf8,0 0 16px #8fc3f077,0 4px 10px #93c1ea44!important}
 dialog#gender-pick .gender-option[aria-pressed=true]{outline:none}
-dialog#gender-pick .gender-option canvas{width:100%;height:auto;aspect-ratio:400/510;background:none!important;border-radius:0!important;position:relative;z-index:1}
+dialog#gender-pick .gender-option canvas{width:76%;margin:-4px 0 2px;height:auto;aspect-ratio:400/510;background:none!important;border-radius:0!important;position:relative;z-index:1}
 dialog#gender-pick .gp-cbow{position:absolute;left:50%;top:-24px;width:66%;aspect-ratio:200/104;transform:translateX(-50%);z-index:2;filter:drop-shadow(0 2px 2px #0002)}
 dialog#gender-pick .gp-lc{position:absolute;width:38px;height:38px;background:no-repeat center/contain;pointer-events:none;opacity:.95}
 dialog#gender-pick .gp-lc::before{content:"";position:absolute;inset:0;background:inherit}
@@ -7594,6 +7597,7 @@ dialog#gender-pick .gp-tail.l{left:30px;transform:rotate(18deg);clip-path:polygo
 dialog#gender-pick .gp-tail.r{right:30px;transform:rotate(-18deg);clip-path:polygon(0 0,100% 0,86% 50%,100% 100%,0 100%)}
 dialog#gender-pick .gp-gs{position:absolute;width:20px;height:20px;fill:#ffe9a6;filter:drop-shadow(0 0 2px #e9b94c);pointer-events:none}
 dialog#gender-pick .gp-gs.s1{left:22px;top:150px}dialog#gender-pick .gp-gs.s2{right:22px;top:150px}dialog#gender-pick .gp-gs.s3{left:14px;bottom:78px}dialog#gender-pick .gp-gs.s4{right:14px;bottom:78px}
+#stage-result:not([data-mode=nyan]) #stage-result-emblem{width:84px;height:84px;margin:-12px 0 -10px}
 </style>
 </body>
 </html>
