@@ -374,7 +374,7 @@
     finally{
       if(outer){
         const keep=new Set();
-        for(const v of cache.values()) if(v){keep.add(v);if(v.hat) keep.add(v.hat);if(v.hairacc) keep.add(v.hairacc);}
+        for(const v of cache.values()) if(v){keep.add(v);if(v.hat) keep.add(v.hat);if(v.hairacc) keep.add(v.hairacc);if(v.eyeTop) keep.add(v.eyeTop);}
         for(const v of faceCache.values()) if(v){keep.add(v.body);keep.add(v.skin);}
         for(const v of posedCache.values()) keep.add(v);
         for(const v of capShapes.values()) keep.add(v);
@@ -424,7 +424,7 @@
     if(!body||!skin||!eyes||((look.browThrough>0||browCol)&&!look.brow&&!browMask)||(blankFace&&(!usual||!usualSkin))||(look.brow&&!browArt)||(look.mouth&&!mouthArt)||(look.eyes&&!eyeArt)||(look.eyeColor&&!irisMask)||(look.front&&!front)||(look.back&&!swim&&!back)||(swim&&!swimHair)||(look.glasses&&!glassArt)||extras.some(([,im])=>!im)||(look.setup&&!setup)||(look.setup&&!hands)||pieces.some(([,im])=>!im)||(pieces.length&&!hands)||(shoesOn&&!shoes)||(shoesOn&&folder==='boy'&&!shoeIn)) return null;
     const stamp=JSON.stringify({...look,hatPos:0,hairaccPos:0})+scale;
     if(cache.has(stamp)) return cache.get(stamp);
-    eyeDebug('描きなおし 目'+look.eyeThrough+'% 前髪'+look.front+' 目'+look.eyes+' '+scale);
+    eyeDebug('描きなおし 目'+look.eyeThrough+'% 前'+look.front+' 後'+look.back+' 服'+look.setup+' 飾'+look.hairacc+' 帽'+look.hat+' 耳'+look.ear+' 鏡'+look.glasses+' 位置'+JSON.stringify((look.frontPos||{})[look.front]||0)+' '+scale);
     const face=blankFace?faceBase(folder,look,body,skin,usual,usualSkin):null;
     const bodyLayer=paintSkin(scaled(face?face.body:body,scale),face?face.skin:skin,look,folder);
     if(browArt) bodyLayer.getContext('2d').drawImage(browCol?tintBrow(browArt,browCol,look.brow>=12?1:2.2):browArt,0,0,bodyLayer.width,bodyLayer.height);
@@ -565,9 +565,11 @@
     // head never shows between or around the hair pieces.
     const capSource=hairLayers[1]||hairLayers[0];
     if(capSource&&folder!=='boy') c.drawImage(hairCap(folder,body,capSource,out.width,out.height),0,0);
+    let eyeTop=null;
     if(hairLayers[1]){
       c.drawImage(hairLayers[1],0,0);
       if(look.eyeThrough>0) try{
+        eyeTop=null;
         const see=surface(out.width,out.height), s=see.getContext('2d');
         s.drawImage(bodyLayer,0,0);
         s.globalCompositeOperation='destination-in';
@@ -594,6 +596,8 @@
         c.globalAlpha=t;
         c.drawImage(see,0,0);
         c.globalAlpha=1;
+        // hats / hair accessories are drawn later (in render) and may hang over the eyes too: keep the eyes to put on top of them
+        if(extras.some(([k])=>k==='hat'||k==='hairacc')){eyeTop=surface(out.width,out.height);const et=eyeTop.getContext('2d');et.globalAlpha=t;et.drawImage(see,0,0);}
         // owner 12/12: the white of the eye stays white under the bangs too
         const im=s.getImageData(0,0,out.width,out.height), d=im.data;
         {let n=0;for(let k=3;k<d.length;k+=16) if(d[k]>20) n++;eyeDebug('目の透け '+look.eyeThrough+'% / 強さ '+t.toFixed(2)+' / 点 '+n+' / '+scale+(preEyes?' / 選んだ目':' / いつもの目'));}
@@ -601,7 +605,7 @@
           const lo=Math.min(d[i],d[i+1],d[i+2]), sat=Math.max(d[i],d[i+1],d[i+2])-lo, w=Math.max(0,Math.min(1,(lo-180)/45))*Math.max(0,Math.min(1,(40-sat)/20));
           d[i+3]=d[i+3]*w*Math.max(0,(.92-t)/(1-t||1));
         }
-        s.putImageData(im,0,0);c.drawImage(see,0,0);
+        s.putImageData(im,0,0);c.drawImage(see,0,0);if(eyeTop) eyeTop.getContext('2d').drawImage(see,0,0);
       }catch(e){eyeDebug('エラー: '+(e&&e.message||e));}
       // 眉の透け: the brows show through the bangs too
       if(look.browThrough>0){
@@ -630,6 +634,7 @@
     // ピアス, hair accessories and hats go over the hair
     for(const [k,im] of extras) if(k==='ear') c.drawImage(im,0,0,out.width,out.height);
     // hats may reach above the head: their file has an 80px side / 120px top margin and is drawn by render()
+    out.eyeTop=eyeTop;
     out.hat=extras.find(([k])=>k==='hat')?.[1]||null;
     out.hairacc=extras.find(([k])=>k==='hairacc')?.[1]||null;
     // glasses sit over the bangs
@@ -693,6 +698,8 @@
       c.save();c.translate(dx+(cx+tx-x)*k,dy+(cy+ty-y)*k);c.rotate(rot*Math.PI/180);
       c.drawImage(im,(lx-cx-tx)*k,(ly-cy-ty)*k,fw*s*k,fh*s*k);c.restore();
     }
+    // 髪から目を見せる also shows the eyes through hats / hair accessories (owner 12/12, the headdress side locks)
+    if(art.eyeTop&&(art.hat||art.hairacc)) c.drawImage(art.eyeTop,sx0*scale,sy0*scale,(sx1-sx0)*scale,(sy1-sy0)*scale,dx+(sx0-x)*k,dy+(sy0-y)*k,(sx1-sx0)*k,(sy1-sy0)*k);
     canvas.artMap={x,y,k,dx,dy};
     return true;
   }
