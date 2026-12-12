@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="a940893">
+<meta name="nyawa-build" content="7981f9b">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -2058,10 +2058,42 @@ dialog.settings[open]{overflow-x:hidden!important;overscroll-behavior-x:none}
   <div class="owner-footer card-footer"><form method="dialog"><button class="primary">閉じる</button></form></div>
 </dialog>
 <dialog class="settings owner-card gender-dialog" id="gender-pick" aria-labelledby="gender-title">
-  <h2 id="gender-title" data-en="CHOOSE">どっちにする？</h2>
-  <p class="visit-note">着せ替えるアバターを選んでね。</p>
-  <div class="gender-grid"><button class="gender-option" type="button" data-g="0"><canvas width="400" height="510"></canvas><span>女の子</span></button><button class="gender-option" type="button" data-g="1"><canvas width="400" height="510"></canvas><span>男の子</span></button></div>
-  <p class="visit-note gender-note">今と違うほうを選ぶと、この絵の姿から着せ替えるよ（保存するまで今のアバターは変わらないよ）。</p>
+  <svg class="gp-defs" width="0" height="0" aria-hidden="true"><defs>
+    <pattern id="gp-check" width="28" height="28" patternUnits="userSpaceOnUse"><rect width="28" height="28" fill="#eef6ff"/><rect width="14" height="28" fill="#e3f0fd" opacity=".75"/><rect width="28" height="14" fill="#e3f0fd" opacity=".75"/></pattern>
+    <linearGradient id="gp-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset=".5" stop-color="#f0cc6e"/><stop offset="1" stop-color="#d9a640"/></linearGradient>
+    <symbol id="gp-bow" viewBox="0 0 200 104">
+      <g stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">
+        <path d="M94 50 C78 64 56 78 24 84 L38 94 L20 101 C56 100 84 80 101 58Z" fill="var(--bw)"/>
+        <path d="M106 50 C122 64 144 78 176 84 L162 94 L180 101 C144 100 116 80 99 58Z" fill="var(--bw)"/>
+        <path d="M97 44 C80 20 46 6 30 15 C16 24 20 54 44 60 C64 65 84 55 97 50Z" fill="var(--bw)"/>
+        <path d="M103 44 C120 20 154 6 170 15 C184 24 180 54 156 60 C136 65 116 55 103 50Z" fill="var(--bw)"/>
+      </g>
+      <path d="M94 54 C78 66 58 78 30 84" fill="none" stroke="url(#gp-gold)" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M106 54 C122 66 142 78 170 84" fill="none" stroke="url(#gp-gold)" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M90 44 C76 32 56 24 44 28 C38 37 44 48 58 50 C72 52 84 48 90 46Z" fill="var(--bwd)" opacity=".55"/>
+      <path d="M110 44 C124 32 144 24 156 28 C162 37 156 48 142 50 C128 52 116 48 110 46Z" fill="var(--bwd)" opacity=".55"/>
+      <path d="M36 22 C52 14 74 22 88 34" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+      <path d="M164 22 C148 14 126 22 112 34" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+      <path d="M100 64 C80 51 76 40 83 33 C89 27 97 30 100 36 C103 30 111 27 117 33 C124 40 120 51 100 64Z" fill="url(#gp-gold)" stroke="#c9922e" stroke-width="1.2"/>
+      <path d="M100 57 C87 48 85 41 89 37 C93 34 98 36 100 40 C102 36 107 34 111 37 C115 41 113 48 100 57Z" fill="var(--bwh)"/>
+      <path d="M92 39 C94 37 97 38 98 40" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="gp-paw" viewBox="0 0 40 40"><g fill="var(--paw,#ffa6c4)" stroke="#fff" stroke-width="3" paint-order="stroke"><ellipse cx="20" cy="27" rx="10" ry="8.5"/><ellipse cx="8.5" cy="17" rx="4.2" ry="5"/><ellipse cx="15.5" cy="10" rx="4.2" ry="5"/><ellipse cx="24.5" cy="10" rx="4.2" ry="5"/><ellipse cx="31.5" cy="17" rx="4.2" ry="5"/></g></symbol>
+    <symbol id="gp-spark" viewBox="0 0 20 20"><path d="M10 0 C11 7 13 9 20 10 C13 11 11 13 10 20 C9 13 7 11 0 10 C7 9 9 7 10 0Z"/></symbol>
+    <symbol id="gp-lace" viewBox="0 0 40 40"><g fill="none" stroke="#fff" stroke-width="1.5" opacity=".95"><circle cx="26.0" cy="0.0" r="3.3"/><circle cx="25.3" cy="5.8" r="3.3"/><circle cx="23.4" cy="11.3" r="3.3"/><circle cx="20.3" cy="16.2" r="3.3"/><circle cx="16.2" cy="20.3" r="3.3"/><circle cx="11.3" cy="23.4" r="3.3"/><circle cx="5.8" cy="25.3" r="3.3"/><circle cx="0.0" cy="26.0" r="3.3"/><path d="M0 20 A20 20 0 0 1 20 0" stroke-dasharray="0.1 4" stroke-linecap="round" stroke-width="2.4"/><path d="M0 14 A14 14 0 0 1 14 0" stroke-width="1.2"/></g><g fill="#fff" opacity=".85"><circle cx="5" cy="5" r="2"/><circle cx="11" cy="4" r="1.2"/><circle cx="4" cy="11" r="1.2"/></g></symbol>
+  </defs></svg>
+  <svg class="gp-frame" aria-hidden="true"></svg>
+  <svg class="gp-bow-top" style="--bw:#bfe0fb;--bwd:#93c3ee;--bwh:#e3f1ff" aria-hidden="true"><use href="#gp-bow"/></svg>
+  <h2 id="gender-title" data-en="CHOOSE"><svg class="gp-paw" aria-hidden="true"><use href="#gp-paw"/></svg><span>どっちにする？</span><svg class="gp-paw" aria-hidden="true"><use href="#gp-paw"/></svg></h2>
+  <p class="visit-note gp-sub">着せ替えるアバターを選んでね。</p>
+  <div class="gender-grid"><button class="gender-option gp-girl" type="button" data-g="0"><svg class="gp-cbow" style="--bw:#ffc3d8;--bwd:#f590b4;--bwh:#ffe6ef" aria-hidden="true"><use href="#gp-bow"/></svg><i class="gp-lc tl"></i><i class="gp-lc tr"></i><i class="gp-lc bl"></i><i class="gp-lc br"></i><svg class="gp-sp a" aria-hidden="true"><use href="#gp-spark"/></svg><svg class="gp-sp b" aria-hidden="true"><use href="#gp-spark"/></svg><canvas width="400" height="510"></canvas><span><b>✦</b>女の子<b>✦</b></span></button><button class="gender-option gp-boy" type="button" data-g="1"><svg class="gp-cbow" style="--bw:#bfe0fb;--bwd:#8fc1ee;--bwh:#e3f1ff" aria-hidden="true"><use href="#gp-bow"/></svg><i class="gp-lc tl"></i><i class="gp-lc tr"></i><i class="gp-lc bl"></i><i class="gp-lc br"></i><svg class="gp-sp a" aria-hidden="true"><use href="#gp-spark"/></svg><svg class="gp-sp b" aria-hidden="true"><use href="#gp-spark"/></svg><canvas width="400" height="510"></canvas><span><b>✦</b>男の子<b>✦</b></span></button></div>
+  <p class="visit-note gender-note">今と違うほうを選ぶと、この絵の姿から着せ替えるよ<br>（保存するまで今のアバターは変わらないよ）。</p>
+  <div class="gp-foot" aria-hidden="true">
+    <svg class="gp-scroll" viewBox="0 0 300 40"><path d="M10 26 C60 26 80 14 110 20 C122 22 124 32 116 32 C110 32 110 25 116 25 M290 26 C240 26 220 14 190 20 C178 22 176 32 184 32 C190 32 190 25 184 25" fill="none" stroke="url(#gp-gold)" stroke-width="3" stroke-linecap="round"/><circle cx="150" cy="22" r="17" fill="#ffe3ee" stroke="url(#gp-gold)" stroke-width="3"/><circle cx="150" cy="22" r="12.5" fill="#fff" opacity=".7"/><use href="#gp-paw" x="139" y="11" width="22" height="22" style="--paw:#f7a1c0"/></svg>
+    <span class="gp-cpaw l"><svg style="--paw:#c9c4f3"><use href="#gp-paw"/></svg></span><span class="gp-cpaw r"><svg style="--paw:#c9c4f3"><use href="#gp-paw"/></svg></span>
+    <span class="gp-tail l"></span><span class="gp-tail r"></span>
+  </div>
+  <svg class="gp-gs s1" aria-hidden="true"><use href="#gp-spark"/></svg><svg class="gp-gs s2" aria-hidden="true"><use href="#gp-spark"/></svg><svg class="gp-gs s3" aria-hidden="true"><use href="#gp-spark"/></svg><svg class="gp-gs s4" aria-hidden="true"><use href="#gp-spark"/></svg>
 </dialog>
 <dialog class="avatar-zoom" id="room-zoom" aria-label="お部屋を大きく見る">
   <div class="room rz-room" id="rz-room"></div><img class="zoom-shot" id="rz-shot" alt="お部屋の画像" hidden>
@@ -3218,8 +3250,18 @@ get('card-comment').addEventListener('keydown',event=>{if(event.key==='Enter'&&!
 window.nyanOpenCard=()=>{ownerCard.showModal();renderOwnerCard();};
 get('open-owner-card').onclick=()=>{profileDialog.close();window.nyanOpenCard();};
 const genderPick=get('gender-pick');
+// the どっちにする？ frame: checked panel with scooped corners, blue edge and a white dotted line (owner design 12/12)
+function drawGpFrame(){
+  const svg=genderPick.querySelector('.gp-frame'), w=genderPick.clientWidth, h=genderPick.clientHeight;if(!w||!h) return;
+  const P=(i,r)=>`M${i+r} ${i}H${w-i-r}A${r} ${r} 0 0 0 ${w-i} ${i+r}V${h-i-r}A${r} ${r} 0 0 0 ${w-i-r} ${h-i}H${i+r}A${r} ${r} 0 0 0 ${i} ${h-i-r}V${i+r}A${r} ${r} 0 0 0 ${i+r} ${i}Z`;
+  svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
+  svg.innerHTML=`<path d="${P(2,30)}" fill="#fff" stroke="#b7d8f5" stroke-width="3.5"/><path d="${P(8,26)}" fill="#dcedfd"/><path d="${P(12,24)}" fill="url(#gp-check)" stroke="#fff" stroke-width="2"/><path d="${P(20,18)}" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="0 9"/>`;
+}
+new ResizeObserver(drawGpFrame).observe(genderPick);
+{const lace=`url("data:image/svg+xml,${encodeURIComponent(new XMLSerializer().serializeToString(genderPick.querySelector('#gp-lace')).replace('<symbol','<svg xmlns="http://www.w3.org/2000/svg"').replace('</symbol>','</svg>').replace(/ id="gp-lace"/,''))}")`;
+  genderPick.querySelectorAll('.gp-lc').forEach(e=>e.style.backgroundImage=lace);}
 function openGenderPick(){
-  genderPick.showModal();
+  genderPick.showModal();drawGpFrame();
   for(const b of genderPick.querySelectorAll('.gender-option')){
     const g=Number(b.dataset.g), c=b.querySelector('canvas'), look=ownerAvatar.sampleFor(g);
     b.setAttribute('aria-pressed',String(g===ownerAvatar.look().gender));
@@ -7513,6 +7555,45 @@ main:has(#play-area:not([hidden])):has(#wan[hidden]) #game-section .footer:has(#
 #next{display:none!important}   /* owner 12/12: the result window has 次のステージ */
 .stage-result [hidden]{display:none!important}#stage-result-wan-actions .wide{flex:1 1 100%}
 .stage-result-msg{margin:10px 4px 14px;font-weight:700;line-height:1.6;color:#52758e}
+
+/* どっちにする？ page in the owner's design (12/12): concave-corner checked frame drawn by drawGpFrame, bows, paws, lace */
+dialog#gender-pick{width:min(420px,calc(100% - 20px))!important;max-height:none!important;overflow:visible!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:40px 22px 62px!important;position:relative;isolation:isolate}
+dialog#gender-pick .gp-defs{position:absolute}
+dialog#gender-pick .gp-frame{position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:visible;filter:drop-shadow(0 6px 18px #7fb4e055)}
+dialog#gender-pick .gp-bow-top{position:absolute;left:50%;top:-30px;width:min(160px,42%);aspect-ratio:200/104;transform:translateX(-50%);z-index:1;filter:drop-shadow(0 2px 3px #6fa4d455)}
+dialog#gender-pick .dlg-nav{margin:0 0 2px!important}
+dialog#gender-pick #gender-title{display:flex;align-items:center;justify-content:center;gap:8px;margin:0!important;white-space:nowrap;font-size:clamp(23px,7.4vw,36px)!important;color:#3d6596!important;-webkit-text-stroke:0;text-shadow:0 0 3px #fff,0 0 3px #fff,0 2px 0 #fff,0 3px 6px #9cc4e866!important;letter-spacing:.02em}
+dialog#gender-pick #gender-title::before,dialog#gender-pick #gender-title::after{display:none!important}
+dialog#gender-pick .gp-paw{width:clamp(26px,8vw,34px);height:clamp(26px,8vw,34px);flex:none;filter:drop-shadow(0 2px 2px #f2a3c055)}
+dialog#gender-pick .gp-sub{display:flex;align-items:center;justify-content:center;gap:6px;margin:4px 0 24px!important;white-space:nowrap;font-size:clamp(13px,3.9vw,16px);font-weight:800;color:#4a6f96;text-align:center}
+dialog#gender-pick .gp-sub::before,dialog#gender-pick .gp-sub::after{content:"";flex:0 1 44px;min-width:14px;height:4px;background:radial-gradient(circle,#c3b9ef 1.6px,transparent 2px) 0 50%/9px 4px repeat-x}
+dialog#gender-pick .gender-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 2px}
+dialog#gender-pick .gender-option{position:relative;display:flex;flex-direction:column;align-items:center;padding:20px 8px 10px!important;border-radius:24px!important;border:4px solid #fff!important;overflow:visible!important;transform:none!important}
+dialog#gender-pick .gp-girl{background:radial-gradient(ellipse at 50% 40%,#fff6fa,#ffe3ee 70%,#ffd5e5)!important;box-shadow:0 0 0 2px #ffc4d9,0 0 16px #ff9cc077,0 4px 10px #f7a7c444!important}
+dialog#gender-pick .gp-boy{background:radial-gradient(ellipse at 50% 40%,#f7fbff,#e2f0fd 70%,#d3e8fb)!important;box-shadow:0 0 0 2px #bcdcf8,0 0 16px #8fc3f077,0 4px 10px #93c1ea44!important}
+dialog#gender-pick .gender-option[aria-pressed=true]{outline:none}
+dialog#gender-pick .gender-option canvas{width:100%;height:auto;aspect-ratio:400/510;background:none!important;border-radius:0!important;position:relative;z-index:1}
+dialog#gender-pick .gp-cbow{position:absolute;left:50%;top:-24px;width:66%;aspect-ratio:200/104;transform:translateX(-50%);z-index:2;filter:drop-shadow(0 2px 2px #0002)}
+dialog#gender-pick .gp-lc{position:absolute;width:38px;height:38px;background:no-repeat center/contain;pointer-events:none;opacity:.95}
+dialog#gender-pick .gp-lc::before{content:"";position:absolute;inset:0;background:inherit}
+dialog#gender-pick .gp-lc.tl{left:4px;top:4px}dialog#gender-pick .gp-lc.tr{right:4px;top:4px;transform:scaleX(-1)}dialog#gender-pick .gp-lc.bl{left:4px;bottom:4px;transform:scaleY(-1)}dialog#gender-pick .gp-lc.br{right:4px;bottom:4px;transform:scale(-1)}
+dialog#gender-pick .gp-sp{position:absolute;fill:#fff8d6;filter:drop-shadow(0 0 3px #f5d77a);z-index:2;pointer-events:none}
+dialog#gender-pick .gp-sp.a{width:22px;height:22px;left:12px;top:46%}dialog#gender-pick .gp-sp.b{width:13px;height:13px;left:24%;top:36%}
+dialog#gender-pick .gp-boy .gp-sp.a{left:auto;right:12px;top:44%}dialog#gender-pick .gp-boy .gp-sp.b{left:auto;right:22%;top:56%}
+dialog#gender-pick .gender-option span{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:6px;width:92%;min-height:0!important;margin-top:-4px;padding:3px 4px!important;border-radius:999px;white-space:nowrap;line-height:1.35;font-size:clamp(18px,5.4vw,23px)!important;font-weight:900;background:linear-gradient(#fffefe,#fff4f8)}
+dialog#gender-pick .gp-girl span{color:#e35791!important;box-shadow:0 0 0 2px #ffc2d7,inset 0 -2px 0 #ffe0eb}
+dialog#gender-pick .gp-boy span{color:#3e679a!important;background:linear-gradient(#fefeff,#f1f8ff);box-shadow:0 0 0 2px #bfdcf6,inset 0 -2px 0 #ddeefc}
+dialog#gender-pick .gender-option span b{font-size:.55em;color:#ffb0cc;font-weight:400}dialog#gender-pick .gp-boy span b{color:#9fcdf3}
+dialog#gender-pick .gender-note{margin:20px 4px 0!important;padding-top:14px;background:radial-gradient(circle,#b9cfe6 1.4px,transparent 1.8px) 0 0/9px 4px repeat-x;text-align:center;white-space:nowrap;font-size:clamp(10px,3vw,14px)!important;font-weight:800;color:#4a6f96!important;line-height:1.7}
+dialog#gender-pick .gp-foot{position:absolute;left:0;right:0;bottom:0;height:70px;pointer-events:none}
+dialog#gender-pick .gp-scroll{position:absolute;left:50%;bottom:8px;width:min(250px,62%);transform:translateX(-50%)}
+dialog#gender-pick .gp-cpaw{position:absolute;bottom:34px;width:38px;height:38px}dialog#gender-pick .gp-cpaw svg{width:100%;height:100%;filter:drop-shadow(0 2px 2px #8c87d044)}
+dialog#gender-pick .gp-cpaw.l{left:16px;transform:rotate(-14deg)}dialog#gender-pick .gp-cpaw.r{right:16px;transform:rotate(14deg)}
+dialog#gender-pick .gp-tail{position:absolute;bottom:12px;width:52px;height:18px;background:linear-gradient(#d7ebfd,#b3d5f5);border:2px solid #fff;border-radius:4px;box-shadow:0 2px 4px #7fb0dd44}
+dialog#gender-pick .gp-tail.l{left:30px;transform:rotate(18deg);clip-path:polygon(0 0,100% 0,100% 100%,0 100%,14% 50%)}
+dialog#gender-pick .gp-tail.r{right:30px;transform:rotate(-18deg);clip-path:polygon(0 0,100% 0,86% 50%,100% 100%,0 100%)}
+dialog#gender-pick .gp-gs{position:absolute;width:20px;height:20px;fill:#ffe9a6;filter:drop-shadow(0 0 2px #e9b94c);pointer-events:none}
+dialog#gender-pick .gp-gs.s1{left:22px;top:150px}dialog#gender-pick .gp-gs.s2{right:22px;top:150px}dialog#gender-pick .gp-gs.s3{left:14px;bottom:78px}dialog#gender-pick .gp-gs.s4{right:14px;bottom:78px}
 </style>
 </body>
 </html>
