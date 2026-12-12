@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="492caa5">
+<meta name="nyawa-build" content="53fc881">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -23,7 +23,7 @@
   const FIREBASE_CONFIG={apiKey:"AIzaSyAZIHT4JrM41b_0eiNqT0Q0WXwi2SdF4rw",authDomain:"nyawapuzu.firebaseapp.com",projectId:"nyawapuzu",
     storageBucket:"nyawapuzu.firebasestorage.app",messagingSenderId:"107040792125",appId:"1:107040792125:web:f10554b4a0287629009454"};
   let ready=null;
-  let fbApp=null;
+  let fbApp=null,fbErr='';
   const fb=()=>!FIREBASE_CONFIG?Promise.resolve(null):ready||(ready=(async()=>{
     // Firebase 10.12.2, bundled into app/firebase.js (only what the game uses)
     const A=await import('./app/firebase.js'), F=A, {initializeApp}=A;
@@ -37,7 +37,7 @@
       collection:n=>({onSnapshot:(cb,err)=>F.onSnapshot(F.collection(fs,n),s=>cb({docs:s.docs.map(d=>({id:d.id,data:()=>out(d)}))}),err)})
     };
     return {db,uid:user.uid};
-  })().catch(async e=>{console.warn('firebase',e);
+  })().catch(async e=>{console.warn('firebase',e);fbErr=String(e?.code||e?.message||e).slice(0,80);
     // 1回目がだめでも（起動直後の電波など）少し待ってもう一度だけ試す。だめなら次に呼ばれたときまた試す
     if(!fb.retried){fb.retried=true;await new Promise(r=>setTimeout(r,2000));ready=null;return fb();}
     ready=null;return null;}));
@@ -47,7 +47,7 @@
     if(navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});return;}catch(e){if(e?.name==='AbortError'){const x=new Error('declined');x.code='declined';throw x;}}}
     const u=URL.createObjectURL(blob), a=document.createElement('a');a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);
   }};
-  window.claude={selfHosted:true,use:async n=>{
+  window.claude={selfHosted:true,lastError:()=>fbErr,use:async n=>{
     if(n==='downloads') return downloads;
     const c=await fb();if(!c) return null;
     return n==='db'?c.db:n==='user'?{id:async()=>c.uid}:null;
@@ -2286,7 +2286,7 @@ dialog.settings[open]{overflow-x:hidden!important;overscroll-behavior-x:none}
 </dialog>
 <dialog class="settings owner-card visit-dialog" id="visit-list" aria-labelledby="visit-list-title">
   <h2 id="visit-list-title"><span>Friends</span><small>ほかの飼い主</small></h2>
-  <div class="vl-offline" id="vl-offline" hidden><b>みんなとつながれなかったよ</b><small>電波のいいところで、もう一度ためしてね。<br>LINEなどのアプリの中で開いているときは、SafariやChromeで開いてみてね。</small><button type="button" id="vl-retry">もう一度つなぐ</button></div>
+  <div class="vl-offline" id="vl-offline" hidden><b>みんなとつながれなかったよ</b><small>電波のいいところで、もう一度ためしてね。<br>LINEなどのアプリの中で開いているときは、SafariやChromeで開いてみてね。</small><i id="vl-why" style="font-style:normal;font-size:11px;color:#a9b8c6;word-break:break-all"></i><button type="button" id="vl-retry">もう一度つなぐ</button></div>
   <form class="friend-search" id="friend-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><input id="friend-search-input" type="text" maxlength="8" placeholder="フレンドIDで探す" autocomplete="off" autocapitalize="characters" aria-label="フレンドID"><button class="pill" type="submit">さがす</button></form>
   <p class="visit-status" id="friend-search-status" role="status"></p>
   <div class="vl-stats">
@@ -3839,7 +3839,7 @@ get('vl-invite').onclick=async()=>{
   try{await navigator.clipboard.writeText(text+'\n'+url);st.textContent='招待メッセージをコピーしたよ。LINEなどに貼りつけてね！';}catch{st.textContent=`フレンドID ${code} を友だちに教えてね！`;}
 };
 function renderVisitList(){
-  get('vl-offline').hidden=!social.failed;   // only after the connection really failed (not while it is still connecting)
+  get('vl-offline').hidden=!social.failed;const _why=window.claude?.lastError?.();get('vl-why').textContent=_why?'（理由: '+_why+'）':'';   // only after the connection really failed (not while it is still connecting)
   const fr=(player.friends||[]).filter(id=>social.owners.has(id)&&id!==social.me&&!isHiddenOwner(id));
   get('fr-count').textContent=fr.length;
   get('vl-fr-card').hidden=!fr.length;get('vl-fr-empty').hidden=!!fr.length;
