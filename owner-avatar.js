@@ -551,6 +551,9 @@
         s.drawImage(bodyLayer,0,0);
         s.globalCompositeOperation='destination-in';
         s.drawImage(eyes,0,0,out.width,out.height);
+        // owner 12/12 「白いふちだけかわる」: chosen eyes 1-10 are bigger than the usual-eye mask, so their lashes
+        // were cut off; let the eye art itself count as eye too (skin it carries is dropped below by preEyes)
+        if(eyeArt&&eyes!==eyeArt){const m=surface(out.width,out.height),mc=m.getContext('2d');mc.drawImage(eyes,0,0,out.width,out.height);mc.drawImage(eyeArt,0,0,out.width,out.height);s.globalCompositeOperation='copy';s.drawImage(bodyLayer,0,0);s.globalCompositeOperation='destination-in';s.drawImage(m,0,0);}
         // eyebrows stay under the bangs: only eyes and lashes show through
         s.clearRect(0,0,out.width,(folder==='girl'?311:330)*scale);
         if(preEyes){
