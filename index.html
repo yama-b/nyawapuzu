@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="4629937">
+<meta name="nyawa-build" content="b858380">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -2237,7 +2237,7 @@ dialog.settings[open]{overflow-x:hidden!important;overscroll-behavior-x:none}
   <div class="gh-tabs" role="tablist"><button type="button" data-f="all" aria-selected="true">すべて</button><button type="button" data-f="open" aria-selected="false">未コンプ</button><button type="button" data-f="done" aria-selected="false">コンプ済み</button></div>
   <div class="hub-banners" id="hub-banners"></div>
   <div class="gh-rates"><div class="gh-rate-top"><span>1回</span><b>300<small>コイン</small></b></div><div class="gh-rate-row"><div><i class="r3">★★★</i><b>10%</b></div><div><i class="r2">★★</i><b>20%</b></div><div><i class="r1">★</i><b>70%</b></div></div></div>
-  <form method="dialog" class="gh-back-f"><i class="gh-paw"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="16.2" rx="5.2" ry="4.3"/><ellipse cx="4.9" cy="10.6" rx="2.3" ry="2.9" transform="rotate(-18 4.9 10.6)"/><ellipse cx="9.4" cy="6.3" rx="2.3" ry="3"/><ellipse cx="14.6" cy="6.3" rx="2.3" ry="3"/><ellipse cx="19.1" cy="10.6" rx="2.3" ry="2.9" transform="rotate(18 19.1 10.6)"/></svg></i><button class="gh-back">プロフィールに戻る<i class="gh-paw"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="16.2" rx="5.2" ry="4.3"/><ellipse cx="4.9" cy="10.6" rx="2.3" ry="2.9" transform="rotate(-18 4.9 10.6)"/><ellipse cx="9.4" cy="6.3" rx="2.3" ry="3"/><ellipse cx="14.6" cy="6.3" rx="2.3" ry="3"/><ellipse cx="19.1" cy="10.6" rx="2.3" ry="2.9" transform="rotate(18 19.1 10.6)"/></svg></i></button><i class="gh-paw"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="16.2" rx="5.2" ry="4.3"/><ellipse cx="4.9" cy="10.6" rx="2.3" ry="2.9" transform="rotate(-18 4.9 10.6)"/><ellipse cx="9.4" cy="6.3" rx="2.3" ry="3"/><ellipse cx="14.6" cy="6.3" rx="2.3" ry="3"/><ellipse cx="19.1" cy="10.6" rx="2.3" ry="2.9" transform="rotate(18 19.1 10.6)"/></svg></i></form><i class="gh-town gh-town-b" aria-hidden="true"></i>
+  <i class="gh-town gh-town-b" aria-hidden="true"></i>
 </dialog>
 <dialog class="settings owner-card shop-dialog" id="shop" aria-labelledby="shop-title">
   <h2 id="shop-title" data-en="SHOP">服ガチャ</h2>
@@ -3303,7 +3303,7 @@ get('puzzle-home').onclick=()=>get('open-home').click();
   }
   // 上に「もどる」がある画面では、下の戻る・閉じるボタンは出さない（owner 12/12）
   for(const id of pages){const d=get(id);if(!d) continue;
-    for(const b of d.querySelectorAll('form[method=dialog] button')){if(b.closest('.dlg-nav')||b.id==='gs-close'||b.classList.contains('walk-back')||b.classList.contains('gh-back')||!/戻る|閉じる/.test(b.textContent)) continue;
+    for(const b of d.querySelectorAll('form[method=dialog] button')){if(b.closest('.dlg-nav')||b.id==='gs-close'||b.classList.contains('walk-back')||!/戻る|閉じる/.test(b.textContent)) continue;
       const f=b.closest('.owner-footer,.card-footer,.bonus-buttons')||b.closest('form');(f.querySelectorAll('button').length===1?f:b).classList.add('bk-hide');}}
 })();
 // closing the settings returns to the owner profile
