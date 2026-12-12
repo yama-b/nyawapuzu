@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="1688a15">
+<meta name="nyawa-build" content="6b0beb1">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -2232,12 +2232,12 @@ dialog.settings[open]{overflow-x:hidden!important;overscroll-behavior-x:none}
   <div class="walk-town" aria-hidden="true"></div>
 </dialog>
 <dialog class="settings owner-card gacha-hub" id="gacha-hub" aria-labelledby="gacha-hub-title">
-  <h2 id="gacha-hub-title"><small>GACHA COLLECTION</small><span>ガチャ<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4c.5 3.6 2.4 5.5 6 6-3.6.5-5.5 2.4-6 6-.5-3.6-2.4-5.5-6-6 3.6-.5 5.5-2.4 6-6z M18 3.5a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6z"/></svg></span></h2>
-  <div class="gh-wallet"><div><small>コイン</small><b class="gh-coin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4a5 5 0 1 0 0 10A5 5 0 0 0 9 4z M9 7v4 M14.5 10.5a5 5 0 1 1-4 4.5 M15 14l1 1.5 2-3"/></svg><span id="hub-coins">0</span></b></div><button type="button" class="hub-tk" id="hub-tk" aria-label="ガチャチケットとダブり"><small>ガチャチケット</small><b class="gh-tk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8a1.5 1.5 0 0 0 1.5-1.5h14A1.5 1.5 0 0 0 20.5 8v2a2 2 0 0 0 0 4v2a1.5 1.5 0 0 0-1.5 1.5H5A1.5 1.5 0 0 1 3.5 16v-2a2 2 0 0 0 0-4z M10 10l1.5 2-1.5 2 M14 10l-1.5 2 1.5 2"/></svg><span id="hub-tickets">0</span><em>枚</em></b></button></div>
+  <h2 id="gacha-hub-title"><i class="gh-bow"><svg viewBox="0 0 160 64" aria-hidden="true"><path d="M70 30 C58 12 30 2 14 8 C2 13 4 30 16 36 C30 43 54 40 70 34Z" fill="#f9b9cf" stroke="#ea8fb0" stroke-width="2.5"/><path d="M90 30 C102 12 130 2 146 8 C158 13 156 30 144 36 C130 43 106 40 90 34Z" fill="#f9b9cf" stroke="#ea8fb0" stroke-width="2.5"/><path d="M24 16 C38 14 54 22 64 30" fill="none" stroke="#fde3ec" stroke-width="3" stroke-linecap="round"/><path d="M136 16 C122 14 106 22 96 30" fill="none" stroke="#fde3ec" stroke-width="3" stroke-linecap="round"/><path d="M68 36 L50 60 L60 58 L64 64 L76 40Z M92 36 L110 60 L100 58 L96 64 L84 40Z" fill="#f7a8c4" stroke="#ea8fb0" stroke-width="2" stroke-linejoin="round"/><path d="M80 44 C70 36 66 30 66 25 C66 20 70 17 74 17 C77 17 79 19 80 21 C81 19 83 17 86 17 C90 17 94 20 94 25 C94 30 90 36 80 44Z" fill="#fff" stroke="#ea8fb0" stroke-width="2.5"/></svg></i><b class="gh-spk s1">✦</b><b class="gh-spk s2">✦</b><b class="gh-spk s3">✦</b><b class="gh-spk s4">✦</b><small>GACHA COLLECTION</small><span><i class="gh-paw"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="16.2" rx="5.2" ry="4.3"/><ellipse cx="4.9" cy="10.6" rx="2.3" ry="2.9" transform="rotate(-18 4.9 10.6)"/><ellipse cx="9.4" cy="6.3" rx="2.3" ry="3"/><ellipse cx="14.6" cy="6.3" rx="2.3" ry="3"/><ellipse cx="19.1" cy="10.6" rx="2.3" ry="2.9" transform="rotate(18 19.1 10.6)"/></svg></i>ガチャ<i class="gh-paw"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="16.2" rx="5.2" ry="4.3"/><ellipse cx="4.9" cy="10.6" rx="2.3" ry="2.9" transform="rotate(-18 4.9 10.6)"/><ellipse cx="9.4" cy="6.3" rx="2.3" ry="3"/><ellipse cx="14.6" cy="6.3" rx="2.3" ry="3"/><ellipse cx="19.1" cy="10.6" rx="2.3" ry="2.9" transform="rotate(18 19.1 10.6)"/></svg></i></span><i class="gh-town" aria-hidden="true"></i></h2>
+  <div class="gh-wallet"><div class="gh-w-coin"><i class="gh-coin-ic" aria-hidden="true"></i><small>コイン</small><b id="hub-coins">0</b></div><button type="button" class="hub-tk gh-w-tk" id="hub-tk" aria-label="ガチャチケットとダブり"><i class="gh-tk-ic" aria-hidden="true"></i><small>ガチャチケット</small><b><span id="hub-tickets">0</span><em>枚</em></b></button></div>
   <div class="gh-tabs" role="tablist"><button type="button" data-f="all" aria-selected="true">すべて</button><button type="button" data-f="open" aria-selected="false">未コンプ</button><button type="button" data-f="done" aria-selected="false">コンプ済み</button></div>
   <div class="hub-banners" id="hub-banners"></div>
-  <div class="gh-rates"><div class="gh-rate-top"><span>ガチャ1回</span><b>300 コイン</b></div><div class="gh-rate-row"><div><i class="r3">★★★</i><b>10%</b></div><div><i class="r2">★★</i><b>20%</b></div><div><i class="r1">★</i><b>70%</b></div></div></div>
-  <form method="dialog" class="gh-back-f"><button class="gh-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12a3.8 3.8 0 1 0 0-7.6 3.8 3.8 0 0 0 0 7.6z M5 20c.8-3.8 3.6-6 7-6s6.2 2.2 7 6"/></svg>プロフィールに戻る</button></form>
+  <div class="gh-rates"><div class="gh-rate-top"><span>1回</span><b>300<small>コイン</small></b></div><div class="gh-rate-row"><div><i class="r3">★★★</i><b>10%</b></div><div><i class="r2">★★</i><b>20%</b></div><div><i class="r1">★</i><b>70%</b></div></div></div>
+  <form method="dialog" class="gh-back-f"><i class="gh-paw"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="16.2" rx="5.2" ry="4.3"/><ellipse cx="4.9" cy="10.6" rx="2.3" ry="2.9" transform="rotate(-18 4.9 10.6)"/><ellipse cx="9.4" cy="6.3" rx="2.3" ry="3"/><ellipse cx="14.6" cy="6.3" rx="2.3" ry="3"/><ellipse cx="19.1" cy="10.6" rx="2.3" ry="2.9" transform="rotate(18 19.1 10.6)"/></svg></i><button class="gh-back">プロフィールに戻る<i class="gh-paw"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="16.2" rx="5.2" ry="4.3"/><ellipse cx="4.9" cy="10.6" rx="2.3" ry="2.9" transform="rotate(-18 4.9 10.6)"/><ellipse cx="9.4" cy="6.3" rx="2.3" ry="3"/><ellipse cx="14.6" cy="6.3" rx="2.3" ry="3"/><ellipse cx="19.1" cy="10.6" rx="2.3" ry="2.9" transform="rotate(18 19.1 10.6)"/></svg></i></button><i class="gh-paw"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="16.2" rx="5.2" ry="4.3"/><ellipse cx="4.9" cy="10.6" rx="2.3" ry="2.9" transform="rotate(-18 4.9 10.6)"/><ellipse cx="9.4" cy="6.3" rx="2.3" ry="3"/><ellipse cx="14.6" cy="6.3" rx="2.3" ry="3"/><ellipse cx="19.1" cy="10.6" rx="2.3" ry="2.9" transform="rotate(18 19.1 10.6)"/></svg></i></form><i class="gh-town gh-town-b" aria-hidden="true"></i>
 </dialog>
 <dialog class="settings owner-card shop-dialog" id="shop" aria-labelledby="shop-title">
   <h2 id="shop-title" data-en="SHOP">服ガチャ</h2>
@@ -3303,7 +3303,7 @@ get('puzzle-home').onclick=()=>get('open-home').click();
   }
   // 上に「もどる」がある画面では、下の戻る・閉じるボタンは出さない（owner 12/12）
   for(const id of pages){const d=get(id);if(!d) continue;
-    for(const b of d.querySelectorAll('form[method=dialog] button')){if(b.closest('.dlg-nav')||b.id==='gs-close'||b.classList.contains('walk-back')||!/戻る|閉じる/.test(b.textContent)) continue;
+    for(const b of d.querySelectorAll('form[method=dialog] button')){if(b.closest('.dlg-nav')||b.id==='gs-close'||b.classList.contains('walk-back')||b.classList.contains('gh-back')||!/戻る|閉じる/.test(b.textContent)) continue;
       const f=b.closest('.owner-footer,.card-footer,.bonus-buttons')||b.closest('form');(f.querySelectorAll('button').length===1?f:b).classList.add('bk-hide');}}
 })();
 // closing the settings returns to the owner profile
@@ -4422,6 +4422,10 @@ function hubTile(t,kind){
   b.append(pic,nm,sub);b.setAttribute('aria-label',`${t.title} ${kindLabel(kind)}`);b.onclick=()=>openShop(kind,true,t);
   return {el:b,done:!st.left};
 }
+const THEME_IC={   // little icon before each theme name in the ガチャ page (owner design 12/12)
+  snow:'<svg class="th-ic snow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M12 2.5v19M3.8 7.2l16.4 9.6M3.8 16.8l16.4-9.6M9.3 4.3 12 6.8l2.7-2.5M9.3 19.7 12 17.2l2.7 2.5M3.6 10.5l3.5 1.5-1 3.6M20.4 10.5l-3.5 1.5 1 3.6M5.4 5.6l.7 3.6M18.6 5.6l-.7 3.6"/></svg>',
+  shogatsu:'<svg class="th-ic ume" viewBox="0 0 24 24" aria-hidden="true"><g fill="#f58fae"><circle cx="12" cy="6" r="4.2"/><circle cx="17.7" cy="10.2" r="4.2"/><circle cx="15.5" cy="17" r="4.2"/><circle cx="8.5" cy="17" r="4.2"/><circle cx="6.3" cy="10.2" r="4.2"/></g><circle cx="12" cy="12.2" r="3.2" fill="#ffe08a"/></svg>',
+  def:'<svg class="th-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c.6 4.2 2.8 6.4 7 7-4.2.6-6.4 2.8-7 7-.6-4.2-2.8-6.4-7-7 4.2-.6 6.4-2.8 7-7z"/></svg>'};
 function renderHub(){
   const keep=[shopKind,shopTheme,shopSub], box=get('hub-banners'), out=[], f=hubFilter;
   const want=done=>f==='all'||(f==='done')===done;
@@ -4434,18 +4438,19 @@ function renderHub(){
     const ban=gachaBanner(t,kind);
     const u=hubUntil(t), info=document.createElement('button');info.type='button';info.className='gh-feat-info';
     const got=st.total-st.left;
-    info.innerHTML=`<span class="gh-fi-top"><span class="${u.soon?'soon':''}"></span><span>${done?'コンプリート！':`残り ${st.left} / ${st.total}`}</span></span><span class="gh-bar"><i style="width:${st.total?Math.round(got/st.total*100):0}%"></i></span><span class="gh-fi-bot"><span>${got} / ${st.total} アイテム獲得済み</span><i class="gh-ch" aria-hidden="true">›</i></span>`;
-    info.querySelector('.gh-fi-top span').textContent=u.text;info.onclick=()=>openShop(kind,true,t);
-    if(t.card){const im=document.createElement('img');im.className='gh-card-art';im.src=t.card;im.alt=t.title;im.onclick=()=>openShop(kind,true,t);card.append(im,info);featCards.push(card);continue;}
+    info.innerHTML=`<span class="gh-fi-l"><span>${got} / ${st.total} アイテム獲得済み</span><span class="gh-bar"><i style="width:${st.total?Math.round(got/st.total*100):0}%"></i></span></span><span class="gh-fi-st${done?' done':''}">${done?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="currentColor" stroke="none"/><path d="m8 12.5 2.8 2.8 5.2-5.6" stroke="#fff"/></svg>コンプリート！':`残り ${st.left} / ${st.total}`}</span><i class="gh-ch" aria-hidden="true">›</i>`;
+    info.onclick=()=>openShop(kind,true,t);
+    if(t.card){const w=document.createElement('span');w.className='gh-card-w';const im=document.createElement('img');im.className='gh-card-art';im.src=t.card;im.alt=t.title;w.onclick=()=>openShop(kind,true,t);const un=document.createElement('span');un.className='gh-card-until'+(u.soon?' soon':'');un.textContent=u.text;w.append(im,un);card.append(w,info);featCards.push(card);continue;}
     card.append(ban,info);featCards.push(card);
   }
-  if(featCards.length) out.push(head('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4c.5 3.6 2.4 5.5 6 6-3.6.5-5.5 2.4-6 6-.5-3.6-2.4-5.5-6-6 3.6-.5 5.5-2.4 6-6z M18 3.5a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6z"/></svg>','開催中のガチャ'),...featCards);
+  if(featCards.length) out.push(head('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4c.5 3.6 2.4 5.5 6 6-3.6.5-5.5 2.4-6 6-.5-3.6-2.4-5.5-6-6 3.6-.5 5.5-2.4 6-6z M18 3.5a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6z"/></svg>','期間限定ガチャ'),...featCards);
+  if(featCards.length) out[out.length-featCards.length-1].insertAdjacentHTML('beforeend','<em class="gh-limited"><b>★</b>LIMITED</em>');
   const cards=[];
   for(const t of rest){
     const tiles=['clothes','furniture'].filter(k=>t[k].length).map(k=>hubTile(t,k)).filter(x=>want(x.done));if(!tiles.length) continue;
     const c=document.createElement('div');c.className='gh-theme';
     const u=hubUntil(t), h=document.createElement('div');h.className='gh-theme-h';
-    const tt=document.createElement('b');tt.textContent=t.title;const uu=document.createElement('small');uu.textContent=(t.run.revival?'復刻・':'')+u.text;if(u.soon) uu.className='soon';h.append(tt,uu);
+    const tt=document.createElement('b');tt.innerHTML=THEME_IC[t.id]||THEME_IC.def;tt.append(t.title);const uu=document.createElement('small');uu.textContent=(t.run.revival?'復刻・':'')+u.text;if(u.soon) uu.className='soon';h.append(tt,uu);
     if(t.hero){   // owner art 16:9 with two drawn pills: tap left = 服ガチャ, right = 家具ガチャ (owner 12/12)
       const hero=document.createElement('div');hero.className='gh-hero';
       const im=document.createElement('img');im.src=t.hero;im.alt=t.title;hero.append(im);
@@ -7379,6 +7384,66 @@ body[data-screen=home] .animal-option{filter:drop-shadow(3px 0 0 #fff) drop-shad
 #gacha-hub .gh-hero-foot button{flex:0 1 44%;padding:6px 4px;border:0;border-radius:99px;background:#fdeef3;color:#d0577f;font:800 12px "M PLUS Rounded 1c",sans-serif;cursor:pointer}
 #gacha-hub .gh-hero-foot button+button{background:#eaf3fd;color:#3f78c4}
 #gacha-hub .gh-hero-foot button.done{background:#fff6d6;color:#b98a1d}
+/* ===== ガチャ page: owner's design (12/12) ===== */
+#gacha-hub #gacha-hub-title{position:relative;margin:-6px auto 4px!important;padding-top:46px!important;width:100%!important}
+#gacha-hub #gacha-hub-title .gh-bow{position:absolute;left:50%;top:0;width:118px;transform:translateX(-50%)}
+#gacha-hub #gacha-hub-title .gh-bow svg{width:118px;height:47px;color:inherit}
+#gacha-hub #gacha-hub-title small{font-size:10.5px;letter-spacing:.32em;color:#e58aa9;font-weight:700;margin-top:4px}
+#gacha-hub #gacha-hub-title span{gap:10px;font-size:38px;line-height:1.05;color:#f27aa2;-webkit-text-stroke:0;text-shadow:0 0 0 #fff,2px 2px 0 #fff,-2px 2px 0 #fff,2px -2px 0 #fff,-2px -2px 0 #fff,0 3px 0 #fff,0 5px 10px #f6a6c255;letter-spacing:.06em}
+#gacha-hub #gacha-hub-title .gh-paw svg{width:30px;height:30px;fill:#f7a0bd;filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 1px #fff)}
+#gacha-hub #gacha-hub-title .gh-spk{position:absolute;font-size:18px;color:#f6a6c2;line-height:1;text-shadow:0 0 3px #fff}
+#gacha-hub #gacha-hub-title .gh-spk.s1{left:17%;top:34px}#gacha-hub #gacha-hub-title .gh-spk.s2{left:12%;top:60px;font-size:12px}
+#gacha-hub #gacha-hub-title .gh-spk.s3{right:17%;top:52px}#gacha-hub #gacha-hub-title .gh-spk.s4{right:13%;top:76px;font-size:11px}
+#gacha-hub .gh-town{display:block;width:calc(100% + 24px);margin:2px -12px 0;height:64px;background:url(ui/town-strip.webp) center bottom/auto 64px repeat-x}
+#gacha-hub #gacha-hub-title{grid-template-columns:100%}#gacha-hub #gacha-hub-title .gh-town{justify-self:center;width:calc(100% + 24px);margin:2px 0 0}
+#gacha-hub .gh-town-b{margin-top:8px;margin-bottom:-16px}
+#gacha-hub .gh-wallet{display:grid!important;grid-template-columns:1fr 1fr;gap:10px;background:none!important;box-shadow:none!important;padding:0!important;margin:10px 0 12px!important}
+#gacha-hub .gh-wallet>div,#gacha-hub .gh-wallet>button{display:flex!important;align-items:center;justify-content:center;gap:5px;padding:9px 8px!important;border-radius:999px!important;min-height:0!important;border:2px solid #fff!important;font:inherit}
+#gacha-hub .gh-w-coin{background:linear-gradient(#fffbe8,#fff1c2)!important;box-shadow:0 3px 0 #f3dc9a,0 4px 10px #e9c66b33!important}
+#gacha-hub .gh-w-tk{background:linear-gradient(#fff4f8,#ffe3ed)!important;box-shadow:0 3px 0 #f6c6d7,0 4px 10px #f2a0bd33!important}
+#gacha-hub .gh-wallet small{font-size:10.5px!important;color:#8b7a64!important;font-weight:700!important;white-space:nowrap}
+#gacha-hub .gh-w-tk small{color:#b4708b!important}
+#gacha-hub .gh-wallet b{display:flex;align-items:baseline;gap:2px;font-size:19px!important;font-weight:900;color:#8a6420;white-space:nowrap}
+#gacha-hub .gh-w-tk b{color:#e0628f}#gacha-hub .gh-w-tk em{font-style:normal;font-size:11px;color:#b4708b;margin-left:2px}
+#gacha-hub .gh-coin-ic{flex:none;width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#ffe680,#f5b82e 70%);box-shadow:inset 0 0 0 2px #e7a21e,0 1px 0 #c98a14;position:relative}
+#gacha-hub .gh-coin-ic::after{content:"";position:absolute;inset:5px;border-radius:50%;border:1.5px solid #fff6c0}
+#gacha-hub .gh-tk-ic{flex:none;width:24px;height:16px;border-radius:3px;background:#f48fb1;position:relative;transform:rotate(-12deg);box-shadow:0 1px 0 #d9668f}
+#gacha-hub .gh-tk-ic::before{content:"";position:absolute;inset:3px 5px;border:1.5px dashed #fff;border-radius:2px}
+#gacha-hub .gh-tabs{position:relative;background:none!important;padding:0!important;gap:8px!important;margin:0 22px 8px!important}
+#gacha-hub .gh-tabs::before,#gacha-hub .gh-tabs::after{content:"";position:absolute;top:50%;width:16px;height:16px;margin-top:-8px;background:#f7b3c9;-webkit-mask:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"%3E%3Cellipse cx="12" cy="16.2" rx="5.2" ry="4.3"/%3E%3Cellipse cx="4.9" cy="10.6" rx="2.3" ry="2.9"/%3E%3Cellipse cx="9.4" cy="6.3" rx="2.3" ry="3"/%3E%3Cellipse cx="14.6" cy="6.3" rx="2.3" ry="3"/%3E%3Cellipse cx="19.1" cy="10.6" rx="2.3" ry="2.9"/%3E%3C/svg%3E') center/contain no-repeat;mask:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"%3E%3Cellipse cx="12" cy="16.2" rx="5.2" ry="4.3"/%3E%3Cellipse cx="4.9" cy="10.6" rx="2.3" ry="2.9"/%3E%3Cellipse cx="9.4" cy="6.3" rx="2.3" ry="3"/%3E%3Cellipse cx="14.6" cy="6.3" rx="2.3" ry="3"/%3E%3Cellipse cx="19.1" cy="10.6" rx="2.3" ry="2.9"/%3E%3C/svg%3E') center/contain no-repeat}
+#gacha-hub .gh-tabs::before{left:-21px}#gacha-hub .gh-tabs::after{right:-21px}
+#gacha-hub .gh-tabs button{background:#fff!important;border:2px solid #dceaf6!important;color:#52758e!important;padding:7px 2px!important;font-size:13.5px!important;box-shadow:0 2px 0 #d3e4f2!important}
+#gacha-hub .gh-tabs button[aria-selected=true]{background:linear-gradient(#ffa6c4,#f585aa)!important;border-color:#fff!important;color:#fff!important;box-shadow:0 3px 0 #e8739a,0 4px 10px #f585aa44!important}
+#gacha-hub .gh-head{position:relative;margin:12px 2px 0!important;font-size:17px!important;letter-spacing:.04em}
+#gacha-hub .gh-head svg{color:#f6a6c2!important}
+#gacha-hub .gh-limited{margin-left:auto;display:inline-flex;align-items:center;gap:3px;padding:2px 10px 2px 4px;border-radius:999px;background:#fff;border:1.5px solid #f6bfd2;font:800 10.5px "Quicksand",sans-serif!important;letter-spacing:.12em;color:#ee86a8;font-style:normal}
+#gacha-hub .gh-limited b{color:#f6a6c2;font-size:13px;margin-right:2px}
+#gacha-hub .gh-feat{border-radius:20px!important;border:3px solid #fff;box-shadow:0 4px 14px #8fbfe033!important}
+#gacha-hub .gh-card-w{position:relative;display:block;cursor:pointer}
+#gacha-hub .gh-card-until{position:absolute;left:50%;bottom:8%;transform:translateX(-50%);padding:3px 14px;border-radius:999px;background:#fffffff0;color:#d0577f;font-size:12px;font-weight:800;white-space:nowrap;box-shadow:0 1px 4px #e0568f33}
+#gacha-hub .gh-feat-info{display:grid!important;grid-template-columns:1fr auto auto;align-items:center;gap:8px!important;padding:10px 12px 12px!important}
+#gacha-hub .gh-fi-l{display:grid;gap:6px;font-size:12px;font-weight:700;color:#6c8597}
+#gacha-hub .gh-fi-l .gh-bar{height:8px}
+#gacha-hub .gh-bar i{background:linear-gradient(90deg,#f8a9c4,#f283a9)!important}
+#gacha-hub .gh-fi-st{display:inline-flex;align-items:center;gap:4px;padding:5px 12px;border-radius:999px;background:#fff0f5;border:1.5px solid #f7c8d8;color:#e0628f;font-size:12.5px;font-weight:800;white-space:nowrap}
+#gacha-hub .gh-fi-st svg{width:16px;height:16px;color:#f283a9}
+#gacha-hub .gh-ch{font-style:normal;font-size:22px;line-height:1;color:#f283a9}
+#gacha-hub .gh-theme{border:3px solid #fff;border-radius:20px!important;box-shadow:0 4px 14px #8fbfe033!important}
+#gacha-hub .gh-theme-h b{display:inline-flex;align-items:center;gap:6px;font-size:17px!important;color:#52758e}
+#gacha-hub .th-ic{width:22px;height:22px;flex:none;color:#f6a6c2}#gacha-hub .th-ic.snow{color:#7fb0e6}
+#gacha-hub .gh-rates{display:grid!important;grid-template-columns:auto 1fr;align-items:center;padding:10px 12px!important;border-radius:999px!important;border:3px solid #fff;margin:12px 0 6px!important}
+#gacha-hub .gh-rate-top{display:flex!important;align-items:baseline;gap:4px;padding:0 12px 0 6px!important;border:0!important;border-right:1.5px solid #dfe8f0!important;color:#52758e!important;font-size:13px!important;font-weight:800}
+#gacha-hub .gh-rate-top b{font-size:20px!important;color:#a5782a!important;font-weight:900}
+#gacha-hub .gh-rate-top b small{font-size:12px;margin-left:1px}
+#gacha-hub .gh-rate-row{padding:0!important}
+#gacha-hub .gh-rate-row i{font-size:13px!important;letter-spacing:.02em!important;line-height:1.1}
+#gacha-hub .gh-rate-row b{font-size:17px!important;font-weight:900}
+#gacha-hub .gh-rate-row .r3{color:#f283a9!important}#gacha-hub .gh-rate-row .r3+b{color:#ee6f9a!important}
+#gacha-hub .gh-rate-row .r2{color:#6d9be0!important}#gacha-hub .gh-rate-row .r1{color:#f0b437!important}
+#gacha-hub .gh-back-f{display:flex!important;align-items:center;justify-content:center;gap:14px;margin:12px 0 0!important}
+#gacha-hub .gh-back-f>.gh-paw svg{width:18px;height:18px;fill:#f7b3c9}
+#gacha-hub .gh-back{display:inline-flex!important;align-items:center;gap:8px;margin:0!important;padding:11px 26px!important;border-radius:999px!important;border:3px solid #fff!important;background:linear-gradient(#ffc0d5,#f78db1)!important;color:#fff!important;font-size:16px!important;font-weight:900!important;letter-spacing:.04em;text-shadow:0 1px 0 #e27199;box-shadow:0 4px 0 #e8799f,0 6px 14px #f585aa55!important}
+#gacha-hub .gh-back .gh-paw svg{width:18px;height:18px;fill:#fff}
 </style>
 </body>
 </html>
