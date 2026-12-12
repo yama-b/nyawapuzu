@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="d08ca22">
+<meta name="nyawa-build" content="f0d03a5">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -1684,7 +1684,7 @@ dialog form[method=dialog]>.pill:focus-visible,#ti-close:focus-visible,#shot-clo
 #profile #frame-options .profile-option>span:nth-child(2){display:none!important}
 #profile #frame-options .profile-option:not(:disabled) .avatar.avatar{width:min(54px,14vw)!important}
 dialog.settings[open]{overflow-x:hidden!important;overscroll-behavior-x:none}
-#profile#profile#profile.settings[open],#level-map#level-map#level-map.settings[open],#zukan#zukan#zukan.settings[open],#owner-card#owner-card#owner-card.settings[open],#footprints#footprints#footprints.settings[open],#visit-list#visit-list#visit-list.settings[open],#photo-studio#photo-studio#photo-studio.settings[open],#pub-card#pub-card#pub-card.settings[open],#guide#guide#guide.settings[open],#walk#walk#walk.settings[open],#gacha-hub#gacha-hub#gacha-hub.settings[open],#visit-card#visit-card#visit-card.settings[open]{margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;outline:none!important;width:100vw!important;max-width:none!important;height:100dvh!important;max-height:none!important;inset:0!important;padding:calc(env(safe-area-inset-top) + 10px) 20px calc(env(safe-area-inset-bottom) + 18px)!important}
+#profile#profile#profile.settings[open],#level-map#level-map#level-map.settings[open],#zukan#zukan#zukan.settings[open],#owner-card#owner-card#owner-card.settings[open],#footprints#footprints#footprints.settings[open],#visit-list#visit-list#visit-list.settings[open],#photo-studio#photo-studio#photo-studio.settings[open],#pub-card#pub-card#pub-card.settings[open],#guide#guide#guide.settings[open],#walk#walk#walk.settings[open],#gacha-hub#gacha-hub#gacha-hub.settings[open],#visit-card#visit-card#visit-card.settings[open]{margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;outline:none!important;width:100vw!important;max-width:none!important;height:100dvh!important;max-height:none!important;inset:0!important;padding:calc(env(safe-area-inset-top) + 33px) 20px calc(env(safe-area-inset-bottom) + 18px)!important}
 #zukan-grid .zukan-card canvas{width:86px!important;height:86px!important;margin:6px 0 4px;border-radius:0!important;background:none!important;box-shadow:none!important;filter:drop-shadow(0 3px 4px #8fbfe033)}
 .zukan-card{position:relative}.zk-info{position:absolute;left:6px;right:6px;top:8px;height:90px;display:grid;align-content:center;justify-items:center;gap:2px;text-align:center;opacity:0;transform:scale(.9);transition:opacity .2s,transform .2s;pointer-events:none}.zk-info i{font-style:normal;font-size:9.5px;color:#7f9bb2;background:#fff;border-radius:99px;padding:1px 7px;box-shadow:0 0 0 1px #ecbfd2}.zk-info b{font-size:12.5px;color:#c0729a;line-height:1.2;margin:2px 0}.zk-info em{font-style:normal;font-size:10.5px;color:#52758e;line-height:1.35;font-weight:700}#zukan-grid .zukan-card canvas{transition:opacity .2s}#zukan-grid .zukan-card.show-info canvas{opacity:.18}.zukan-card.show-info .zk-info{opacity:1;transform:none}
 #zukan-grid .zukan-card.unknown canvas{filter:grayscale(1) brightness(.82) opacity(.55)!important}#zukan-grid .zukan-card.unknown.show-info canvas{opacity:.18}.zukan-card.unknown>span:not(.zk-info){color:#9db3c4}
@@ -7468,6 +7468,9 @@ body[data-screen=home] .animal-option{filter:drop-shadow(3px 0 0 #fff) drop-shad
 #gacha-hub #gacha-hub-title .gh-spk svg{width:100%;height:100%;fill:#fff;stroke:#f39ab9;stroke-width:2;stroke-linejoin:round}
 #gacha-hub #gacha-hub-title .gh-spk.s1{left:21%;top:72px;width:20px;height:20px}#gacha-hub #gacha-hub-title .gh-spk.s2{left:13%;top:94px;width:26px;height:26px}#gacha-hub #gacha-hub-title .gh-spk.s3{right:14%;top:88px;width:26px;height:26px}#gacha-hub #gacha-hub-title .gh-spk.s4{right:9%;top:114px;width:16px;height:16px}
 #gacha-hub #gacha-hub-title .gh-town{width:84%!important;justify-self:center;height:auto;aspect-ratio:720/183;margin:6px 0 0!important;background:url(ui/town-strip.webp) center bottom/100% auto no-repeat}
+/* top buttons of every page at the same height as the home screen's (owner 12/12) */
+#room-editor[open],.shop-dialog[open],#owner-editor[open]{padding-top:calc(env(safe-area-inset-top) + 25px)!important}
+#room-editor .dlg-nav,.shop-dialog .dlg-nav,#owner-editor .dlg-nav{top:calc(env(safe-area-inset-top) + 25px)!important}#room-editor .dlg-nav{top:calc(env(safe-area-inset-top) + 23px)!important}
 </style>
 </body>
 </html>
