@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="9afa00c">
+<meta name="nyawa-build" content="1607b40">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -1712,6 +1712,7 @@ dialog.settings[open]{overflow-x:hidden!important;overscroll-behavior-x:none}
   <div class="welcome-wordmark"><h1 class="nyawa-title"><img class="nyawa-logo" src="nyawa-logo2.webp" width="900" height="465" alt="にゃわパズ"></h1></div>
   <div class="animal-choice" id="animal-choice" role="group" aria-label="遊ぶパズルを選ぶ"><button class="animal-option" type="button" data-animal="cat" aria-pressed="true"><img class="animal-face" src="ui/face-cat.webp" alt="" aria-hidden="true"><img class="animal-logo" src="nyan-logo.webp?l2" alt="にゃんパズ"></button><button class="animal-option" type="button" data-animal="dog" aria-pressed="false"><img class="animal-face" src="ui/face-dog.webp" alt="" aria-hidden="true"><img class="animal-logo" src="wan-logo.webp?l2" alt="わんパズ"></button></div>
   <div class="tut-card" id="tut-card" hidden><small id="tut-step"></small><b id="tut-text"></b><span id="tut-reward"></span><button class="pill" id="tut-go" type="button"></button></div><div class="welcome-actions"><button class="primary welcome-play" id="start-puzzle" type="button">パズルで遊ぶ</button></div><div class="welcome-tools"><button class="pill img-btn home-tool" id="welcome-guide" type="button" aria-label="遊び方" style="background-image:url(ui/btn-guide.webp?b2)">遊び方</button><button class="pill home-tool home-label" id="welcome-bonus" type="button" aria-label="ログインボーナス"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7h-2.2c.1-.3.2-.7.2-1a3 3 0 0 0-5.5-1.7L12 5l-.5-.7A3 3 0 0 0 6 6c0 .3.1.7.2 1H4a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h7V7h2v5h7a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1zM9 7a1 1 0 1 1 1-1v1H9zm6 0h-1V6a1 1 0 1 1 1 1zM4 13v7a1 1 0 0 0 1 1h6v-8H4zm9 8h6a1 1 0 0 0 1-1v-7h-7v8z"/></svg><span>ログイン<br>ボーナス</span></button><button class="pill home-tool home-label mission-open" id="welcome-mission" type="button" aria-label="今日のミッション"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6a2 2 0 0 1 2 2h1a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h1a2 2 0 0 1 2-2zm0 2v1h6V5H9zm-.7 6.3-1.4 1.4 2.6 2.6 5.1-5.1-1.4-1.4-3.7 3.7-1.2-1.2zM8 17v1.5h8V17H8z"/></svg><span>今日の<br>ミッション</span><b class="mission-dot" id="mission-dot" hidden></b></button><button class="pill home-tool home-label" id="welcome-news" type="button" aria-label="お知らせ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a2.4 2.4 0 0 0 2.4-2.3H9.6A2.4 2.4 0 0 0 12 22zm7-5.6-1.6-1.7V10c0-2.9-1.6-5.3-4.3-6V3.4a1.1 1.1 0 0 0-2.2 0V4c-2.7.7-4.3 3.1-4.3 6v4.7L5 16.4V18h14z"/></svg><span>お知らせ</span><b class="mission-dot" id="news-dot" hidden></b></button></div>
+  <button class="home-promo" id="home-promo" type="button" hidden><img alt=""></button>
   <div class="first-steps" id="first-steps" hidden><img src="ui/first-steps.webp" width="900" height="442" alt="初めての方へ　1. パズルで遊んでコインをためよう　2. コインでガチャを回して、服や家具をゲット　3. 着せ替えやお部屋を、好きなように飾ろう"></div>
   <img class="home-team-logo" src="ui/chomu-banner.webp" width="800" height="183" alt="ちょむGAMES">
 </section>
@@ -4162,7 +4163,7 @@ const kindLabel=(kind,sub)=>kind==='mixed'?'服・家具':kind==='clothes'?'服�
 const GACHA_THEMES=[
   // クリスマス特別ガチャ (was サンタコーデ): 服 and 家具 in ONE gacha (`mixed`), with the owner's Christmas machine (`machine:'xmas'`). Special (イレギュラー) — doesn't take one of the 3 slots, shown on top. Rarity like the other themes (owner, 12/11); each setup comes with
   // its matching hat as a bonus (`bonus`: setup key → hat key). Until 12/31.
-  {id:'santa',title:'クリスマス特別ガチャ',start:'2026-12-10',end:'2026-12-31',extra:true,mixed:true,machine:'xmas',card:'ui/banner/xmas-card.webp?c1',again:[],
+  {id:'santa',title:'クリスマス特別ガチャ',start:'2026-12-10',end:'2026-12-31',extra:true,mixed:true,machine:'xmas',card:'ui/banner/xmas-card.webp?c1',promo:'ui/banner/xmas-promo.webp?c1',again:[],
    pal:{b1:'#e9545f',b2:'#fff4f4',b3:'#ffd7da',t1:'#ffffff',t2:'#b8202f',rib:'#3f9e6a',star:'#fff3c4'},pet:'cat:shiro',
    look:{gender:0,front:10,back:8,setup:29,hat:7,eyes:6,brow:12,mouth:13,illust:false},room:{wall:13,view:21},
    clothes:['girl-setup-29','girl-setup-30','girl-setup-31','girl-setup-32','girl-setup-33','boy-setup-30','boy-setup-31','boy-setup-32','boy-setup-33','boy-setup-34'],
@@ -5444,7 +5445,7 @@ get('share-img-room').onclick=()=>{get('share-pick').close();openRoomZoom(validR
 // show the 3-step card until the player starts a first puzzle
 (()=>{
   const card=get('first-steps');
-  const done=()=>{card.hidden=true;card.parentElement.classList.remove('has-steps');try {localStorage.setItem('nyan-first-steps','1');} catch {}};
+  const done=()=>{card.hidden=true;card.parentElement.classList.remove('has-steps');window.nyanHomePromo?.();try {localStorage.setItem('nyan-first-steps','1');} catch {}};
   // anyone who has already played (cleared a stage in either puzzle) never sees it again;
   // checked again after the cloud save comes back (a new link or browser starts with empty storage)
   const check=()=>{let seen=false;try {seen=!!localStorage.getItem('nyan-first-steps');} catch {}
@@ -5453,6 +5454,10 @@ get('share-img-room').onclick=()=>{get('share-pick').close();openRoomZoom(validR
   window.nyanCheckFirstSteps=check;check();
   get('start-puzzle').addEventListener('click',done);})();
 get('welcome-guide').onclick=openGuide;
+// owner's 宣伝 banner on the home (owner 12/12): shown while its theme runs, for players past the 初めての方へ card; tap → ガチャ
+(window.nyanHomePromo=()=>{const b=get('home-promo');let t=null;try {t=liveThemes().find(x=>x.promo);} catch {}
+  const show=!!t&&get('first-steps').hidden;b.hidden=!show;if(!show) return;
+  const im=b.querySelector('img');if(im.getAttribute('src')!==t.promo) im.src=t.promo;im.alt=t.title;b.onclick=()=>window.nyanJump('gacha');})();
 get('tut-replay').onclick=()=>{window.nyanTutStart?.(false);get('guide').close();};
 // わんパズ full-screen: bottom menu bar
 (()=>{const g=id=>document.getElementById(id);
@@ -7285,6 +7290,7 @@ body[data-screen=home] .animal-option{filter:drop-shadow(3px 0 0 #fff) drop-shad
 .gh-feat.has-card .gh-feat-info{position:absolute;left:10%;right:10%;top:64%;bottom:7%;width:auto;background:#ffffffb3;border-radius:14px;padding:0 12px;gap:3px;line-height:1.2;align-content:center}
 .gh-feat.has-card .gh-fi-top,.gh-feat.has-card .gh-fi-bot{font-size:11.5px}
 .gh-feat.has-card .gh-bar{height:6px;background:#f3e3ec}
+.home-promo{display:block;width:min(92vw,410px);margin:2px auto 0;padding:0;border:0;background:none;cursor:pointer;filter:drop-shadow(0 3px 6px #8fc3ef77)}.home-promo[hidden]{display:none!important}.home-promo img{display:block;width:100%;height:auto;aspect-ratio:3/1}.home-promo:active{transform:scale(.98)}
 </style>
 </body>
 </html>
