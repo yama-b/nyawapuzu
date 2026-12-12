@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="f1e3a12">
+<meta name="nyawa-build" content="5e694b4">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -1673,6 +1673,13 @@ dialog form[method=dialog]>.pill:focus-visible,#ti-close:focus-visible,#shot-clo
 #profile h3.po-ribbon{display:flex!important;align-items:center;gap:10px;margin:0!important;padding:8px 34px!important;background:linear-gradient(#fff5f9,#ffdce9);color:#e0739c!important;font-size:17px!important;font-weight:900;clip-path:polygon(0 0,100% 0,calc(100% - 12px) 50%,100% 100%,0 100%,12px 50%);filter:none}
 #profile h3.po-ribbon::before,#profile h3.po-ribbon::after{display:none!important}
 #profile h3.po-ribbon svg{width:24px;height:24px;fill:none;stroke:#e88aae;stroke-width:1.8;stroke-linejoin:round}
+#profile #icon-options,#profile #frame-options{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:9px!important}
+#profile #icon-options .profile-option,#profile #frame-options .profile-option{aspect-ratio:1/1;align-content:center!important;padding:4px 2px!important;gap:3px!important;border-radius:18px!important}
+#profile #icon-options .profile-option .avatar.avatar,#profile #frame-options .profile-option .avatar.avatar{width:min(48px,12.5vw)!important}
+#profile #frame-options .profile-option:disabled .avatar.avatar{width:min(40px,10.5vw)!important}
+#profile #frame-options .profile-option .avatar[data-fi]{margin:2px 0 0!important}
+#profile #icon-options .profile-option>span:not(.avatar),#profile #frame-options .profile-option>span:not(.avatar){line-height:1.2;font-size:min(11.5px,2.95vw)!important}
+#profile #icon-options .profile-option>span.po-long,#profile #frame-options .profile-option>span.po-long{font-size:min(10px,2.6vw)!important}
 </style>
 </head>
 <body data-screen="home">
@@ -2973,7 +2980,7 @@ const profileChoices=[
 ];
 // 猫アイコン / 犬アイコン tabs and 5x3 pages (owner design 12/12)
 const poPager=(()=>{
-  const PER=15,st={tab:(player.icon||'').startsWith('dog:')?'dog':'cat',page:{icon:-1,frame:-1}};
+  const PER=16,st={tab:(player.icon||'').startsWith('dog:')?'dog':'cat',page:{icon:-1,frame:-1}};
   const nav={};
   for(const kind of ['icon','frame']){
     const n=document.createElement('div');n.className='po-nav';
