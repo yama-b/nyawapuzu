@@ -137,7 +137,7 @@
     if(c) return c.ready?c:null;
     c=document.createElement('canvas');c.width=a[7];c.height=a[8];c.box=[a[5],a[6],a[3],a[4]];c.ready=false;images.set(key,c);
     let sh=sheets.get(a[0]);
-    if(!sh){sh=new Image();sh.src=a[0]+'?v37';sheets.set(a[0],sh);}
+    if(!sh){sh=new Image();sh.src=a[0]+'?v38';sheets.set(a[0],sh);}
     const cut=()=>{c.getContext('2d').drawImage(sh,a[1],a[2],a[3],a[4],a[5],a[6],a[3],a[4]);c.ready=true;};
     if(sh.complete&&sh.naturalWidth){cut();return c;}
     sh.addEventListener('load',()=>{cut();onImage();},{once:true});
