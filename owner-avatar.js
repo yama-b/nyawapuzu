@@ -593,11 +593,15 @@
         }
         // chosen eyes come through as strongly as the usual eyes do (owner 12/12: the covered eye looked faded)
         const t=Math.min(1,look.eyeThrough/100*2); // owner 12/12: the usual eyes too (53% looked faded)
+        // owner 12/12 (iPhone: 0% and 100% looked exactly the same): Safari did not draw this layer straight after the
+        // destination-in mask, while the brows (which go through getImageData/putImageData first) worked. Copy the pixels
+        // into a fresh canvas the same way before drawing it.
+        const main=surface(out.width,out.height);main.getContext('2d').putImageData(s.getImageData(0,0,out.width,out.height),0,0);
         c.globalAlpha=t;
-        c.drawImage(see,0,0);
+        c.drawImage(main,0,0);
         c.globalAlpha=1;
         // hats / hair accessories are drawn later (in render) and may hang over the eyes too: keep the eyes to put on top of them
-        if(extras.some(([k])=>k==='hat'||k==='hairacc')){eyeTop=surface(out.width,out.height);const et=eyeTop.getContext('2d');et.globalAlpha=t;et.drawImage(see,0,0);}
+        if(extras.some(([k])=>k==='hat'||k==='hairacc')){eyeTop=surface(out.width,out.height);const et=eyeTop.getContext('2d');et.globalAlpha=t;et.drawImage(main,0,0);}
         // owner 12/12: the white of the eye stays white under the bangs too
         const im=s.getImageData(0,0,out.width,out.height), d=im.data;
         {let n=0;for(let k=3;k<d.length;k+=16) if(d[k]>20) n++;eyeDebug('目の透け '+look.eyeThrough+'% / 強さ '+t.toFixed(2)+' / 点 '+n+' / '+scale+(preEyes?' / 選んだ目':' / いつもの目'));}
