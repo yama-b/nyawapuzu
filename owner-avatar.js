@@ -566,7 +566,7 @@
           s.globalCompositeOperation='source-over';s.clearRect(0,0,W,H);s.putImageData(full,0,0);
         }
         // chosen eyes come through as strongly as the usual eyes do (owner 12/12: the covered eye looked faded)
-        const t=preEyes?Math.min(1,look.eyeThrough/100*2):look.eyeThrough/100;
+        const t=Math.min(1,look.eyeThrough/100*2); // owner 12/12: the usual eyes too (53% looked faded)
         c.globalAlpha=t;
         c.drawImage(see,0,0);
         c.globalAlpha=1;
