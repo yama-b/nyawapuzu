@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="1af0de8">
+<meta name="nyawa-build" content="35ff9ef">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -1703,7 +1703,7 @@ dialog.settings[open]{overflow-x:hidden!important;overscroll-behavior-x:none}
 <script>(()=>{const t=document.getElementById('team-splash');let skip=false;try{skip=sessionStorage.getItem('nyan-upd')==='1';sessionStorage.removeItem('nyan-upd');}catch{}if(skip){t.remove();return;}let done=false;const end=()=>{if(done)return;done=true;t.classList.add('out');setTimeout(()=>t.remove(),700);};t.addEventListener('click',end);setTimeout(end,2600);})();</script>
 <div class="launch" id="launch">
   <div class="launch-wordmark" id="launch-logo"><img class="nyawa-logo" src="nyawa-logo2.webp" width="900" height="465" alt="にゃわパズ"></div>
-  <div class="launch-scene" id="launch-scene" hidden><img id="launch-art" src="nyan-portrait.webp" width="810" height="1440" alt="水色のフリルを着たアバターが三毛猫とハイタッチするイラスト"><div class="launch-ribbon" role="status"><strong lang="en">Now Loading…</strong><div class="launch-track" aria-hidden="true"><span class="launch-fill"></span></div></div></div>
+  <div class="launch-scene" id="launch-scene" hidden><img id="launch-art" src="town-map.webp?c1" width="760" height="1018" alt=""><div class="launch-ribbon" role="status"><strong lang="en">Now Loading…</strong><div class="launch-track" aria-hidden="true"><span class="launch-fill"></span></div></div></div>
   <button class="pill launch-skip" id="launch-skip" type="button">スキップ</button>
 </div>
 <main id="game-main" inert>
@@ -7267,6 +7267,10 @@ dialog#pub-card #pub-card-title::before,dialog#mission #mission-title::before,di
 dialog#coin-log #coin-log-title::after,dialog#level-map #level-map-title::after,dialog#zukan #zukan-title::after,dialog#gender-pick #gender-title::after,dialog#profile #profile-title::after,dialog#owner-card #owner-card-title::after,dialog#room-editor #room-title::after,dialog#shop #shop-title::after,dialog#photo-studio #studio-title::after,dialog#owner-editor #owner-title::after,dialog#pub-card #pub-card-title::after,dialog#mission #mission-title::after,dialog#move #move-title::after,dialog#news #news-title::after,dialog#tut-pop #tut-pop-title::after,dialog#fan-pop #fan-title::after,dialog#gift-pop #gift-title::after,dialog#rank-msg #rank-msg-title::after,dialog#rates #rates-title::after,dialog#daily-bonus #daily-bonus-title::after{display:none!important;content:none!important}
 /* 上に「もどる」がある画面の下の戻るボタンは隠す (owner 12/12) */
 dialog .bk-hide{display:none!important}
+/* ローディング: お散歩マップの背景を全画面に、真ん中に帯 (owner 12/12) */
+.launch .launch-scene{width:100%!important;height:100%!important}
+.launch .launch-scene img{object-fit:cover!important}
+.launch .launch-ribbon{top:0!important;bottom:0!important;height:max-content;margin:auto!important}
 </style>
 </body>
 </html>
