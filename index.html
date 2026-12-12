@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="377f64e">
+<meta name="nyawa-build" content="ac3aa7e">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -1913,6 +1913,7 @@ dialog.settings[open]{overflow-x:hidden!important;overscroll-behavior-x:none}
     <li>ステージをクリアするとコインがもらえるよ（にゃんパズ・わんパズ）。<b>★1で20・★2で30・★3で50</b>コイン。そのステージを<b>初めてクリア</b>したときは、さらに<b>＋30</b>！毎日の<b>ログインボーナス</b>でもコインがもらえるよ（続けて受け取るほど増えるよ）。<b>7日目</b>には<b>ガチャチケット2枚</b>もついてくるよ。</li>
     <li>にゃんパズ・わんパズそれぞれで、<b>10ステージ</b>ごとに<b>ガチャチケット</b>が1枚もらえるよ。</li>
     <li>ログインボーナスの<b>7日目</b>にも、<b>ガチャチケット</b>が<b>2枚</b>もらえるよ。</li>
+    <li><b>ウェルカムコイン</b>：はじめて遊ぶと、ウェルカムコインとして<b>1000コイン</b>が1回だけ届くよ。</li>
     <li><b>季節のプレゼント</b>：毎年<b>12月24日</b>はクリスマスプレゼントで<b>300コイン</b>、<b>1月1日</b>はお年玉で<b>1000コインとガチャチケット2枚</b>！プロフィールカードに<b>誕生日</b>を登録しておくと、誕生日に<b>500コイン</b>のプレゼントが届くよ。</li>
     <li>記録はにゃん・わん別々。止めたところから続きを遊べるよ。</li>
     <li><b>コインの数</b>（プロフィール右上・パズルのレベルマップの横・お店）をタップすると<b>コインショップ</b>が開くよ。今は<b>試作版</b>なので、コインを買うことはまだできないよ。<b>正式リリース</b>したら、コインショップでコインを買えるようになるよ。ショップの「コインの記録を見る」から、<b>コインの記録</b>（いつ・何で・何枚増えた／減った）が見られるよ。</li>
@@ -7298,6 +7299,11 @@ function checkSeasonGifts(){
   if(!get('launch').hidden) return;
   const now=new Date(), y=now.getFullYear(), m=now.getMonth()+1, d=now.getDate(), p=prog();
   p.gifts=p.gifts&&typeof p.gifts==='object'?p.gifts:{};
+  // ウェルカムコイン (owner 12/12): 1000 coins once to every player (new ones, and those who started before it existed)
+  if(!p.gifts.welcome){
+    p.gifts.welcome=1;ownerAvatar.addCoins(1000,'ウェルカムコイン');saveProgress(false);window.nyanShowNavCoins?.();
+    rankMsg({title:IC('gift')+'ようこそ！',text:'にゃわパズに来てくれてありがとう！\nウェルカムコインとして1,000コインをプレゼント！ガチャやショップで使ってね。',go:'ありがとう',act:()=>{}});
+  }
   for(const g of SEASON_GIFTS){
     const key=`${g.id}-${y}`;if(p.gifts[key]||!g.on(m,d)) continue;
     p.gifts[key]=1;
@@ -7339,6 +7345,7 @@ function openRanking(){
   get('rank-pop').showModal();get('rank-pop').scrollTop=0;
 }
 const NEWS=[
+  {d:'2026-12-12',t:'ウェルカムコインをプレゼント',b:'にゃわパズを遊んでくれるみんなに、ウェルカムコイン1,000コインをプレゼント！ゲームを開くと1回だけ届くよ。ガチャやショップで使ってね。'},
   {d:'2026-12-12',t:'男の子もチョーカーが付けられるよ',b:'女の子と同じ3つのチョーカー（ブラック・リボン・すみれベルト）を、男の子も着せ替えの「ネックレス」で付けられるようになったよ。iPadの大きな画面でも、パズルが真ん中に見やすく出るようになったよ。'},
   {d:'2026-12-12',t:'季節のプレゼントが届くよ',b:'毎年12月24日はクリスマスプレゼント（300コイン）、1月1日はお年玉（1000コインとガチャチケット2枚）！プロフィールカードに誕生日を登録すると、誕生日に500コインのプレゼントが届くよ。'},
   {d:'2026-12-12',t:'雪のおとぎ話に星のお部屋家具',b:'雪のおとぎ話の家具ガチャに、星のソファ・サイドテーブル・ローテーブル・鳥かごランプ・月と星のラグ・ねこベッドが入ったよ（すみれ・ピンク・ホワイト・みずいろの4色）。ねこベッドは新しい「ペットベッド」だよ。'},
