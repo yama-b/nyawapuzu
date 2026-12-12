@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="b5e010d">
+<meta name="nyawa-build" content="88b7a01">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -2826,17 +2826,33 @@ const nyMelody=[
   [76,74,71,69,67,69,71,0],[69,0,67,64,62,0,0,0]
 ];
 const nyBass=[[50,57],[45,52],[50,57],[43,50],[50,57],[43,50],[45,52],[50,57]];
-// koto: a bright pluck that fades fast, with a little 2nd/3rd overtone
+// koto: a real plucked-string sound (Karplus-Strong) — picked near the end of the string (twangy), a tiny buzz (sawari),
+// and the pitch settles from a hair sharp, like a koto string after the 爪 lets go. Each note is made once and kept.
+const kotoCache=new Map();
+function kotoBuf(note){
+  const sr=audio.sampleRate,key=note+'@'+sr;if(kotoCache.has(key)) return kotoCache.get(key);
+  const f=440*2**((note-69)/12),len=Math.floor(sr*(note>80?1.4:2.2)),out=new Float32Array(len);
+  const N=sr/f,size=Math.ceil(N)+2,line=new Float32Array(size);
+  // pluck: bright noise, then comb at 1/7 of the string (pick position) for the koto twang
+  for(let k=0;k<size;k++) line[k]=Math.random()*2-1;
+  const pp=Math.max(1,Math.round(N/7));const tmp=line.slice();for(let k=0;k<size;k++) line[k]=tmp[k]-.85*tmp[(k+pp)%size];
+  let w=0,prev=0,peak=0;const damp=note>80?.9935:.9965;
+  for(let n=0;n<len;n++){
+    const bend=1+.012*Math.exp(-n/(sr*.05));  // starts a little sharp, settles fast
+    const d=N/bend,r=(w-d+size*4)%size,i0=Math.floor(r),fr=r-i0;
+    const a=line[i0%size],b=line[(i0+1)%size],y=a+(b-a)*fr;
+    let v=damp*(.5*y+.5*prev);prev=y;
+    v+=.02*Math.tanh(v*6)-.02*v; // sawari buzz
+    line[w]=v;w=(w+1)%size;out[n]=v;peak=Math.max(peak,Math.abs(v));
+  }
+  const fade=Math.floor(sr*.08);for(let n=0;n<fade;n++) out[len-1-n]*=n/fade;
+  for(let n=0;n<len;n++) out[n]/=peak||1;
+  const buf=audio.createBuffer(1,len,sr);buf.copyToChannel(out,0);kotoCache.set(key,buf);return buf;
+}
 function koto(note,time,level,decay,bus){
-  const v=audio.createGain();
-  v.gain.setValueAtTime(.0001,time);v.gain.exponentialRampToValueAtTime(level,time+.006);v.gain.exponentialRampToValueAtTime(.0001,time+decay);
-  v.connect(bus);
-  const f=440*2**((note-69)/12);
-  [[1,'triangle',1],[2,'sine',.35],[3,'sine',.12]].forEach(([m,type,g])=>{
-    const o=audio.createOscillator(),og=audio.createGain();o.type=type;o.frequency.value=f*m;
-    og.gain.setValueAtTime(g,time);og.gain.exponentialRampToValueAtTime(.001,time+decay*(m===1?1:.35));
-    o.connect(og).connect(v);o.start(time);o.stop(time+decay+.02);
-  });
+  const src=audio.createBufferSource();src.buffer=kotoBuf(note);
+  const v=audio.createGain();v.gain.setValueAtTime(level*.6,time);v.gain.setTargetAtTime(.0001,time+decay*.7,decay*.25);
+  src.connect(v).connect(bus);src.start(time);src.stop(time+Math.min(src.buffer.duration,decay*1.6));
 }
 function taiko(time,level,bus){
   const v=audio.createGain();v.gain.setValueAtTime(level,time);v.gain.exponentialRampToValueAtTime(.0001,time+.35);v.connect(bus);
@@ -2850,18 +2866,21 @@ function scheduleNyMusic(){
     if(slot===0){koto(bs[0],noteTime,.04,1.4,musicBus);koto(bs[1],noteTime+.05,.03,1.2,musicBus);}
     if(slot===4) koto(bs[1]+12,noteTime,.02,.8,musicBus);
     if(slot===0&&bar%2===0) taiko(noteTime,.14,musicBus);
+    if(slot===7&&(bar===3||bar===7)) [62,64,67,69,71].forEach((n,i)=>koto(n+12,noteTime+i*.05,.035,.6,musicBus)); // little koto run into the next phrase
     if(slot===6&&bar%2===1){taiko(noteTime,.08,musicBus);taiko(noteTime+nyBeat/4,.06,musicBus);}
     musicStep=(musicStep+1)%64;
     noteTime+=nyBeat/2;
   }
 }
-// splash jingle: a quick koto run up the scale, then a ringing chord
+// splash jingle: 「てぃん…てぃろりろりろりん」 — one high pluck, then a rippling koto run down the 都節 scale, ending on a ringing note
 function nyJingle(){
   if(!audio||audio.state!=='running'||(muted&&!musicEnabled)) return;
-  const t=audio.currentTime+.02,bus=audio.destination;
-  [62,64,67,69,71,74,76,79,81,83].forEach((n,i)=>koto(n,t+i*.045,.05,.7,bus));
-  [74,79,83,86].forEach((n,i)=>koto(n,t+.5+i*.02,.045,1.8,bus));
-  taiko(t+.5,.18,bus);
+  const t=audio.currentTime+.03,bus=audio.destination;
+  koto(81,t,.07,1.2,bus);
+  const run=[88,86,82,81,82,81,77,76,77,76,74,70,69];
+  run.forEach((n,i)=>koto(n,t+.42+i*.058,.055,.9,bus));
+  const e=t+.42+run.length*.058+.05;
+  koto(81,e,.07,2,bus);koto(69,e+.01,.045,2,bus);
 }
 const wanBeat=60/148;
 const wanChords=[[48,55,60,64],[45,52,57,60],[41,48,53,57],[43,50,55,59],[48,55,60,64],[40,47,52,55],[41,48,53,57],[43,50,55,59]];
