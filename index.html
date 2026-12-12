@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="a6c3e90">
+<meta name="nyawa-build" content="a940893">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -1788,13 +1788,15 @@ dialog.settings[open]{overflow-x:hidden!important;overscroll-behavior-x:none}
   <img src="nyan-emblem.webp" alt="">
   <h2 id="stage-result-title"></h2>
   <div class="stage-result-stars" id="stage-result-stars"></div>
+  <p class="stage-result-msg" id="stage-result-msg" hidden></p>
   <dl class="stage-result-scores" id="stage-result-scores">
     <div class="stage-result-total"><dt>累計スコア</dt><dd id="stage-result-total"></dd></div>
     <div><dt>今回の点数</dt><dd id="stage-result-score"></dd></div>
     <div><dt>残った手数</dt><dd id="stage-result-goal"></dd></div>
     <div><dt>自己ベスト</dt><dd id="stage-result-best"></dd></div>
   </dl>
-  <div class="stage-result-actions">
+  <div class="stage-result-actions" id="stage-result-wan-actions" hidden></div>
+  <div class="stage-result-actions" id="stage-result-nyan-actions">
     <button class="primary" id="stage-result-next" type="button" autofocus>次のステージ</button>
     <button class="pill" id="stage-result-retry" type="button">もう一度</button>
     <button class="pill" id="stage-result-map" type="button">レベルマップ</button>
@@ -5867,6 +5869,7 @@ function playBlockedTune(){
 }
 function showStageResult(){
   if(!cleared||!blocked.hidden||get('play-area').hidden) return;
+  stageResultMode('nyan');
   const stars=starsNow();
   get('stage-result-title').textContent=`ステージ ${stage} クリア！`;
   const rating=get('stage-result-stars');
@@ -5879,6 +5882,15 @@ function showStageResult(){
   if(!stageResult.open) stageResult.showModal();
 }
 const stageResult=get('stage-result');
+// the same result window is used by わんパズ too (owner 12/12: 揃えよう); mode switches labels and buttons
+const SR_LABELS={nyan:['累計スコア','今回の点数','残った手数','自己ベスト'],wan:['もらったコイン','今回のスコア','残った回数','自己ベスト']};
+function stageResultMode(mode){
+  stageResult.dataset.mode=mode;
+  stageResult.querySelectorAll('#stage-result-scores dt').forEach((dt,i)=>dt.textContent=SR_LABELS[mode==='nyan'?'nyan':'wan'][i]);
+  get('stage-result-nyan-actions').hidden=mode!=='nyan';get('stage-result-wan-actions').hidden=mode==='nyan';
+  get('stage-result-scores').hidden=mode==='wan-msg';get('stage-result-stars').hidden=mode==='wan-msg';
+  if(mode==='nyan') get('stage-result-msg').hidden=true;
+}
 function celebrateClear(){
   hideCelebration();
   playClearFanfare();
@@ -6409,7 +6421,9 @@ function advanceStage(){
 }
 get('stage-result-next').onclick=advanceStage;
 // 次へ button is gone (owner 12/12): if the result window gets closed some other way (back key etc.), show it again
-stageResult.addEventListener('close',()=>setTimeout(()=>{if(cleared&&!busy&&!get('play-area').hidden&&!document.querySelector('dialog[open]')) showStageResult();},300));
+stageResult.addEventListener('close',()=>setTimeout(()=>{
+  if(stageResult.dataset.mode!=='nyan'){if(window.wanResultReopen) wanResultReopen();return;}
+  if(cleared&&!busy&&!get('play-area').hidden&&!document.querySelector('dialog[open]')) showStageResult();},300));
 get('stage-result-retry').onclick=()=>{
   stageResult.close();
   reset();
@@ -6889,27 +6903,47 @@ function wanClear(){
   wanData.stage=Math.min(wanData.highest+1,n+1);wanSave();
   document.dispatchEvent(new Event('nyan:data-changed'));
   try {playVoice(dogs[wan.conf.target]);} catch {}
-  wanShowResult('ステージクリア！',`${'★'.repeat(stars)}${'☆'.repeat(3-stars)}　スコア${wan.score}　コイン＋${coins}`+(first?'（初めてクリア＋30）':'')+(tickets?`　ガチャチケット＋${tickets}`:''),[
+  wanDialog({title:`ステージ ${n} クリア！`,stars,
+    coins:`＋${coins}`,score:`${wan.score.toLocaleString('ja-JP')}点`,left:`${wan.left}回`,best:`${(wanData.stageBest[n]||0).toLocaleString('ja-JP')}点`,
+    msg:[first?'初めてクリア ＋30コイン':'',tickets?`ガチャチケット＋${tickets}`:''].filter(Boolean).join('　'),
+    buttons:[
     ['次のステージ',()=>{wanData.stage=n+1;wanSave();wanNew();},true],
     ['もう一度',()=>{wanData.stage=n;wanSave();wanNew();}],
     ['レベルマップ',openLevelMap],
-    ['トップへ',()=>get('puzzle-home').click()]]);
-  wanResult.classList.add('wan-cleared');
+    ['トップへ',()=>get('puzzle-home').click()]]});
 }
+// わんパズ's results use the にゃんパズ result window (owner 12/12)
+let wanDlgOpen=false;
+function wanDialog({title,stars,coins,score,left,best,msg,buttons}){
+  stageResultMode(stars==null?'wan-msg':'wan');
+  get('stage-result-title').textContent=title;
+  if(stars!=null){const r=get('stage-result-stars');r.textContent='★'.repeat(stars)+'☆'.repeat(3-stars);r.setAttribute('aria-label',`星 ${stars} / 3`);
+    get('stage-result-total').textContent=coins;get('stage-result-score').textContent=score;get('stage-result-goal').textContent=left;get('stage-result-best').textContent=best;}
+  const m=get('stage-result-msg');m.textContent=msg||'';m.hidden=!msg;
+  const box=get('stage-result-wan-actions');box.replaceChildren();
+  for(const [label,fn,primary,wide] of buttons){const b=document.createElement('button');b.type='button';b.className=(primary?'primary':'pill')+(wide?' wide':'');b.textContent=label;
+    b.onclick=()=>{wanDlgOpen=false;stageResult.close();if(fn()===false){wanDlgOpen=true;stageResult.showModal();}};box.append(b);}
+  wanDlgOpen=true;wanResult.hidden=true;
+  if(!stageResult.open) stageResult.showModal();
+  box.querySelector('button')?.focus({preventScroll:true});
+}
+// closed with the back key etc. without choosing: show it again
+window.wanResultReopen=()=>{if(wanDlgOpen&&!get('wan').hidden&&!document.querySelector('dialog[open]')) stageResult.showModal();};
 function wanEnd(why){
   wan.over=true;wanBoard.parentElement.classList.remove('danger');wan.fall=null;wanFallDraw();setSong('calm');wanRender();
   if(wan.mode==='challenge'){
     const buttons=[['やり直す',()=>wanNew(),true],['レベルマップ',openLevelMap]];
     if(wan.left<=0&&!wan.revived) buttons.splice(1,0,['コイン100で＋5回',()=>{
-      if(!ownerAvatar.spendCoins(100,'わんパズ＋5回')){wanStatus.textContent='コインが足りないよ。';return;}
-      wan.revived=true;wan.left+=5;wan.over=false;wanResult.hidden=true;wanRender();wanSpawnFall();wanStatus.textContent='＋5回！ がんばって！';}]);
-    wanShowResult('ざんねん…',`${why}　もう一度チャレンジしてね。`,buttons);
+      if(!ownerAvatar.spendCoins(100,'わんパズ＋5回')){const m=get('stage-result-msg');m.textContent='コインが足りないよ。';m.hidden=false;return false;}
+      wan.revived=true;wan.left+=5;wan.over=false;wanRender();wanSpawnFall();wanStatus.textContent='＋5回！ がんばって！';},false,true]);
+    buttons.push(['トップへ',()=>get('puzzle-home').click()]);
+    wanDialog({title:'ざんねん…',msg:`${why}　もう一度チャレンジしてね。`,buttons});
     return;
   }
   const best=wan.score>wanData.best;if(best){wanData.best=wan.score;wanSave();}
   const coins=Math.min(50,Math.floor(wan.score/1000)*5);
   if(coins) ownerAvatar.addCoins(coins,'わんパズ（気軽に）');
-  wanShowResult('おしまい！',`${why}　スコア${wan.score}`+(best?'　自己ベスト更新！':'')+(coins?`　コイン＋${coins}`:''),[['もう一度',()=>wanNew(),true]]);
+  wanDialog({title:'おしまい！',msg:`${why}　スコア${wan.score}`+(best?'　自己ベスト更新！':'')+(coins?`　コイン＋${coins}`:''),buttons:[['もう一度',()=>wanNew(),true],['トップへ',()=>get('puzzle-home').click()]]});
 }
 // touch the board and slide: the falling dog follows the finger; let go and it drops there
 let wanDrag=null;
@@ -7477,6 +7511,8 @@ body[data-screen=home] .animal-option{filter:drop-shadow(3px 0 0 #fff) drop-shad
 #room-editor .room-head{background:url(ui/town-strip.webp) repeat-x left 0 top 22px/auto 44px,linear-gradient(#fff,#eaf4ff 26px)!important}   /* soft edge under the title (owner 12/12) */
 main:has(#play-area:not([hidden])):has(#wan[hidden]) #game-section .footer:has(#next:not([hidden])){margin-top:26px!important}   /* 次へ below the board frame (owner 12/12) */
 #next{display:none!important}   /* owner 12/12: the result window has 次のステージ */
+.stage-result [hidden]{display:none!important}#stage-result-wan-actions .wide{flex:1 1 100%}
+.stage-result-msg{margin:10px 4px 14px;font-weight:700;line-height:1.6;color:#52758e}
 </style>
 </body>
 </html>
