@@ -154,6 +154,8 @@
     const img=images.get(src);
     return img.complete&&img.naturalWidth?img:null;
   }
+  // temporary (owner 12/12, iPhone only 「かわらない」): show what the eye see-through did, small at the bottom of the screen
+  function eyeDebug(msg){try{let el=document.getElementById('eye-debug');if(!el){el=document.createElement('div');el.id='eye-debug';el.style.cssText='position:fixed;left:4px;bottom:4px;z-index:99999;font:11px sans-serif;background:#fffd;color:#c03;padding:2px 6px;border-radius:6px;pointer-events:none';document.body.append(el);}el.textContent=msg;}catch{}}
   let tmpCanvases=null; // canvases made during one compose(): freed afterwards (iPhone has little canvas memory)
   function surface(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;if(tmpCanvases) tmpCanvases.push(c);return c;}
   const pad=n=>String(n).padStart(2,'0');
@@ -564,7 +566,7 @@
     if(capSource&&folder!=='boy') c.drawImage(hairCap(folder,body,capSource,out.width,out.height),0,0);
     if(hairLayers[1]){
       c.drawImage(hairLayers[1],0,0);
-      if(look.eyeThrough>0){
+      if(look.eyeThrough>0) try{
         const see=surface(out.width,out.height), s=see.getContext('2d');
         s.drawImage(bodyLayer,0,0);
         s.globalCompositeOperation='destination-in';
@@ -593,12 +595,13 @@
         c.globalAlpha=1;
         // owner 12/12: the white of the eye stays white under the bangs too
         const im=s.getImageData(0,0,out.width,out.height), d=im.data;
+        if(scale===1){let n=0;for(let k=3;k<d.length;k+=16) if(d[k]>20) n++;eyeDebug('目の透け '+look.eyeThrough+'% / 強さ '+t.toFixed(2)+' / 点 '+n+(preEyes?' / 選んだ目':' / いつもの目'));}
         for(let i=0;i<d.length;i+=4) if(d[i+3]){
           const lo=Math.min(d[i],d[i+1],d[i+2]), sat=Math.max(d[i],d[i+1],d[i+2])-lo, w=Math.max(0,Math.min(1,(lo-180)/45))*Math.max(0,Math.min(1,(40-sat)/20));
           d[i+3]=d[i+3]*w*Math.max(0,(.92-t)/(1-t||1));
         }
         s.putImageData(im,0,0);c.drawImage(see,0,0);
-      }
+      }catch(e){eyeDebug('エラー: '+(e&&e.message||e));}
       // 眉の透け: the brows show through the bangs too
       if(look.browThrough>0){
         const see=surface(out.width,out.height), s=see.getContext('2d');
