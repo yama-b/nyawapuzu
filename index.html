@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="20d0ff0">
+<meta name="nyawa-build" content="74d98ca">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -1600,12 +1600,14 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
 #owner-card .tool-simple svg{width:24px;height:24px;fill:none;stroke:#e2a6c2;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #owner-card .tool-simple:active{transform:scale(.96)}
 #owner-card .tool-simple:focus-visible{outline:2px solid #ecbfd2;outline-offset:2px}
-#owner-card .owner-footer,#zukan .owner-footer,#level-map .owner-footer{justify-content:center!important}
-#owner-card .owner-footer form,#zukan .owner-footer form,#level-map .owner-footer form{width:min(100%,260px)}
-#owner-card .owner-footer form .primary,#zukan .owner-footer form .primary,#level-map .owner-footer form .primary{all:unset;box-sizing:border-box;display:block;width:100%;padding:12px;text-align:center;border-radius:999px;background:#fff!important;box-shadow:0 4px 14px #8fbfe033!important;font-size:15px;font-weight:700;color:#7f9bb2!important;text-shadow:none!important;cursor:pointer;-webkit-tap-highlight-color:transparent}
-#owner-card .owner-footer form .primary::before,#owner-card .owner-footer form .primary::after,#zukan .owner-footer form .primary::before,#zukan .owner-footer form .primary::after,#level-map .owner-footer form .primary::before,#level-map .owner-footer form .primary::after{display:none!important}
-#owner-card .owner-footer form .primary:active,#zukan .owner-footer form .primary:active,#level-map .owner-footer form .primary:active{transform:scale(.97)}
-#owner-card .owner-footer form .primary:focus-visible,#zukan .owner-footer form .primary:focus-visible,#level-map .owner-footer form .primary:focus-visible{outline:2px solid #ecbfd2;outline-offset:2px}
+dialog .owner-footer.card-footer{justify-content:center!important}
+dialog .owner-footer.card-footer form[method=dialog]{width:min(100%,260px)}
+dialog .owner-footer.card-footer form[method=dialog]>button,#guide .gd-close,#settings .sg-close{all:unset;box-sizing:border-box;display:flex!important;align-items:center;justify-content:center;gap:6px;width:min(100%,260px)!important;margin:6px auto 0!important;padding:12px!important;text-align:center;border-radius:999px!important;background:#fff!important;box-shadow:0 4px 14px #8fbfe033!important;font-size:15px!important;font-weight:700!important;color:#7f9bb2!important;text-shadow:none!important;cursor:pointer;-webkit-tap-highlight-color:transparent}
+dialog .owner-footer.card-footer form[method=dialog]>button{width:100%!important;margin:0!important}
+dialog .owner-footer.card-footer form[method=dialog]>button::before,#guide .gd-close::before,#settings .sg-close::before,dialog .owner-footer.card-footer form[method=dialog]>button::after,#guide .gd-close::after,#settings .sg-close::after{display:none!important}
+dialog .owner-footer.card-footer form[method=dialog]>button:active,#guide .gd-close:active,#settings .sg-close:active{transform:scale(.97)}
+dialog .owner-footer.card-footer form[method=dialog]>button:focus-visible,#guide .gd-close:focus-visible,#settings .sg-close:focus-visible{outline:2px solid #ecbfd2;outline-offset:2px}
+dialog .owner-footer.card-footer form[method=dialog]>button svg,#guide .gd-close svg,#settings .sg-close svg{width:18px;height:18px}
 </style>
 </head>
 <body data-screen="home">
