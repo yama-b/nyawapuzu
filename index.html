@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="d35d85a">
+<meta name="nyawa-build" content="1af0de8">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -3300,7 +3300,7 @@ get('puzzle-home').onclick=()=>get('open-home').click();
   }
   // 上に「もどる」がある画面では、下の戻る・閉じるボタンは出さない（owner 12/12）
   for(const id of pages){const d=get(id);if(!d) continue;
-    for(const b of d.querySelectorAll('form[method=dialog] button')){if(b.closest('.dlg-nav')||b.id==='gs-close'||!/戻る|閉じる/.test(b.textContent)) continue;
+    for(const b of d.querySelectorAll('form[method=dialog] button')){if(b.closest('.dlg-nav')||b.id==='gs-close'||b.classList.contains('walk-back')||!/戻る|閉じる/.test(b.textContent)) continue;
       const f=b.closest('.owner-footer,.card-footer,.bonus-buttons')||b.closest('form');(f.querySelectorAll('button').length===1?f:b).classList.add('bk-hide');}}
 })();
 // closing the settings returns to the owner profile
