@@ -118,7 +118,7 @@
       setupColor:hex(look?.setupColor??''), shoesColor:hex(look?.shoesColor??''),
       eyeThrough:Number.isFinite(look?.eyeThrough)?clamp(look.eyeThrough,0,100):blankColors.eyeThrough,
       browThrough:Number.isFinite(look?.browThrough)?clamp(look.browThrough,0,100):0,
-      hatPos:posMap(look?.hatPos), hairaccPos:posMap(look?.hairaccPos), setupPos:posMap(look?.setupPos),
+      hatPos:posMap(look?.hatPos), hairaccPos:posMap(look?.hairaccPos), setupPos:posMap(look?.setupPos), frontPos:posMap(look?.frontPos), backPos:posMap(look?.backPos),
       // illust: show the finished default illustration instead of the dress-up layers
       illust:look?.illust===true
     };
@@ -324,6 +324,14 @@
     mainColors.set(img.src,res);
     return res;
   }
+  // limits for the finger-set place of clothes and hair: [move, smallest, biggest] (art px of the 800-wide picture)
+  const POSE_LIM={setup:[60,.85,1.2],front:[80,.8,1.25],back:[80,.8,1.25]};
+  const HAIR_C={front:[400,250],back:[400,380]};
+  function posedLayer(src,[tx,ty,s],scale,k){
+    const [m,lo,hi]=POSE_LIM[k];tx=clamp(tx,-m,m);ty=clamp(ty,-m,m);s=clamp(s,lo,hi);
+    const W=src.width,H=src.height,cx=HAIR_C[k][0]*scale,cy=HAIR_C[k][1]*scale, c=surface(W,H);
+    c.getContext('2d').drawImage(src,cx-cx*s+tx*scale,cy-cy*s+ty*scale,W*s,H*s);return c;
+  }
   const posedCache=new Map();
   function posedSetup(img,[tx,ty,s]){
     tx=clamp(tx,-60,60);ty=clamp(ty,-60,60);s=clamp(s,.85,1.2);
@@ -447,6 +455,8 @@
       m.drawImage(src,mid,cut,w-mid,h-cut,mid+side[1]*scale,cut,w-mid,h-cut);
       hairLayers[0]=moved;
     }
+    // the player can move / resize the bangs and the back hair by finger (owner 12/12), like the outfit
+    ['back','front'].forEach((k,i)=>{const p=(look[k+'Pos']||{})[look[k]];if(hairLayers[i]&&p&&!swim&&(p[0]||p[1]||p[2]!==1)) hairLayers[i]=posedLayer(hairLayers[i],p,scale,k);});
     const span=alphaSpan(hairLayers.filter(Boolean));
     // 前髪グラデーション: with frontTipRange set, the bangs get their own tips
     const nat=k=>naturalHair[folder][k][look[k]]?{...look,naturalHair:true}:look;
@@ -968,10 +978,10 @@
       return box;
     }
     // ---- hats / hair accessories: drag on the preview to move, pinch (or ー/＋) to resize ----
-    const placing=()=>(active==='hat'||active==='hairacc'||active==='setup')&&look()[active]?active:null;
+    const placing=()=>['hat','hairacc','setup','front','back'].includes(active)&&look()[active]?active:null;
     const posOf=kind=>{const p=(look()[kind+'Pos']||{})[look()[kind]]||[0,0,1,0];return [p[0],p[1],p[2],p[3]||0];};
     function setPos(kind,p,live){
-      if(kind==='setup') p=[clamp(p[0],-60,60),clamp(p[1],-60,60),clamp(p[2],.85,1.2),0]; // clothes: small fixes only
+      if(POSE_LIM[kind]){const [m,lo,hi]=POSE_LIM[kind];p=[clamp(p[0],-m,m),clamp(p[1],-m,m),clamp(p[2],lo,hi),0];} // clothes / hair: small fixes only, no turning
       const map={...(look()[kind+'Pos']||{}),[look()[kind]]:p};
       if(live){draft={...draft,[kind+'Pos']:map};refresh();}
       else change({[kind+'Pos']:map});
@@ -982,9 +992,9 @@
       const hint=document.createElement('p');hint.className='place-hint';hint.textContent='上の絵を指でドラッグすると動かせるよ。2本指でつまむと大きさが、2本指でくるっと回すと角度が変わるよ。';
       const row=document.createElement('div');row.className='place-row';
       const btn=(t,f)=>{const b=document.createElement('button');b.type='button';b.className='pill';b.textContent=t;b.onclick=f;row.append(b);return b;};
-      const kind=active, cloth=kind==='setup';
-      if(cloth) legend.textContent='位置・大きさ';
-      if(cloth) hint.textContent='上の絵を指でドラッグすると服を動かせるよ。2本指でつまむと大きさが変わるよ。ずれて見える時に使ってね。';
+      const kind=active, cloth=!!POSE_LIM[kind], what={setup:'服',front:'前髪',back:'後ろ髪'}[kind];
+      if(cloth) legend.textContent=what+'の位置・大きさ';
+      if(cloth) hint.textContent=`上の絵を指でドラッグすると${what}を動かせるよ。2本指でつまむと大きさが変わるよ。`;
       btn('ー 小さく',()=>{const p=posOf(kind);setPos(kind,[p[0],p[1],Math.max(.4,+(p[2]-.05).toFixed(2)),p[3]]);});
       btn('＋ 大きく',()=>{const p=posOf(kind);setPos(kind,[p[0],p[1],Math.min(2,+(p[2]+.05).toFixed(2)),p[3]]);});
       if(!cloth) btn('↺',()=>{const p=posOf(kind);setPos(kind,[p[0],p[1],p[2],turn(p[3]-10)]);});
@@ -1011,7 +1021,7 @@
         const m0=mid(start.pts), m1=mid(now);
         let sc=start.pos[2], rot=start.pos[3];
         if(now.length>1&&start.d>10){sc=Math.min(2,Math.max(.4,start.pos[2]*Math.hypot(now[0].x-now[1].x,now[0].y-now[1].y)/start.d));
-          rot=kind==='setup'?0:turn(start.pos[3]+Math.atan2(now[1].y-now[0].y,now[1].x-now[0].x)*180/Math.PI-start.a);}
+          rot=POSE_LIM[kind]?0:turn(start.pos[3]+Math.atan2(now[1].y-now[0].y,now[1].x-now[0].x)*180/Math.PI-start.a);}
         setPos(kind,[Math.max(-300,Math.min(300,start.pos[0]+(m1.x-m0.x)/k)),Math.max(-300,Math.min(300,start.pos[1]+(m1.y-m0.y)/k)),+sc.toFixed(2),rot],true);
       });
       const end=e=>{
@@ -1059,7 +1069,7 @@
         if(active==='front') mount.append(colorControl('髪の色','hairColor',hairPresets),colorControl('毛先の色','tipColor',hairPresets,slider('前髪のグラデーション','frontTipRange',0,100,'前髪にも毛先の色を入れる長さ（0でなし）')),slider('目の透け','eyeThrough',0,100,'前髪の上から目・まつ毛を見せる強さ'),slider('眉の透け','browThrough',0,100,'前髪の上から眉を見せる強さ'));
         if(active==='back') mount.append(colorControl('髪の色','hairColor',hairPresets),colorControl('毛先の色','tipColor',hairPresets,slider('毛先の範囲','tipRange',5,100,'毛先の色が入る長さ')));
         if(active==='eyes') mount.append(colorControl('目の色（カラコン）','eyeColor',eyePresets));
-        if((active==='hat'||active==='hairacc'||active==='setup')&&current[active]) mount.append(placeControl());
+        if(['hat','hairacc','setup','front','back'].includes(active)&&current[active]) mount.append(placeControl());
         if(active==='brow') mount.append(colorControl('眉の色','browColor',hairPresets),slider('眉の透け','browThrough',0,100,'前髪の上から眉を見せる強さ'));
         if((CLOTH.includes(active)||active==='shoes')&&current[active]) mount.append(colorControl({setup:'服の色',top:'トップスの色',bottom:'ボトムスの色',outer:'アウターの色',shoes:'靴の色'}[active],active+'Color',clothesPresets));
       }else if(active==='color'){
