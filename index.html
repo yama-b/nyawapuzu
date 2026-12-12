@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="f372a61">
+<meta name="nyawa-build" content="64ef0a1">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -712,6 +712,7 @@ body:has(#play-area:not([hidden])) .top{margin-bottom:4px}#play-area .puzzle-nav
 .room-place{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px}.room-place[hidden]{display:none}.room-place>span{font-weight:800;color:#46708f;font-size:13px}.room-place>div{display:flex;gap:5px}
 .room-bed2.bx1.bz1~.room-avatar{z-index:5}
 #my-room.room-move{touch-action:none;cursor:grab}#my-room .room-tap-tag{position:absolute;top:6px;left:50%;transform:translateX(-50%);z-index:8;white-space:nowrap;padding:3px 11px;border-radius:999px;background:#fffffff0;color:#3f7fae;font-size:12px;font-weight:900;box-shadow:0 0 0 2px #9fd2f3;pointer-events:none;animation:tap-tag 1.4s ease-in-out infinite}@keyframes tap-tag{50%{transform:translateX(-50%) scale(1.06)}}
+#my-room .room-sel:not(canvas){z-index:6!important}
 #my-room .room-sel{animation:sel-glow 1.2s ease-in-out infinite}@keyframes sel-glow{50%{filter:drop-shadow(0 0 4px #fff) drop-shadow(0 0 9px #47aef0)}}#my-room .room-sel{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 5px #7cc8ee)}
 .room-move-hint{flex-basis:100%;font-size:11.5px;color:#5b7f9a;line-height:1.4}.room-place .size-btn{min-width:38px;margin-left:4px}
 .room-rug-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0!important;pointer-events:none}
@@ -4134,6 +4135,8 @@ function renderRoomEditor(){
     // not owned yet: it can still be tried in the room, but not saved
     if(!ownsFurniture(roomTab,i)){b.classList.add('locked');const tag=document.createElement('small');tag.className='lock-tag';tag.innerHTML=IC('lock')+(i===roomDraft[roomTab]?'試し置き中':'試し置きできるよ');b.append(tag);}
     b.onclick=()=>{roomDraft[roomTab]=i;roomMoving=PLACED.includes(roomTab)&&i?roomTab:null;
+      // a piece put out (not yet moved by finger) comes out in FRONT in the middle, not at the back on the left where other furniture hides it (owner 12/12)
+      if(roomMoving&&!roomDraft[roomTab+'P']) roomDraft[roomTab+'P']=clampSpot(roomTab,[50,roomTab==='rug'?680:692,1]);
       // a centre window and side windows don't go together
       // picking a wall or floor leaves the room set; the other parts come back as they were
       // (windows can go on a room set too)
@@ -5014,7 +5017,10 @@ for(const b of document.querySelectorAll('.zoom-save')) b.onclick=async e=>{
     if(!roomMoving) return;
     // a new touch starts fresh (iPhone sometimes never reports a lifted finger, which then looked like a pinch and shrank the piece)
     if(e.isPrimary) pts.clear();
-    if(!pts.size){const hit=roomPieceAt(box,e.clientX,e.clientY);if(hit&&hit!==roomMoving){k=null;return;}k=roomMoving;cur=furnSpot(roomDraft,k);moved=false;}
+    if(!pts.size){const hit=roomPieceAt(box,e.clientX,e.clientY);
+      // the picked piece can be grabbed even where other furniture is drawn over it (owner 12/12)
+      const me=box.querySelector(`[data-k="${roomMoving}"]`)?.getBoundingClientRect(),inMe=me&&e.clientX>=me.left&&e.clientX<=me.right&&e.clientY>=me.top&&e.clientY<=me.bottom;
+      if(hit&&hit!==roomMoving&&!inMe){k=null;return;}k=roomMoving;cur=furnSpot(roomDraft,k);moved=false;}
     if(!k) return;
     pts.set(e.pointerId,{x:e.clientX,y:e.clientY});try{box.setPointerCapture(e.pointerId);}catch{}begin();
   });
