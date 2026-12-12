@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="e116ec4">
+<meta name="nyawa-build" content="22d69f7">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -3737,7 +3737,9 @@ const REPORT_WHY=['いやな名前・ことば','いやなコーデ・写真','S
 function blockedIds(){try {const a=JSON.parse(localStorage.getItem('nyan-blocked')||'[]');return Array.isArray(a)?a.filter(x=>typeof x==='string'):[];} catch {return [];}}
 function setBlocked(a){try {localStorage.setItem('nyan-blocked',JSON.stringify([...new Set(a)].slice(0,300)));} catch {}}
 function reportCount(id){let n=0;for(const [from,r] of social.reports||[]) if(from!==id&&r&&r[id]) n++;return n;}
-function isHiddenOwner(id){return !!id&&id!==social.me&&(blockedIds().includes(id)||reportCount(id)>=REPORT_HIDE);}
+// owner 12/12: the owner's old extra accounts (iPhone Safari etc.); she keeps the iPhone home-screen one
+const RETIRED_OWNERS=['2DxXEYCn6zVFbe8o3rELpOFrefC2','bBkWQrxPOPXDbzZqLXNLLjSpH1R2'];
+function isHiddenOwner(id){return !!id&&id!==social.me&&(RETIRED_OWNERS.includes(id)||blockedIds().includes(id)||reportCount(id)>=REPORT_HIDE);}
 function stampDoc(over){
   return {sent:social.sent.get(social.me)||{},likes:social.likes.get(social.me)||{},reports:social.reports?.get(social.me)||{},gifts:social.gifts.get(social.me)||{},visits:social.visits.get(social.me)||{},...over};
 }
