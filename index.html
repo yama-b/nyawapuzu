@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="c860fae">
+<meta name="nyawa-build" content="492caa5">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -23,10 +23,11 @@
   const FIREBASE_CONFIG={apiKey:"AIzaSyAZIHT4JrM41b_0eiNqT0Q0WXwi2SdF4rw",authDomain:"nyawapuzu.firebaseapp.com",projectId:"nyawapuzu",
     storageBucket:"nyawapuzu.firebasestorage.app",messagingSenderId:"107040792125",appId:"1:107040792125:web:f10554b4a0287629009454"};
   let ready=null;
+  let fbApp=null;
   const fb=()=>!FIREBASE_CONFIG?Promise.resolve(null):ready||(ready=(async()=>{
     // Firebase 10.12.2, bundled into app/firebase.js (only what the game uses)
     const A=await import('./app/firebase.js'), F=A, {initializeApp}=A;
-    const app=initializeApp(FIREBASE_CONFIG), auth=A.getAuth(app);
+    const app=fbApp||(fbApp=initializeApp(FIREBASE_CONFIG)), auth=A.getAuth(app);
     const user=await new Promise((res,rej)=>{const un=A.onAuthStateChanged(auth,u=>{if(u){un();res(u);}});if(!auth.currentUser) A.signInAnonymously(auth).catch(rej);});
     const fs=F.getFirestore(app);
     // each document is kept as one JSON text (Firestore can't hold arrays inside arrays)
@@ -36,7 +37,10 @@
       collection:n=>({onSnapshot:(cb,err)=>F.onSnapshot(F.collection(fs,n),s=>cb({docs:s.docs.map(d=>({id:d.id,data:()=>out(d)}))}),err)})
     };
     return {db,uid:user.uid};
-  })().catch(e=>{console.warn('firebase',e);return null;}));
+  })().catch(async e=>{console.warn('firebase',e);
+    // 1回目がだめでも（起動直後の電波など）少し待ってもう一度だけ試す。だめなら次に呼ばれたときまた試す
+    if(!fb.retried){fb.retried=true;await new Promise(r=>setTimeout(r,2000));ready=null;return fb();}
+    ready=null;return null;}));
   // 画像を保存: share sheet on phones (「画像を保存」 is there), a download on computers
   const downloads={save:async({filename,data})=>{
     const blob=new Blob([data],{type:'image/png'}), f=new File([blob],filename,{type:'image/png'});
