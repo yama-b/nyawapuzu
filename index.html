@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="d264880">
+<meta name="nyawa-build" content="a6a781e">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -4487,8 +4487,7 @@ function renderHub(){
     if(t.card){const w=document.createElement('span');w.className='gh-card-w';const im=document.createElement('img');im.className='gh-card-art';im.src=t.card;im.alt=t.title;w.onclick=()=>openShop(kind,true,t);const un=document.createElement('span');un.className='gh-card-until'+(u.soon?' soon':'');un.textContent=u.text;w.append(im,un);card.append(w,info);featCards.push(card);continue;}
     card.append(ban,info);featCards.push(card);
   }
-  if(featCards.length) out.push(head('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4c.5 3.6 2.4 5.5 6 6-3.6.5-5.5 2.4-6 6-.5-3.6-2.4-5.5-6-6 3.6-.5 5.5-2.4 6-6z M18 3.5a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6z"/></svg>','期間限定ガチャ'),...featCards);
-  if(featCards.length) out[out.length-featCards.length-1].insertAdjacentHTML('beforeend','<em class="gh-limited"><b>★</b>LIMITED</em>');
+  // owner 12/12: every gacha is 期間限定, so no separate 期間限定ガチャ heading: special ones go on top of ガチャコレクション
   const cards=[];
   for(const t of rest){
     const tiles=['clothes','furniture'].filter(k=>t[k].length).map(k=>hubTile(t,k)).filter(x=>want(x.done));if(!tiles.length) continue;
@@ -4510,6 +4509,7 @@ function renderHub(){
     const g=document.createElement('div');g.className='gh-tiles';g.append(...tiles.map(x=>x.el));
     c.append(h,g);cards.push(c);
   }
+  cards.unshift(...featCards);
   if(cards.length) out.push(head('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8h17v4h-17z M5 12v8h14v-8 M12 8v12 M12 8C10.5 4.5 7 4.5 7 6.5S10 8 12 8z M12 8c1.5-3.5 5-3.5 5-1.5S14 8 12 8z"/></svg>','ガチャコレクション'),...cards);
   if(!out.length){const p=document.createElement('p');p.className='gh-empty';p.textContent=f==='done'?'まだコンプリートしたガチャはないよ':'全部コンプリートしたよ！';out.push(p);}
   box.replaceChildren(...out);
