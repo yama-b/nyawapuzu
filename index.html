@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="b28a613">
+<meta name="nyawa-build" content="4c7b568">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -5454,9 +5454,9 @@ get('share-img-room').onclick=()=>{get('share-pick').close();openRoomZoom(validR
   window.nyanCheckFirstSteps=check;check();
   get('start-puzzle').addEventListener('click',done);})();
 get('welcome-guide').onclick=openGuide;
-// owner's 宣伝 banner on the home (owner 12/12): shown while its theme runs, for players past the 初めての方へ card; tap → ガチャ
+// owner's 宣伝 banner on the home (owner 12/12): shown to everyone while its theme runs (so new players see there is ガチャ too); tap → ガチャ
 (window.nyanHomePromo=()=>{const b=get('home-promo');let t=null;try {t=liveThemes().find(x=>x.promo);} catch {}
-  const show=!!t&&get('first-steps').hidden;b.hidden=!show;if(!show) return;
+  const show=!!t;b.hidden=!show;if(!show) return;
   const im=b.querySelector('img');if(im.getAttribute('src')!==t.promo) im.src=t.promo;im.alt=t.title;b.onclick=()=>window.nyanJump('gacha');})();
 get('tut-replay').onclick=()=>{window.nyanTutStart?.(false);get('guide').close();};
 // わんパズ full-screen: bottom menu bar
