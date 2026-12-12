@@ -154,7 +154,8 @@
     const img=images.get(src);
     return img.complete&&img.naturalWidth?img:null;
   }
-  function surface(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return c;}
+  let tmpCanvases=null; // canvases made during one compose(): freed afterwards (iPhone has little canvas memory)
+  function surface(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;if(tmpCanvases) tmpCanvases.push(c);return c;}
   const pad=n=>String(n).padStart(2,'0');
   function scaled(img,scale,grow){
     const c=surface(Math.round(W*scale),Math.round(H*scale)), x=c.getContext('2d');
@@ -363,7 +364,24 @@
     return out;
   }
   const cache=new Map();
+  // owner 12/12 「かわらない」 on iPhone: every slider step made ~20 full-size canvases that were never freed, so
+  // Safari ran out of canvas memory and the eye see-through came out blank. Free the work canvases after each compose.
   function compose(look,scale){
+    const outer=!tmpCanvases; if(outer) tmpCanvases=[];
+    try{return composeInner(look,scale);}
+    finally{
+      if(outer){
+        const keep=new Set();
+        for(const v of cache.values()) if(v){keep.add(v);if(v.hat) keep.add(v.hat);if(v.hairacc) keep.add(v.hairacc);}
+        for(const v of faceCache.values()) if(v){keep.add(v.body);keep.add(v.skin);}
+        for(const v of posedCache.values()) keep.add(v);
+        for(const v of capShapes.values()) keep.add(v);
+        for(const c of tmpCanvases) if(!keep.has(c)){c.width=0;c.height=0;}
+        tmpCanvases=null;
+      }
+    }
+  }
+  function composeInner(look,scale){
     const folder=look.gender?'boy':'girl', dir=`parts/${folder}/`;
     if(look.illust){
       const art=image(dir+'illust.webp');
@@ -612,7 +630,7 @@
     out.hairacc=extras.find(([k])=>k==='hairacc')?.[1]||null;
     // glasses sit over the bangs
     if(glassArt) c.drawImage(glassArt,0,0,out.width,out.height);
-    if(cache.size>=60) cache.delete(cache.keys().next().value);
+    if(cache.size>=16) cache.delete(cache.keys().next().value);
     cache.set(stamp,out);
     return out;
   }
