@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="71f7b67">
+<meta name="nyawa-build" content="47693dc">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -3701,7 +3701,7 @@ get('vl-invite').onclick=async()=>{
   try{await navigator.clipboard.writeText(text+'\n'+url);st.textContent='招待メッセージをコピーしたよ。LINEなどに貼りつけてね！';}catch{st.textContent=`フレンドID ${code} を友だちに教えてね！`;}
 };
 function renderVisitList(){
-  get('vl-offline').hidden=!!social.db;
+  get('vl-offline').hidden=!social.failed;   // only after the connection really failed (not while it is still connecting)
   const fr=(player.friends||[]).filter(id=>social.owners.has(id)&&id!==social.me&&!isHiddenOwner(id));
   get('fr-count').textContent=fr.length;
   get('vl-fr-card').hidden=!fr.length;get('vl-fr-empty').hidden=!!fr.length;
@@ -4777,7 +4777,7 @@ document.addEventListener('nyan:owner-saved',publishSoon);
 (async()=>{
   const db=await window.claude?.use?.('db'), user=await window.claude?.use?.('user');
   const me=user?await user.id():null;
-  if(!db||!me){grantTestCoins();return;}
+  if(!db||!me){grantTestCoins();social.failed=true;if(visitList.open) renderVisitList();return;}
   social.db=db;social.me=me;
   await restoreCloudSave(db,me);
   stockSweep();
