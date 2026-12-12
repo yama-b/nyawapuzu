@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="6a4279c">
+<meta name="nyawa-build" content="377f64e">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -7574,6 +7574,13 @@ dialog#gender-pick .gender-note{margin:14px 0 0!important;padding-top:9px;backgr
 /* どっちにする？: the room behind shows a little more (owner 12/12) */dialog#gender-pick::backdrop{filter:blur(1.5px) saturate(1.15) contrast(1.04)!important;backdrop-filter:none!important}
 /* わんパズ start/board message: white outline on the letters (owner 12/12) */#wan-result-title,#wan-result-text{-webkit-text-stroke:6px #fff;paint-order:stroke fill;text-shadow:none;filter:drop-shadow(0 2px 1.5px #9d8cbadd)}#wan-result-text{-webkit-text-stroke-width:5px}
 .wan-start-img{filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 3px 2px #9d8cbadd)!important}.wan-retry-img{filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 3px 2px #9d8cbadd)!important}
+
+/* 模様替え (owner 12/12): undo + save up in the town strip, a little see-through; save is a simple pill */
+#room-editor .room-savebar #room-undo{top:calc(8px - 71.4vw)!important;background:#ffffffb8!important}
+#room-editor .room-savebar #room-save{top:calc(15px - 71.4vw)!important;right:8px!important;height:32px!important;min-height:0!important;padding:0 14px!important;border:1.5px solid #f3bfd4!important;border-radius:999px!important;background:#ffffffb8!important;background-image:none!important;box-shadow:0 2px 6px #4a6b8a26!important;color:#d1648f!important;font-size:13px!important;font-weight:800!important;filter:none!important;-webkit-text-stroke:0!important;text-shadow:none!important}
+#room-editor .room-savebar #room-save::before,#room-editor .room-savebar #room-save::after{display:none!important}
+#room-editor .room-savebar #room-save:disabled{color:#8fb1c9!important;border-color:#d6e6f2!important;opacity:1!important}
+#room-editor .room-savebar #room-save-status{top:calc(54px - 71.4vw)!important;left:60px!important;right:60px!important;text-align:center}
 </style>
 </body>
 </html>
