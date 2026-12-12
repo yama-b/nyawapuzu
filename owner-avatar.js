@@ -411,6 +411,10 @@
       bodyLayer.getContext('2d').drawImage(tintBrow(b,browCol),0,0);
     }
     if(mouthArt) bodyLayer.getContext('2d').drawImage(mouthArt,0,0,bodyLayer.width,bodyLayer.height);
+    // 目の透け with chosen eyes: keep the face before the eyes go on, so only what the eye art really changes
+    // (white, iris, lashes) shows through the bangs — not the patch of skin the eye art carries (owner 12/12)
+    let preEyes=null;
+    if(eyeArt&&look.eyeThrough>0){preEyes=surface(bodyLayer.width,bodyLayer.height);preEyes.getContext('2d').drawImage(bodyLayer,0,0);}
     if(eyeArt){
       // the eye art carries some skin around it: give that skin the chosen colour too
       let art=eyeArt;
@@ -545,11 +549,24 @@
         s.drawImage(eyes,0,0,out.width,out.height);
         // eyebrows stay under the bangs: only eyes and lashes show through
         s.clearRect(0,0,out.width,(folder==='girl'?311:330)*scale);
-        c.globalAlpha=look.eyeThrough/100;
+        if(preEyes){
+          // the chosen eye art's own (soft) alpha is not a good mask: take the finished face at full strength wherever
+          // the eye art sits, and keep only the pixels the eyes changed (white, iris, lashes), not the skin around them
+          const W=out.width,H=out.height, full=bodyLayer.getContext('2d').getImageData(0,0,W,H), d=full.data, mk=s.getImageData(0,0,W,H).data, q=preEyes.getContext('2d').getImageData(0,0,W,H).data, top=(folder==='girl'?311:330)*scale*W*4;
+          for(let i=0;i<d.length;i+=4){
+            if(i<top||mk[i+3]<6){d[i+3]=0;continue;}
+            const df=Math.abs(d[i]-q[i])+Math.abs(d[i+1]-q[i+1])+Math.abs(d[i+2]-q[i+2]);
+            d[i+3]=d[i+3]*Math.max(0,Math.min(1,(df-10)/40));
+          }
+          s.globalCompositeOperation='source-over';s.clearRect(0,0,W,H);s.putImageData(full,0,0);
+        }
+        // chosen eyes come through as strongly as the usual eyes do (owner 12/12: the covered eye looked faded)
+        const t=preEyes?Math.min(1,look.eyeThrough/100*1.6):look.eyeThrough/100;
+        c.globalAlpha=t;
         c.drawImage(see,0,0);
         c.globalAlpha=1;
         // owner 12/12: the white of the eye stays white under the bangs too
-        const t=look.eyeThrough/100, im=s.getImageData(0,0,out.width,out.height), d=im.data;
+        const im=s.getImageData(0,0,out.width,out.height), d=im.data;
         for(let i=0;i<d.length;i+=4) if(d[i+3]){
           const lo=Math.min(d[i],d[i+1],d[i+2]), sat=Math.max(d[i],d[i+1],d[i+2])-lo, w=Math.max(0,Math.min(1,(lo-180)/45))*Math.max(0,Math.min(1,(40-sat)/20));
           d[i+3]=d[i+3]*w*Math.max(0,(.92-t)/(1-t||1));
