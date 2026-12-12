@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="36d6cd1">
+<meta name="nyawa-build" content="9b38ee3">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -7605,6 +7605,20 @@ dialog#gender-pick .gender-note{margin:14px 0 0!important;padding-top:9px;backgr
 
 /* ガチャ page: no すべて/未コンプ/コンプ済み tabs (owner 12/12) */
 #gacha-hub .gh-tabs{display:none!important}
+
+/* ガチャ page: special gachas sparkle (owner 12/12) — a light sweep across the card + twinkling stars */
+#gacha-hub .gh-feat{position:relative;isolation:isolate}
+#gacha-hub .gh-feat::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(110deg,transparent 35%,#ffffff00 40%,#ffffffb8 49%,#fffbe0e6 50%,#ffffffb8 51%,#ffffff00 60%,transparent 65%) no-repeat;background-size:250% 100%;background-position:150% 0;animation:gh-sweep 3.6s ease-in-out infinite}
+#gacha-hub .gh-feat::before{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;
+ background:
+  radial-gradient(circle,#fff 0 1.6px,#fff8 2.4px,transparent 4px) 8% 18%/1px 1px,
+  radial-gradient(circle,#fff 0 1.6px,#fff8 2.4px,transparent 4px) 0 0/0 0;
+ --s:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"%3E%3Cpath d="M10 0c.7 5.2 4.1 8.6 10 10-5.9 1.4-9.3 4.8-10 10-.7-5.2-4.1-8.6-10-10C5.9 8.6 9.3 5.2 10 0z" fill="%23fff"/%3E%3C/svg%3E');
+ background:var(--s) 5% 12%/18px no-repeat,var(--s) 95% 8%/14px no-repeat,var(--s) 30% 8%/11px no-repeat,var(--s) 36% 58%/12px no-repeat,var(--s) 71% 50%/16px no-repeat,var(--s) 60% 92%/11px no-repeat;
+ filter:drop-shadow(0 0 2px #f5b700) drop-shadow(0 0 4px #ffd75e);animation:gh-twinkle 1.8s ease-in-out infinite alternate}
+@keyframes gh-sweep{0%,55%{background-position:150% 0}100%{background-position:-50% 0}}
+@keyframes gh-twinkle{0%{opacity:.15;transform:scale(.96)}100%{opacity:1;transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){#gacha-hub .gh-feat::after,#gacha-hub .gh-feat::before{animation:none}#gacha-hub .gh-feat::after{display:none}}
 </style>
 </body>
 </html>
