@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="47693dc">
+<meta name="nyawa-build" content="9bf2aac">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -3248,7 +3248,7 @@ function roomItemSvg(slot,v){
   if(PLACED.includes(slot)) return v?`<img class="view-pic bed-pic" src="room/furn/${slot}-${v}.webp?b2" alt="">`:'';
   if(slot==='wall'||slot==='floor'){const n=ROOM[slot].length;return ROOM[slot][v]?`<span class="view-pic sheet-pic" style="background-image:url(room/${slot==='wall'?'wt':'ft'}-sheet.webp?f67);background-size:${n*100}% 100%;background-position:${v/(n-1)*100}% 0"></span>`:'';}
   if(slot==='view') return ROOM.slots.view.items[v]?`<img class="view-pic" src="room/view-${v}.webp" alt="">`:'';
-  if(slot==='set'){const n=ROOM.slots.set.items.length;return v?`<span class="view-pic sheet-pic" style="background-image:url(room/set/st-sheet.webp?s${n}r3);background-size:${n*100}% 100%;background-position:${v/(n-1)*100}% 0"></span>`:'';}
+  if(slot==='set'){const n=ROOM.slots.set.items.length;return v?`<span class="view-pic sheet-pic" style="background-image:url(room/set/st-sheet.webp?s${n}r4);background-size:${n*100}% 100%;background-position:${v/(n-1)*100}% 0"></span>`:'';}
   if(slot==='window'||slot==='window2'||slot==='window3') return v?`<img class="window-pic" src="${v>1?`room/win/win-${v-1}.webp`:'room/window.webp'}" alt="">`:'';
   const P='<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">', E='</svg>';
   const A={
