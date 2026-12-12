@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="9a5209f">
+<meta name="nyawa-build" content="d35d85a">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -3298,11 +3298,15 @@ get('puzzle-home').onclick=()=>get('open-home').click();
     if(id==='owner-card'){const c=get('card-coins-btn'),g=nav.querySelector('.nav-gacha');if(c&&g){c.classList.add('nav-coins');nav.insertBefore(c,g);}}
     d.prepend(nav);
   }
+  // 上に「もどる」がある画面では、下の戻る・閉じるボタンは出さない（owner 12/12）
+  for(const id of pages){const d=get(id);if(!d) continue;
+    for(const b of d.querySelectorAll('form[method=dialog] button')){if(b.closest('.dlg-nav')||b.id==='gs-close'||!/戻る|閉じる/.test(b.textContent)) continue;
+      const f=b.closest('.owner-footer,.card-footer,.bonus-buttons')||b.closest('form');(f.querySelectorAll('button').length===1?f:b).classList.add('bk-hide');}}
 })();
 // closing the settings returns to the owner profile
 profileDialog.addEventListener('close',()=>setTimeout(()=>{if(!document.querySelector('dialog[open]')) window.nyanOpenCard();},0));
 get('profile-title').textContent='アイコン・フレーム・名前';
-get('close-profile').textContent='戻る';get('close-profile').setAttribute('aria-label','戻る');
+
 for(const sheet of Object.values(spriteSheets)) sheet.addEventListener('load',()=>{if(ownerCard.open) renderOwnerCard();});
 // ---- お部屋 (placeholder art; each slot holds one item, swap for drawn art later) ----
 const ROOM={
@@ -7261,6 +7265,8 @@ dialog#pub-card #pub-card-title,dialog#mission #mission-title,dialog#move #move-
 dialog#coin-log #coin-log-title::before,dialog#level-map #level-map-title::before,dialog#zukan #zukan-title::before,dialog#gender-pick #gender-title::before,dialog#profile #profile-title::before,dialog#owner-card #owner-card-title::before,dialog#room-editor #room-title::before,dialog#shop #shop-title::before,dialog#photo-studio #studio-title::before,dialog#owner-editor #owner-title::before{content:attr(data-en)!important;display:block!important;position:static!important;inset:auto!important;width:auto!important;height:auto!important;background:none!important;-webkit-mask:none!important;mask:none!important;transform:none!important;font-family:"Quicksand","M PLUS Rounded 1c",sans-serif!important;font-weight:600!important;letter-spacing:.32em!important;color:#8aa6bb!important;margin:0 0 2px!important;opacity:1!important;animation:none!important;font-size:11px!important}
 dialog#pub-card #pub-card-title::before,dialog#mission #mission-title::before,dialog#move #move-title::before,dialog#news #news-title::before,dialog#tut-pop #tut-pop-title::before,dialog#fan-pop #fan-title::before,dialog#gift-pop #gift-title::before,dialog#rank-msg #rank-msg-title::before,dialog#rates #rates-title::before,dialog#daily-bonus #daily-bonus-title::before{content:attr(data-en)!important;display:block!important;position:static!important;inset:auto!important;width:auto!important;height:auto!important;background:none!important;-webkit-mask:none!important;mask:none!important;transform:none!important;font-family:"Quicksand","M PLUS Rounded 1c",sans-serif!important;font-weight:600!important;letter-spacing:.32em!important;color:#8aa6bb!important;margin:0 0 2px!important;opacity:1!important;animation:none!important;font-size:10px!important}
 dialog#coin-log #coin-log-title::after,dialog#level-map #level-map-title::after,dialog#zukan #zukan-title::after,dialog#gender-pick #gender-title::after,dialog#profile #profile-title::after,dialog#owner-card #owner-card-title::after,dialog#room-editor #room-title::after,dialog#shop #shop-title::after,dialog#photo-studio #studio-title::after,dialog#owner-editor #owner-title::after,dialog#pub-card #pub-card-title::after,dialog#mission #mission-title::after,dialog#move #move-title::after,dialog#news #news-title::after,dialog#tut-pop #tut-pop-title::after,dialog#fan-pop #fan-title::after,dialog#gift-pop #gift-title::after,dialog#rank-msg #rank-msg-title::after,dialog#rates #rates-title::after,dialog#daily-bonus #daily-bonus-title::after{display:none!important;content:none!important}
+/* 上に「もどる」がある画面の下の戻るボタンは隠す (owner 12/12) */
+dialog .bk-hide{display:none!important}
 </style>
 </body>
 </html>
