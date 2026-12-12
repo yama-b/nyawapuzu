@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="91cab62">
+<meta name="nyawa-build" content="a29cbd3">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -2491,7 +2491,7 @@ const nyanCats = [
 ];
 const spriteSheets={dog:new Image(),cat:new Image()};
 // full-body pictures for favourites, the profile and the room
-const bodySheets={dog:new Image(),cat:new Image()};for(const im of Object.values(bodySheets)) im.addEventListener('load',()=>{const b=document.getElementById('cheer');if(b){delete b.dataset.pet;if(typeof renderCheer==='function') renderCheer();}});bodySheets.cat.src='nyan-bodies.webp';bodySheets.dog.src='wan-bodies.webp?v3';
+const bodySheets={dog:new Image(),cat:new Image()};for(const im of Object.values(bodySheets)) im.addEventListener('load',()=>{const b=document.getElementById('cheer');if(b){delete b.dataset.pet;if(typeof renderCheer==='function') renderCheer();}});bodySheets.cat.src='nyan-bodies.webp?v2';bodySheets.dog.src='wan-bodies.webp?v4';
 // ribbon-collar pictures for the room and the profile picture; each cell stands on its bottom edge
 const ribbonSheets={dog:new Image(),cat:new Image()};ribbonSheets.cat.src='nyan-ribbon.webp';ribbonSheets.dog.src='wan-ribbon.webp?v6';
 function drawRibbonPet(canvas,piece){
@@ -6408,8 +6408,8 @@ for(const [kind,sheet] of Object.entries(spriteSheets)){
     }
   };
 }
-spriteSheets.cat.src='nyan-heads.webp';
-spriteSheets.dog.src='wan-heads.webp?v3';
+spriteSheets.cat.src='nyan-heads.webp?v2';
+spriteSheets.dog.src='wan-heads.webp?v4';
 function applyAnimal(){
   const title=animal==='dog'?'わん':'にゃん';
   document.querySelectorAll('.title-animal').forEach(part=>part.textContent=title);
