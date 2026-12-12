@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="ac3aa7e">
+<meta name="nyawa-build" content="e116ec4">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -2009,7 +2009,7 @@ dialog.settings[open]{overflow-x:hidden!important;overscroll-behavior-x:none}
     </ul>
     <h4 class="how-sub">【見るには】</h4>
     <ul>
-      <li>自分のカード：<b>飼い主プロフィール</b>の「<b>公開プロフィールカードを見る</b>」から。</li>
+      <li>自分のカード：<b>飼い主プロフィール</b>の「<b>みんなに見えるカード</b>」から。</li>
       <li>ほかの人のカード：<b>みんなのコーデ</b>で名前を押すと見られるよ。カードの<b>お部屋を見に行く</b>でその人のお部屋へ、<b>フレンドになる</b>でフレンドになれるよ。</li>
     </ul>
     <h4 class="how-sub">【書くには】</h4>
@@ -2021,7 +2021,7 @@ dialog.settings[open]{overflow-x:hidden!important;overscroll-behavior-x:none}
   </details>
   <details class="how-to"><summary><span class="gd-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11a3.2 3.2 0 1 0 0-6.4A3.2 3.2 0 0 0 9 11z M3.5 19.5c.5-3.3 2.7-5.3 5.5-5.3s5 2 5.5 5.3 M16 4.8a3 3 0 0 1 0 5.9 M17.5 14.4c1.8.6 2.8 2.4 3 5.1"/></svg></span><span class="gd-t"><b>交流</b><small>ほかの飼い主さん</small></span><i class="gd-chev" aria-hidden="true"></i></summary><ol>
     <li>お散歩マップの<b>ほかの飼い主</b>で、みんなのプロフィールとお部屋を見に行けるよ。</li>
-        <li>自分の<b>フレンドID</b>（6文字）は<b>プロフィールカード</b>にのってるよ（飼い主プロフィールの「公開プロフィールカードを見る」から）。友だちに教えてね。</li>
+        <li>自分の<b>フレンドID</b>（6文字）は<b>プロフィールカード</b>にのってるよ（飼い主プロフィールの「みんなに見えるカード」から）。友だちに教えてね。</li>
     <li>ほかの飼い主のページで<b>フレンドIDで探す</b>と、その人に会いに行けるよ。<b>フレンドになる</b>を押すと、「フレンド」のタブに出るよ。ほかのみんなは「みんなの広場」のタブにいるよ。</li>
     <li>フレンドがまだいないときは、<b>お友だちを招待する</b>で、自分のフレンドIDとゲームのリンクを友だちに送れるよ。</li>
     <li>だれかがあなたを<b>フレンドに追加</b>すると、ゲームを開いたときにお知らせが出るよ。「フレンドになる」でフレンドを返したり、「会いに行く」でその人の部屋を見に行けるよ。<b>お知らせ</b>（ベルのボタン）にも30日残るよ。</li>
@@ -2199,7 +2199,7 @@ dialog.settings[open]{overflow-x:hidden!important;overscroll-behavior-x:none}
     </div>
   </div>
   <div class="card-tools"><button class="tool-simple" id="card-dress" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3l3 2 3-2 2 4-2 2 4 10H5l4-10-2-2z"/></svg><span>着せ替え</span></button><button class="tool-simple" id="card-room" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11V8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v3"/><path d="M3 12a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v5H3z"/><path d="M6 17v2M18 17v2"/></svg><span>お部屋</span></button><button class="tool-simple" id="card-settings" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><rect x="8" y="8" width="8" height="8" rx="1.5"/></svg><span>フレーム</span></button><button class="tool-simple" id="card-zukan" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6c3-1.5 6-1.5 9 0v13c-3-1.5-6-1.5-9 0z"/><path d="M21 6c-3-1.5-6-1.5-9 0v13c3-1.5 6-1.5 9 0z"/></svg><span>図鑑</span></button><button class="tool-simple" id="card-guide" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8h10a4 4 0 0 1 4 4v1a4 4 0 0 1-7 2.6h-4A4 4 0 0 1 3 13v-1a4 4 0 0 1 4-4z"/><path d="M8 10.5v3M6.5 12h3"/><circle cx="15.5" cy="11.5" r=".6"/><circle cx="17" cy="13" r=".6"/></svg><span>遊び方</span></button><button class="tool-simple" id="card-share" type="button" aria-label="SNSでシェア"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4M8.2 13.2l7.6 4"/></svg><span>SNS</span></button></div>
-  <button class="card-pubopen" id="card-pubopen" type="button"><span class="cpo-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.4" y="5" width="19.2" height="14" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="5.4" y="8.2" width="6.4" height="7.6" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8.6" cy="10.9" r="1.35" fill="currentColor"/><path d="M6.4 15.1c.3-1.4 1.1-2.1 2.2-2.1s1.9.7 2.2 2.1z" fill="currentColor"/><path d="M14.2 10.2h4.6M14.2 13.6h4.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><span>公開プロフィールカードを見る</span><span class="cpo-go" aria-hidden="true">›</span></button>
+  <button class="card-pubopen" id="card-pubopen" type="button"><span class="cpo-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.4" y="5" width="19.2" height="14" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="5.4" y="8.2" width="6.4" height="7.6" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8.6" cy="10.9" r="1.35" fill="currentColor"/><path d="M6.4 15.1c.3-1.4 1.1-2.1 2.2-2.1s1.9.7 2.2 2.1z" fill="currentColor"/><path d="M14.2 10.2h4.6M14.2 13.6h4.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><span class="cpo-txt"><b>みんなに見えるカード</b><small>フレンドIDもここで見られるよ</small></span><span class="cpo-go" aria-hidden="true">›</span></button>
   <label class="card-comment-label" hidden>ひとこと<input id="card-comment" type="text" maxlength="30" placeholder="ひとことを書いてね"></label>
   <div class="card-save-row" hidden><span class="card-save-status" id="card-save-status" role="status"></span><button class="pill card-save" id="card-save" type="button" disabled>保存済み ✓</button></div>
   <h3 class="pr-head">プレイ記録<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><rect x="4" y="11" width="4" height="9" rx="1.5"/><rect x="10" y="5" width="4" height="15" rx="1.5"/><rect x="16" y="9" width="4" height="11" rx="1.5"/></svg></h3>
@@ -7588,6 +7588,15 @@ dialog#gender-pick .gender-note{margin:14px 0 0!important;padding-top:9px;backgr
 #room-editor .room-savebar #room-save::before,#room-editor .room-savebar #room-save::after{display:none!important}
 #room-editor .room-savebar #room-save:disabled{color:#8fb1c9!important;border-color:#d6e6f2!important;opacity:1!important}
 #room-editor .room-savebar #room-save-status{top:calc(54px - 71.4vw)!important;left:60px!important;right:60px!important;text-align:center}
+
+/* プロフィール: みんなに見えるカード = one wide white button like the 6 tool cards (owner 12/12) */
+#owner-card .card-pubopen{gap:10px!important;margin:2px 0 12px!important;padding:8px 14px 8px 12px!important;min-height:64px;border-radius:18px!important;background:#fff!important;box-shadow:0 4px 14px #8fbfe022!important;color:#52758e!important}
+#owner-card .card-pubopen .cpo-ic{width:34px!important;height:34px!important;color:#e2a6c2!important}
+#owner-card .card-pubopen .cpo-ic svg{width:26px!important;height:26px!important}
+#owner-card .card-pubopen .cpo-txt{flex:1;display:grid;gap:1px;min-width:0}
+#owner-card .card-pubopen .cpo-txt b{font-size:14px;font-weight:800;color:#52758e;line-height:1.3}
+#owner-card .card-pubopen .cpo-txt small{font-size:11.5px;font-weight:700;color:#93abbd;line-height:1.3}
+#owner-card .card-pubopen .cpo-go{font-size:20px;color:#e2a6c2}
 </style>
 </body>
 </html>
