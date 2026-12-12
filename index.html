@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="3cbb7df">
+<meta name="nyawa-build" content="f372a61">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -2870,6 +2870,18 @@ function scheduleNyMusic(){
     musicStep=(musicStep+1)%64;
     noteTime+=nyBeat/2;
   }
+}
+// after the splash (owner 12/12: not cut off — let it ring and fade): the お正月 tune keeps playing while it fades out
+// over ~3.5s, then the usual BGM comes back in softly
+function nyFadeOut(){
+  if(musicTimer===undefined||musicSong!=='shogatsu'){musicSong=CALM;return;}
+  const bus=musicBus,now=audio.currentTime;
+  bus.gain.cancelScheduledValues(now);bus.gain.setValueAtTime(bus.gain.value,now);bus.gain.linearRampToValueAtTime(.0001,now+3.5);
+  setTimeout(()=>{
+    if(musicSong!=='shogatsu') return;
+    stopMusic();musicSong=CALM;startMusic();
+    if(musicBus){const t=audio.currentTime;musicBus.gain.setValueAtTime(.0001,t);musicBus.gain.linearRampToValueAtTime(1,t+2.5);}
+  },3600);
 }
 // splash jingle: 「てぃん…てぃろりろりろりん」 — one high pluck, then a rippling koto run down the 都節 scale, ending on a ringing note
 function nyJingle(){
@@ -6647,7 +6659,7 @@ function finishLaunch(){
     // music only during the splash (owner 12/12): 「てぃん…てぃろりろりろりん」, then the お正月 tune, back to the usual BGM after
     const music=()=>{if(played) return;played=true;d.classList.remove('mute');try{setSong('rest');nyJingle();songT=setTimeout(()=>{if(!done) setSong('shogatsu');},1300);}catch{}
       clearTimeout(tm);tm=setTimeout(end,5200);};
-    const end=()=>{if(done) return;done=true;clearTimeout(tm);clearTimeout(songT);try{setSong(CALM);}catch{}d.classList.add('out');setTimeout(()=>{d.close();d.classList.remove('out','go','mute');document.dispatchEvent(new Event('nyan:home-ready'));},500);};
+    const end=()=>{if(done) return;done=true;clearTimeout(tm);clearTimeout(songT);try{nyFadeOut();}catch{}d.classList.add('out');setTimeout(()=>{d.close();d.classList.remove('out','go','mute');document.dispatchEvent(new Event('nyan:home-ready'));},500);};
     // iPhone can't make sound before the first tap: then the first tap starts the music (and the splash stays a bit longer), the next tap skips
     d.onclick=()=>{if(!played&&!(muted&&!musicEnabled)){try{unlock();}catch{}setTimeout(()=>{if(!done&&soundOn()) music();else end();},150);}else end();};
     {const sp=get('ny-sp');sp.replaceChildren();const col=['#ffd36b','#ff9cc8','#fff','#ffb3d1'];
