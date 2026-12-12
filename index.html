@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="d73e8a7">
+<meta name="nyawa-build" content="a6c3e90">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -6408,6 +6408,8 @@ function advanceStage(){
   if(!get('play-area').hidden) status.focus({preventScroll:true});
 }
 get('stage-result-next').onclick=advanceStage;
+// 次へ button is gone (owner 12/12): if the result window gets closed some other way (back key etc.), show it again
+stageResult.addEventListener('close',()=>setTimeout(()=>{if(cleared&&!busy&&!get('play-area').hidden&&!document.querySelector('dialog[open]')) showStageResult();},300));
 get('stage-result-retry').onclick=()=>{
   stageResult.close();
   reset();
@@ -7474,6 +7476,7 @@ body[data-screen=home] .animal-option{filter:drop-shadow(3px 0 0 #fff) drop-shad
 /* soft white edge under the page titles (owner 12/12) */#owner-editor .owner-head,#shop .shop-top{-webkit-mask-image:linear-gradient(#0000,#000 22px);mask-image:linear-gradient(#0000,#000 22px)}#room-editor .dlg-nav{top:calc(env(safe-area-inset-top) + 11px)!important}#room-editor[open]{padding-top:calc(env(safe-area-inset-top) + 13px)!important}
 #room-editor .room-head{background:url(ui/town-strip.webp) repeat-x left 0 top 22px/auto 44px,linear-gradient(#fff,#eaf4ff 26px)!important}   /* soft edge under the title (owner 12/12) */
 main:has(#play-area:not([hidden])):has(#wan[hidden]) #game-section .footer:has(#next:not([hidden])){margin-top:26px!important}   /* 次へ below the board frame (owner 12/12) */
+#next{display:none!important}   /* owner 12/12: the result window has 次のステージ */
 </style>
 </body>
 </html>
