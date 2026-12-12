@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="8e76791">
+<meta name="nyawa-build" content="299b760">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -1595,6 +1595,11 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
 #owner-card .card-hero{align-items:stretch!important}
 #owner-card .card-hero>.card-name{display:flex!important;flex-direction:column!important;align-self:stretch!important}
 #owner-card #open-walk.img-btn{margin:auto 0 calc(9px - 2.7%)!important;max-width:100%;border-radius:0!important;overflow:visible!important}
+#owner-card .card-tools{gap:10px!important;row-gap:10px!important;margin:6px 0 12px!important}
+#owner-card .card-tools .tool-simple{all:unset;box-sizing:border-box;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:64px;background:#fff;border-radius:18px;box-shadow:0 4px 14px #8fbfe022;color:#52758e;font-size:13px;font-weight:700;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#owner-card .tool-simple svg{width:24px;height:24px;fill:none;stroke:#e2a6c2;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#owner-card .tool-simple:active{transform:scale(.96)}
+#owner-card .tool-simple:focus-visible{outline:2px solid #ecbfd2;outline-offset:2px}
 </style>
 </head>
 <body data-screen="home">
@@ -2066,7 +2071,7 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
       <div class="card-town" aria-hidden="true"></div><button class="primary visit-open" id="open-walk" type="button">お散歩</button>
     </div>
   </div>
-  <div class="card-tools"><button class="pill" id="card-dress" type="button">着せ替え</button><button class="pill" id="card-room" type="button">お部屋</button><button class="pill" id="card-settings" type="button">フレーム</button><button class="pill" id="card-zukan" type="button">図鑑</button><button class="pill" id="card-guide" type="button">遊び方</button><button class="pill share-btn" id="card-share" type="button" aria-label="SNSでシェア"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 16.1c-.8 0-1.5.3-2 .8l-7.1-4.1c.1-.3.1-.5.1-.8s0-.5-.1-.8l7-4.1c.5.5 1.3.8 2.1.8 1.7 0 3-1.3 3-3s-1.3-3-3-3-3 1.3-3 3c0 .3 0 .5.1.8L8 9.8C7.5 9.3 6.8 9 6 9c-1.7 0-3 1.3-3 3s1.3 3 3 3c.8 0 1.5-.3 2-.8l7.1 4.2c-.1.2-.1.5-.1.7 0 1.6 1.3 2.9 2.9 2.9s2.9-1.3 2.9-2.9-1.2-3-2.8-3z"/></svg><span>SNS</span></button></div>
+  <div class="card-tools"><button class="tool-simple" id="card-dress" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3l3 2 3-2 2 4-2 2 4 10H5l4-10-2-2z"/></svg><span>着せ替え</span></button><button class="tool-simple" id="card-room" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11V8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v3"/><path d="M3 12a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v5H3z"/><path d="M6 17v2M18 17v2"/></svg><span>お部屋</span></button><button class="tool-simple" id="card-settings" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><rect x="8" y="8" width="8" height="8" rx="1.5"/></svg><span>フレーム</span></button><button class="tool-simple" id="card-zukan" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6c3-1.5 6-1.5 9 0v13c-3-1.5-6-1.5-9 0z"/><path d="M21 6c-3-1.5-6-1.5-9 0v13c3-1.5 6-1.5 9 0z"/></svg><span>図鑑</span></button><button class="tool-simple" id="card-guide" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8h10a4 4 0 0 1 4 4v1a4 4 0 0 1-7 2.6h-4A4 4 0 0 1 3 13v-1a4 4 0 0 1 4-4z"/><path d="M8 10.5v3M6.5 12h3"/><circle cx="15.5" cy="11.5" r=".6"/><circle cx="17" cy="13" r=".6"/></svg><span>遊び方</span></button><button class="tool-simple" id="card-share" type="button" aria-label="SNSでシェア"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4M8.2 13.2l7.6 4"/></svg><span>SNS</span></button></div>
   <button class="card-pubopen" id="card-pubopen" type="button"><span class="cpo-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.4" y="5" width="19.2" height="14" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="5.4" y="8.2" width="6.4" height="7.6" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8.6" cy="10.9" r="1.35" fill="currentColor"/><path d="M6.4 15.1c.3-1.4 1.1-2.1 2.2-2.1s1.9.7 2.2 2.1z" fill="currentColor"/><path d="M14.2 10.2h4.6M14.2 13.6h4.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><span>公開プロフィールカードを見る</span><span class="cpo-go" aria-hidden="true">›</span></button>
   <label class="card-comment-label" hidden>ひとこと<input id="card-comment" type="text" maxlength="30" placeholder="ひとことを書いてね"></label>
   <div class="card-save-row" hidden><span class="card-save-status" id="card-save-status" role="status"></span><button class="pill card-save" id="card-save" type="button" disabled>保存済み ✓</button></div>
@@ -4918,7 +4923,6 @@ function renderZukan(){
     return b;
   }));
 }
-for(const [id,img] of [['card-dress','dress'],['card-room','room'],['card-settings','frame'],['card-zukan','zukan'],['card-guide','guide']]){const b=get(id);b.classList.add('img-btn');b.style.backgroundImage=`url(ui/btn-${img}.webp?b2)`;b.setAttribute('aria-label',b.textContent);}
 get('open-walk').classList.add('img-btn');get('open-walk').setAttribute('aria-label','お散歩');
 get('card-zukan').onclick=()=>{ownerCard.close();openZukan();};
 const guide=get('guide');
