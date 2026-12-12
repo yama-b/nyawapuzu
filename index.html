@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="d7aeb21">
+<meta name="nyawa-build" content="c60a0b0">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -1684,8 +1684,8 @@ dialog form[method=dialog]>.pill:focus-visible,#ti-close:focus-visible,#shot-clo
 #profile #frame-options .profile-option:not(:disabled) .avatar.avatar{width:min(54px,14vw)!important}
 dialog.settings[open]{overflow-x:hidden!important;overscroll-behavior-x:none}
 #profile#profile#profile.settings[open],#level-map#level-map#level-map.settings[open],#zukan#zukan#zukan.settings[open],#owner-card#owner-card#owner-card.settings[open],#footprints#footprints#footprints.settings[open],#visit-list#visit-list#visit-list.settings[open],#photo-studio#photo-studio#photo-studio.settings[open],#pub-card#pub-card#pub-card.settings[open],#guide#guide#guide.settings[open],#walk#walk#walk.settings[open],#gacha-hub#gacha-hub#gacha-hub.settings[open],#visit-card#visit-card#visit-card.settings[open]{margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;outline:none!important;width:100vw!important;max-width:none!important;height:100dvh!important;max-height:none!important;inset:0!important;padding:calc(env(safe-area-inset-top) + 10px) 20px calc(env(safe-area-inset-bottom) + 18px)!important}
-#zukan-grid .zukan-card canvas{width:74px!important;height:74px!important;margin:6px 0 4px;border-radius:0!important;background:none!important;box-shadow:none!important;filter:drop-shadow(0 3px 4px #8fbfe033)}
-.zukan-card{position:relative}.zk-info{position:absolute;left:6px;right:6px;top:8px;height:82px;display:grid;align-content:center;justify-items:center;gap:2px;text-align:center;opacity:0;transform:scale(.9);transition:opacity .2s,transform .2s;pointer-events:none}.zk-info i{font-style:normal;font-size:9.5px;color:#7f9bb2;background:#fff;border-radius:99px;padding:1px 7px;box-shadow:0 0 0 1px #ecbfd2}.zk-info b{font-size:12.5px;color:#c0729a;line-height:1.2;margin:2px 0}.zk-info em{font-style:normal;font-size:10.5px;color:#52758e;line-height:1.35;font-weight:700}#zukan-grid .zukan-card canvas{transition:opacity .2s}#zukan-grid .zukan-card.show-info canvas{opacity:.18}.zukan-card.show-info .zk-info{opacity:1;transform:none}
+#zukan-grid .zukan-card canvas{width:86px!important;height:86px!important;margin:6px 0 4px;border-radius:0!important;background:none!important;box-shadow:none!important;filter:drop-shadow(0 3px 4px #8fbfe033)}
+.zukan-card{position:relative}.zk-info{position:absolute;left:6px;right:6px;top:8px;height:90px;display:grid;align-content:center;justify-items:center;gap:2px;text-align:center;opacity:0;transform:scale(.9);transition:opacity .2s,transform .2s;pointer-events:none}.zk-info i{font-style:normal;font-size:9.5px;color:#7f9bb2;background:#fff;border-radius:99px;padding:1px 7px;box-shadow:0 0 0 1px #ecbfd2}.zk-info b{font-size:12.5px;color:#c0729a;line-height:1.2;margin:2px 0}.zk-info em{font-style:normal;font-size:10.5px;color:#52758e;line-height:1.35;font-weight:700}#zukan-grid .zukan-card canvas{transition:opacity .2s}#zukan-grid .zukan-card.show-info canvas{opacity:.18}.zukan-card.show-info .zk-info{opacity:1;transform:none}
 </style>
 </head>
 <body data-screen="home">
@@ -5025,6 +5025,18 @@ function addPops(cells,set){
 let zukanMode='cat';
 const zukan=get('zukan');
 function openZukan(){zukanMode=animal;zukan.showModal();renderZukan();}
+// 図鑑: every pet drawn at the same scale (one crop for the whole sheet), so wide-eared dogs don't look smaller
+const zukanBox={};
+function drawZukanPet(canvas,piece){
+  const sheet=bodySheets[piece.kind];if(!(sheet.complete&&sheet.naturalWidth)){drawSpriteFitted(canvas,piece,true);return;}
+  const z=sheet.naturalHeight,cells=Math.round(sheet.naturalWidth/z);
+  if(!zukanBox[piece.kind]){const t=document.createElement('canvas');t.width=sheet.naturalWidth/2;t.height=z/2;const x=t.getContext('2d',{willReadFrequently:true});x.drawImage(sheet,0,0,t.width,t.height);
+    const h=z/2,d=x.getImageData(0,0,t.width,h).data;let x0=h,y0=h,x1=0,y1=0;
+    for(let y=0;y<h;y++)for(let X=0;X<t.width;X++) if(d[(y*t.width+X)*4+3]>40){const cx=X%h;if(cx<x0)x0=cx;if(cx>x1)x1=cx;if(y<y0)y0=y;if(y>y1)y1=y;}
+    zukanBox[piece.kind]={x0:x0*2,y0:y0*2,w:(x1-x0+1)*2,h:(y1-y0+1)*2};}
+  const b=zukanBox[piece.kind],k=Math.min(128/b.w,128/b.h);canvas.width=canvas.height=128;
+  canvas.getContext('2d').drawImage(sheet,piece.cell*z+b.x0,b.y0,b.w,b.h,(128-b.w*k)/2,128-b.h*k,b.w*k,b.h*k);
+}
 function renderZukan(){
   for(const b of get('zukan-tabs').children){b.setAttribute('aria-pressed',String(b.dataset.mode===zukanMode));b.onclick=()=>{zukanMode=b.dataset.mode;renderZukan();};}
   const list=zukanMode==='dog'?dogs:nyanCats, p=pops();
@@ -5032,7 +5044,7 @@ function renderZukan(){
   get('zukan-note').textContent=`会えた子 ${met} / ${list.length}　（パズルで消すと「なかよし」が増えるよ。タップすると、応援する子にしたときのお手伝いが見られるよ）`;
   get('zukan-grid').replaceChildren(...list.map(c=>{
     const n=p[zukanMode+':'+c.id]||0, b=document.createElement('button');b.type='button';b.className='zukan-card'+(n?'':' unknown');
-    const cv=document.createElement('canvas');cv.style.setProperty('--c',n?c.tile:'#eef4f9');drawSpriteFitted(cv,c,true);
+    const cv=document.createElement('canvas');cv.style.setProperty('--c',n?c.tile:'#eef4f9');drawZukanPet(cv,c);
     if(!n){const x=cv.getContext('2d');x.globalCompositeOperation='source-in';x.fillStyle='#c3d3e0';x.fillRect(0,0,cv.width,cv.height);}
     const name=document.createElement('span');name.textContent=n?c.name:'？？？';
     const sm=document.createElement('small');sm.textContent=n?`なかよし ${n}`:'まだ会ってないよ';
