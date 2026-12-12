@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="5e694b4">
+<meta name="nyawa-build" content="bc13e4e">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -1680,6 +1680,8 @@ dialog form[method=dialog]>.pill:focus-visible,#ti-close:focus-visible,#shot-clo
 #profile #frame-options .profile-option .avatar[data-fi]{margin:2px 0 0!important}
 #profile #icon-options .profile-option>span:not(.avatar),#profile #frame-options .profile-option>span:not(.avatar){line-height:1.2;font-size:min(11.5px,2.95vw)!important}
 #profile #icon-options .profile-option>span.po-long,#profile #frame-options .profile-option>span.po-long{font-size:min(10px,2.6vw)!important}
+#profile #frame-options .profile-option>span:nth-child(2){display:none!important}
+#profile #frame-options .profile-option:not(:disabled) .avatar.avatar{width:min(54px,14vw)!important}
 </style>
 </head>
 <body data-screen="home">
@@ -3007,6 +3009,7 @@ const poPager=(()=>{
   return {draw};
 })();
 for(const c of profileChoices){const l=c.button.children[1];if(l&&l.textContent.length>=7) l.classList.add('po-long');}
+for(const c of profileChoices) if(c.kind==='frame') c.button.setAttribute('aria-label',c.item.name);
 poPager.draw();
 // the face sheets load later: draw the icons again once they arrive
 for(const sheet of Object.values(spriteSheets)) sheet.addEventListener('load',()=>{
