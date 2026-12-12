@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="fee743c">
+<meta name="nyawa-build" content="6a4279c">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -67,13 +67,13 @@ main{max-width:1024px;margin:auto;padding:32px 24px 36px}.top{display:flex;justi
   53%{transform:translateY(-7px) scale(1.03);opacity:1}
   100%{transform:translateY(-2px) scale(.45);opacity:0}
 }.tile.fall{animation:fall .25s ease-out}@keyframes fall{from{transform:translateY(-24%);opacity:.35}to{transform:none;opacity:1}}.footer{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px}.status{margin:0;font-size:14px;color:#1e4261}.finish{inset:0;position:absolute;display:grid;place-content:center;justify-items:center;text-align:center;gap:14px;background:#fffcfdf4;border-radius:30px;z-index:1}.finish[hidden]{display:none}.finish h2,.finish p{margin:0}.primary{background:#347bae;color:white;border:0;border-radius:100px;padding:10px 20px}
-@media(max-width:720px){main{padding:15px 12px 20px;max-width:480px}.top{margin-bottom:10px}.layout{display:flex;flex-direction:column;gap:12px}.intro,.game{width:100%}.intro{padding:1px 5px 0}.hero{display:none}h1{font-size:35px;margin:4px 0 7px;letter-spacing:-.05em}h1 span{display:inline}.description{font-size:14px;line-height:1.55;margin:0 0 7px}.legend{gap:5px}.voice{display:flex;align-items:center;padding:0 6px 0 3px;min-width:0}.voice canvas{width:25px;height:25px}.tile{border-radius:7px}.stats{margin-bottom:8px}.footer{margin-top:8px}.pill{padding:6px 10px}}
+@media(min-width:0px){main{padding:15px 12px 20px;max-width:480px}.top{margin-bottom:10px}.layout{display:flex;flex-direction:column;gap:12px}.intro,.game{width:100%}.intro{padding:1px 5px 0}.hero{display:none}h1{font-size:35px;margin:4px 0 7px;letter-spacing:-.05em}h1 span{display:inline}.description{font-size:14px;line-height:1.55;margin:0 0 7px}.legend{gap:5px}.voice{display:flex;align-items:center;padding:0 6px 0 3px;min-width:0}.voice canvas{width:25px;height:25px}.tile{border-radius:7px}.stats{margin-bottom:8px}.footer{margin-top:8px}.pill{padding:6px 10px}}
 @media(prefers-reduced-motion:reduce){.tile{transition:none}.tile.fall,.tile.clear{animation:none}.tile.clear{opacity:0}}
 
 .stagebar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;padding:0 2px}.stagebar strong{font-size:16px}.stage-info{display:grid;gap:2px}.stage-info span{font-size:13px;color:#284b62;text-shadow:0 1px 3px #fff,0 0 8px #fff}.flower{color:#42779d}.flower[aria-pressed="true"]{background:#ffdfed;border-color:#c9538e}.flower:disabled{opacity:.65;cursor:default}.tile.empty{background:transparent;box-shadow:none;cursor:default}.tile.empty canvas{visibility:hidden}.tile.isolated{background:#fff7c09c;box-shadow:inset 0 0 0 2px #fff7c0}.status{min-height:2.75em;display:flex;align-items:center}.actions{display:flex;justify-content:flex-end;gap:6px;flex-wrap:wrap}.primary{white-space:nowrap}.cleared{color:#467ea6}.cleared :is(span,strong){color:inherit}.status,.stagebar strong,.stat{text-shadow:0 1px 3px #fff,0 0 8px #fff}.status.game-over{color:#873853;font-weight:900}.status:focus{outline:0}.board .tile:not(:disabled):hover{filter:brightness(1.06)}
-@media(max-width:720px){.stagebar{margin-bottom:6px}.primary{padding:6px 10px}.stat strong{font-size:20px}.status{font-size:13px}}
+@media(min-width:0px){.stagebar{margin-bottom:6px}.primary{padding:6px 10px}.stat strong{font-size:20px}.status{font-size:13px}}
 .tile.selected{background:#fff2ba;box-shadow:inset 0 0 0 3px #ffbc54;transform:scale(.94)}
-@media(max-width:720px){.intro{display:contents}.intro h1,.intro .description{margin:0}.intro .description{margin-top:-7px}.legend{order:2;padding:2px 4px}}
+@media(min-width:0px){.intro{display:contents}.intro h1,.intro .description{margin:0}.intro .description{margin-top:-7px}.legend{order:2;padding:2px 4px}}
 
 .header-actions{display:flex;align-items:center;gap:6px}.profile-button{display:flex;align-items:center;gap:6px;min-height:44px;padding:3px 10px 3px 4px;border-color:#27648b;background:#28688e;color:#fff;font-weight:800;white-space:nowrap}.profile-button:hover{background:#1e5578}
 .profile{width:min(460px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto}.profile label{padding:0}.profile input[type=text]{color:inherit;font:inherit;min-width:0;width:62%;height:auto;padding:7px 9px;border:1px solid #a9cada;border-radius:9px;background:#fff}.profile h3{font-size:15px;margin:14px 0 6px}.profile-summary{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:12px;margin-bottom:12px}.profile-summary p{font-size:14px;line-height:1.5;margin:0}
@@ -281,7 +281,7 @@ body[data-animal] .animal-option[aria-pressed=true]{border-color:#96c8ec;box-sha
 body[data-animal] .nyan-title{color:#8cc6f0;text-shadow:0 3px 0 #fff,0 -3px 0 #fff,3px 0 0 #fff,-3px 0 0 #fff,2px 2px 0 #fff,-2px 2px 0 #fff,2px -2px 0 #fff,-2px -2px 0 #fff,0 7px 0 #cce7fa}
 body[data-animal] .footer{flex-direction:column;align-items:stretch;gap:8px}body[data-animal] .actions{max-width:none;justify-content:center;order:1}body[data-animal] .status{order:2;min-height:2.4em}
 body[data-animal] .voice{font-size:12px}
-@media(max-width:720px){body[data-animal] .stat strong{font-size:19px}body[data-animal] .actions .pill{padding:6px 10px}body[data-animal] .board-area::before,body[data-animal] .board-area::after{width:34px;height:30px;top:-12px}}
+@media(min-width:0px){body[data-animal] .stat strong{font-size:19px}body[data-animal] .actions .pill{padding:6px 10px}body[data-animal] .board-area::before,body[data-animal] .board-area::after{width:34px;height:30px;top:-12px}}
 
 /* ---- Top screen: pale sky blue for both modes ---- */
 body[data-screen=home]{background:
@@ -7339,6 +7339,7 @@ function openRanking(){
   get('rank-pop').showModal();get('rank-pop').scrollTop=0;
 }
 const NEWS=[
+  {d:'2026-12-12',t:'男の子もチョーカーが付けられるよ',b:'女の子と同じ3つのチョーカー（ブラック・リボン・すみれベルト）を、男の子も着せ替えの「ネックレス」で付けられるようになったよ。iPadの大きな画面でも、パズルが真ん中に見やすく出るようになったよ。'},
   {d:'2026-12-12',t:'季節のプレゼントが届くよ',b:'毎年12月24日はクリスマスプレゼント（300コイン）、1月1日はお年玉（1000コインとガチャチケット2枚）！プロフィールカードに誕生日を登録すると、誕生日に500コインのプレゼントが届くよ。'},
   {d:'2026-12-12',t:'雪のおとぎ話に星のお部屋家具',b:'雪のおとぎ話の家具ガチャに、星のソファ・サイドテーブル・ローテーブル・鳥かごランプ・月と星のラグ・ねこベッドが入ったよ（すみれ・ピンク・ホワイト・みずいろの4色）。ねこベッドは新しい「ペットベッド」だよ。'},
   {d:'2026-12-12',t:'ショップにテーブルとソファが入ったよ',b:'ショップに、新しく「テーブル」が仲間入り！みずいろのプリンセステーブルと、プリンセスソファ（みずいろ・ラベンダー）が買えるよ。テーブルは模様替えの「ソファ」の中にあって、ソファと一緒に置けるよ。'},
