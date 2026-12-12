@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="a4f05f2">
+<meta name="nyawa-build" content="1688a15">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -4198,7 +4198,7 @@ const GACHA_THEMES=[
    look:{gender:0,front:10,back:8,setup:12,eyes:6,brow:12,mouth:13,illust:false},room:{set:17,view:22},
    clothes:[],
    furniture:['set-17','view-22','wall-22','bed-9','sofa-16','lamp-3','rug-11','floor-47','floor-57','floor-18']},
-  {id:'shogatsu',title:'晴れ着のお正月',start:'2026-12-15',again:[],
+  {id:'shogatsu',title:'晴れ着のお正月',start:'2026-12-15',hero:'ui/banner/hero-shogatsu.webp?h1',promo:'ui/banner/shogatsu-promo.webp?p1',again:[],
    pal:{b1:'#f7c6c9',b2:'#fff6ea',b3:'#f2d48a',t1:'#e0525f',t2:'#a8323e',rib:'#d9b35a',star:'#fff3c4'},pet:'dog:shiba',
    look:{gender:0,front:10,back:8,setup:34,hairacc:18,eyes:6,brow:12,mouth:13,illust:false},room:{set:19},
    clothes:['girl-setup-34','girl-setup-35','girl-setup-36','girl-setup-37','girl-setup-38','boy-setup-35','boy-setup-36','boy-setup-37','boy-setup-38','boy-setup-39'],
@@ -4446,6 +4446,18 @@ function renderHub(){
     const c=document.createElement('div');c.className='gh-theme';
     const u=hubUntil(t), h=document.createElement('div');h.className='gh-theme-h';
     const tt=document.createElement('b');tt.textContent=t.title;const uu=document.createElement('small');uu.textContent=(t.run.revival?'復刻・':'')+u.text;if(u.soon) uu.className='soon';h.append(tt,uu);
+    if(t.hero){   // owner art 16:9 with two drawn pills: tap left = 服ガチャ, right = 家具ガチャ (owner 12/12)
+      const hero=document.createElement('div');hero.className='gh-hero';
+      const im=document.createElement('img');im.src=t.hero;im.alt=t.title;hero.append(im);
+      const foot=document.createElement('div');foot.className='gh-hero-foot';
+      for(const k of ['clothes','furniture']){
+        if(!t[k].length) continue;const st=hubStats(t,k);
+        const b=document.createElement('button');b.type='button';b.className='gh-hero-btn '+k;
+        b.innerHTML=`<span>${kindLabel(k)}</span>`;b.setAttribute('aria-label',`${t.title} ${kindLabel(k)}`);b.onclick=()=>openShop(k,true,t);hero.append(b);
+        const n=document.createElement('button');n.type='button';n.className=st.left?'':'done';n.textContent=st.left?`残り ${st.left} / ${st.total}`:'コンプリート！';n.onclick=b.onclick;foot.append(n);
+      }
+      c.classList.add('has-hero');c.append(h,hero,foot);cards.push(c);continue;
+    }
     const g=document.createElement('div');g.className='gh-tiles';g.append(...tiles.map(x=>x.el));
     c.append(h,g);cards.push(c);
   }
@@ -7354,6 +7366,19 @@ body[data-screen=home] .animal-option{filter:drop-shadow(3px 0 0 #fff) drop-shad
 .gh-tile.has-tile small.done{color:#5f9a7c}
 
 /* 3 windows side by side (owner 12/12) */.room-window.tri.left{left:28%}.room-window.tri.right{left:72%}.room-window.tri:not([style*=width]){width:17.6%}
+/* お正月 gacha hero (owner 12/12): picture + the words on its two pills */
+#gacha-hub .gh-hero{position:relative;container-type:inline-size;margin:2px -6px 0;border-radius:14px;overflow:hidden;aspect-ratio:1672/941}
+#gacha-hub .gh-hero img{display:block;width:100%;height:100%}
+#gacha-hub .gh-hero-btn{position:absolute;top:61.9%;height:17%;padding:0;border:0;border-radius:99px;background:none;cursor:pointer;display:flex;align-items:center;justify-content:flex-start;-webkit-tap-highlight-color:transparent;transition:transform .12s}
+#gacha-hub .gh-hero-btn:active{transform:scale(.95)}
+#gacha-hub .gh-hero-btn.clothes{left:8.2%;width:24.5%;padding-left:9.2%}
+#gacha-hub .gh-hero-btn.furniture{left:67%;width:24.2%;padding-left:8.7%}
+#gacha-hub .gh-hero-btn span{flex:1;text-align:center;font:900 4.1cqw/1 "M PLUS Rounded 1c",sans-serif;color:#fff;letter-spacing:-.02em;white-space:nowrap;paint-order:stroke;-webkit-text-stroke:.75cqw #e84d82;text-shadow:0 .3cqw 0 #c23a6c}
+#gacha-hub .gh-hero-btn.furniture span{font-size:3.6cqw;-webkit-text-stroke-color:#3f7fd6;text-shadow:0 .3cqw 0 #2d62b3}
+#gacha-hub .gh-hero-foot{display:flex;justify-content:space-between;gap:8px;margin-top:8px}
+#gacha-hub .gh-hero-foot button{flex:0 1 44%;padding:6px 4px;border:0;border-radius:99px;background:#fdeef3;color:#d0577f;font:800 12px "M PLUS Rounded 1c",sans-serif;cursor:pointer}
+#gacha-hub .gh-hero-foot button+button{background:#eaf3fd;color:#3f78c4}
+#gacha-hub .gh-hero-foot button.done{background:#fff6d6;color:#b98a1d}
 </style>
 </body>
 </html>
