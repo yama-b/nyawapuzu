@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="34c5668">
+<meta name="nyawa-build" content="9cb2ee7">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -7905,6 +7905,10 @@ dialog#ny-splash.out::backdrop{opacity:0;transition:opacity .5s}
 @media (prefers-reduced-motion:reduce){#ny-splash.go .ny-wrap{animation:none;opacity:1;transform:none}#ny-splash.go .ny-rays,#ny-splash.go .ny-sp i{animation:none}#ny-splash.go .ny-s{animation:none;opacity:1}}
 </style>
 <style id="home-dancer-css">
+/* owner 12/18: smaller logo, everything (except the dancer) a bit higher */
+body[data-screen=home] #welcome .welcome-wordmark .nyawa-logo{width:min(74vw,330px)!important}
+body[data-screen=home] #welcome{margin-top:0!important;row-gap:12px!important}
+body[data-screen=home] #welcome .welcome-wordmark{margin-top:clamp(0px,1svh,8px)!important}
 /* owner 12/18: the player's own avatar dances (gently) at the bottom right of the home screen */
 .home-dancer{display:none}
 body[data-screen="home"] .home-dancer:not([hidden]){display:block;position:fixed;z-index:1;right:max(6px,env(safe-area-inset-right));bottom:calc(6px + env(safe-area-inset-bottom));width:min(34vw,170px);aspect-ratio:400/510;pointer-events:auto;cursor:pointer}
