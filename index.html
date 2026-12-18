@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="aef79cc">
+<meta name="nyawa-build" content="ca9c80c">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -8101,8 +8101,8 @@ dialog#arrow-pz::backdrop{background:#efe6ff}
 .ac-cube.out{opacity:0}
 .ac-f{position:absolute;left:calc(var(--s)/-2);top:calc(var(--s)/-2);width:var(--s);height:var(--s);box-sizing:border-box;border-radius:16%;background:var(--c);box-shadow:inset 0 0 0 2px #ffffffb0,inset 0 -3px 0 #0000001a;backface-visibility:hidden;-webkit-backface-visibility:hidden;cursor:pointer}
 .ac-f.sh1{filter:brightness(.93)}.ac-f.sh2{filter:brightness(.86)}
-.ac-f .dog{position:absolute;inset:16%;background:url(wan-heads.webp?v4) 0 0/1000% 100% no-repeat;pointer-events:none;opacity:.95}
-.ac-f .ar{position:absolute;inset:22%;pointer-events:none;filter:drop-shadow(0 1px 1px #0005)}
+.ac-f .dog{position:absolute;inset:10%;background:url(wan-heads.webp?v4) 0 0/1000% 100% no-repeat;pointer-events:none;opacity:.95}
+.ac-f .ar{position:absolute;inset:8%;pointer-events:none;filter:drop-shadow(0 .5px .8px #0004)}
 .ac-cube.bump{animation:ac-bump .3s ease-out}
 .ac-cube.hint .ac-f{box-shadow:inset 0 0 0 3px #ffcf4d,0 0 12px #ffd86b}
 .ac-msg{min-height:2.6em;text-align:center;font-weight:800;font-size:14px;background:#ffffffcc;border-radius:14px;padding:6px 14px;margin:0}
@@ -8137,8 +8137,9 @@ dialog#arrow-pz::backdrop{background:#efe6ff}
     {n:[0,-1,0],u:[1,0,0], v:[0,0,1], rot:'rotateX(90deg)',  sh:''},
     {n:[0,1,0], u:[1,0,0], v:[0,0,-1],rot:'rotateX(-90deg)', sh:'sh2'}];
   const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
-  const ARROW=a=>`<svg class="ar" viewBox="0 0 24 24" style="transform:rotate(${a}deg)"><circle cx="12" cy="12" r="11" fill="#ffffffee"/><path d="M18.5 12 12 5.6v3.9H5.5v5H12v3.9z" fill="#8a6fc0"/></svg>`;
-  const DOT='<svg class="ar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#ffffffee"/><circle cx="12" cy="12" r="5" fill="#8a6fc0"/></svg>';
+  // owner 12/18: no white disc — a thin arrow with a white outline so the わんこ shows through
+  const ARROW=a=>`<svg class="ar" viewBox="0 0 24 24" style="transform:rotate(${a}deg)"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M14 7l5 5-5 5" stroke="#fff" stroke-width="4.2"/><path d="M4 12h15M14 7l5 5-5 5" stroke="#7a5fa8" stroke-width="1.9"/></g></svg>`;
+  const DOT='<svg class="ar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="#7a5fa8" stroke="#fff" stroke-width="1.6"/></svg>';
   let save={stage:1};try{Object.assign(save,JSON.parse(localStorage.getItem(KEY))||{});}catch{}
   let N=3, S=48, blocks=new Map(), left=0, hearts=3, busy=false, over=false, rx=-28, ry=38;
   const dlg=get('arrow-pz'), board=get('ac-board'), scene=get('ac-scene'), msg=get('ac-msg'), done=get('ac-done');
