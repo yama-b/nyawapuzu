@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="506f4f7">
+<meta name="nyawa-build" content="9896df8">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -1722,6 +1722,7 @@ dialog.settings[open]{overflow-x:hidden!important;overscroll-behavior-x:none}
   <div class="first-steps" id="first-steps" hidden><img src="ui/first-steps.webp" width="900" height="442" alt="初めての方へ　1. パズルで遊んでコインをためよう　2. コインでガチャを回して、服や家具をゲット　3. 着せ替えやお部屋を、好きなように飾ろう"></div>
   <img class="home-team-logo" src="ui/chomu-banner.webp" width="800" height="183" alt="ちょむGAMES">
   <div class="home-dancer" id="home-dancer" role="button" tabindex="0" aria-label="アバターのダンス設定" hidden><canvas class="hd-low" width="400" height="510"></canvas><canvas class="hd-up" width="400" height="510"></canvas></div>
+  <button class="hd-bubble" id="hd-bubble" type="button" hidden></button>
 </section>
 <div class="layout" id="play-area" hidden>
 <section class="intro">
@@ -1928,7 +1929,7 @@ dialog.settings[open]{overflow-x:hidden!important;overscroll-behavior-x:none}
   </div><div class="gd-group gd-pink"><h3 class="gd-gh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 4 4 6.5l1.8 4 2.2-1V20h8V9.5l2.2 1 1.8-4L15.5 4c-.6 1.6-2 2.4-3.5 2.4S9.1 5.6 8.5 4z"/></svg>着せ替え・模様替え</h3>
   <details class="how-to"><summary><span class="gd-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 4 4 6.5l1.8 4 2.2-1V20h8V9.5l2.2 1 1.8-4L15.5 4c-.6 1.6-2 2.4-3.5 2.4S9.1 5.6 8.5 4z"/></svg></span><span class="gd-t"><b>アバター</b><small>着せ替えを楽しもう</small></span><i class="gd-chev" aria-hidden="true"></i></summary><ol>
     <li>プロフィールの<b>着せ替え</b>から、体・前髪・後ろ髪・顔（目・眉毛・口）・メイク・セットアップ・ヘアアクセ・帽子・メガネを選べるよ。</li>
-    <li><b>トップ画面のアバター</b>：トップ画面の右下で、自分のアバターが踊るよ（瞬きもするよ）。着せ替えを変えると、踊るアバターも変わるよ。着せ替えの「どっちにする？」の下で、表示する・しないと、ダンス5種類（ゆらゆら・ぴょんぴょん・ふりふり・ステップ・くるりん）が選べるよ。踊っているアバターをタップしても、この設定が開くよ。</li>
+    <li><b>トップ画面のアバター</b>：トップ画面の右下で、自分のアバターが踊るよ（瞬きもするよ）。着せ替えを変えると、踊るアバターも変わるよ。着せ替えの「どっちにする？」の下で、表示する・しないと、ダンス5種類（ゆらゆら・ぴょんぴょん・ふりふり・ステップ・くるりん）が選べるよ。踊っているアバターをタップしても、この設定が開くよ。アバターの横に、新しいガチャのお知らせの吹き出しがときどき出るよ（タップするとガチャへ）。</li>
     <li><b>メイク</b>（口紅のアイコン）：<b>アイメイク</b>（アイシャドウ7色：赤・コーラルピンク・ピンク・オレンジ・青・紫・黒）と<b>チーク</b>（5種類。ほっぺ照もここ）、<b>鼻光</b>（2種類）が選べるよ。鼻光はチークと重ねて使えるよ。女の子も男の子も、最初から全部使えるよ。目をつぶった形の目（つむり目・にっこり目など）のときは、アイシャドウも目をつぶった形になるよ。</li>
     <li>プロフィール・着せ替え・みんなのコーデなど、どの画面でもアバターがときどき自動で<b>瞬き</b>するよ。</li>
     <li><b>帽子</b>と<b>ヘアアクセ</b>は、着せ替えの上の絵を<b>指でドラッグ</b>すると位置を動かせて、<b>2本指でつまむ</b>と大きさを、<b>2本指でくるっと回す</b>と角度を変えられるよ（ー・＋・↺・↻ボタンでもOK）。アイテムごとに覚えておくよ。</li>
@@ -7916,6 +7917,12 @@ body[data-screen="home"].has-steps .home-dancer{display:none}
 .home-dancer,.home-dancer:focus,.home-dancer:focus-visible{outline:none!important;box-shadow:none!important;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 .home-dancer canvas{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 2px 3px #6d8fb055)}
 .home-dancer .hd-up{transform-origin:50% 70%}
+.hd-bubble{display:none}
+body[data-screen="home"] .hd-bubble:not([hidden]){display:block;position:fixed;z-index:2;max-width:min(52vw,230px);padding:8px 14px;border:2px solid #f6b9cf;border-radius:18px;background:#fff;color:#d2557f;font-weight:900;font-size:clamp(12px,3.6vw,15px);line-height:1.35;text-align:center;box-shadow:0 3px 0 #f8d3e0,0 4px 10px #c98aa233;opacity:0;transform:scale(.6);transform-origin:100% 100%;transition:opacity .35s,transform .35s cubic-bezier(.3,1.6,.5,1);-webkit-tap-highlight-color:transparent}
+body[data-screen="home"] .hd-bubble.on{opacity:1;transform:scale(1)}
+.hd-bubble::after{content:"";position:absolute;right:-10px;bottom:10px;width:14px;height:14px;background:#fff;border:2px solid #f6b9cf;border-left:0;border-top:0;transform:skewY(-30deg) rotate(-45deg);border-radius:0 0 4px 0}
+.hd-bubble b{color:#e0457a}
+@media (prefers-reduced-motion:reduce){.hd-bubble{transition:opacity .3s}}
 dialog#gender-pick[open]{margin-top:max(6px,env(safe-area-inset-top))!important;margin-bottom:auto!important}
 dialog#gender-pick .gp-dance{position:absolute!important;left:4%;right:4%;top:calc(100% + 10px);z-index:1;padding:10px 12px 12px;border-radius:18px;background:#fff;box-shadow:0 0 0 2px #d8eefa,0 4px 12px #7d9bb855;text-align:center}
 .gp-dance .gd-title{margin:2px 0 6px;font-size:13px;font-weight:800;color:#3d6596}
@@ -7945,8 +7952,35 @@ dialog#gender-pick .gp-dance{position:absolute!important;left:4%;right:4%;top:ca
     if(lr.width){const room=innerWidth-rOff-lr.right-12;if(room>0) h=Math.min(h,room/(1-artL/W)*H/W);}
     h=Math.max(100,h);
     const w=h*W/H;box.style.width=w+'px';box.style.bottom=`calc(${innerHeight-feetY}px - ${w*(H-1-artBot)/W}px)`;
+    placeBubble();
   }
   addEventListener('resize',()=>fit());
+  // owner 12/18: a speech bubble left of the dancer pops in and out: 「〇〇ガチャ出たよ！」 for the newest gacha (changes by itself on the 15th)
+  const bub=document.getElementById('hd-bubble');
+  function bubbleText(){
+    let t=null;try{t=liveThemes().filter(x=>!x.extra).sort((a,b)=>b.run.start-a.run.start)[0]||liveThemes()[0];}catch{}
+    if(!t) return '';
+    const name=/ガチャ$/.test(t.title)?t.title:t.title+'ガチャ';
+    return t.run?.revival?`<b>${name}</b><br>が復刻したよ！`:`<b>${name}</b><br>出たよ！`;
+  }
+  function placeBubble(){
+    const r=box.getBoundingClientRect();if(!r.width) return;
+    const w=box.offsetWidth, left=innerWidth-(parseFloat(getComputedStyle(box).right)||6)-w;
+    bub.style.right=(innerWidth-(left+w*artL/W)+6)+'px';
+    const top=innerHeight-(parseFloat(getComputedStyle(box).bottom)||0)-box.offsetHeight;  // box top without the dance offset
+    bub.style.bottom=(innerHeight-(top+box.offsetHeight*(artTop/H+.24)))+'px';
+  }
+  bub.onclick=()=>window.nyanJump?.('gacha');
+  let bubOn=false;
+  setTimeout(function cycle(){
+    const show=cfg.on&&ready&&document.body.dataset.screen==='home'&&!document.hidden;
+    const html=show?bubbleText():'';
+    if(!html){bub.classList.remove('on');bub.hidden=true;bubOn=false;setTimeout(cycle,1500);return;}
+    if(bub.innerHTML!==html) bub.innerHTML=html;
+    bub.hidden=false;placeBubble();
+    bubOn=!bubOn;requestAnimationFrame(()=>bub.classList.toggle('on',bubOn));
+    setTimeout(cycle,bubOn?4000:5000);
+  },2000);
   let lastKey='', ready=false, blinkUntil=0, nextBlink=Date.now()+2500;
   function split(from){
     // upper part (fades out just below the waist) and lower part (fades in just above it), so the top can sway
