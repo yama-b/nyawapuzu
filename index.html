@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="61fb56e">
+<meta name="nyawa-build" content="cc59f28">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -8102,7 +8102,7 @@ dialog#arrow-pz::backdrop{background:#efe6ff}
 .ac-f{position:absolute;left:calc(var(--s)/-2);top:calc(var(--s)/-2);width:var(--s);height:var(--s);box-sizing:border-box;border-radius:16%;background:var(--c);box-shadow:inset 0 0 0 2px #ffffffb0,inset 0 -3px 0 #0000001a;backface-visibility:hidden;-webkit-backface-visibility:hidden;cursor:pointer}
 .ac-f.sh1{filter:brightness(.93)}.ac-f.sh2{filter:brightness(.86)}
 .ac-f .dog{position:absolute;inset:10%;background:url(wan-heads.webp?v4) 0 0/1000% 100% no-repeat;pointer-events:none;opacity:.95}
-.ac-f .tail{inset:6%;filter:none}.ac-f:has(.tail) .dog{display:none}
+.ac-f .dog.back{background-image:url(wan-backs.webp?v1)}
 .ac-f .ar{position:absolute;inset:8%;pointer-events:none;filter:drop-shadow(0 .5px .8px #0004)}
 .ac-cube.bump{animation:ac-bump .3s ease-out}
 .ac-cube.hint .ac-f{box-shadow:inset 0 0 0 3px #ffcf4d,0 0 12px #ffd86b}
@@ -8143,8 +8143,8 @@ dialog#arrow-pz::backdrop{background:#efe6ff}
   // owner 12/18 「点は無くていい。矢印無いのは上に動くって事にしよう」: the face with NO mark = that わんこ comes straight out toward you.
   // The opposite face (it goes away, into the cube) gets a small × so it is not mistaken for "toward you".
   // owner 12/18 「×だったところに犬の尻尾、お尻を向けた絵柄」: the far end shows the わんこ from behind (bottom + tail) — Claude's stand-in drawing until owner art
-  const FUR=["#d9a888","#f7c3d2","#b4c8ee","#cdb5ea","#bfe2cf","#a8a3a8","#f5d9b0","#faf7f6","#eab394","#b9b7bd"];
-  const TAIL=c=>`<svg class="ar tail" viewBox="4 5.5 17.5 15.5"><g stroke="#7a5a4a" stroke-width=".9" stroke-linejoin="round"><path d="M15.2 9.6c1.6-2.8 4.6-3.4 5.2-1.6.5 1.5-1.5 1.7-2.4 3.1" fill="${c}"/><path d="M5.2 18.2c-.6-5 2.6-8.4 6.8-8.4s7.4 3.4 6.8 8.4z" fill="${c}"/><path d="M8.2 18.2v1.6h2.6v-1.6M13.2 18.2v1.6h2.6v-1.6" fill="${c}"/></g><path d="M12 13.2v3.4" stroke="#7a5a4a" stroke-width=".7" stroke-linecap="round" opacity=".6"/></svg>`;
+  // owner 12/18: the owner's own 後ろ姿 art (wan-backs.webp, tools/wan_backs.py) replaces the stand-in tail
+  const DOGF=(i,back)=>`<span class="dog${back?' back':''}" style="background-position:${i*100/9}% 0"></span>`;
   const DOT='', BACK='<svg class="ar" viewBox="0 0 24 24"><g stroke-linecap="round"><path d="M9.5 9.5l5 5M14.5 9.5l-5 5" stroke="#fff" stroke-width="3.6"/><path d="M9.5 9.5l5 5M14.5 9.5l-5 5" stroke="#7a5fa8" stroke-width="1.5"/></g></svg>';
   let save={stage:1};try{Object.assign(save,JSON.parse(localStorage.getItem(KEY))||{});}catch{}
   let N=3, S=48, blocks=new Map(), left=0, hearts=3, busy=false, over=false, rx=-28, ry=38;
@@ -8162,14 +8162,14 @@ dialog#arrow-pz::backdrop{background:#efe6ff}
     const want=Math.round(cells.length*c.dens);
     for(let pass=0;pass<60&&m.size<want;pass++){let moved=false;
       for(const p of cells.filter(p=>!m.has(key(...p))).sort(()=>r()-.5)){if(m.size>=want) break;
-        for(const d of DIRS.slice().sort(()=>r()-.5)) if(!firstHit(m,p,d)&&r()<.8){m.set(key(...p),{p,d,dog:Math.floor(r()*10),c:COLORS[Math.floor(r()*COLORS.length)]});moved=true;break;}}
+        for(const d of DIRS.slice().sort(()=>r()-.5)) if(!firstHit(m,p,d)&&r()<.8){m.set(key(...p),{p,d,dog:Math.floor(r()*10)});moved=true;break;}}
       if(!moved) break;}
     return c.mood;
   }
   const posOf=b=>{const off=(N-1)/2;return b.p.map(v=>(v-off)*S*1.04);};
   function place(b,el=b.el,rot=''){b.pos=posOf(b);el.style.transform=`${rot} translate3d(${b.pos[0]}px,${b.pos[1]}px,${b.pos[2]}px)`;}
   function faces(b){const fs=b.el.querySelectorAll('.ac-f');FACES.forEach((f,i)=>{const du=dot(b.d,f.u), dv=dot(b.d,f.v);
-    fs[i].innerHTML=`<span class="dog" style="background-position:${b.dog*100/9}% 0"></span>`+(du||dv?ARROW(Math.atan2(dv,du)*180/Math.PI):dot(b.d,f.n)<0?TAIL(FUR[b.dog]):'');});}
+    fs[i].innerHTML=(du||dv?DOGF(b.dog)+ARROW(Math.atan2(dv,du)*180/Math.PI):DOGF(b.dog,dot(b.d,f.n)<0));});}
   function view(){scene.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg)`;}
   function hud(){get('ac-stage').textContent=save.stage;get('ac-left').textContent=left;get('ac-hearts').innerHTML='♥'.repeat(hearts)+'<i>'+'♥'.repeat(3-hearts)+'</i>';}
   function build(){
@@ -8177,10 +8177,10 @@ dialog#arrow-pz::backdrop{background:#efe6ff}
     const off=(N-1)/2;
     for(const [k,b] of blocks){const el=document.createElement('div');el.className='ac-cube';el.dataset.k=k;
       place(b,el);
-      for(const f of FACES){const fe=document.createElement('div');fe.className='ac-f '+f.sh;fe.style.setProperty('--c',b.c);fe.dataset.n=f.n.join(',');
+      for(const f of FACES){const fe=document.createElement('div');fe.className='ac-f '+f.sh;fe.style.setProperty('--c',dogs[b.dog].tile);fe.dataset.n=f.n.join(',');
         fe.style.transform=`${f.rot} translateZ(${S/2}px)`;
         const du=dot(b.d,f.u), dv=dot(b.d,f.v);
-        fe.innerHTML=`<span class="dog" style="background-position:${b.dog*100/9}% 0"></span>`+(du||dv?ARROW(Math.atan2(dv,du)*180/Math.PI):dot(b.d,f.n)<0?TAIL(FUR[b.dog]):'');
+        fe.innerHTML=(du||dv?DOGF(b.dog)+ARROW(Math.atan2(dv,du)*180/Math.PI):DOGF(b.dog,dot(b.d,f.n)<0));
         el.append(fe);}
       b.el=el;scene.append(el);}
     view();
@@ -8197,7 +8197,7 @@ dialog#arrow-pz::backdrop{background:#efe6ff}
     const want=Math.round(cells.length*c.dens);
     for(let pass=0;pass<60&&m.size<want;pass++){let moved=false;
       for(const p of cells.filter(p=>!m.has(key(...p))).sort(()=>r()-.5)){if(m.size>=want) break;
-        for(const d of DIRS.slice().sort(()=>r()-.5)) if(!firstHit(m,p,d)&&r()<.8){m.set(key(...p),{p,d,dog:Math.floor(r()*10),c:COLORS[Math.floor(r()*COLORS.length)]});moved=true;break;}}
+        for(const d of DIRS.slice().sort(()=>r()-.5)) if(!firstHit(m,p,d)&&r()<.8){m.set(key(...p),{p,d,dog:Math.floor(r()*10)});moved=true;break;}}
       if(!moved) break;}
     lastMap=m;return c.mood;};}
   function tap(k){
