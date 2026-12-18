@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="ca9c80c">
+<meta name="nyawa-build" content="f37e475">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -8183,7 +8183,7 @@ dialog#arrow-pz::backdrop{background:#efe6ff}
     const mood=make(save.stage);
     // rebuild the map from the generator (make() fills a local map; redo with same seed into blocks)
     blocks=lastMap;left=blocks.size;hearts=3;busy=false;over=false;done.hidden=true;rx=-28;ry=38;build();
-    msg.textContent=(mood?`【${{easy:'やさしい',normal:'ふつう',hard:'難しい'}[mood]}】`:'')+'外をなぞると全体が回る・わんこの上をなぞるとその列が回るよ。矢印の先が空いているわんこをタップ！';hud();
+    msg.textContent=(mood?`【${{easy:'やさしい',normal:'ふつう',hard:'難しい'}[mood]}】`:'')+'指でなぞるとキューブが回るよ。矢印の先が空いているわんこをタップ！';hud();
   }
   let lastMap=new Map();
   {const mk=make;make=s=>{const c=conf(s);N=c.size;const r=rng(s*7919+29), m=new Map(), cells=[];
@@ -8220,13 +8220,15 @@ dialog#arrow-pz::backdrop{background:#efe6ff}
     const cy=Math.cos(ry*rad), sy=Math.sin(ry*rad), cx=Math.cos(rx*rad), sx=Math.sin(rx*rad);
     const x1=w[0]*cy+w[2]*sy, y1=w[1], z1=-w[0]*sy+w[2]*cy;return [x1, y1*cx-z1*sx];}
   const rot90=(k,p,sg)=>{const kp=cross(k,p), kd=dot(k,p);return [0,1,2].map(i=>Math.round(kp[i]*sg+k[i]*kd));};
+  // owner 12/18 「ルービックキューブみたいに列を動かさなくていい」: layer twisting is off; any drag turns the whole cube
+  const TWIST=false;
   let drag=null, twisting=false;
   board.addEventListener('pointerdown',e=>{if(over||busy||twisting) return;const f=e.target.closest?.('.ac-f'), c=f?.closest('.ac-cube');
     drag={x:e.clientX,y:e.clientY,rx,ry,moved:false,key:c?.dataset.k,n:f?f.dataset.n.split(',').map(Number):null,mode:null};board.setPointerCapture?.(e.pointerId);});
   board.addEventListener('pointermove',e=>{if(!drag) return;const dx=e.clientX-drag.x, dy=e.clientY-drag.y;
     if(!drag.moved&&Math.abs(dx)+Math.abs(dy)>8){drag.moved=true;
       const b=drag.key&&blocks.get(drag.key);
-      if(b&&drag.n){ // pick the face direction that best matches the finger
+      if(TWIST&&b&&drag.n){ // pick the face direction that best matches the finger
         const fc=FACES.find(f=>f.n.join()===drag.n.join());let best=null;
         for(const a of [fc.u,fc.v]){const sc=toScreen(a), len=Math.hypot(...sc)||1, along=(dx*sc[0]+dy*sc[1])/len;
           if(!best||Math.abs(along)>Math.abs(best.along)) best={a,sc:[sc[0]/len,sc[1]/len],along};}
@@ -8253,7 +8255,7 @@ dialog#arrow-pz::backdrop{background:#efe6ff}
   get('ac-hint').onclick=()=>{if(over) return;for(const [k,b] of blocks) if(!firstHit(blocks,b.p,b.d)){b.el.classList.add('hint');return;}};
   get('ac-retry').onclick=start;
   get('ac-close').onclick=()=>dlg.close();
-  get('ac-rules').onclick=()=>{msg.innerHTML='キューブの外をなぞると全体が回るよ。わんこの上をなぞると、その列がルービックキューブみたいにくるっと回るよ。わんこの矢印は出ていく向き（●は手前に出てくる）。その向きに他のわんこがいなければ、タップで飛んでいくよ。ふさがっているのにタップすると♥が1つへるよ。';};
+  get('ac-rules').onclick=()=>{msg.innerHTML='指でなぞるとキューブが回るよ。わんこの矢印は出ていく向き（●は手前に出てくる）。その向きに他のわんこがいなければ、タップで飛んでいくよ。ふさがっているのにタップすると♥が1つへるよ。';};
   window.openArrowPuzzle=()=>{dlg.showModal();requestAnimationFrame(start);};window.__acTap=tap;
   if(/[?&]arrow\b/.test(location.search)) setTimeout(()=>window.openArrowPuzzle(),2500);
 })();
