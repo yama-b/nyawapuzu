@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="18a2aec">
+<meta name="nyawa-build" content="168aaea">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -265,6 +265,8 @@ body[data-animal] .board-area::before{left:-10px;transform:rotate(-12deg)}
 body[data-animal] .board-area::after{right:-10px;transform:rotate(12deg)}
 body[data-animal] .board{background:#e5f2fd;border:4px dotted #fff;border-radius:26px;padding:7px;box-shadow:0 0 0 3px #d6ecfb,0 0 0 7px #ffffffb0,0 8px 22px #8cc6f033}
 body[data-animal] .tile canvas{filter:drop-shadow(0 2px 1.5px #6190b244)}
+/* owner 12/18 「枠は変えずに動物だけ少し小さく」: cats on the にゃんパズ board drawn a little smaller inside the same tile */
+body[data-animal=cat] #board .tile:not(.toy) canvas{transform:scale(.86)}
 body[data-animal] .tile.selected{background:#fff8dd}
 body[data-animal] .status{background:#fffffff0;border-radius:22px;padding:6px 10px 6px 34px;position:relative;box-shadow:0 0 0 2px #dceefb,0 4px 10px #9ccdf022;text-shadow:none;color:var(--ink)}
 body[data-animal] .status::before{content:'✿';position:absolute;left:10px;top:50%;transform:translateY(-50%);color:#f39cbf;font-size:20px}
