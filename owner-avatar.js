@@ -1176,7 +1176,7 @@
         if(plain&&!value&&FACE.includes(active)){button.append(canvas);const sm={...sample,front:0,back:0,hat:0,hairacc:0,glasses:0},v=active==='mouth'?'mouthz':active==='brow'?'browz':'eyesz',fr={eyesz:[330,150],browz:[330,100],mouthz:[100,60]}[v],tmp=document.createElement('canvas');tmp.width=fr[0]*2;tmp.height=fr[1]*2;const paint=(n=0)=>{if(!render(tmp,sm,v)){if(n<40) setTimeout(()=>paint(n+1),250);return;}const c=canvas.getContext('2d'),k=canvas.width*.9/tmp.width;c.clearRect(0,0,canvas.width,canvas.height);c.drawImage(tmp,(canvas.width-tmp.width*k)/2,(canvas.height-tmp.height*k)/2,tmp.width*k,tmp.height*k);};paint();}
         else if(!value&&name==='なし'){
           if(plain){const n=document.createElement('span');n.className='none-mark';n.textContent='⊘';button.append(n);}
-          else{const cat=document.createElement('span');cat.className='none-pic';cat.textContent=title;button.append(cat,label);}
+          else{const cat=document.createElement('span');cat.className='none-pic none-sym';cat.textContent='⊘';button.append(cat,label);}  // owner 12/19: ⊘ instead of the category name
         }
         else if(plain){button.append(canvas);const g=look().gender,k=active,paint=(n=0)=>{if(!(k==='setup'?paintItem(canvas,g,k,value):paintPart(canvas,g,k,value))&&n<40) setTimeout(()=>paint(n+1),250);};paint();}
         else{button.append(canvas,label);render(canvas,sample,view);}
