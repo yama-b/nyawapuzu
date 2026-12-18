@@ -412,8 +412,8 @@
     const front=look.front?image(dir+`hair-${pad(naturalHair[folder].front[look.front]||look.front)}.webp${folder==="boy"?"?h5":""}`):null;
     const back=look.back&&!swim?image(dir+`back-${pad(naturalHair[folder].back[look.back]||look.back)}.webp${folder==="boy"?"?h5":"?b30"}`):null;
     let setup=look.setup?image(dir+`setup-${pad(look.setup)}.webp${folder==="boy"?"?s14":"?s4"}`):null;
-    // the player can move / resize the outfit by finger like a hat (owner 12/12): [x, y, size] in 800-wide art units
-    {const sp=(look.setupPos||{})[look.setup];if(setup&&sp&&(sp[0]||sp[1]||sp[2]!==1)) setup=posedSetup(setup,sp);}
+    // outfits can no longer be moved by finger (owner 12/18: やりにくい); old setupPos is ignored. 前髪 still can (frontPos)
+    {const sp=null;if(setup&&sp&&(sp[0]||sp[1]||sp[2]!==1)) setup=posedSetup(setup,sp);}
     const pieces=['bottom','top','outer'].filter(k=>look[k]&&!(look.setup&&k!=='outer')).map(k=>[k,image(dir+`${k}-${pad(look[k])}.webp?a2`)]);
     const hands=image(dir+'body-hands.webp');
     const shoesOn=look.shoes&&!(look.setup&&setupHasShoes[folder].includes(look.setup));
@@ -481,8 +481,8 @@
       m.drawImage(src,mid,cut,w-mid,h-cut,mid+side[1]*scale,cut,w-mid,h-cut);
       hairLayers[0]=moved;
     }
-    // the player can move / resize the bangs and the back hair by finger (owner 12/12), like the outfit
-    ['back','front'].forEach((k,i)=>{const p=(look[k+'Pos']||{})[look[k]];if(hairLayers[i]&&p&&!swim&&(p[0]||p[1]||p[2]!==1)) hairLayers[i]=posedLayer(hairLayers[i],p,scale,k);});
+    // the player can move / resize the bangs by finger (owner 12/12); back hair is fixed again (owner 12/18)
+    ['front'].forEach(k=>{const i=1;const p=(look[k+'Pos']||{})[look[k]];if(hairLayers[i]&&p&&!swim&&(p[0]||p[1]||p[2]!==1)) hairLayers[i]=posedLayer(hairLayers[i],p,scale,k);});
     const span=alphaSpan(hairLayers.filter(Boolean));
     // 前髪グラデーション: with frontTipRange set, the bangs get their own tips
     const nat=k=>naturalHair[folder][k][look[k]]?{...look,naturalHair:true}:look;
@@ -1032,7 +1032,7 @@
       return box;
     }
     // ---- hats / hair accessories: drag on the preview to move, pinch (or ー/＋) to resize ----
-    const placing=()=>['hat','hairacc','setup','front','back'].includes(active)&&look()[active]?active:null;
+    const placing=()=>['hat','hairacc','front'].includes(active)&&look()[active]?active:null;
     const posOf=kind=>{const p=(look()[kind+'Pos']||{})[look()[kind]]||[0,0,1,0];return [p[0],p[1],p[2],p[3]||0];};
     function setPos(kind,p,live){
       if(POSE_LIM[kind]){const [m,lo,hi]=POSE_LIM[kind];p=[clamp(p[0],-m,m),clamp(p[1],-m,m),clamp(p[2],lo,hi),0];} // clothes / hair: small fixes only, no turning
@@ -1123,7 +1123,7 @@
         if(active==='front') mount.append(colorControl('髪の色','hairColor',hairPresets),colorControl('毛先の色','tipColor',hairPresets,slider('前髪のグラデーション','frontTipRange',0,100,'前髪にも毛先の色を入れる長さ（0でなし）')),slider('髪から目を見せる','eyeThrough',0,100,'前髪や横の髪で目がかくれるときに使うよ。数字を大きくするほど、髪の上から目とまつ毛がはっきり見えるよ'),slider('髪から眉を見せる','browThrough',0,100,'ふだんは0%がおすすめ。数字を大きくすると、髪の上から眉がうっすら見えるよ'));
         if(active==='back') mount.append(colorControl('髪の色','hairColor',hairPresets),colorControl('毛先の色','tipColor',hairPresets,slider('毛先の範囲','tipRange',5,100,'毛先の色が入る長さ')));
         if(active==='eyes') mount.append(colorControl('目の色（カラコン）','eyeColor',eyePresets));
-        if(['hat','hairacc','setup','front','back'].includes(active)&&current[active]) mount.append(placeControl());
+        if(['hat','hairacc','front'].includes(active)&&current[active]) mount.append(placeControl());
         if(active==='brow') mount.append(colorControl('眉の色','browColor',hairPresets),slider('髪から眉を見せる','browThrough',0,100,'ふだんは0%がおすすめ。数字を大きくすると、髪の上から眉がうっすら見えるよ'));
         if((CLOTH.includes(active)||active==='shoes')&&current[active]) mount.append(colorControl({setup:'服の色',top:'トップスの色',bottom:'ボトムスの色',outer:'アウターの色',shoes:'靴の色'}[active],active+'Color',clothesPresets));
       }else if(active==='color'){
