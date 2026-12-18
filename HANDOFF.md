@@ -21,3 +21,7 @@ Next:
   (still says the old 「3匹くっつくと育つ」) and add a guide section when わんパズ opens to everyone.
 - Owner to check: iPhone smoothness on big stages (60+).
 - Artifact: up to date (v1021). Site: up to date.
+
+## 2026-12-19 Claude
+- Boy 後ろ髪: 01 ふわふわショート / 02 まるマッシュ replaced by ChatGPT redraws (tools/back_redraw.py). 03-10 slimmed (width x0.86, bottom +24px) and some right halves widened (RIGHT_EACH). Boy hair cache ?h22.
+- Owner thinks the redraws for the rest may not be needed any more; she tunes width/height per hair by message ("右側を少し広げて" = screen right).
