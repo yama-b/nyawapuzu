@@ -701,8 +701,9 @@
     const now=Date.now();
     for(const c of document.querySelectorAll('canvas')){
       const l=c.lastLook;
-      if(!l||l.illust||l.blink||c.width<300||!c.isConnected||!c.getClientRects().length) continue;
-      const r=c.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight||r.width<90) continue;
+      // owner 12/18: every screen blinks (profile icon, card, みんなのコーデ…), not only the big ones
+      if(!l||l.illust||l.blink||c.width<200||!c.isConnected||!c.getClientRects().length) continue;
+      const r=c.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight||r.width<50) continue;
       if(!blinkAt.has(c)){blinkAt.set(c,now+1500+Math.random()*3000);continue;}
       if(now<blinkAt.get(c)) continue;
       blinkAt.set(c,now+2600+Math.random()*3600);
