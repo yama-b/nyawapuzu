@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="f37e475">
+<meta name="nyawa-build" content="3b7f4bb">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -8139,7 +8139,9 @@ dialog#arrow-pz::backdrop{background:#efe6ff}
   const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
   // owner 12/18: no white disc — a thin arrow with a white outline so the わんこ shows through
   const ARROW=a=>`<svg class="ar" viewBox="0 0 24 24" style="transform:rotate(${a}deg)"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M14 7l5 5-5 5" stroke="#fff" stroke-width="4.2"/><path d="M4 12h15M14 7l5 5-5 5" stroke="#7a5fa8" stroke-width="1.9"/></g></svg>`;
-  const DOT='<svg class="ar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="#7a5fa8" stroke="#fff" stroke-width="1.6"/></svg>';
+  // owner 12/18 「点は無くていい。矢印無いのは上に動くって事にしよう」: the face with NO mark = that わんこ comes straight out toward you.
+  // The opposite face (it goes away, into the cube) gets a small × so it is not mistaken for "toward you".
+  const DOT='', BACK='<svg class="ar" viewBox="0 0 24 24"><g stroke-linecap="round"><path d="M9.5 9.5l5 5M14.5 9.5l-5 5" stroke="#fff" stroke-width="3.6"/><path d="M9.5 9.5l5 5M14.5 9.5l-5 5" stroke="#7a5fa8" stroke-width="1.5"/></g></svg>';
   let save={stage:1};try{Object.assign(save,JSON.parse(localStorage.getItem(KEY))||{});}catch{}
   let N=3, S=48, blocks=new Map(), left=0, hearts=3, busy=false, over=false, rx=-28, ry=38;
   const dlg=get('arrow-pz'), board=get('ac-board'), scene=get('ac-scene'), msg=get('ac-msg'), done=get('ac-done');
@@ -8163,7 +8165,7 @@ dialog#arrow-pz::backdrop{background:#efe6ff}
   const posOf=b=>{const off=(N-1)/2;return b.p.map(v=>(v-off)*S*1.04);};
   function place(b,el=b.el,rot=''){b.pos=posOf(b);el.style.transform=`${rot} translate3d(${b.pos[0]}px,${b.pos[1]}px,${b.pos[2]}px)`;}
   function faces(b){const fs=b.el.querySelectorAll('.ac-f');FACES.forEach((f,i)=>{const du=dot(b.d,f.u), dv=dot(b.d,f.v);
-    fs[i].innerHTML=`<span class="dog" style="background-position:${b.dog*100/9}% 0"></span>`+(du||dv?ARROW(Math.atan2(dv,du)*180/Math.PI):dot(b.d,f.n)>0?DOT:'');});}
+    fs[i].innerHTML=`<span class="dog" style="background-position:${b.dog*100/9}% 0"></span>`+(du||dv?ARROW(Math.atan2(dv,du)*180/Math.PI):dot(b.d,f.n)>0?DOT:BACK);});}
   function view(){scene.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg)`;}
   function hud(){get('ac-stage').textContent=save.stage;get('ac-left').textContent=left;get('ac-hearts').innerHTML='♥'.repeat(hearts)+'<i>'+'♥'.repeat(3-hearts)+'</i>';}
   function build(){
@@ -8174,7 +8176,7 @@ dialog#arrow-pz::backdrop{background:#efe6ff}
       for(const f of FACES){const fe=document.createElement('div');fe.className='ac-f '+f.sh;fe.style.setProperty('--c',b.c);fe.dataset.n=f.n.join(',');
         fe.style.transform=`${f.rot} translateZ(${S/2}px)`;
         const du=dot(b.d,f.u), dv=dot(b.d,f.v);
-        fe.innerHTML=`<span class="dog" style="background-position:${b.dog*100/9}% 0"></span>`+(du||dv?ARROW(Math.atan2(dv,du)*180/Math.PI):dot(b.d,f.n)>0?DOT:'');
+        fe.innerHTML=`<span class="dog" style="background-position:${b.dog*100/9}% 0"></span>`+(du||dv?ARROW(Math.atan2(dv,du)*180/Math.PI):dot(b.d,f.n)>0?DOT:BACK);
         el.append(fe);}
       b.el=el;scene.append(el);}
     view();
@@ -8255,7 +8257,7 @@ dialog#arrow-pz::backdrop{background:#efe6ff}
   get('ac-hint').onclick=()=>{if(over) return;for(const [k,b] of blocks) if(!firstHit(blocks,b.p,b.d)){b.el.classList.add('hint');return;}};
   get('ac-retry').onclick=start;
   get('ac-close').onclick=()=>dlg.close();
-  get('ac-rules').onclick=()=>{msg.innerHTML='指でなぞるとキューブが回るよ。わんこの矢印は出ていく向き（●は手前に出てくる）。その向きに他のわんこがいなければ、タップで飛んでいくよ。ふさがっているのにタップすると♥が1つへるよ。';};
+  get('ac-rules').onclick=()=>{msg.innerHTML='指でなぞるとキューブが回るよ。わんこの矢印は出ていく向き（矢印がない面は、そのまま手前に出てくるよ。×は向こう側へ行く向き）。その向きに他のわんこがいなければ、タップで飛んでいくよ。ふさがっているのにタップすると♥が1つへるよ。';};
   window.openArrowPuzzle=()=>{dlg.showModal();requestAnimationFrame(start);};window.__acTap=tap;
   if(/[?&]arrow\b/.test(location.search)) setTimeout(()=>window.openArrowPuzzle(),2500);
 })();
