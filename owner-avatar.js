@@ -166,6 +166,10 @@
   // メイク: eye shadow and blush go on the skin only — wherever the eyes are (whites and iris are bluer than skin,
   // lashes much darker) they are faded out, so the eyes stay clear on top, whichever eyes or skin colour is chosen
   // the iris itself (its pale lower highlights look like skin to the colour test): an oval per eye, [cx,cy,rx,ry] in art px
+  // the eye itself (white + iris, default eye place; new eyes are fitted onto it): never recoloured as skin
+  // (owner 12/18: pale-warm whites/iris bits showed the skin colour through on darker skin)
+  const EYE_BODY={girl:[[311.5,367,50,35],[484.5,367,50,35]],boy:[[321.5,380.5,44,32],[480,380.5,44,32]]};
+  function eyeGuard(f,px,py){let g=0;for(const [cx,cy,rx,ry] of EYE_BODY[f]){const r=Math.hypot((px-cx)/rx,(py-cy)/ry);if(r<1) g=Math.max(g,Math.min(1,(1-r)/.15));}return g;}
   const IRIS_OVAL={girl:[[324,370,45,33],[475,368,45,33]],boy:[[324,384,40,29],[478,384,40,29]]};
   // eyes 11-16 are closed: their eye shadow is the closed one from the owner's wink sample, moved onto their lashes
   // (left/right [ax,ay,k]: shadow art scaled k and placed at a, from tools/blink_at.py)
@@ -317,7 +321,7 @@
     const ey0=Math.round(300*h/1020)*w*4, ey1=Math.round(425*h/1020)*w*4;
     for(let i=0;i<d.length;i+=4){
       let k=weight[i+3]/255;
-      if(i>=ey0&&i<ey1&&k<1&&d[i+3]){const r=d[i],b=d[i+2],warm=Math.min(1,Math.max(0,(r-b)/10)),light=Math.min(1,Math.max(0,((r+d[i+1]+b)/3-165)/25));k=Math.max(k,warm*light);}
+      if(i>=ey0&&i<ey1&&k<1&&d[i+3]){const r=d[i],b=d[i+2],warm=Math.min(1,Math.max(0,(r-b)/10)),light=Math.min(1,Math.max(0,((r+d[i+1]+b)/3-165)/25)),q=i>>2;k=Math.max(k,warm*light);k*=1-eyeGuard(folder,(q%w)*800/w,(q/w|0)*1020/h);}
       if(!k||!d[i+3]) continue;
       for(let j=0;j<3;j++) d[i+j]=clamp(d[i+j]+d[i+j]*(ratio[j]-1)*k);
     }
@@ -513,7 +517,7 @@
         const im=tc.getImageData(0,0,w,h), d=im.data, ratio=rgb(look.skinColor).map((v,j)=>v/skinBase[folder][j]);
         for(let i=0;i<d.length;i+=4){
           if(!d[i+3]) continue;
-          const r=d[i],g=d[i+1],b=d[i+2], warm=Math.min(1,Math.max(0,(r-b)/10)), light=Math.min(1,Math.max(0,((r+g+b)/3-150)/40)), k=warm*light;
+          const r=d[i],g=d[i+1],b=d[i+2], warm=Math.min(1,Math.max(0,(r-b)/10)), light=Math.min(1,Math.max(0,((r+g+b)/3-150)/40)), q=i>>2, k=warm*light*(1-eyeGuard(folder,(q%w)*800/w,(q/w|0)*1020/h));
           if(k>0) for(let j=0;j<3;j++) d[i+j]=d[i+j]*(1-k)+Math.min(255,d[i+j]*ratio[j])*k;
         }
         tc.putImageData(im,0,0);art=t;
