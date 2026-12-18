@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="3f35a7c">
+<meta name="nyawa-build" content="47294c9">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -7918,7 +7918,7 @@ body[data-screen="home"].has-steps .home-dancer{display:none}
 .home-dancer canvas{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 2px 3px #6d8fb055)}
 .home-dancer .hd-up{transform-origin:50% 70%}
 .hd-bubble{display:none}
-body[data-screen="home"] .hd-bubble:not([hidden]){display:block;position:fixed;z-index:2;max-width:min(50vw,200px);padding:9px 22px;border:1.5px solid #d3d6dc;border-radius:50%;background:#fff;color:#8e939c;font-weight:800;font-size:clamp(10.5px,3vw,12.5px);line-height:1.35;text-align:center;box-shadow:0 2px 6px #9aa3b022;overflow:visible;cursor:pointer;opacity:0;transform:scale(.6);transform-origin:100% 100%;transition:opacity .35s,transform .35s cubic-bezier(.3,1.6,.5,1);-webkit-tap-highlight-color:transparent}
+body[data-screen="home"] .hd-bubble:not([hidden]){display:block;position:fixed;z-index:2;max-width:min(54vw,210px);padding:15px 30px;border:1.5px solid #d3d6dc;border-radius:50%;background:#fff;color:#8e939c;font-weight:800;font-size:clamp(9.5px,2.6vw,11px);line-height:1.4;text-align:center;box-shadow:0 2px 6px #9aa3b022;overflow:visible;cursor:pointer;opacity:0;transform:scale(.6);transform-origin:100% 100%;transition:opacity .35s,transform .35s cubic-bezier(.3,1.6,.5,1);-webkit-tap-highlight-color:transparent}
 body[data-screen="home"] .hd-bubble.on{opacity:1;transform:scale(1)}
 /* owner 12/18: 楕円の吹き出し + 小さな丸が2つアバターの方へ（思考の吹き出し風） */
 .hd-bubble::before,.hd-bubble::after{content:"";position:absolute;background:#fff;border:1.5px solid #d3d6dc;border-radius:50%}
@@ -7985,7 +7985,7 @@ dialog#gender-pick .gp-dance{position:absolute!important;left:4%;right:4%;top:ca
     const w=box.offsetWidth, left=innerWidth-(parseFloat(getComputedStyle(box).right)||6)-w;
     bub.style.right=(innerWidth-(left+w*artL/W)+6)+'px';
     const top=innerHeight-(parseFloat(getComputedStyle(box).bottom)||0)-box.offsetHeight;  // box top without the dance offset
-    bub.style.bottom=(innerHeight-(top+box.offsetHeight*(artTop/H+.44)))+'px';
+    bub.style.bottom=(innerHeight-(top+box.offsetHeight*(artTop/H+.58)))+'px';
   }
   let bubGacha=false;bub.onclick=()=>{if(bubGacha) window.nyanJump?.('gacha');};
   let bubOn=false;
