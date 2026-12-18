@@ -28,7 +28,7 @@
     },
     boy: {
       front: ['ふわふわショート','まるマッシュ','ふわレイヤー','ぱっつんマッシュ','センターパート','ながめセンター','サイドパート','ボブ','かきあげ','ながし前髪','はじめの髪','レイヤーウルフ','さらさらショート','ななめ流しショート','くろウルフ','ツートンウルフ','くろウルフ（元の色）','ツートンウルフ（元の色）'],
-      back: ['ふわふわショート','まるマッシュ','ふわレイヤー','ぱっつんマッシュ','センターパート','ながめセンター','サイドパート','ボブ','かきあげ','ながし前髪','はじめの髪','レイヤーウルフ','まるショート','ふんわりショート','くろウルフ','ツートンウルフ','くろウルフ（元の色）','ツートンウルフ（元の色）'],
+      back: ['ふわふわショート','まるマッシュ','ふわレイヤー','ぱっつんマッシュ','センターパート','ながめセンター','サイドパート','ボブ','かきあげ','ながし前髪','はじめの髪','レイヤーウルフ','まるショート','ふんわりショート','くろウルフ','ツートンウルフ','くろウルフ（元の色）','ツートンウルフ（元の色）','はじめの髪（ながめ）'],
       setup: ['ブレザー制服','執事','むらさきの袴','ヴァンパイア','ストリート','王子','テックジャケット','白い法衣','ゴシックコート','ストリートパーカー','ハーネスシャツ','カーディガン制服','ファーコート','ゴシックコート','黒い袴','白いロングコート','ブラックパーカー','ライダース','白いケープ','ホーリーケープ','ラベンダーパーカー','ミントカーディガン','ピンクストライプ','ブルーロングコート','ホワイトファーコート','ラベンダーフリル','みずいろリボンコート','クリームロングコート','セーラーマリン','レッドサンタ','スノーサンタ','ブルーサンタ','ピンクサンタ','クリームサンタ','しろ羽織袴','みずいろ羽織袴','さくら羽織袴','ふじいろ羽織袴','くろ羽織袴','星月夜の白コート','星月夜の紫コート','月夜のファーコート'],
       top: [], bottom: [], outer: [],
       hairacc: [], hat: ['チェーン軍帽','レッドサンタぼうし','スノーサンタぼうし','ブルーサンタぼうし','ピンクサンタぼうし','クリームサンタぼうし','星月夜の白シルクハット','星月夜の紫シルクハット','月夜のファーぼうし'], acc: ['ブラックチョーカー','リボンチョーカー','すみれベルトチョーカー'], ear: [], glasses: ['シルバーのまるメガネ','ピンクゴールドのまるメガネ','ネイビーのブロウ','ハーフリム','ゴールドのヘキサゴン','クリアブルー'],
@@ -103,7 +103,7 @@
   // owner 12/19: 元の色 hair styles removed from the lists; saved ones map to the normal style
   const HAIR_NAT=(f,k,v)=>hidden[f][k].includes(v)&&naturalHair[f][k][v]?naturalHair[f][k][v]:v;
   // owner 12/19: list order of boy hair (file numbers stay; only the order shown changes)
-  const HAIR_ORDER={boy:{front:[11,1,2,3,4,5,6,7,8,9,10,13,14,15,12,16,17,18],back:[11,1,2,3,4,5,6,7,8,9,10,13,14,15,12,16,17,18]}};
+  const HAIR_ORDER={boy:{front:[11,1,2,3,4,5,6,7,8,9,10,13,14,15,12,16,17,18],back:[11,19,1,2,3,4,5,6,7,8,9,10,13,14,15,12,16,17,18]}};
   const hairRank=(f,k,v)=>{const i=HAIR_ORDER[f][k].indexOf(v);return i<0?999+v:i;};
   function validLook(look){
     const gender=look?.gender===1?1:0, folder=gender?'boy':'girl';
@@ -575,9 +575,9 @@
     const swimHair=swim?image(dir+'swim-hair.webp'):null;
     const glassArt=look.glasses?image(dir+`glasses-${pad(look.glasses)}.webp?g2`):null;
     const makeArts=[['shadow',1],['cheek',1],['nose',0]].filter(([k])=>look[k]).map(([k,m])=>k==='shadow'&&!blink&&closedEyes?[[...CLOSED_TINT[look[k]-1],false],3,eyeArt]:k==='shadow'&&!blink?[image(dir+`shadow-${pad(look[k])}.webp?m1`),4,eyeArt]:k==='shadow'&&closedEyes?[image(dir+`cshadow-${pad(look[k])}.webp?m1`),2,blink?blinkOff:CLOSED_SH[folder][look.eyes]]:[image(dir+(k==='cheek'&&look[k]===5?'nose-02':`${k}-${pad(look[k])}`)+'.webp?m1'),m]);  // ほっぺ照 (チーク 5) uses the old 鼻光2 art
-    const extras=['acc','ear','hairacc','hat'].filter(k=>look[k]).map(k=>[k,image(dir+`${k}-${pad(look[k])}.webp${k==='hat'?'?h54':k==='hairacc'?'?a4':'?a2'}`)]);
-    const front=look.front?image(dir+`hair-${pad(naturalHair[folder].front[look.front]||look.front)}.webp${folder==="boy"?"?h54":""}`):null;
-    const back=look.back&&!swim?image(dir+`back-${pad(naturalHair[folder].back[look.back]||look.back)}.webp${folder==="boy"?"?h54":"?b31"}`):null;
+    const extras=['acc','ear','hairacc','hat'].filter(k=>look[k]).map(k=>[k,image(dir+`${k}-${pad(look[k])}.webp${k==='hat'?'?h55':k==='hairacc'?'?a4':'?a2'}`)]);
+    const front=look.front?image(dir+`hair-${pad(naturalHair[folder].front[look.front]||look.front)}.webp${folder==="boy"?"?h55":""}`):null;
+    const back=look.back&&!swim?image(dir+`back-${pad(naturalHair[folder].back[look.back]||look.back)}.webp${folder==="boy"?"?h55":"?b31"}`):null;
     let setup=look.setup?image(dir+`setup-${pad(look.setup)}.webp${folder==="boy"?"?s14":"?s4"}`):null;
     // outfits can no longer be moved by finger (owner 12/18: やりにくい); old setupPos is ignored. 前髪 still can (frontPos)
     {const sp=null;if(setup&&sp&&(sp[0]||sp[1]||sp[2]!==1)) setup=posedSetup(setup,sp);}
@@ -934,7 +934,7 @@
     let art=itemCache.get(key);
     if(!art){
       const src=kind==='setup'?`setup-${pad(v)}.webp${folder==='boy'?'?s14':'?s4'}`:kind==='shoes'?`shoes-${pad(v)}.webp`:`${kind}-${pad(v)}.webp?a2`;
-      const im=image(dir+src), hm=hat?image(dir+(hk==='hat'?`hat-${pad(hn)}.webp?h54`:`${hk}-${pad(hn)}.webp?a2`)):null;
+      const im=image(dir+src), hm=hat?image(dir+(hk==='hat'?`hat-${pad(hn)}.webp?h55`:`${hk}-${pad(hn)}.webp?a2`)):null;
       if(!im||(hat&&!hm)) return false;
       const bbox=(cv,W,H)=>{const d=cv.getContext('2d').getImageData(0,0,W,H).data;let x0=W,y0=H,x1=0,y1=0;
         for(let y=0;y<H;y+=3) for(let x=0;x<W;x+=3) if(d[(y*W+x)*4+3]>20){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;}
@@ -999,7 +999,7 @@
     const folder=gender?'boy':'girl', key=folder+kind+v;
     let art=partCache.get(key);
     if(!art){
-      const im=image(`parts/${folder}/${kind}-${pad(v)}.webp${kind==='hat'?'?h54':kind==='hairacc'?'?a4':'?a2'}`);
+      const im=image(`parts/${folder}/${kind}-${pad(v)}.webp${kind==='hat'?'?h55':kind==='hairacc'?'?a4':'?a2'}`);
       if(!im) return false;
       const [W,H]=kind==='hat'?[960,1140]:[800,1020];
       const t=document.createElement('canvas');t.width=W;t.height=H;const g=t.getContext('2d');g.drawImage(im,0,0,W,H);
