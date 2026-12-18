@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="ff43f3f">
+<meta name="nyawa-build" content="5b00ab4">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -364,7 +364,8 @@ body[data-animal] h1:has(.mode-logo){width:100%;justify-content:center;align-sel
 .owner-tabs button{background:linear-gradient(#ffffff,#eef8ff);border:2px solid #fff;box-shadow:0 0 0 2px #d3edfa,0 3px 0 #cfe6f5;border-radius:18px;color:#46708f}
 .owner-tabs button[aria-pressed=true]{background:linear-gradient(#c9ecff,#8fd2f3);color:#fff;border-color:#fff;box-shadow:0 0 0 2px #7cc8ee,0 3px 0 #68b6dd;text-shadow:0 0 2px #5aa6cd,0 1px 1px #5aa6cd}
 .owner-subtabs .pill{background:#fff;border:2px solid #fff;box-shadow:0 0 0 2px #d3edfa}
-.owner-subtabs .pill[aria-pressed=true]{background:linear-gradient(#fff3f8,#ffdcea);box-shadow:0 0 0 2px #f6c3d8,0 3px 0 #f3b2cc;color:#c9568a}
+.feat-y .body-actions{display:flex;gap:8px;margin-top:6px}.feat-y .pill{flex:1;min-width:0}
+.feat-y .pill[aria-pressed=true],.owner-subtabs .pill[aria-pressed=true]{background:linear-gradient(#fff3f8,#ffdcea);box-shadow:0 0 0 2px #f6c3d8,0 3px 0 #f3b2cc;color:#c9568a}
 /* item cards like the stat cards */
 .wardrobe-option,.profile-option,.gacha-cards li,.bonus-days li,.outfit-slots div{background:linear-gradient(#ffffff,#f0f8ff);border:2px solid #fff;box-shadow:0 0 0 2px #d8eefa,0 3px 8px #7cc8ee22;border-radius:18px}
 .wardrobe-option canvas,.gacha-cards canvas{background:linear-gradient(#eaf6ff,#f7fbff)}
@@ -1942,6 +1943,7 @@ dialog.settings[open]{overflow-x:hidden!important;overscroll-behavior-x:none}
     
     <li>着せ替えのアバターも、<b>2本指でつまむと大きく</b>して見られるよ。指でずらして見たい所を見てね。ダブルタップで元に戻るよ。</li>
     <li><b>目・眉・口</b>は自由に組み合わせて、にっこり・てれてれ・なみだ目・ジト目など色んな表情にできるよ。眉毛は<b>眉の色</b>で好きな色にできるよ（選ばないときは髪の色と同じになるよ）。前髪や横の髪で目や眉が隠れるときは、前髪のところの<b>髪から目を見せる</b>・<b>髪から眉を見せる</b>で、髪の上から見せられるよ（眉はふだん0%がおすすめ）。</li>
+    <li>着せ替えの<b>眉毛</b>と<b>口</b>のところで、<b>眉の高さ</b>・<b>口の高さ</b>を「上・中・下」から選べるよ（いつもの眉・口でも、選んだ眉・口でも使えるよ）。</li>
     <li><b>男の子と女の子</b>は、それぞれのコーデを別々に覚えているよ。切り替えても前に保存したコーデは消えないから、両方で楽しんでね。</li>
     <li>髪・毛先・前髪のグラデーション・肌・目（カラコン）・服の<b>色</b>は、それぞれの項目の中で変えられるよ。</li>
     <li>お気に入りの組み合わせは<b>コーデ</b>に保存して、いつでも呼び出せるよ。</li>
@@ -2522,7 +2524,7 @@ window.nyanAsk=(onYes,text='保存されていませんが大丈夫ですか？'
   if(!d.open) d.showModal();
 };
 </script>
-<script src="owner-avatar.js?v=332"></script>
+<script src="owner-avatar.js?v=333"></script>
 <script>
 const cats = [
   {name:'茶トラ', tile:'#ffaca3', fur:'#ffc894', ink:'#b76741', ear:'#ffe3bd'},
@@ -7601,6 +7603,7 @@ function openRanking(){
   get('rank-pop').showModal();get('rank-pop').scrollTop=0;
 }
 const NEWS=[
+  {d:'2026-12-18',t:'眉と口の高さを選べるよ',b:'着せ替えの「眉毛」と「口」で、高さを上・中・下から選べるようになったよ。'},
   {d:'2026-12-18',t:'わんパズはリニューアル中',b:'わんパズは新しく作り直しているので、しばらくお休みだよ。完成したらお知らせするね。それまでは、にゃんパズで遊んでね。今日のミッションからも、わんパズはお休み中は外したよ。'},
   {d:'2026-12-18',t:'やさしい・ふつう・難しいのくり返しに',b:'にゃんパズのステージ4からは、やさしい → ふつう → 難しいを3ステージずつくり返すよ。やさしいステージでひと休みできるよ。難しいステージはクリアするとコイン1.5倍！'},
   {d:'2026-12-18',t:'トップ画面でアバターが踊るよ',b:'トップ画面の右下で、自分のアバターがかわいく踊るよ（瞬きもするよ）。最初から表示されていて、いらないときはOFFにできるよ。着せ替えの「どっちにする？」の下で、表示する・しないと、ダンス5種類（ゆらゆら・ぴょんぴょん・ふりふり・ステップ・くるりん）が選べるよ。'},

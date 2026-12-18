@@ -126,6 +126,8 @@
       setupColor:hex(look?.setupColor??''), shoesColor:hex(look?.shoesColor??''),
       eyeThrough:Number.isFinite(look?.eyeThrough)?clamp(look.eyeThrough,0,100):blankColors.eyeThrough,
       browThrough:Number.isFinite(look?.browThrough)?clamp(look.browThrough,0,100):0,
+      // 眉・口の高さ (owner 12/18): -1 上 / 0 中 / 1 下
+      browY:[-1,1].includes(look?.browY)?look.browY:0, mouthY:[-1,1].includes(look?.mouthY)?look.mouthY:0,
       hatPos:posMap(look?.hatPos), hairaccPos:posMap(look?.hairaccPos), setupPos:posMap(look?.setupPos), frontPos:posMap(look?.frontPos), backPos:posMap(look?.backPos),
       // illust: show the finished default illustration instead of the dress-up layers
       illust:look?.illust===true
@@ -349,8 +351,26 @@
   // where the usual brows / eyes / mouth sit on body-v2 (x, y, w, h in body pixels)
   const FACE_AREAS={girl:{brow:[230,240,340,71],eyes:[230,311,340,116],mouth:[360,427,80,45]},boy:{brow:[230,250,340,80],eyes:[230,330,340,104],mouth:[360,434,80,45]}};
   const faceCache=new Map();
+  // 眉・口の高さ (owner 12/18 「眉毛の高さ、口の高さ、上、中、下みたいに設定」): body px each step moves
+  const FEAT_DY={brow:9,mouth:8};
+  // the usual brows / mouth are part of body-v2: lift them off the blank face (un-blend against it) so they can be moved like chosen art
+  const featCache=new Map();
+  function usualFeature(folder,k,usual,blank){
+    const key=folder+k;if(featCache.has(key)) return featCache.get(key);
+    const [x,y,w,h]=FACE_AREAS[folder][k], u=surface(W,H), uc=u.getContext('2d',{willReadFrequently:true}), b=surface(W,H), bc=b.getContext('2d',{willReadFrequently:true});
+    uc.drawImage(usual,0,0,W,H);bc.drawImage(blank,0,0,W,H);
+    const U=uc.getImageData(x,y,w,h), B=bc.getImageData(x,y,w,h).data, d=U.data;
+    for(let i=0;i<d.length;i+=4){
+      const df=Math.max(Math.abs(d[i]-B[i]),Math.abs(d[i+1]-B[i+1]),Math.abs(d[i+2]-B[i+2]));
+      const a=Math.min(1,Math.max(0,(df-6)/70));
+      if(a<=0){d[i+3]=0;continue;}
+      for(let j=0;j<3;j++) d[i+j]=Math.max(0,Math.min(255,(d[i+j]-(1-a)*B[i+j])/a));
+      d[i+3]=Math.round(a*Math.min(d[i+3],B[i+3]||255));
+    }
+    const out=surface(W,H);out.getContext('2d').putImageData(U,x,y);featCache.set(key,out);return out;
+  }
   function faceBase(folder,look,blank,skin,usual,usualSkin){
-    const keep=['brow','eyes','mouth'].filter(k=>!look[k]), key=folder+keep.join();
+    const keep=['brow','eyes','mouth'].filter(k=>!look[k]), moved=['brow','mouth'].filter(k=>look[k]===-1&&look[k+'Y']), key=folder+keep.join()+moved.map(k=>k+look[k+'Y']).join();
     if(faceCache.has(key)) return faceCache.get(key);
     const b=surface(W,H), bc=b.getContext('2d'), s=surface(W,H), sc=s.getContext('2d');
     bc.drawImage(blank,0,0,W,H);sc.drawImage(skin,0,0,W,H);
@@ -359,6 +379,11 @@
       bc.clearRect(x,y,w,h);bc.drawImage(usual,x,y,w,h,x,y,w,h);
       sc.clearRect(x,y,w,h);sc.drawImage(usualSkin,x*usualSkin.width/W,y*usualSkin.height/H,w*usualSkin.width/W,h*usualSkin.height/H,x,y,w,h);
     }
+    // 眉・口の高さ: the usual brow / mouth drawn moved, with its skin-mask pixels, so skin colour treats it like before
+    for(const k of moved){const f=usualFeature(folder,k,usual,blank), dy=look[k+'Y']*FEAT_DY[k];
+      bc.drawImage(f,0,dy,W,H);
+      const t=surface(W,H), tc=t.getContext('2d');tc.drawImage(usualSkin,0,0,W,H);tc.globalCompositeOperation='destination-in';tc.drawImage(f,0,0,W,H);
+      sc.drawImage(t,0,dy,W,H);}
     const out={body:b,skin:s};faceCache.set(key,out);return out;
   }
   // 眉 follow the hair colour once one is chosen
@@ -507,6 +532,7 @@
         for(const v of faceCache.values()) if(v){keep.add(v.body);keep.add(v.skin);}
         for(const v of posedCache.values()) keep.add(v);
         for(const v of capShapes.values()) keep.add(v);
+        for(const v of featCache.values()) keep.add(v);
         for(const c of tmpCanvases) if(!keep.has(c)){c.width=0;c.height=0;}
         tmpCanvases=null;
       }
@@ -530,13 +556,13 @@
     // features left at いつもの are copied back from the usual body
     // 瞬き (owner 12/18): look.blink draws the owner's closed lashes like a chosen eye (not on eyes that are already closed)
     const blink=!!look.blink&&!CLOSED_SH[folder][look.eyes], closedEyes=blink||!!CLOSED_SH[folder][look.eyes];
-    const newEyes=look.eyes>=FACE_EYES||blink, blankFace=!!(look.brow||look.mouth||newEyes);
+    const newEyes=look.eyes>=FACE_EYES||blink, blankFace=!!(look.brow||look.mouth||look.browY||look.mouthY||newEyes);
     const body=image(dir+(blankFace?'body-blank.webp?1':look.eyes?'body-noeyes.webp?3':'body-v2.webp?3')), skin=image(dir+(blankFace?'body-skin-blank.webp?2':'body-skin-v2.webp?3')), eyes=image(dir+(blink?'blink-lash.webp?b1':newEyes?`eyes-${pad(look.eyes)}.webp?3`:look.eyes?'body-eyes-v2.webp?3':'body-eyes.webp?3'));
     const usual=blankFace?image(dir+'body-v2.webp?3'):null, usualSkin=blankFace?image(dir+'body-skin-v2.webp?3'):null;
     // 眉の色: its own colour, else the hair colour
     const browCol=look.browColor||look.hairColor;
-    const browMask=(look.browThrough>0||browCol)&&!look.brow?image(dir+'body-eyes.webp?3'):null;
-    const browArt=look.brow?image(dir+`brow-${pad(look.brow)}.webp`):null, mouthArt=look.mouth?image(dir+`mouth-${pad(look.mouth)}.webp`):null;
+    const browMask=(look.browThrough>0||browCol)&&!look.brow&&!look.browY?image(dir+'body-eyes.webp?3'):null;
+    let browArt=look.brow?image(dir+`brow-${pad(look.brow)}.webp`):null, mouthArt=look.mouth?image(dir+`mouth-${pad(look.mouth)}.webp`):null;
     // owner 12/18 「目を閉じてる種類の…目のサイズ感。あれと同じ感じに」: the blink lashes take the size and place of closed eye 11
     const blinkOff=blink?blinkPlace(folder,look.eyes):null;
     const eyeArt=blink?eyes:look.eyes?image(dir+`eyes-${pad(look.eyes)}.webp?3`):null;
@@ -555,12 +581,16 @@
     const shoesOn=look.shoes&&!(look.setup&&setupHasShoes[folder].includes(look.setup));
     const shoes=shoesOn?image(dir+`shoes-${pad(look.shoes)}.webp`):null;
     const shoeIn=shoesOn&&folder==='boy'?image(dir+`shoes-${pad(look.shoes)}-in.webp`):null;
-    if(!body||!skin||!eyes||((look.browThrough>0||browCol)&&!look.brow&&!browMask)||(blankFace&&(!usual||!usualSkin))||(look.brow&&!browArt)||(look.mouth&&!mouthArt)||(look.eyes&&!eyeArt)||(look.eyeColor&&!blink&&!irisMask)||(look.front&&!front)||(look.back&&!swim&&!back)||(swim&&!swimHair)||(look.glasses&&!glassArt)||makeArts.some(([im])=>!im)||extras.some(([,im])=>!im)||(look.setup&&!setup)||(look.setup&&!hands)||pieces.some(([,im])=>!im)||(pieces.length&&!hands)||(shoesOn&&!shoes)||(shoesOn&&folder==='boy'&&!shoeIn)) return null;
+    if(!body||!skin||!eyes||((look.browThrough>0||browCol)&&!look.brow&&!look.browY&&!browMask)||(blankFace&&(!usual||!usualSkin))||(look.brow&&!browArt)||(look.mouth&&!mouthArt)||(look.eyes&&!eyeArt)||(look.eyeColor&&!blink&&!irisMask)||(look.front&&!front)||(look.back&&!swim&&!back)||(swim&&!swimHair)||(look.glasses&&!glassArt)||makeArts.some(([im])=>!im)||extras.some(([,im])=>!im)||(look.setup&&!setup)||(look.setup&&!hands)||pieces.some(([,im])=>!im)||(pieces.length&&!hands)||(shoesOn&&!shoes)||(shoesOn&&folder==='boy'&&!shoeIn)) return null;
     const stamp=JSON.stringify({...look,hatPos:0,hairaccPos:0})+scale;
     if(cache.has(stamp)) return cache.get(stamp);
-    const face=blankFace?faceBase(folder,blink?{...look,eyes:-1}:look,body,skin,usual,usualSkin):null;
+    if(!look.brow&&look.browY) browArt=usualFeature(folder,'brow',usual,body);
+    if(!look.mouth&&look.mouthY) mouthArt=usualFeature(folder,'mouth',usual,body);
+    const fl={...look,...(blink?{eyes:-1}:{}),brow:look.brow||(look.browY?-1:0),mouth:look.mouth||(look.mouthY?-1:0)};
+    const bDy=look.browY*FEAT_DY.brow*scale, mDy=look.mouthY*FEAT_DY.mouth*scale;
+    const face=blankFace?faceBase(folder,fl,body,skin,usual,usualSkin):null;
     const bodyLayer=paintSkin(scaled(face?face.body:body,scale),face?face.skin:skin,look,folder);
-    if(browArt) bodyLayer.getContext('2d').drawImage(browCol?tintBrow(browArt,browCol,look.brow>=12?1:2.2):browArt,0,0,bodyLayer.width,bodyLayer.height);
+    if(browArt&&(look.brow||browCol)) bodyLayer.getContext('2d').drawImage(browCol?tintBrow(browArt,browCol,!look.brow||look.brow>=12?1:2.2):browArt,0,bDy,bodyLayer.width,bodyLayer.height);
     else if(browCol){
       // いつもの眉 drawn in the body: recolour just the brows
       const w=bodyLayer.width,h=bodyLayer.height, b=surface(w,h), bc=b.getContext('2d');
@@ -568,7 +598,7 @@
       bc.clearRect(0,(folder==='girl'?311:330)*scale,w,h);
       bodyLayer.getContext('2d').drawImage(tintBrow(b,browCol),0,0);
     }
-    if(mouthArt) bodyLayer.getContext('2d').drawImage(mouthArt,0,0,bodyLayer.width,bodyLayer.height);
+    if(mouthArt&&look.mouth) bodyLayer.getContext('2d').drawImage(mouthArt,0,mDy,bodyLayer.width,bodyLayer.height);
     // 目の透け with chosen eyes: keep the face before the eyes go on, so only what the eye art really changes
     // (white, iris, lashes) shows through the bangs — not the patch of skin the eye art carries (owner 12/12)
     let preEyes=null;
@@ -752,12 +782,12 @@
       // 眉の透け: the brows show through the bangs too
       if(look.browThrough>0){
         const see=surface(out.width,out.height), s=see.getContext('2d');
-        if(look.brow) s.drawImage(browCol?tintBrow(browArt,browCol,look.brow>=12?1:2.2):browArt,0,0,out.width,out.height);
+        if(look.brow) s.drawImage(browCol?tintBrow(browArt,browCol,look.brow>=12?1:2.2):browArt,0,bDy,out.width,out.height);
         else{
           s.drawImage(bodyLayer,0,0);
           s.globalCompositeOperation='destination-in';
-          s.drawImage(browMask,0,0,out.width,out.height);
-          s.clearRect(0,(folder==='girl'?311:330)*scale,out.width,out.height);
+          if(browArt) s.drawImage(browArt,0,bDy,out.width,out.height); else s.drawImage(browMask,0,0,out.width,out.height);
+          s.clearRect(0,(folder==='girl'?311:330)*scale+Math.max(0,bDy),out.width,out.height);
         }
         // a little darker and stronger so they stand out on the hair
         const im=s.getImageData(0,0,out.width,out.height), d=im.data;
@@ -1286,6 +1316,15 @@
       return box;
     }
 
+    // 眉・口の高さ 上/中/下 (owner 12/18)
+    function heightRow(field){
+      const box=document.createElement('div');box.className='color-slider wide feat-y';
+      const t=document.createElement('span');t.textContent=field==='browY'?'眉の高さ':'口の高さ';box.append(t);
+      const row=document.createElement('div');row.className='body-actions';
+      for(const [v,n] of [[-1,'上'],[0,'中'],[1,'下']]){const b=document.createElement('button');b.type='button';b.className='pill';b.textContent=n;b.setAttribute('aria-pressed',String((look()[field]||0)===v));
+        b.onclick=()=>{colorFocus='eyes';change({[field]:v});for(const o of row.children) o.setAttribute('aria-pressed',String(o===b));};row.append(b);}
+      box.append(row);return box;
+    }
     function showTab(){
       tabButtons.forEach(({button,id})=>button.setAttribute('aria-pressed',String(id===active)));
       mount.replaceChildren();
@@ -1309,7 +1348,8 @@
         if(active==='back') mount.append(colorControl('髪の色','hairColor',hairPresets),colorControl('毛先の色','tipColor',hairPresets,slider('毛先の範囲','tipRange',5,100,'毛先の色が入る長さ')));
         if(active==='eyes') mount.append(colorControl('目の色（カラコン）','eyeColor',eyePresets));
         if(['hat','hairacc'].includes(active)&&current[active]) mount.append(placeControl());
-        if(active==='brow') mount.append(colorControl('眉の色','browColor',hairPresets),slider('髪から眉を見せる','browThrough',0,100,'ふだんは0%がおすすめ。数字を大きくすると、髪の上から眉がうっすら見えるよ'));
+        if(active==='mouth') mount.append(heightRow('mouthY'));
+        if(active==='brow') mount.append(heightRow('browY'),colorControl('眉の色','browColor',hairPresets),slider('髪から眉を見せる','browThrough',0,100,'ふだんは0%がおすすめ。数字を大きくすると、髪の上から眉がうっすら見えるよ'));
         if((CLOTH.includes(active)||active==='shoes')&&current[active]) mount.append(colorControl({setup:'服の色',top:'トップスの色',bottom:'ボトムスの色',outer:'アウターの色',shoes:'靴の色'}[active],active+'Color',clothesPresets));
       }else if(active==='makeup'){
         // メイク (owner 12/18): アイメイク (アイシャドウ) / チーク / 鼻光 (stacks with チーク); free for everyone
