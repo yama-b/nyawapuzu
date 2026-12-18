@@ -17,7 +17,7 @@
       front: ['ぱっつん','おでこ出し','流し前髪','くしゅっと前髪','ふわふわウェーブ','センター分け','かき上げ','ふんわり前髪','シースルーぱっつん','サイド流し',
         'ボブぱっつん','ボブおでこ出し','ボブ流し前髪','ボブくしゅっと','ボブウェーブ','ボブセンター分け','ボブかき上げ','ボブふんわり','ボブシースルー','ボブサイド流し','中華ツインテール','三つ編みパブル','レイヤーウルフ','さらさらショート','ななめ流しショート','ツートンウルフ','ツートンウルフ（元の色）'],
       back: ['ゆるふわロング','ふわふわボブ','ふんわりショート','ふわツイン','ふわサイドポニー','ふわロングレイヤー','ふわミディ','ふわおさげ','ふわサイドおさげ','ふわおだんご',
-        'ストレートロング','ぱっつんボブ','まるショート','ツインテール','サイドポニー','レイヤーロング','ストレートミディ','おさげ','サイドおさげ','おだんご','中華ツインテール','三つ編みパブル','レイヤーウルフ','ツートンウルフ','ツートンウルフ（元の色）'],
+        'ストレートロング','ぱっつんボブ','まるショート','ツインテール','サイドポニー','レイヤーロング','ストレートミディ','おさげ','サイドおさげ','おだんご','中華ツインテール','三つ編みパブル','レイヤーウルフ','ツートンウルフ','ツートンウルフ（元の色）','くろウルフ','くろウルフ（元の色）'],
       setup: ['セーラー服','ブループリンセス','さくら振袖','小悪魔ドレス','メイド服','天使ドレス','ゴシックニット','うさぎのパステル','みずいろフリル','モノトーンジャケット','ブラックタイ','モノクロメイド','モノクロ和ゴシック','ゴシックウィング','ブラックリボン','しろくろフリル','ブラックセーラー','ゴシックケープ','ブルーロリィタ','ピンクフリル','ラベンダーケープ','ミントフリル','レモンフリル','すみれハートフリル','うさぎのもこもこ','みずいろセーラーフリル','ラベンダーローズフリル','ゆめいろファーリボン','レッドサンタ','スノーサンタ','ブルーサンタ','ピンクサンタ','クリームサンタ','あか晴れ着','みずいろ晴れ着','さくら晴れ着','レモン晴れ着','ふじいろ晴れ着','星月夜のドレス','月夜のファーケープ','星降るゴシックドレス'],
       // categories now: セットアップ / ヘアアクセ / 帽子 / メガネ (art to come)
       top: [], bottom: [], outer: [], shoes: [],
@@ -52,7 +52,7 @@
   const setupHasShoes = {girl:[39,40,41,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28], boy:[40,41,42,7,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29]};
   // Outfits whose sleeves end at the wrists: the hands are drawn over the cuffs.
   // hair styles that reuse another style's art in its own drawn colours (until a colour is picked)
-  const naturalHair = {girl:{front:{27:26},back:{25:24}}, boy:{front:{17:15,18:16},back:{17:15,18:16}}};
+  const naturalHair = {girl:{front:{27:26},back:{25:24,27:26}}, boy:{front:{17:15,18:16},back:{17:15,18:16}}};
   const handsOver = {girl:[1,2,6,7,8], boy:[1,2,4,5,6,11]};
   // where those hands sit for outfits whose cuffs are elsewhere: [[left dx,dy],[right dx,dy]] in body pixels
   const handShift = {boy:{11:[[20,-4],[-16,-4]]}};
@@ -572,7 +572,7 @@
     const makeArts=[['shadow',1],['cheek',1],['nose',0]].filter(([k])=>look[k]).map(([k,m])=>k==='shadow'&&!blink&&closedEyes?[[...CLOSED_TINT[look[k]-1],false],3,eyeArt]:k==='shadow'&&!blink?[image(dir+`shadow-${pad(look[k])}.webp?m1`),4,eyeArt]:k==='shadow'&&closedEyes?[image(dir+`cshadow-${pad(look[k])}.webp?m1`),2,blink?blinkOff:CLOSED_SH[folder][look.eyes]]:[image(dir+(k==='cheek'&&look[k]===5?'nose-02':`${k}-${pad(look[k])}`)+'.webp?m1'),m]);  // ほっぺ照 (チーク 5) uses the old 鼻光2 art
     const extras=['acc','ear','hairacc','hat'].filter(k=>look[k]).map(k=>[k,image(dir+`${k}-${pad(look[k])}.webp${k==='hat'?'?h16':k==='hairacc'?'?a4':'?a2'}`)]);
     const front=look.front?image(dir+`hair-${pad(naturalHair[folder].front[look.front]||look.front)}.webp${folder==="boy"?"?h5":""}`):null;
-    const back=look.back&&!swim?image(dir+`back-${pad(naturalHair[folder].back[look.back]||look.back)}.webp${folder==="boy"?"?h5":"?b30"}`):null;
+    const back=look.back&&!swim?image(dir+`back-${pad(naturalHair[folder].back[look.back]||look.back)}.webp${folder==="boy"?"?h5":"?b31"}`):null;
     let setup=look.setup?image(dir+`setup-${pad(look.setup)}.webp${folder==="boy"?"?s14":"?s4"}`):null;
     // outfits can no longer be moved by finger (owner 12/18: やりにくい); old setupPos is ignored. 前髪 still can (frontPos)
     {const sp=null;if(setup&&sp&&(sp[0]||sp[1]||sp[2]!==1)) setup=posedSetup(setup,sp);}
