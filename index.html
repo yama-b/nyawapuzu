@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="e77f791">
+<meta name="nyawa-build" content="4cbcce8">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -7624,16 +7624,20 @@ const NEWS=[
   }
   const seenKey='nyan-news-seen';
   const seen=()=>{let v='';try{v=localStorage.getItem(seenKey)||'';}catch{}const p=prog().newsSeen||'';return v>p?v:p;};
-  const dot=()=>{const n=items()[0];get('news-dot').hidden=!n||n.d<=seen();};
+  // owner 12/18: pink dot whenever something new is added (even on the same day as the last read), gone once read
+  const kKey='nyan-news-seen-k', keyOf=n=>n.d+'|'+n.t;
+  const seenKeys=()=>{try{return new Set(JSON.parse(localStorage.getItem(kKey))||[]);}catch{return new Set();}};
+  const isNew=(n,last,ks)=>n.d>last||(n.d===last&&!ks.has(keyOf(n)));
+  const dot=()=>{const last=seen(), ks=seenKeys();get('news-dot').hidden=!items().some(n=>isNew(n,last,ks));};
   function open(){
-    const last=seen(), list=items();
-    get('news-list').replaceChildren(...(list.length?list.map(n=>{const li=document.createElement('li');if(n.d>last) li.className='is-new';
+    const last=seen(), list=items(), ks=seenKeys();
+    get('news-list').replaceChildren(...(list.length?list.map(n=>{const li=document.createElement('li');if(isNew(n,last,ks)) li.className='is-new';
       const tm=document.createElement('time');tm.textContent=n.d.replace(/^\d+-0?(\d+)-0?(\d+)$/,'$1/$2');
       const b=document.createElement('b');b.textContent=n.t;const sp=document.createElement('span');sp.textContent=n.b;li.append(tm,b,sp);
       if(n.gacha){const g=document.createElement('button');g.type='button';g.className='pill';g.textContent='ガチャを見る';g.onclick=()=>{get('news').close();openGachaHub();};li.append(document.createElement('br'),g);}
       if(n.fan){const g=document.createElement('button');g.type='button';g.className='pill';g.textContent='会いに行く';g.onclick=()=>{get('news').close();openVisit(n.fan);};li.append(document.createElement('br'),g);}
       return li;}):[Object.assign(document.createElement('li'),{textContent:'今はお知らせがないよ'})]));
-    const top=list[0]?.d||'';if(top>last){try{localStorage.setItem(seenKey,top);}catch{}prog().newsSeen=top;saveProgress();}
+    try{localStorage.setItem(kKey,JSON.stringify(list.map(keyOf)));}catch{}const top=list[0]?.d||'';if(top>last){try{localStorage.setItem(seenKey,top);}catch{}prog().newsSeen=top;saveProgress();}
     dot();const nd=get('news');nd.showModal();
     // open at the newest (top): don't let the first button's focus scroll the list down
     nd.querySelector('form button')?.focus({preventScroll:true});const toTop=()=>{get('news-list').scrollTop=0;nd.scrollTop=0;};toTop();requestAnimationFrame(toTop);
