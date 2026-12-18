@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="2d392b1">
+<meta name="nyawa-build" content="d6f27f5">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -7906,6 +7906,8 @@ dialog#ny-splash.out::backdrop{opacity:0;transition:opacity .5s}
 @media (prefers-reduced-motion:reduce){#ny-splash.go .ny-wrap{animation:none;opacity:1;transform:none}#ny-splash.go .ny-rays,#ny-splash.go .ny-sp i{animation:none}#ny-splash.go .ny-s{animation:none;opacity:1}}
 </style>
 <style id="home-dancer-css">
+/* owner 12/18 「アバターもう少し大きく」: with the dancer on, the ちょむGAMES logo moves to the left so the dancer has room */
+body.hd-on[data-screen="home"]:not(.has-steps) .home-team-logo{left:14px!important;transform:none!important}
 /* owner 12/18: smaller logo, everything (except the dancer) a bit higher */
 body[data-screen=home] #welcome .welcome-wordmark .nyawa-logo{width:min(74vw,330px)!important}
 body[data-screen=home] #welcome{margin-top:0!important;row-gap:12px!important}
@@ -7922,8 +7924,8 @@ body[data-screen="home"] .hd-bubble:not([hidden]){display:block;position:fixed;z
 body[data-screen="home"] .hd-bubble.on{opacity:1;transform:scale(1)}
 /* owner 12/18: 楕円の吹き出し + 小さな丸が2つアバターの方へ（思考の吹き出し風） */
 .hd-bubble::before,.hd-bubble::after{content:"";position:absolute;background:#fff;border:1.5px solid #d3d6dc;border-radius:50%}
-.hd-bubble::before{width:11px;height:9px;right:36px;bottom:-5px}
-.hd-bubble::after{width:7px;height:6px;right:26px;bottom:-11px}
+.hd-bubble::before{width:11px;height:9px;right:15px;bottom:-5px}
+.hd-bubble::after{width:7px;height:6px;right:5px;bottom:-12px}
 .hd-bubble b{color:#7d838d}
 @media (prefers-reduced-motion:reduce){.hd-bubble{transition:opacity .3s}}
 dialog#gender-pick[open]{margin-top:max(6px,env(safe-area-inset-top))!important;margin-bottom:auto!important}
@@ -7949,7 +7951,7 @@ dialog#gender-pick .gp-dance{position:absolute!important;left:4%;right:4%;top:ca
     const topLimit=(pr&&pr.height?pr.bottom:(tr&&tr.height?tr.bottom:innerHeight*.6))+10;
     const feetY=innerHeight-parseFloat(getComputedStyle(document.querySelector('.home-team-logo')).bottom||14);
     const avail=feetY-topLimit, frac=(artBot-artTop)/H;
-    let h=avail/frac;h=Math.max(120,Math.min(h,innerWidth*.44*H/W,200*H/W));
+    let h=avail/frac;h=Math.max(120,Math.min(h,innerWidth*.52*H/W,240*H/W));
     // owner 12/18: never over the ちょむGAMES logo either (the painted left edge stays right of the logo, with room to sway)
     const lr=document.querySelector('.home-team-logo').getBoundingClientRect(), rOff=parseFloat(getComputedStyle(box).right)||6;
     if(lr.width){const room=innerWidth-rOff-lr.right-12;if(room>0) h=Math.min(h,room/(1-artL/W)*H/W);}
@@ -8032,7 +8034,7 @@ dialog#gender-pick .gp-dance{position:absolute!important;left:4%;right:4%;top:ca
   function frame(){
     requestAnimationFrame(frame);
     const show=cfg.on&&document.body.dataset.screen==='home'&&!document.hidden;
-    box.hidden=!cfg.on;if(!show||!ready) return;
+    box.hidden=!cfg.on;if(document.body.classList.contains('hd-on')!==!!cfg.on){document.body.classList.toggle('hd-on',!!cfg.on);requestAnimationFrame(()=>fit());}if(!show||!ready) return;
     const now=Date.now();
     if(now>nextBlink){blinkUntil=now+140;nextBlink=now+1800+Math.random()*2400;split(shut);}
     else if(blinkUntil&&now>blinkUntil){blinkUntil=0;split(src);}
