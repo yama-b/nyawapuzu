@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="1ab314e">
+<meta name="nyawa-build" content="aef79cc">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -8082,7 +8082,7 @@ dialog#gender-pick .gp-dance{position:absolute!important;left:4%;right:4%;top:ca
   box.onclick=()=>{box.blur();openSet();};box.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openSet();}};
 })();
 </script>
-<!-- わんパズ 試作: 矢印キューブ 3D (owner 12/18 「立体のキューブを回せるようにして」) -->
+<!-- わんパズ 試作: 矢印キューブ 3D (owner 12/18 「立体のキューブを回せるようにして」「各面をくるくる指で操作できるように」) -->
 <style id="arrow-pz-css">
 dialog#arrow-pz{width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;padding:max(10px,env(safe-area-inset-top)) 12px max(14px,env(safe-area-inset-bottom));border:0;border-radius:0;background:#efe6ff url(ui/bg-game-wan.webp) center top/cover no-repeat;color:#5b4b7a;overflow:hidden;touch-action:none}
 dialog#arrow-pz::backdrop{background:#efe6ff}
@@ -8159,14 +8159,18 @@ dialog#arrow-pz::backdrop{background:#efe6ff}
       if(!moved) break;}
     return c.mood;
   }
+  const posOf=b=>{const off=(N-1)/2;return b.p.map(v=>(v-off)*S*1.04);};
+  function place(b,el=b.el,rot=''){b.pos=posOf(b);el.style.transform=`${rot} translate3d(${b.pos[0]}px,${b.pos[1]}px,${b.pos[2]}px)`;}
+  function faces(b){const fs=b.el.querySelectorAll('.ac-f');FACES.forEach((f,i)=>{const du=dot(b.d,f.u), dv=dot(b.d,f.v);
+    fs[i].innerHTML=`<span class="dog" style="background-position:${b.dog*100/9}% 0"></span>`+(du||dv?ARROW(Math.atan2(dv,du)*180/Math.PI):dot(b.d,f.n)>0?DOT:'');});}
   function view(){scene.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg)`;}
   function hud(){get('ac-stage').textContent=save.stage;get('ac-left').textContent=left;get('ac-hearts').innerHTML='♥'.repeat(hearts)+'<i>'+'♥'.repeat(3-hearts)+'</i>';}
   function build(){
     scene.replaceChildren();const box=Math.min(board.clientWidth,board.clientHeight)||320;S=Math.round(box/(N*1.9));scene.style.setProperty('--s',S+'px');
     const off=(N-1)/2;
     for(const [k,b] of blocks){const el=document.createElement('div');el.className='ac-cube';el.dataset.k=k;
-      const pos=b.p.map(v=>(v-off)*S*1.04);b.pos=pos;el.style.transform=`translate3d(${pos[0]}px,${pos[1]}px,${pos[2]}px)`;
-      for(const f of FACES){const fe=document.createElement('div');fe.className='ac-f '+f.sh;fe.style.setProperty('--c',b.c);
+      place(b,el);
+      for(const f of FACES){const fe=document.createElement('div');fe.className='ac-f '+f.sh;fe.style.setProperty('--c',b.c);fe.dataset.n=f.n.join(',');
         fe.style.transform=`${f.rot} translateZ(${S/2}px)`;
         const du=dot(b.d,f.u), dv=dot(b.d,f.v);
         fe.innerHTML=`<span class="dog" style="background-position:${b.dog*100/9}% 0"></span>`+(du||dv?ARROW(Math.atan2(dv,du)*180/Math.PI):dot(b.d,f.n)>0?DOT:'');
@@ -8178,7 +8182,7 @@ dialog#arrow-pz::backdrop{background:#efe6ff}
     const mood=make(save.stage);
     // rebuild the map from the generator (make() fills a local map; redo with same seed into blocks)
     blocks=lastMap;left=blocks.size;hearts=3;busy=false;over=false;done.hidden=true;rx=-28;ry=38;build();
-    msg.textContent=(mood?`【${{easy:'やさしい',normal:'ふつう',hard:'難しい'}[mood]}】`:'')+'指でなぞるとキューブが回るよ。矢印の向きが空いているわんこをタップ！';hud();
+    msg.textContent=(mood?`【${{easy:'やさしい',normal:'ふつう',hard:'難しい'}[mood]}】`:'')+'外をなぞると全体が回る・わんこの上をなぞるとその列が回るよ。矢印の先が空いているわんこをタップ！';hud();
   }
   let lastMap=new Map();
   {const mk=make;make=s=>{const c=conf(s);N=c.size;const r=rng(s*7919+29), m=new Map(), cells=[];
@@ -8208,18 +8212,47 @@ dialog#arrow-pz::backdrop{background:#efe6ff}
         done.innerHTML=`ステージ${was} クリア！<div style="font-size:14px;color:#7a5fa8">${'★'.repeat(hearts)}${'☆'.repeat(3-hearts)}</div><div class="ac-btns"><button type="button" id="ac-next">次へ</button></div>`;done.hidden=false;get('ac-next').onclick=start;msg.textContent='全部出せたね！';}
     },300);
   }
-  // drag to turn, tap to send out
-  let drag=null;
-  board.addEventListener('pointerdown',e=>{if(over&&!done.hidden) return;drag={x:e.clientX,y:e.clientY,rx,ry,moved:false,t:e.target};board.setPointerCapture?.(e.pointerId);});
-  board.addEventListener('pointermove',e=>{if(!drag) return;const dx=e.clientX-drag.x, dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>6) drag.moved=true;
-    if(drag.moved){ry=drag.ry+dx*.5;rx=Math.max(-85,Math.min(85,drag.rx-dy*.5));view();}});
-  board.addEventListener('pointerup',e=>{const d=drag;drag=null;if(!d||d.moved) return;
-    const t=document.elementFromPoint(e.clientX,e.clientY)||d.t, c=t?.closest?.('.ac-cube');if(c) tap(c.dataset.k);});
+  // finger: tap a block → send it out / drag on a block → turn that layer (like a ルービックキューブ) / drag outside → turn the whole cube
+  const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+  const rad=Math.PI/180;
+  function toScreen(w){ // scene = rotateX(rx) rotateY(ry): apply Ry then Rx (perspective ignored)
+    const cy=Math.cos(ry*rad), sy=Math.sin(ry*rad), cx=Math.cos(rx*rad), sx=Math.sin(rx*rad);
+    const x1=w[0]*cy+w[2]*sy, y1=w[1], z1=-w[0]*sy+w[2]*cy;return [x1, y1*cx-z1*sx];}
+  const rot90=(k,p,sg)=>{const kp=cross(k,p), kd=dot(k,p);return [0,1,2].map(i=>Math.round(kp[i]*sg+k[i]*kd));};
+  let drag=null, twisting=false;
+  board.addEventListener('pointerdown',e=>{if(over||busy||twisting) return;const f=e.target.closest?.('.ac-f'), c=f?.closest('.ac-cube');
+    drag={x:e.clientX,y:e.clientY,rx,ry,moved:false,key:c?.dataset.k,n:f?f.dataset.n.split(',').map(Number):null,mode:null};board.setPointerCapture?.(e.pointerId);});
+  board.addEventListener('pointermove',e=>{if(!drag) return;const dx=e.clientX-drag.x, dy=e.clientY-drag.y;
+    if(!drag.moved&&Math.abs(dx)+Math.abs(dy)>8){drag.moved=true;
+      const b=drag.key&&blocks.get(drag.key);
+      if(b&&drag.n){ // pick the face direction that best matches the finger
+        const fc=FACES.find(f=>f.n.join()===drag.n.join());let best=null;
+        for(const a of [fc.u,fc.v]){const sc=toScreen(a), len=Math.hypot(...sc)||1, along=(dx*sc[0]+dy*sc[1])/len;
+          if(!best||Math.abs(along)>Math.abs(best.along)) best={a,sc:[sc[0]/len,sc[1]/len],along};}
+        const t=best.a.map(v=>v*Math.sign(best.along)), k=cross(drag.n,t), ax=k.findIndex(v=>v!==0);
+        drag.mode='twist';drag.k=k;drag.dir=best.sc.map(v=>v*Math.sign(best.along));drag.layer=[...blocks.values()].filter(o=>o.p[ax]===b.p[ax]);
+        drag.layer.forEach(o=>o.el.style.transition='none');
+      } else drag.mode='turn';}
+    if(drag.mode==='turn'){ry=drag.ry+dx*.5;rx=Math.max(-85,Math.min(85,drag.rx-dy*.5));view();}
+    else if(drag.mode==='twist'){const along=dx*drag.dir[0]+dy*drag.dir[1];drag.ang=Math.max(-20,Math.min(110,along/(S*1.2)*90));
+      const r=`rotate3d(${drag.k.join(',')},${drag.ang}deg)`;drag.layer.forEach(o=>place(o,o.el,r));}});
+  board.addEventListener('pointerup',e=>{const d=drag;drag=null;if(!d) return;
+    if(!d.moved){const t=document.elementFromPoint(e.clientX,e.clientY), c=t?.closest?.('.ac-cube');if(c) tap(c.dataset.k);return;}
+    if(d.mode!=='twist') return;
+    const snap=d.ang>35, r=`rotate3d(${d.k.join(',')},${snap?90:0}deg)`;twisting=true;
+    d.layer.forEach(o=>{o.el.style.transition='transform .18s ease-out';place(o,o.el,r);});
+    setTimeout(()=>{if(snap){const off=(N-1)/2, ks=d.k.map(Math.abs), sg=d.k[ks.indexOf(1)];
+        const moved=d.layer.map(o=>{const c=o.p.map(v=>v-off), np=rot90(ks,c,sg).map(v=>v+off);o.p=np;o.d=rot90(ks,o.d,sg);return o;});
+        for(const o of d.layer) blocks.delete(o.el.dataset.k);
+        for(const o of moved){const k=key(...o.p);o.el.dataset.k=k;blocks.set(k,o);}}
+      d.layer.forEach(o=>{o.el.style.transition='none';place(o);faces(o);});
+      requestAnimationFrame(()=>{d.layer.forEach(o=>o.el.style.transition='');twisting=false;});
+    },200);});
   board.addEventListener('pointercancel',()=>drag=null);
   get('ac-hint').onclick=()=>{if(over) return;for(const [k,b] of blocks) if(!firstHit(blocks,b.p,b.d)){b.el.classList.add('hint');return;}};
   get('ac-retry').onclick=start;
   get('ac-close').onclick=()=>dlg.close();
-  get('ac-rules').onclick=()=>{msg.innerHTML='指でなぞるとキューブが回るよ。わんこの矢印は出ていく向き（●は手前に出てくる）。その向きに他のわんこがいなければ、タップで飛んでいくよ。ふさがっているのにタップすると♥が1つへるよ。';};
+  get('ac-rules').onclick=()=>{msg.innerHTML='キューブの外をなぞると全体が回るよ。わんこの上をなぞると、その列がルービックキューブみたいにくるっと回るよ。わんこの矢印は出ていく向き（●は手前に出てくる）。その向きに他のわんこがいなければ、タップで飛んでいくよ。ふさがっているのにタップすると♥が1つへるよ。';};
   window.openArrowPuzzle=()=>{dlg.showModal();requestAnimationFrame(start);};window.__acTap=tap;
   if(/[?&]arrow\b/.test(location.search)) setTimeout(()=>window.openArrowPuzzle(),2500);
 })();
