@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="9cb2ee7">
+<meta name="nyawa-build" content="a9d4706">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -7913,6 +7913,7 @@ body[data-screen=home] #welcome .welcome-wordmark{margin-top:clamp(0px,1svh,8px)
 .home-dancer{display:none}
 body[data-screen="home"] .home-dancer:not([hidden]){display:block;position:fixed;z-index:1;right:max(6px,env(safe-area-inset-right));bottom:calc(6px + env(safe-area-inset-bottom));width:min(34vw,170px);aspect-ratio:400/510;pointer-events:auto;cursor:pointer}
 body[data-screen="home"].has-steps .home-dancer{display:none}
+.home-dancer,.home-dancer:focus,.home-dancer:focus-visible{outline:none!important;box-shadow:none!important;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 .home-dancer canvas{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 2px 3px #6d8fb055)}
 .home-dancer .hd-up{transform-origin:50% 70%}
 dialog#gender-pick[open]{margin-top:max(6px,env(safe-area-inset-top))!important;margin-bottom:auto!important}
@@ -7981,7 +7982,7 @@ dialog#gender-pick .gp-dance{position:absolute!important;left:4%;right:4%;top:ca
   // owner 12/18: tapping the dancer opens its settings (どっちにする？ + the dance card under it)
   const openSet=()=>{if(typeof openGenderPick==='function') openGenderPick();else document.getElementById('gender-pick').showModal();
     setTimeout(()=>document.getElementById('gp-dance').scrollIntoView({block:'nearest',behavior:'smooth'}),100);};
-  box.onclick=openSet;box.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openSet();}};
+  box.onclick=()=>{box.blur();openSet();};box.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openSet();}};
 })();
 </script>
 </body>
