@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="29ec1ae">
+<meta name="nyawa-build" content="3f7a60a">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -8112,6 +8112,11 @@ dialog#arrow-pz::backdrop{background:#efe6ff}
 .ac-btns button.sub{background:#fff;color:#8a6fc0;box-shadow:0 3px 0 #d8cdee}
 .ac-done{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:12px;background:#ffffffd9;border-radius:24px;font-weight:900;font-size:22px;color:#e0567f;text-align:center;z-index:5}
 .ac-done[hidden]{display:none}
+.ac-task{flex-basis:100%;display:flex;align-items:center;justify-content:center;gap:6px;background:#fff8e1f0;border:2px solid #ffd98a;border-radius:999px;padding:3px 12px 3px 4px;font-weight:900;font-size:13px;color:#8a6a2a;box-shadow:0 2px 6px #c9a24a22;max-width:340px;margin:0 auto}
+.ac-task[hidden]{display:none}
+.ac-task i{width:30px;height:30px;flex:none;border-radius:50%;background:var(--c) url(wan-heads.webp?v4) 0 0/1000% 100% no-repeat}
+.ac-task b{color:#e0567f}
+.ac-task.ok{background:#e9f8e6f0;border-color:#9fd89a;color:#3f7a3a}
 /* owner 12/18 「枠を消して、画面いっぱいで操作できるように」: the board is the whole screen (no white frame); top bar, message and buttons float on top */
 #arrow-pz .ac-board{position:fixed;inset:0;width:auto;height:auto;max-height:none;background:none;border-radius:0;z-index:0}
 #arrow-pz .ac-wrap{pointer-events:none}
@@ -8142,10 +8147,10 @@ dialog#arrow-pz::backdrop{background:#efe6ff}
 <dialog id="arrow-pz" aria-labelledby="arrow-pz-title">
  <div class="ac-wrap">
   <div class="ac-top"><button type="button" id="ac-close">もどる</button><h2 id="arrow-pz-title" data-en="ARROW CUBE">矢印キューブ<small>（試作）</small></h2><button type="button" id="ac-rules">遊び方</button></div>
-  <div class="ac-hud"><button type="button" class="ac-pill ac-stage-btn" id="ac-stage-btn" aria-label="ステージを選ぶ">ステージ<b id="ac-stage">1</b></button><span class="ac-pill">残り<b id="ac-left">0</b></span><span class="ac-pill ac-hearts" id="ac-hearts" aria-label="ライフ"></span></div>
+  <div class="ac-hud"><button type="button" class="ac-pill ac-stage-btn" id="ac-stage-btn" aria-label="ステージを選ぶ">ステージ<b id="ac-stage">1</b></button><span class="ac-pill">残り<b id="ac-left">0</b></span><span class="ac-pill ac-hearts" id="ac-hearts" aria-label="ライフ"></span><span class="ac-task" id="ac-task" hidden></span></div>
   <div class="ac-board" id="ac-board"><div class="ac-scene" id="ac-scene"></div><div class="ac-done" id="ac-done" hidden></div><div class="ac-map" id="ac-map" hidden><h3>ステージを選ぶ</h3><div class="ac-map-grid" id="ac-map-grid"></div><div class="ac-btns"><button type="button" class="sub" id="ac-map-close">閉じる</button></div></div></div>
   <p class="ac-msg" id="ac-msg"></p>
-  <div class="ac-btns"><button type="button" class="sub" id="ac-hint">ヒント</button><button type="button" class="sub" id="ac-retry">やり直す</button></div>
+  <div class="ac-btns"><button type="button" class="sub" id="ac-hint" hidden>ヒント</button><button type="button" class="sub" id="ac-retry">やり直す</button></div>
  </div>
 </dialog>
 <script>
@@ -8228,7 +8233,21 @@ dialog#arrow-pz::backdrop{background:#efe6ff}
     msg.textContent=(mood?`【${{easy:'やさしい',normal:'ふつう',hard:'難しい'}[mood]}】`:'')+'指でなぞるとキューブが回るよ。矢印の先が空いているわんこをタップ！';hud();
     get('ac-map').hidden=true;
     tut=!save.tut&&save.stage===1?1:0;if(tut) tutStep();
+    makeTask();
   }
+  // お題 (owner 12/18 「お題はあるといいかも。図鑑とか活用できるように」): 「〇〇わんを N匹 続けて出そう」.
+  // The dog is the one present with the LEAST なかよし in the 図鑑, so collecting stays even. Every わんこ sent out adds
+  // なかよし +1 to the 図鑑 (pops 'dog:<id>'); the お題 gives +30 coins and なかよし +5 for that dog. Missing it costs nothing.
+  let task=null;
+  function makeTask(){const el=get('ac-task');task=null;el.hidden=true;el.classList.remove('ok');if(tut) return;
+    const n=save.stage<=10?2:save.stage<=40?3:4, cnt={};for(const b of blocks.values()) cnt[b.dog]=(cnt[b.dog]||0)+1;
+    const p=pops();const c=Object.keys(cnt).map(Number).filter(d=>cnt[d]>=n+1);if(!c.length) return;
+    const r=rng(save.stage*131+7);c.sort((a,b)=>((p['dog:'+dogs[a].id]||0)-(p['dog:'+dogs[b].id]||0))||(r()-.5));
+    task={dog:c[0],n,run:0,done:false};taskHud();}
+  function taskHud(){const el=get('ac-task');if(!task){el.hidden=true;return;}const d=dogs[task.dog];el.hidden=false;
+    el.style.setProperty('--c',d.tile);el.classList.toggle('ok',task.done);
+    el.innerHTML=`<i style="background-position:${task.dog*100/9}% 0"></i>`+(task.done?`お題達成！ ${d.name} なかよし＋5`:`お題：${d.name}を${task.n}匹 続けて出そう <b>${task.run}/${task.n}</b>`);}
+  function popDog(i,k=1){try{const p=pops(), id='dog:'+dogs[i].id;p[id]=(p[id]||0)+k;localStorage.setItem(POPS_KEY,JSON.stringify(p));}catch{}}
   // 初めての案内 (stage 1, once): glow a block that can go → tap it; then turn the cube; then the ♥ rule
   function freeOne(){let best=null;for(const [k,b] of blocks) if(!firstHit(blocks,b.p,b.d)){const fz=dot(b.d,[0,0,1]);if(!best||fz>best.fz) best={b,fz};}return best?.b;}
   function tutStep(){scene.querySelectorAll('.hint').forEach(h=>h.classList.remove('hint'));
@@ -8259,6 +8278,8 @@ dialog#arrow-pz::backdrop{background:#efe6ff}
       return;}
     // owner 12/18 「押したキューブが進行方向にスライドして消える」: it slides out along its arrow (speeding up), and fades only at the end
     blocks.delete(k);left--;hud();if(tut===1){tut=2;tutStep();}
+    popDog(b.dog);
+    if(task&&!task.done){task.run=b.dog===task.dog?task.run+1:0;if(task.run>=task.n){task.done=true;popDog(task.dog,5);try{playVoice(dogs[task.dog]);}catch{}if(left) msg.textContent='お題達成！ この調子で全部出そう！';}taskHud();}
     const el=b.el, p=b.pos, far=S*(N+4), T=(m,o)=>`translate3d(${p[0]+d[0]*m}px,${p[1]+d[1]*m}px,${p[2]+d[2]*m}px)`;
     el.style.transition='none';el.style.zIndex=3;
     const an=el.animate([{transform:T(0),opacity:1},{transform:T(S*.12),opacity:1,offset:.12},{transform:T(far*.75),opacity:1,offset:.75},{transform:T(far),opacity:0}],{duration:720,easing:'cubic-bezier(.3,.15,.7,.6)',fill:'forwards'});
@@ -8266,11 +8287,11 @@ dialog#arrow-pz::backdrop{background:#efe6ff}
     setTimeout(()=>{el.remove();busy=false;
       if(last&&!over&&g===gen){over=true;const was=save.stage, first=was>save.high, hard=moodOf(was)==='hard';
         // coins like にゃんパズ: ★1=20 ★2=30 ★3=50, +30 the first time, 難しい x1.5
-        const coins=Math.round(([0,20,30,50][hearts]+(first?30:0))*(hard?1.5:1));
+        const tb=task?.done?30:0, coins=Math.round(([0,20,30,50][hearts]+(first?30:0))*(hard?1.5:1))+tb;
         try{ownerAvatar.addCoins(coins,`矢印キューブ${was}クリア`);document.dispatchEvent(new Event('nyan:data-changed'));}catch{}
         if(hearts>(save.stars[was]||0)) save.stars[was]=hearts;if(first) save.high=was;if(was===1) save.tut=1;tut=0;
         save.stage=was+1;store();
-        done.innerHTML=`ステージ${was} クリア！<div style="font-size:18px;color:#f0a72a">${'★'.repeat(hearts)}<span style="color:#ddd3ea">${'★'.repeat(3-hearts)}</span></div><div class="ac-coin">コイン＋${coins}${first?'（初めてクリア＋30）':''}${hard?'（難しいで1.5倍）':''}</div><div class="ac-btns"><button type="button" class="sub" id="ac-same">もう一回</button><button type="button" id="ac-next">次へ</button></div>`;done.hidden=false;get('ac-next').onclick=start;get('ac-same').onclick=()=>{save.stage=was;store();start();};msg.textContent=hearts===3?'ノーミスで全部出せたね！':'全部出せたね！ ♥を減らさずにクリアすると★3だよ。';}
+        done.innerHTML=`ステージ${was} クリア！<div style="font-size:18px;color:#f0a72a">${'★'.repeat(hearts)}<span style="color:#ddd3ea">${'★'.repeat(3-hearts)}</span></div><div class="ac-coin">コイン＋${coins}${first?'（初めてクリア＋30）':''}${hard?'（難しいで1.5倍）':''}${tb?'<br>お題達成ボーナス＋30':''}</div><div class="ac-btns"><button type="button" class="sub" id="ac-same">もう一回</button><button type="button" id="ac-next">次へ</button></div>`;done.hidden=false;get('ac-next').onclick=start;get('ac-same').onclick=()=>{save.stage=was;store();start();};msg.textContent=hearts===3?'ノーミスで全部出せたね！':'全部出せたね！ ♥を減らさずにクリアすると★3だよ。';}
     },740);
   }
   // finger: tap a block → send it out / drag on a block → turn that layer (like a ルービックキューブ) / drag outside → turn the whole cube
@@ -8332,8 +8353,8 @@ dialog#arrow-pz::backdrop{background:#efe6ff}
     get('ac-map').hidden=false;g.querySelector('.now')?.scrollIntoView({block:'center'});}
   get('ac-stage-btn').onclick=openMap;get('ac-map-close').onclick=()=>get('ac-map').hidden=true;
   get('ac-close').onclick=()=>dlg.close();
-  get('ac-rules').onclick=()=>{msg.innerHTML='指でなぞるとキューブが回るよ。2本の指で広げると大きく、つまむと小さくなるよ（2本指のまま動かすと位置も動くよ）。わんこの矢印は出ていく向き（矢印がない面は、そのまま手前に出てくるよ）。その向きに他のわんこがいなければ、タップで飛んでいくよ。ふさがっているのにタップすると♥が1つ減るよ。クリアしたときに残った♥の数が★の数（★1=20・★2=30・★3=50コイン、初めては＋30、難しいは1.5倍）。「ステージ」を押すと、前のステージも選べるよ。';};
-  window.openArrowPuzzle=()=>{dlg.showModal();requestAnimationFrame(start);};window.__acTap=tap;
+  get('ac-rules').onclick=()=>{msg.innerHTML='指でなぞるとキューブが回るよ。2本の指で広げると大きく、つまむと小さくなるよ（2本指のまま動かすと位置も動くよ）。わんこの矢印は出ていく向き（矢印がない面は、そのまま手前に出てくるよ）。その向きに他のわんこがいなければ、タップで飛んでいくよ。ふさがっているのにタップすると♥が1つ減るよ。クリアしたときに残った♥の数が★の数（★1=20・★2=30・★3=50コイン、初めては＋30、難しいは1.5倍）。「ステージ」を押すと、前のステージも選べるよ。お題（〇〇わんを続けて出す）を達成するとコイン＋30、図鑑のなかよしも増えるよ。';};
+  window.openArrowPuzzle=()=>{dlg.showModal();requestAnimationFrame(start);};window.__acTap=tap;window.__acFree=()=>[...blocks].filter(([k,b])=>!firstHit(blocks,b.p,b.d)).map(([k,b])=>[k,b.dog]);window.__acTask=()=>task;
   if(/[?&]arrow\b/.test(location.search)) setTimeout(()=>window.openArrowPuzzle(),2500);
 })();
 </script>
