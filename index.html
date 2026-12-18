@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="4181b18">
+<meta name="nyawa-build" content="2935667">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -5339,14 +5339,14 @@ function renderZukan(){
   for(const b of get('zukan-tabs').children){b.setAttribute('aria-pressed',String(b.dataset.mode===zukanMode));b.onclick=()=>{zukanMode=b.dataset.mode;renderZukan();};}
   const list=zukanMode==='dog'?dogs:nyanCats, p=pops();
   const met=list.filter(c=>p[zukanMode+':'+c.id]).length;
-  get('zukan-note').textContent=`会えた子 ${met} / ${list.length}　（パズルで消すと「なかよし」が増えるよ。タップすると、`+(zukanMode==='dog'?'何番目に育つ子かが見られるよ）':'応援する子にしたときのお手伝いが見られるよ）');
+  get('zukan-note').textContent=`会えた子 ${met} / ${list.length}　（パズルで消すと「なかよし」が増えるよ。タップすると、`+(zukanMode==='dog'?(WAN_RENEWAL&&!isCreator()?'わんパズのお知らせが見られるよ）':'なかよしの増やし方が見られるよ）'):'応援する子にしたときのお手伝いが見られるよ）');
   get('zukan-grid').replaceChildren(...list.map(c=>{
     const n=p[zukanMode+':'+c.id]||0, b=document.createElement('button');b.type='button';b.className='zukan-card'+(n?'':' unknown');
     const cv=document.createElement('canvas');cv.style.setProperty('--c',n?c.tile:'#eef4f9');drawZukanPet(cv,c);
     
     const name=document.createElement('span');name.textContent=c.name;
     const sm=document.createElement('small');sm.textContent=n?`なかよし ${n}`:'まだ会ってないよ';
-    const sk=CHEER_SKILLS[c.cell%CHEER_SKILLS.length],info=document.createElement('span');info.className='zk-info';info.innerHTML=c.kind==='dog'?`<i>わんこの育ち順</i><b>${c.cell+1}番目</b><em>${list[c.cell+1]?`3匹くっつくと<br>${list[c.cell+1].name}に育つ`:'いちばん大きく<br>育った子だよ'}</em>`:`<i>応援のお手伝い</i><b>${sk.br.replace('|','<br>')}</b><em>${sk.tip}</em>`;
+    const sk=CHEER_SKILLS[c.cell%CHEER_SKILLS.length],info=document.createElement('span');info.className='zk-info';info.innerHTML=c.kind==='dog'?(WAN_RENEWAL&&!isCreator()?`<i>わんパズ</i><b>リニューアル中</b><em>新しいわんパズで<br>また会えるよ</em>`:`<i>わんこのなかよし</i><b>なかよし ${n}</b><em>わんパズで出すたび＋1<br>お題を達成すると＋5</em>`):`<i>応援のお手伝い</i><b>${sk.br.replace('|','<br>')}</b><em>${sk.tip}</em>`;
     b.append(cv,name,sm,info);b.onclick=()=>{const on=!b.classList.contains('show-info');for(const o of get('zukan-grid').children) o.classList.remove('show-info');b.classList.toggle('show-info',on);if(n&&on){unlock();playVoice(c);}};
     return b;
   }));
@@ -8142,6 +8142,11 @@ dialog#arrow-pz::backdrop{background:#efe6ff}
 .ac-map-grid button.hard{outline:2px solid #f6a6c3}
 .ac-map .ac-btns{justify-content:center}
 .ac-cube.hint .ac-f{animation:ac-glow 1s ease-in-out infinite alternate}
+/* special わんこ (owner 12/18 「作業すすめて」 → HANDOFF Next): 💤 ねむり = 2 taps, 🔒 = open with the 🔑 first */
+.ac-f .mk{position:absolute;right:-2%;top:-2%;width:50%;height:50%;display:grid;place-items:center;font-size:calc(var(--s)*.3);line-height:1;border-radius:50%;background:#fffffff0;box-shadow:0 0 0 3px var(--kc,#c9b8ee),0 1px 3px #0003;pointer-events:none}
+.ac-f.lk .dog{opacity:.45}
+.ac-cube.wake{animation:ac-wake .35s ease-out}
+@keyframes ac-wake{40%{scale:1.12}}
 @keyframes ac-glow{to{box-shadow:inset 0 0 0 3px #ffcf4d,0 0 18px #ffc93d}}
 </style>
 <dialog id="arrow-pz" aria-labelledby="arrow-pz-title">
@@ -8214,9 +8219,13 @@ dialog#arrow-pz::backdrop{background:#efe6ff}
   // speed (owner 12/18 「アプリの重さ」): only faces that can be seen are made — a face touching another block is skipped,
   // and is added when that neighbour leaves (or when the block itself slides out)
   const nb=(p,n)=>[p[0]+n[0],p[1]+n[1],p[2]+n[2]];
+  const KC=['#f0b429','#5aa9e6'];
+  const MARK=b=>b.lock&&keys.has(b.lock)?`<span class="mk" style="--kc:${KC[b.lock-1]}">🔒</span>`:b.key?`<span class="mk" style="--kc:${KC[b.key-1]}">🔑</span>`:b.sleep?'<span class="mk">💤</span>':'';
+  function marks(b){(b.fe||[]).forEach(fe=>{if(!fe) return;fe.querySelector('.mk')?.remove();fe.classList.toggle('lk',!!(b.lock&&keys.has(b.lock)));fe.insertAdjacentHTML('beforeend',MARK(b));});}
+  let keys=new Set();
   function addFace(b,i){if(b.fe[i]) return;const f=FACES[i], fe=document.createElement('div');fe.className='ac-f '+f.sh;fe.style.setProperty('--c',dogs[b.dog].tile);fe.dataset.n=f.n.join(',');
     fe.style.transform=`${f.rot} translateZ(${S/2}px)`;const du=dot(b.d,f.u), dv=dot(b.d,f.v);
-    fe.innerHTML=(du||dv?DOGF(b.dog)+ARROW(Math.atan2(dv,du)*180/Math.PI):DOGF(b.dog,dot(b.d,f.n)<0));b.fe[i]=fe;b.el.append(fe);}
+    fe.innerHTML=(du||dv?DOGF(b.dog)+ARROW(Math.atan2(dv,du)*180/Math.PI):DOGF(b.dog,dot(b.d,f.n)<0));b.fe[i]=fe;if(b.lock&&keys.has(b.lock)) fe.classList.add('lk');fe.insertAdjacentHTML('beforeend',MARK(b));b.el.append(fe);}
   function view(){scene.style.transform=`translate(${px}px,${py}px) scale(${zoom}) rotateX(${rx}deg) rotateY(${ry}deg)`;}
   function hud(){get('ac-stage').textContent=save.stage;get('ac-left').textContent=left;get('ac-hearts').innerHTML='♥'.repeat(hearts)+'<i>'+'♥'.repeat(3-hearts)+'</i>';}
   function build(){
@@ -8230,9 +8239,13 @@ dialog#arrow-pz::backdrop{background:#efe6ff}
   function start(){
     const mood=make(save.stage);
     // rebuild the map from the generator (make() fills a local map; redo with same seed into blocks)
-    gen++;blocks=lastMap;left=blocks.size;hearts=3;busy=false;over=false;done.hidden=true;rx=-28;ry=38;zoom=1;px=0;py=0;mul=1;build();
+    gen++;blocks=lastMap;keys=new Set([...blocks.values()].filter(b=>b.key).map(b=>b.key));left=blocks.size;hearts=3;busy=false;over=false;done.hidden=true;rx=-28;ry=38;zoom=1;px=0;py=0;mul=1;build();
     msg.textContent=(mood?`【${{easy:'やさしい',normal:'ふつう',hard:'難しい'}[mood]}】`:'')+'指でなぞるとキューブが回るよ。矢印の先が空いているわんこをタップ！';hud();
     get('ac-map').hidden=true;
+    // first time a new kind of わんこ shows up: explain it once (save.seen)
+    if(!save.seen) save.seen={};const has=t=>[...blocks.values()].some(t);
+    if(has(b=>b.lock)&&!save.seen.lock){save.seen.lock=1;store();msg.textContent='🔒の子が出てきたよ！ 同じ色の🔑の子を先に出すと、鍵が開いて動けるようになるよ（🔒をタップしても♥は減らないよ）。';}
+    else if(has(b=>b.sleep)&&!save.seen.sleep){save.seen.sleep=1;store();msg.textContent='💤ねむっている子がいるよ！ 1回タップで起きて、もう1回タップで飛んでいくよ。';}
     tut=!save.tut&&save.stage===1?1:0;if(tut) tutStep();
     makeTask();
   }
@@ -8250,7 +8263,7 @@ dialog#arrow-pz::backdrop{background:#efe6ff}
     el.innerHTML=`<i style="background-position:${task.dog*100/9}% 0"></i>`+(task.done?`お題達成！ ${d.name} なかよし＋5`:`お題：${d.name}を${task.n}匹 続けて出そう <b>${task.run}/${task.n}</b>`);}
   function popDog(i,k=1){try{const p=pops(), id='dog:'+dogs[i].id;p[id]=(p[id]||0)+k;localStorage.setItem(POPS_KEY,JSON.stringify(p));}catch{}}
   // 初めての案内 (stage 1, once): glow a block that can go → tap it; then turn the cube; then the ♥ rule
-  function freeOne(){let best=null;for(const [k,b] of blocks) if(!firstHit(blocks,b.p,b.d)){const fz=dot(b.d,[0,0,1]);if(!best||fz>best.fz) best={b,fz};}return best?.b;}
+  function freeOne(){let best=null;for(const [k,b] of blocks) if(!firstHit(blocks,b.p,b.d)&&!(b.lock&&keys.has(b.lock))){const fz=dot(b.d,[0,0,1]);if(!best||fz>best.fz) best={b,fz};}return best?.b;}
   function tutStep(){scene.querySelectorAll('.hint').forEach(h=>h.classList.remove('hint'));
     if(tut===1){freeOne()?.el.classList.add('hint');msg.textContent='はじめての案内：光っているわんこをタップしてみよう！ 矢印の向きに飛んでいくよ。';}
     else if(tut===2) msg.textContent='いいね！ 次は、指でキューブをなぞって回してみよう。裏側のわんこも見えるよ。（2本の指で広げると大きくなるよ）';
@@ -8263,11 +8276,23 @@ dialog#arrow-pz::backdrop{background:#efe6ff}
       for(const p of cells.filter(p=>!m.has(key(...p))).sort(()=>r()-.5)){if(m.size>=want) break;
         for(const d of DIRS.slice().sort(()=>r()-.5)) if(!firstHit(m,p,d)&&r()<.8){m.set(key(...p),{p,d,dog:Math.floor(r()*10)});moved=true;break;}}
       if(!moved) break;}
-    lastMap=m;return c.mood;};}
+    decorate(m,s);lastMap=m;return c.mood;};}
+  // 💤 from stage 12 (about 1 per 15 blocks); 🔒/🔑 pairs from stage 20 (1) and 40 (2).
+  // The cube is built backwards, so a block added LATER is sent out EARLIER: the 🔑 is always picked after its 🔒 → still always clearable.
+  function decorate(m,s){const r=rng(s*31+5), all=[...m.values()], used=new Set();
+    const pairs=s>=40?2:s>=20?1:0;
+    for(let k=1;k<=pairs&&all.length>=8;k++){let li,ki,t=0;
+      do{li=Math.floor(r()*all.length*.6);ki=li+1+Math.floor(r()*(all.length-li-1));t++;}while((used.has(li)||used.has(ki))&&t<50);
+      if(used.has(li)||used.has(ki)) break;used.add(li);used.add(ki);all[li].lock=k;all[ki].key=k;}
+    const zz=s>=12?Math.max(1,Math.floor(all.length/15)):0;
+    for(let k=0,t=0;k<zz&&t<200;t++){const i=Math.floor(r()*all.length);if(used.has(i)) continue;used.add(i);all[i].sleep=true;k++;}}
+  function bump(b){const el=b.el, p=b.pos;el.style.transition='transform .12s';el.style.transform=`translate3d(${p[0]+S*.06}px,${p[1]}px,${p[2]}px)`;
+    setTimeout(()=>{el.style.transform=`translate3d(${p[0]}px,${p[1]}px,${p[2]}px)`;setTimeout(()=>el.style.transition='',150);},120);try{navigator.vibrate?.(20);}catch{}}
   function tap(k){
     if(busy||over) return;const b=blocks.get(k);if(!b) return;
     scene.querySelectorAll('.hint').forEach(h=>h.classList.remove('hint'));
     const d=b.d;
+    if(b.lock&&keys.has(b.lock)){bump(b);msg.textContent='鍵がかかってるよ。同じ色の🔑の子を先に出そう（♥は減らないよ）';return;}
     if(firstHit(blocks,b.p,d)){
       const el=b.el, p=b.pos;el.style.transition='transform .12s';el.style.transform=`translate3d(${p[0]+d[0]*S*.18}px,${p[1]+d[1]*S*.18}px,${p[2]+d[2]*S*.18}px)`;
       setTimeout(()=>{el.style.transform=`translate3d(${p[0]}px,${p[1]}px,${p[2]}px)`;setTimeout(()=>el.style.transition='',150);},120);
@@ -8277,9 +8302,11 @@ dialog#arrow-pz::backdrop{background:#efe6ff}
       if(hearts<=0){over=true;done.innerHTML='ざんねん…<div class="ac-btns"><button type="button" id="ac-again">もう一回</button></div>';done.hidden=false;get('ac-again').onclick=start;msg.textContent='ぶつかりすぎちゃった。もう一回やってみよう！';}
       else msg.textContent='その向きはふさがってるよ！ ♥が1つへったよ。';
       return;}
+    if(b.sleep){b.sleep=false;marks(b);b.el.classList.remove('wake');void b.el.offsetWidth;b.el.classList.add('wake');msg.textContent='起きたよ！ もう1回タップすると飛んでいくよ。';return;}
     // owner 12/18 「押したキューブが進行方向にスライドして消える」: it slides out along its arrow (speeding up), and fades only at the end
     blocks.delete(k);left--;hud();if(tut===1){tut=2;tutStep();}
     popDog(b.dog);
+    if(b.key){keys.delete(b.key);for(const o of blocks.values()) if(o.lock===b.key) marks(o);if(left) msg.textContent='🔒が開いたよ！';}
     if(task&&!task.done){task.run=b.dog===task.dog?task.run+1:0;if(task.run>=task.n){task.done=true;popDog(task.dog,5);try{playVoice(dogs[task.dog]);}catch{}if(left) msg.textContent='お題達成！ この調子で全部出そう！';}taskHud();}
     for(let i=0;i<6;i++) addFace(b,i);
     FACES.forEach((f,i)=>{const o=blocks.get(key(...nb(b.p,f.n)));if(o) addFace(o,FACES.findIndex(g=>g.n.join()===f.n.map(v=>-v).join()));});
@@ -8356,8 +8383,8 @@ dialog#arrow-pz::backdrop{background:#efe6ff}
     get('ac-map').hidden=false;g.querySelector('.now')?.scrollIntoView({block:'center'});}
   get('ac-stage-btn').onclick=openMap;get('ac-map-close').onclick=()=>get('ac-map').hidden=true;
   get('ac-close').onclick=()=>dlg.close();
-  get('ac-rules').onclick=()=>{msg.innerHTML='指でなぞるとキューブが回るよ。2本の指で広げると大きく、つまむと小さくなるよ（2本指のまま動かすと位置も動くよ）。わんこの矢印は出ていく向き（矢印がない面は、そのまま手前に出てくるよ）。その向きに他のわんこがいなければ、タップで飛んでいくよ。ふさがっているのにタップすると♥が1つ減るよ。クリアしたときに残った♥の数が★の数（★1=20・★2=30・★3=50コイン、初めては＋30、難しいは1.5倍）。「ステージ」を押すと、前のステージも選べるよ。お題（〇〇わんを続けて出す）を達成するとコイン＋30、図鑑のなかよしも増えるよ。';};
-  window.openArrowPuzzle=()=>{dlg.showModal();requestAnimationFrame(start);};window.__acTap=tap;window.__acFree=()=>[...blocks].filter(([k,b])=>!firstHit(blocks,b.p,b.d)).map(([k,b])=>[k,b.dog]);window.__acTask=()=>task;
+  get('ac-rules').onclick=()=>{msg.innerHTML='指でなぞるとキューブが回るよ。2本の指で広げると大きく、つまむと小さくなるよ（2本指のまま動かすと位置も動くよ）。わんこの矢印は出ていく向き（矢印がない面は、そのまま手前に出てくるよ）。その向きに他のわんこがいなければ、タップで飛んでいくよ。ふさがっているのにタップすると♥が1つ減るよ。クリアしたときに残った♥の数が★の数（★1=20・★2=30・★3=50コイン、初めては＋30、難しいは1.5倍）。「ステージ」を押すと、前のステージも選べるよ。お題（〇〇わんを続けて出す）を達成するとコイン＋30、図鑑のなかよしも増えるよ。💤の子は1回目で起きて2回目で飛んでいくよ。🔒の子は同じ色の🔑の子を先に出すと動けるよ。';};
+  window.openArrowPuzzle=()=>{dlg.showModal();requestAnimationFrame(start);};window.__acTap=tap;window.__acFree=()=>[...blocks].filter(([k,b])=>!firstHit(blocks,b.p,b.d)&&!(b.lock&&keys.has(b.lock))).map(([k,b])=>[k,b.dog]);window.__acSpecial=()=>[...blocks.values()].map(b=>({sleep:!!b.sleep,lock:b.lock||0,key:b.key||0,locked:!!(b.lock&&keys.has(b.lock))}));window.__acTask=()=>task;
   if(/[?&]arrow\b/.test(location.search)) setTimeout(()=>window.openArrowPuzzle(),2500);
 })();
 </script>
