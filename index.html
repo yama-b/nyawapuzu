@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="3623b86">
+<meta name="nyawa-build" content="f50d96b">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -2001,6 +2001,7 @@ dialog.settings[open]{overflow-x:hidden!important;overscroll-behavior-x:none}
     <h4 class="how-sub">【みんなのコーデ】</h4>
     <ul>
       <li>お散歩マップの<b>写真館</b>の「みんなのコーデ」タブで、みんなのコーデが見られるよ。みんなのお部屋の写真は、となりの<b>「ルームの写真」</b>タブで見られるよ。</li>
+      <li>みんなのコーデには、<b>毎日新しいお手本コーデが6つ</b>並ぶよ。お手本にも毎日♡を送れるから、今日のミッションの「♡を送る」もできるよ。</li>
       <li>「<b>新着</b>」で新しい順、「<b>人気</b>」で♡の多い順、「<b>じぶん</b>」で自分の飾ったコーデが見られるよ。</li>
       <li>すてきなコーデには<b>♡</b>を送ろう。もう一度押すと取り消せるよ。自分のコーデには♡は送れないよ。</li>
       <li>♡を1回送るごとに<b>5コイン</b>もらえるよ（<b>1日50コインまで</b>）。同じコーデへの♡は1日1回だけ数えるよ。</li>
@@ -2506,7 +2507,7 @@ window.nyanAsk=(onYes,text='保存されていませんが大丈夫ですか？'
   if(!d.open) d.showModal();
 };
 </script>
-<script src="owner-avatar.js?v=313"></script>
+<script src="owner-avatar.js?v=314"></script>
 <script>
 const cats = [
   {name:'茶トラ', tile:'#ffaca3', fur:'#ffc894', ink:'#b76741', ear:'#ffe3bd'},
@@ -5528,6 +5529,29 @@ async function toggleLike(owner,id){
   social.likes.set(social.me,mine);renderBoard();likeNote(note);
   try {await social.db.doc('stamps/'+social.me).set(stampDoc({likes:mine}));} catch {get('board-note').textContent='♡を送れなかったよ。';}
 }
+// owner 12/18: みんなのコーデ needs others to ♡ every day (今日のお題) even with few players → 6 new お手本 coords every day,
+// made from a day seed (same for everyone that day); their ids carry the date, so ♡ can be sent again the next day
+function dailySamples(){
+  const d=new Date(), day=`${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}`;
+  if(dailySamples.day===day) return dailySamples.list;
+  let h=2166136261;for(const ch of day) h=Math.imul(h^ch.charCodeAt(0),16777619);
+  const rnd=()=>{h+=0x6D2B79F5;let t=h;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return ((t^t>>>14)>>>0)/4294967296;};
+  const pick=a=>a[Math.floor(rnd()*a.length)], n=(g,k)=>ownerAvatar.partCount?.(g,k)||0, r1=m=>1+Math.floor(rnd()*m);
+  const HAIR=['#f7d7e4','#f6e3a8','#c4efdf','#d8c4f2','#f6f1f8','#4a4458','#e6c3a5','#bfe0f7','#f4b6c2','#9a7b6a','#fff2c9','#c9b6e4'];
+  const list=[];
+  for(let i=0;i<6;i++){
+    const g=i%2;let look=null;
+    for(let tries=0;tries<30&&!look;tries++){
+      const front=r1(n(g,'front')), l={gender:g,front,back:g?([12,13,14].includes(front)?pick([1,2,3,4,5,6,7,8,9,10,11]):front):r1(n(g,'back')),setup:r1(n(g,'setup')),
+        eyes:rnd()<.8?25+r1(25):10+r1(14),brow:r1(n(g,'brow')),mouth:r1(n(g,'mouth')),hairColor:pick(HAIR),illust:false,
+        ...(g===0&&rnd()<.6?{hairacc:r1(n(g,'hairacc'))}:{}),...(rnd()<.35?{shadow:r1(7)}:{}),...(rnd()<.5?{cheek:r1(4)}:{})};
+      const v=ownerAvatar.fixLook?ownerAvatar.fixLook(l):l;
+      if(['front','back','setup','eyes','brow','mouth','hairacc'].every(k=>!l[k]||v[k]===l[k])) look=l;
+    }
+    if(look) list.push({id:`d${day}-${i}`,tag:pick(COORD_TAGS.slice(0,7)),bg:pick(['aqua','lilac']),pet:'cat:'+pick(nyanCats).id,look});
+  }
+  dailySamples.day=day;dailySamples.list=list;return list;
+}
 function sampleLikes(){try {return JSON.parse(localStorage.getItem('nyan-sample-likes')||'{}')||{};} catch {return {};}}
 function toggleSampleLike(id){
   const l=sampleLikes();let note='';if(l[id]) delete l[id]; else {l[id]=1;window.nyanMission?.('love');note=likeReward(SAMPLE_OWNER+'~'+id);}
@@ -5546,7 +5570,7 @@ function allCoords(){
   }
   if(social.me&&!social.owners.has(social.me)) for(const c of myCoords()) out.push({owner:social.me,name:player.name||'あなた',...c,love:0});
   const sl=sampleLikes();
-  for(const c of SAMPLE_COORDS) out.push({owner:SAMPLE_OWNER,name:'お手本',...c,at:0,sample:true,love:sl[c.id]?1:0});
+  for(const c of dailySamples()) out.push({owner:SAMPLE_OWNER,name:'お手本',...c,at:0,sample:true,love:sl[c.id]?1:0});
   return out;
 }
 function renderBoard(){
@@ -7549,6 +7573,7 @@ function openRanking(){
   get('rank-pop').showModal();get('rank-pop').scrollTop=0;
 }
 const NEWS=[
+  {d:'2026-12-18',t:'お手本コーデが毎日かわるよ',b:'みんなのコーデのお手本が、毎日6つ新しくなるよ。毎日♡を送れるよ。'},
   {d:'2026-12-18',t:'新しい目が25種類ふえたよ',b:'着せ替えの目に、ダイヤ・さくら・ぐるぐる・ねこ目など新しい目が25種類ふえたよ。男の子も選べるよ。前からあった同じデザインの目は、新しい絵に入れ替えたよ。ジト目も新しくなったよ。'},
   {d:'2026-12-18',t:'アバターが瞬きするようになったよ',b:'プロフィール・着せ替え・みんなのコーデなど、どの画面のアバターも、ときどき自動で瞬きするよ。目をつぶった形の目にも、アイシャドウが似合うようになったよ。'},
   {d:'2026-12-18',t:'メイクができるようになったよ',b:'着せ替えに「メイク」が増えたよ。アイシャドウ7色、チーク4種類、鼻光2種類を、女の子も男の子も無料で使えるよ。'},

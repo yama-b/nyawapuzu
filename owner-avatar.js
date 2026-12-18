@@ -1366,6 +1366,8 @@
       resetIconDraft,
       paintFull(canvas){return render(canvas,state.avatar,'full');},
       blinkOn,
+      fixLook(l){return validLook(l);},
+      partCount(g,kind){return (parts[g===1?'boy':'girl'][kind]||[]).length;},
       look(){return {...state.avatar};},
       sampleFor(g){const a=state.avatar;return g===a.gender?{...a}:state.looks[g]?{...state.looks[g]}:validLook({...defaults[g],...blankColors,gender:g});},
       exportState(){return JSON.parse(JSON.stringify(state));},
