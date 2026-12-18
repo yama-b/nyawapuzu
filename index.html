@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="fbb5599">
+<meta name="nyawa-build" content="29ec1ae">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -8112,6 +8112,15 @@ dialog#arrow-pz::backdrop{background:#efe6ff}
 .ac-btns button.sub{background:#fff;color:#8a6fc0;box-shadow:0 3px 0 #d8cdee}
 .ac-done{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:12px;background:#ffffffd9;border-radius:24px;font-weight:900;font-size:22px;color:#e0567f;text-align:center;z-index:5}
 .ac-done[hidden]{display:none}
+/* owner 12/18 「枠を消して、画面いっぱいで操作できるように」: the board is the whole screen (no white frame); top bar, message and buttons float on top */
+#arrow-pz .ac-board{position:fixed;inset:0;width:auto;height:auto;max-height:none;background:none;border-radius:0;z-index:0}
+#arrow-pz .ac-wrap{pointer-events:none}
+#arrow-pz .ac-board{pointer-events:auto;isolation:isolate}
+#arrow-pz .ac-top,#arrow-pz .ac-hud,#arrow-pz .ac-msg,#arrow-pz .ac-btns{position:relative;z-index:2}
+#arrow-pz .ac-top,#arrow-pz .ac-hud,#arrow-pz .ac-btns{pointer-events:auto}
+#arrow-pz .ac-msg{margin-top:auto}
+#arrow-pz .ac-done,#arrow-pz .ac-map{inset:max(120px,18%) 5% max(150px,22%);box-shadow:0 8px 30px #8a6fc040}
+#arrow-pz .ac-done{background:#ffffffee}
 .ac-done .ac-coin{font-size:15px;color:#c98a12}
 .ac-pill.ac-stage-btn{border:0;font:inherit;font-weight:900;font-size:14px;color:inherit;cursor:pointer}
 .ac-pill.ac-stage-btn::after{content:'▾';font-size:11px;margin-left:4px;color:#a08cc8}
@@ -8194,13 +8203,13 @@ dialog#arrow-pz::backdrop{background:#efe6ff}
   function place(b,el=b.el,rot=''){b.pos=posOf(b);el.style.transform=`${rot} translate3d(${b.pos[0]}px,${b.pos[1]}px,${b.pos[2]}px)`;}
   function faces(b){const fs=b.el.querySelectorAll('.ac-f');FACES.forEach((f,i)=>{const du=dot(b.d,f.u), dv=dot(b.d,f.v);
     fs[i].innerHTML=(du||dv?DOGF(b.dog)+ARROW(Math.atan2(dv,du)*180/Math.PI):DOGF(b.dog,dot(b.d,f.n)<0));});}
-  let zoom=1, px=0, py=0, mul=1, crispT=0;
+  let zoom=1, px=0, py=0, mul=1, crispT=0, gen=0;
   // pinch uses a quick CSS scale, then the blocks are rebuilt at the new size so they stay sharp
   function crisp(){clearTimeout(crispT);if(Math.abs(zoom-1)<.01) return;mul=Math.max(.6,Math.min(3.2,mul*zoom));zoom=1;build();}
   function view(){scene.style.transform=`translate(${px}px,${py}px) scale(${zoom}) rotateX(${rx}deg) rotateY(${ry}deg)`;}
   function hud(){get('ac-stage').textContent=save.stage;get('ac-left').textContent=left;get('ac-hearts').innerHTML='♥'.repeat(hearts)+'<i>'+'♥'.repeat(3-hearts)+'</i>';}
   function build(){
-    scene.replaceChildren();const box=Math.min(board.clientWidth,board.clientHeight)||320;S=Math.round(box/(N*1.9)*mul);scene.style.setProperty('--s',S+'px');
+    scene.replaceChildren();const box=Math.min(board.clientWidth,board.clientHeight-280,480)||320;S=Math.round(box/(N*1.9)*mul);scene.style.setProperty('--s',S+'px');
     const off=(N-1)/2;
     for(const [k,b] of blocks){const el=document.createElement('div');el.className='ac-cube';el.dataset.k=k;
       place(b,el);
@@ -8215,7 +8224,7 @@ dialog#arrow-pz::backdrop{background:#efe6ff}
   function start(){
     const mood=make(save.stage);
     // rebuild the map from the generator (make() fills a local map; redo with same seed into blocks)
-    blocks=lastMap;left=blocks.size;hearts=3;busy=false;over=false;done.hidden=true;rx=-28;ry=38;zoom=1;px=0;py=0;mul=1;build();
+    gen++;blocks=lastMap;left=blocks.size;hearts=3;busy=false;over=false;done.hidden=true;rx=-28;ry=38;zoom=1;px=0;py=0;mul=1;build();
     msg.textContent=(mood?`【${{easy:'やさしい',normal:'ふつう',hard:'難しい'}[mood]}】`:'')+'指でなぞるとキューブが回るよ。矢印の先が空いているわんこをタップ！';hud();
     get('ac-map').hidden=true;
     tut=!save.tut&&save.stage===1?1:0;if(tut) tutStep();
@@ -8253,9 +8262,9 @@ dialog#arrow-pz::backdrop{background:#efe6ff}
     const el=b.el, p=b.pos, far=S*(N+4), T=(m,o)=>`translate3d(${p[0]+d[0]*m}px,${p[1]+d[1]*m}px,${p[2]+d[2]*m}px)`;
     el.style.transition='none';el.style.zIndex=3;
     const an=el.animate([{transform:T(0),opacity:1},{transform:T(S*.12),opacity:1,offset:.12},{transform:T(far*.75),opacity:1,offset:.75},{transform:T(far),opacity:0}],{duration:720,easing:'cubic-bezier(.3,.15,.7,.6)',fill:'forwards'});
-    if(!left) busy=true;
+    const last=!left, g=gen;if(last) busy=true;
     setTimeout(()=>{el.remove();busy=false;
-      if(!left){over=true;const was=save.stage, first=was>save.high, hard=moodOf(was)==='hard';
+      if(last&&!over&&g===gen){over=true;const was=save.stage, first=was>save.high, hard=moodOf(was)==='hard';
         // coins like にゃんパズ: ★1=20 ★2=30 ★3=50, +30 the first time, 難しい x1.5
         const coins=Math.round(([0,20,30,50][hearts]+(first?30:0))*(hard?1.5:1));
         try{ownerAvatar.addCoins(coins,`矢印キューブ${was}クリア`);document.dispatchEvent(new Event('nyan:data-changed'));}catch{}
