@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="ba0154c">
+<meta name="nyawa-build" content="39f56bf">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -2614,7 +2614,7 @@ let animal='cat';
 const WAN_RENEWAL=true;
 // 制作者 (owner 12/18 「制作者のみ制作中のパズルみせて。サブの方はみんなと同じリニューアル中表記」): her MAIN account only,
 // by player id or フレンドID. Everyone else (incl. her sub account) sees リニューアル中.
-const CREATOR_IDS=[];
+const CREATOR_IDS=['AZCK4M'];
 const isCreator=()=>{try{const me=social.me;return !!me&&(CREATOR_IDS.includes(me)||CREATOR_IDS.includes(friendCode(me)));}catch{return false;}};
 try {if(localStorage.getItem('nyan-animal')==='dog'&&!WAN_RENEWAL) animal='dog';} catch {}
 const pieces=()=>animal==='dog'?stageDogs:stageCats;
