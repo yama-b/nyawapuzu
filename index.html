@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="34eacfa">
+<meta name="nyawa-build" content="54796fe">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -8165,7 +8165,7 @@ dialog#arrow-pz::backdrop{background:#efe6ff}
   const posOf=b=>{const off=(N-1)/2;return b.p.map(v=>(v-off)*S*1.04);};
   function place(b,el=b.el,rot=''){b.pos=posOf(b);el.style.transform=`${rot} translate3d(${b.pos[0]}px,${b.pos[1]}px,${b.pos[2]}px)`;}
   function faces(b){const fs=b.el.querySelectorAll('.ac-f');FACES.forEach((f,i)=>{const du=dot(b.d,f.u), dv=dot(b.d,f.v);
-    fs[i].innerHTML=`<span class="dog" style="background-position:${b.dog*100/9}% 0"></span>`+(du||dv?ARROW(Math.atan2(dv,du)*180/Math.PI):dot(b.d,f.n)>0?DOT:BACK);});}
+    fs[i].innerHTML=`<span class="dog" style="background-position:${b.dog*100/9}% 0"></span>`+(du||dv?ARROW(Math.atan2(dv,du)*180/Math.PI):'');});}
   function view(){scene.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg)`;}
   function hud(){get('ac-stage').textContent=save.stage;get('ac-left').textContent=left;get('ac-hearts').innerHTML='♥'.repeat(hearts)+'<i>'+'♥'.repeat(3-hearts)+'</i>';}
   function build(){
@@ -8176,7 +8176,7 @@ dialog#arrow-pz::backdrop{background:#efe6ff}
       for(const f of FACES){const fe=document.createElement('div');fe.className='ac-f '+f.sh;fe.style.setProperty('--c',b.c);fe.dataset.n=f.n.join(',');
         fe.style.transform=`${f.rot} translateZ(${S/2}px)`;
         const du=dot(b.d,f.u), dv=dot(b.d,f.v);
-        fe.innerHTML=`<span class="dog" style="background-position:${b.dog*100/9}% 0"></span>`+(du||dv?ARROW(Math.atan2(dv,du)*180/Math.PI):dot(b.d,f.n)>0?DOT:BACK);
+        fe.innerHTML=`<span class="dog" style="background-position:${b.dog*100/9}% 0"></span>`+(du||dv?ARROW(Math.atan2(dv,du)*180/Math.PI):'');
         el.append(fe);}
       b.el=el;scene.append(el);}
     view();
@@ -8260,7 +8260,7 @@ dialog#arrow-pz::backdrop{background:#efe6ff}
   get('ac-hint').onclick=()=>{if(over) return;for(const [k,b] of blocks) if(!firstHit(blocks,b.p,b.d)){b.el.classList.add('hint');return;}};
   get('ac-retry').onclick=start;
   get('ac-close').onclick=()=>dlg.close();
-  get('ac-rules').onclick=()=>{msg.innerHTML='指でなぞるとキューブが回るよ。わんこの矢印は出ていく向き（矢印がない面は、そのまま手前に出てくるよ。×は向こう側へ行く向き）。その向きに他のわんこがいなければ、タップで飛んでいくよ。ふさがっているのにタップすると♥が1つへるよ。';};
+  get('ac-rules').onclick=()=>{msg.innerHTML='指でなぞるとキューブが回るよ。わんこの矢印は出ていく向き（矢印がない面は、そのまま手前に出てくるよ）。その向きに他のわんこがいなければ、タップで飛んでいくよ。ふさがっているのにタップすると♥が1つへるよ。';};
   window.openArrowPuzzle=()=>{dlg.showModal();requestAnimationFrame(start);};window.__acTap=tap;
   if(/[?&]arrow\b/.test(location.search)) setTimeout(()=>window.openArrowPuzzle(),2500);
 })();
