@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="f3baaf2">
+<meta name="nyawa-build" content="177dd06">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -1936,7 +1936,7 @@ dialog.settings[open]{overflow-x:hidden!important;overscroll-behavior-x:none}
   </ol></details>
   </div><div class="gd-group gd-pink"><h3 class="gd-gh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 4 4 6.5l1.8 4 2.2-1V20h8V9.5l2.2 1 1.8-4L15.5 4c-.6 1.6-2 2.4-3.5 2.4S9.1 5.6 8.5 4z"/></svg>着せ替え・模様替え</h3>
   <details class="how-to"><summary><span class="gd-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 4 4 6.5l1.8 4 2.2-1V20h8V9.5l2.2 1 1.8-4L15.5 4c-.6 1.6-2 2.4-3.5 2.4S9.1 5.6 8.5 4z"/></svg></span><span class="gd-t"><b>アバター</b><small>着せ替えを楽しもう</small></span><i class="gd-chev" aria-hidden="true"></i></summary><ol>
-    <li>プロフィールの<b>着せ替え</b>から、体・前髪・後ろ髪・顔（目・眉毛・口）・メイク・セットアップ・ヘアアクセ・帽子・メガネを選べるよ。</li>
+    <li>プロフィールの<b>着せ替え</b>から、体・前髪・後ろ髪・顔（目・眉毛・口）・メイク・セットアップ・ヘアアクセ・帽子・メガネを選べるよ。前髪と後ろ髪を両方「なし」にすると坊主頭にもできるよ。</li>
     <li><b>トップ画面のアバター</b>：トップ画面の右下で、自分のアバターが踊るよ（瞬きもするよ）。最初から表示されているよ。いらないときは、下の設定でOFF（表示しない）にできるよ。着せ替えを変えると、踊るアバターも変わるよ。着せ替えの「どっちにする？」の下で、表示する・しないと、ダンス5種類（ゆらゆら・ぴょんぴょん・ふりふり・ステップ・くるりん）が選べるよ。踊っているアバターをタップしても、この設定が開くよ。アバターの横に、ときどき吹き出しが出るよ。新しいガチャが始まって1週間は「〇〇ガチャ出たよ！」、締め切りの3日前からは「〇〇ガチャあと3日！」（タップするとガチャへ）、それ以外はアバターがおしゃべりするよ。</li>
     <li><b>メイク</b>（口紅のアイコン）：<b>アイメイク</b>（アイシャドウ7色：赤・コーラルピンク・ピンク・オレンジ・青・紫・黒）と<b>チーク</b>（5種類。ほっぺ照もここ）、<b>鼻光</b>（2種類）が選べるよ。鼻光はチークと重ねて使えるよ。女の子も男の子も、最初から全部使えるよ。目をつぶった形の目（つむり目・にっこり目など）のときは、アイシャドウも目をつぶった形になるよ。</li>
     <li>プロフィール・着せ替え・みんなのコーデなど、どの画面でもアバターがときどき自動で<b>瞬き</b>するよ。</li>
@@ -2525,7 +2525,7 @@ window.nyanAsk=(onYes,text='保存されていませんが大丈夫ですか？'
   if(!d.open) d.showModal();
 };
 </script>
-<script src="owner-avatar.js?v=384"></script>
+<script src="owner-avatar.js?v=385"></script>
 <script>
 const cats = [
   {name:'茶トラ', tile:'#ffaca3', fur:'#ffc894', ink:'#b76741', ear:'#ffe3bd'},
@@ -7604,6 +7604,7 @@ function openRanking(){
   get('rank-pop').showModal();get('rank-pop').scrollTop=0;
 }
 const NEWS=[
+{d:'2026-12-19',t:'前髪にも「なし」ができたよ',b:'着せ替えの「前髪」に「なし」が増えたよ。後ろ髪も「なし」にすると、坊主頭にできるよ。'},
   {d:'2026-12-18',t:'眉と口の高さを選べるよ',b:'着せ替えの「眉毛」と「口」で、高さを上・中・下から選べるようになったよ。'},
   {d:'2026-12-18',t:'わんパズはリニューアル中',b:'わんパズは新しく作り直しているので、しばらくお休みだよ。完成したらお知らせするね。それまでは、にゃんパズで遊んでね。今日のミッションからも、わんパズはお休み中は外したよ。'},
   {d:'2026-12-18',t:'やさしい・ふつう・難しいのくり返しに',b:'にゃんパズのステージ4からは、やさしい → ふつう → 難しいを3ステージずつくり返すよ。やさしいステージでひと休みできるよ。難しいステージはクリアするとコイン1.5倍！'},
