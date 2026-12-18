@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="3439a55">
+<meta name="nyawa-build" content="c96fa58">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -1075,7 +1075,7 @@ body[data-animal] #legend #instructions{text-align:left!important}
 .try-stage>canvas{display:block;width:100%;height:clamp(220px,38dvh,380px);object-fit:contain}
 .try-tag[hidden]{display:none!important}.try-tag{position:absolute;left:10px;top:10px;padding:3px 10px;border-radius:999px;background:#ffffffd9;color:#d45d8f;font-size:12px;font-weight:800;box-shadow:0 0 0 2px #f6d3e2}
 .shop-item.pickable{cursor:pointer}.shop-item.trying{box-shadow:0 0 0 3px #3e9be8!important;border-color:#fff}
-.shop-item .got{position:absolute;left:6px;top:5px;width:20px;height:20px;border-radius:50%;background:#fff;color:#ef8a5a;font-size:13px;line-height:20px;font-weight:900;box-shadow:0 0 0 1.5px #f3c7b0}
+.shop-item .got{position:absolute;left:6px;top:5px;min-width:20px;height:20px;padding:0 4px;box-sizing:border-box;border-radius:10px;font-style:normal;background:#fff;color:#ef8a5a;font-size:13px;line-height:20px;font-weight:900;box-shadow:0 0 0 1.5px #f3c7b0}
 .shop-item{position:relative}
 .shop-top{display:flex!important;flex-direction:column;align-items:center;gap:12px!important;margin:4px 0 18px!important}
 .shop-side{display:contents!important}
@@ -1960,7 +1960,7 @@ dialog.settings[open]{overflow-x:hidden!important;overscroll-behavior-x:none}
     <li>ガチャのページでは、上に<b>コイン</b>と<b>ガチャチケット</b>の数、その下に開催中のガチャが並んでいるよ。<b>服ガチャ</b>で服、<b>家具ガチャ</b>で壁紙・床・ルームセット・景色・家具・照明が出るよ。押すとそのガチャのお店に行けるよ。</li>
     <li>それぞれのガチャに<b>残りの数</b>が出るよ。全部集めると<b>「コンプリート！」</b>になるよ。<b>すべて／未コンプ／コンプ済み</b>のタブで見たいガチャだけ選べるよ。一番下に<b>1回の値段</b>と<b>確率</b>ものっているよ。</li>
     <li><b>期間限定ガチャ</b>：テーマごとに<b>服ガチャ</b>と<b>家具ガチャ</b>があって、それぞれ<b>8〜10種類</b>くらい入っているよ。<b>毎月15日</b>に新しいテーマが出るよ。季節のテーマは1ヶ月早めに出るよ（クリスマスは11月、お正月は12月）。新しいテーマが<b>一番上</b>で、いつも3テーマ並んでいるよ。期間は出てから<b>2ヶ月後の14日 23:59</b>まで（12月15日に出たら2月14日まで）。バナーに<b>いつまでか</b>と<b>あと何日</b>が出るよ。終わりが近いと「もうすぐ終わり！」になるよ。</li>
-    <li>ときどき<b>特別なガチャ</b>が出るよ。一番上に並ぶよ。<b>クリスマス特別ガチャ</b>（12月31日まで）は、<b>服も家具も1つのガチャ</b>から出るよ。サンタのコーデには<b>おそろいの帽子</b>がおまけでついてくるよ（ダブりも出るよ）。家具は、クリスマスの<b>外の景色</b>・<b>ツリー</b>・<b>雪だるま</b>・<b>プレゼントの山</b>だよ。<b>★3はクリスマスの外の景色2つだけ</b>だよ。模様替えの「季節」のところで置けるよ。</li>
+    <li>ときどき<b>特別なガチャ</b>が出るよ。一番上に並ぶよ。<b>クリスマス特別ガチャ</b>（12月25日まで）は、<b>服も家具も1つのガチャ</b>から出るよ。サンタのコーデには<b>おそろいの帽子</b>がおまけでついてくるよ（ダブりも出るよ）。家具は、クリスマスの<b>外の景色</b>・<b>ツリー</b>・<b>雪だるま</b>・<b>プレゼントの山</b>だよ。<b>★3はクリスマスの外の景色2つだけ</b>だよ。模様替えの「季節」のところで置けるよ。</li>
     <li>期間限定ガチャの中には、出た服に<b>おそろいの髪飾り</b>（かんざしなど）がおまけでつくものもあるよ。ヘアアクセから着けられるよ。</li>
     <li>初めて手に入れたものには、キラキラ動く<b>「NEW!」</b>マークが出るよ。</li>
     <li><b>期間がすぎると、そのガチャの服や家具はもう手に入らないよ。</b>手に入れたものは、ずっと使えるよ。</li>
@@ -1970,7 +1970,7 @@ dialog.settings[open]{overflow-x:hidden!important;overscroll-behavior-x:none}
     <li>1回<b>300コイン</b>、または<b>ガチャチケット</b>1枚で引けるよ。チケットはどのガチャでも使えるよ。</li>
     <li>カプセルは3種類。<b>ピンク＝★3 超レア</b>、<b>水色＝★2 レア</b>、<b>黄色＝★1 普通</b>だよ。出る確率は、どのガチャも★3 10%・★2 20%・★1 70%。ラインナップで、どれが何★かわかるよ。</li>
     <li>ガチャのお店の左下（コインの隣）の<b>「確率」</b>を押すと、そのガチャのレア度ごとの確率と、<b>1つずつの確率</b>が見られるよ。</li>
-    <li>出るものは、もう持っているものも同じ確率で選ばれるよ。持っているものが出たら<b>ダブり</b>だよ。集めるほどダブりが出やすくなって、全部集めたあとはダブりだけが出るよ。バナーとラインナップで集めた数がわかるよ。</li>
+    <li>出るものは、もう持っているものも同じ確率で選ばれるよ。持っているものが出たら<b>ダブり</b>だよ。集めるほどダブりが出やすくなって、全部集めたあとはダブりだけが出るよ。バナーとラインナップで集めた数がわかるよ。ラインナップでは、持っているものに<b>×2</b>のように<b>何個持っているか</b>が出るよ（ダブりをチケットに交換すると減るよ）。</li>
     <li>そのガチャの最後の1種類が出て<b>全部そろう</b>と、<b>コンプリート！</b>のお祝いが出るよ。バナーにも「コンプリート！」と出るよ。</li>
     <li>ガチャの結果画面の<b>もう1回まわす</b>で、そのまま続けて引けるよ（チケットで引いたときは、チケットがあるあいだはチケットを使うよ）。</li>
     <li>ガチャのページの<b><i class="ic ic-ticket" aria-hidden="true"></i>チケット</b>を押すと、残りのチケットとダブりの数が見られるよ。ダブりが<b>5こ</b>たまると、そこの<b>チケットと交換</b>ボタンでガチャチケット1枚にできるよ。ダブりは全部のガチャの合計で数えるよ。</li>
@@ -4324,7 +4324,7 @@ const GACHA_COST=300;
 const DUPES_PER_TICKET=5;
 // レア度: ★3 超レア (pink capsule) / ★2 レア (blue) / ★1 ふつう (yellow). Items not listed are ★1.
 // Keys: clothes `girl-setup-9`, furniture `wall-5` / `bed-3` (the slot name and number).
-const GACHA_RARITY={"view-23":3,"view-22":3,"wall-22":2,"boy-setup-40":3,"boy-setup-41":3,"boy-setup-42":3,"girl-setup-39":3,"girl-setup-40":3,"girl-setup-41":3,"boy-setup-39":3,"boy-setup-35":2,"boy-setup-38":2,"boy-setup-36":1,"boy-setup-37":1,"girl-setup-34":3,"girl-setup-36":2,"girl-setup-38":2,"girl-setup-35":1,"girl-setup-37":1,"girl-setup-31":2,"boy-setup-30":2,"boy-setup-31":2,"boy-setup-32":2,"set-18":3,"set-19":3,"view-18":2,"ceil-21":2,"lamp-21":2,"view-19":2,"view-20":3,"view-21":3,"girl-setup-29":2,"girl-setup-30":2,"girl-setup-3":3,"boy-setup-3":3,"boy-setup-15":2,"girl-setup-14":2,"girl-setup-19":2,"girl-setup-21":2,"girl-setup-10":2,"girl-setup-12":3,"girl-setup-13":2,"girl-setup-20":2,"boy-setup-20":2,"boy-setup-24":2,"boy-setup-25":2,"boy-setup-14":2,"boy-setup-26":3,"boy-setup-27":2,"boy-setup-29":2,"wall-7":3,"wall-13":3,"wall-16":3,"wall-23":3,"wall-29":3,"wall-34":2,"wall-4":2,"wall-6":2,"wall-11":2,"wall-14":2,"wall-15":2,"wall-18":2,"wall-24":2,"wall-30":2,"wall-31":2,"wall-36":2,"wall-39":2,"wall-40":2,"wall-44":2,"floor-7":3,"floor-8":3,"floor-27":3,"floor-31":3,"floor-32":3,"floor-42":1,"floor-45":3,"floor-53":1,"floor-9":2,"floor-12":2,"floor-15":2,"floor-16":2,"floor-21":2,"floor-29":2,"floor-30":2,"floor-37":2,"floor-40":2,"floor-41":2,"floor-44":2,"floor-48":2,"floor-50":2,"floor-51":2,"floor-52":2,"view-12":3,"view-13":3,"view-15":3,"view-7":2,"view-9":2,"view-10":2,"view-11":2,"set-2":3,"set-3":3,"set-4":3,"set-5":3,"set-6":3,"set-7":3,"set-8":2,"set-9":2,"set-10":2,"set-11":2,"set-12":3,"set-13":2,"set-14":2,"set-15":2,"set-16":2,"set-17":3,"wall-47":2,"floor-58":2,"floor-63":2,"window-16":3,"window-19":3,"window-20":3,"window-12":2,"window-13":2,"window-14":2,"window-15":2,"window-17":2,"window-18":2,"window-21":2,"bed-2":3,"bed-3":3,"bed-4":3,"bed-5":3,"bed-8":2,"bed-9":2,"bed-10":2,"bed-11":2,"bed-12":2,"sofa-2":3,"sofa-7":3,"sofa-9":3,"sofa-15":2,"sofa-16":2,"sofa-17":2,"sofa-19":2,"sofa-20":2,"sofa-23":2,"table-2":2,"table-6":2,"lamp-24":2,"sofa-24":2,"table-3":2,"table-7":2,"lamp-25":2,"sofa-25":2,"table-4":2,"table-8":2,"lamp-26":2,"sofa-26":2,"table-5":2,"table-9":2,"lamp-27":2,"sofa-21":2,"sofa-22":2,"table-1":2,"desk-7":3,"shelf-13":3,"shelf-14":3,"shelf-7":2,"shelf-8":2,"shelf-9":2,"shelf-10":2,"shelf-11":2,"shelf-12":2,"rug-2":3,"ceil-4":2,"ceil-5":3,"ceil-7":3,"ceil-9":3,"ceil-2":2,"ceil-6":2,"ceil-8":2,"ceil-10":2,"ceil-19":2,"lamp-3":2,"lamp-5":2,"lamp-8":3,"lamp-2":2,"lamp-4":2,"lamp-6":2,"lamp-7":2,"lamp-9":2,"lamp-10":2,"lamp-18":2,"lamp-20":2,"rug-3":3,"rug-7":2,"rug-9":2,"rug-12":2,"boy-setup-21":2,"tree-2":2,"tree-3":2,"tree-4":2,"boy-setup-16":2,"wall-38":2,"ceil-3":2,"sofa-18":2,"wall-32":2,"wall-25":2,"view-14":3,"bed-6":2};
+const GACHA_RARITY={"view-23":3,"view-22":3,"wall-22":2,"boy-setup-40":3,"boy-setup-41":3,"boy-setup-42":3,"girl-setup-39":3,"girl-setup-40":3,"girl-setup-41":3,"boy-setup-39":3,"boy-setup-35":2,"boy-setup-38":2,"boy-setup-36":1,"boy-setup-37":1,"girl-setup-34":3,"girl-setup-36":2,"girl-setup-38":2,"girl-setup-35":1,"girl-setup-37":1,"girl-setup-31":2,"boy-setup-30":2,"boy-setup-31":2,"boy-setup-32":2,"set-18":3,"set-19":3,"view-18":2,"ceil-21":1,"lamp-21":1,"view-19":2,"view-20":3,"view-21":3,"girl-setup-29":2,"girl-setup-30":2,"girl-setup-3":3,"boy-setup-3":3,"boy-setup-15":2,"girl-setup-14":2,"girl-setup-19":2,"girl-setup-21":2,"girl-setup-10":2,"girl-setup-12":3,"girl-setup-13":2,"girl-setup-20":2,"boy-setup-20":2,"boy-setup-24":2,"boy-setup-25":2,"boy-setup-14":2,"boy-setup-26":3,"boy-setup-27":2,"boy-setup-29":2,"wall-7":3,"wall-13":3,"wall-16":3,"wall-23":3,"wall-29":3,"wall-34":2,"wall-4":2,"wall-6":2,"wall-11":2,"wall-14":2,"wall-15":2,"wall-18":2,"wall-24":2,"wall-30":2,"wall-31":2,"wall-36":2,"wall-39":2,"wall-40":2,"wall-44":2,"floor-7":3,"floor-8":3,"floor-27":3,"floor-31":3,"floor-32":3,"floor-42":1,"floor-45":3,"floor-53":1,"floor-9":2,"floor-12":2,"floor-15":2,"floor-16":2,"floor-21":2,"floor-29":2,"floor-30":2,"floor-37":2,"floor-40":2,"floor-41":2,"floor-44":2,"floor-48":2,"floor-50":2,"floor-51":2,"floor-52":2,"view-12":3,"view-13":3,"view-15":3,"view-7":2,"view-9":2,"view-10":2,"view-11":2,"set-2":3,"set-3":3,"set-4":3,"set-5":3,"set-6":3,"set-7":3,"set-8":2,"set-9":2,"set-10":2,"set-11":2,"set-12":3,"set-13":2,"set-14":2,"set-15":2,"set-16":2,"set-17":3,"wall-47":2,"floor-58":2,"floor-63":2,"window-16":3,"window-19":3,"window-20":3,"window-12":2,"window-13":2,"window-14":2,"window-15":2,"window-17":2,"window-18":2,"window-21":2,"bed-2":3,"bed-3":3,"bed-4":3,"bed-5":3,"bed-8":2,"bed-9":2,"bed-10":2,"bed-11":2,"bed-12":2,"sofa-2":3,"sofa-7":3,"sofa-9":3,"sofa-15":2,"sofa-16":2,"sofa-17":2,"sofa-19":2,"sofa-20":2,"sofa-23":2,"table-2":2,"table-6":2,"lamp-24":2,"sofa-24":2,"table-3":2,"table-7":2,"lamp-25":2,"sofa-25":2,"table-4":2,"table-8":2,"lamp-26":2,"sofa-26":2,"table-5":2,"table-9":2,"lamp-27":2,"sofa-21":2,"sofa-22":2,"table-1":2,"desk-7":3,"shelf-13":3,"shelf-14":3,"shelf-7":2,"shelf-8":2,"shelf-9":2,"shelf-10":2,"shelf-11":2,"shelf-12":2,"rug-2":3,"ceil-4":2,"ceil-5":3,"ceil-7":3,"ceil-9":3,"ceil-2":2,"ceil-6":2,"ceil-8":2,"ceil-10":2,"ceil-19":2,"lamp-3":2,"lamp-5":2,"lamp-8":3,"lamp-2":2,"lamp-4":2,"lamp-6":2,"lamp-7":2,"lamp-9":2,"lamp-10":2,"lamp-18":2,"lamp-20":2,"rug-3":3,"rug-7":2,"rug-9":2,"rug-12":2,"boy-setup-21":2,"tree-2":2,"tree-3":2,"tree-4":2,"boy-setup-16":2,"wall-38":2,"ceil-3":2,"sofa-18":2,"wall-32":2,"wall-25":2,"view-14":3,"bed-6":2};
 const RARITY_RATES={clothes:{3:2,2:4,1:14},furniture:{3:2,2:4,1:14}};   // ★3 10%・★2 20%・★1 70%
 const rarityRate=()=>RARITY_RATES[shopKind]||RARITY_RATES.clothes;
 const RARITY_NAME={1:'普通',2:'レア',3:'超レア'};
@@ -4374,8 +4374,8 @@ const kindLabel=(kind,sub)=>kind==='mixed'?'服・家具':kind==='clothes'?'服�
 // Each 期間限定ガチャ is ★3×2・★2×2・★1×4 (服: per gender ★3・★2・★1・★1), set in GACHA_RARITY.
 const GACHA_THEMES=[
   // クリスマス特別ガチャ (was サンタコーデ): 服 and 家具 in ONE gacha (`mixed`), with the owner's Christmas machine (`machine:'xmas'`). Special (イレギュラー) — doesn't take one of the 3 slots, shown on top. Rarity like the other themes (owner, 12/11); each setup comes with
-  // its matching hat as a bonus (`bonus`: setup key → hat key). Until 12/31.
-  {id:'santa',title:'クリスマス特別ガチャ',start:'2026-12-10',end:'2026-12-31',extra:true,mixed:true,machine:'xmas',card:'ui/banner/xmas-card.webp?c2',promo:'ui/banner/xmas-promo.webp?c1',again:[],
+  // its matching hat as a bonus (`bonus`: setup key → hat key). Until 12/25 (owner 12/18).
+  {id:'santa',title:'クリスマス特別ガチャ',start:'2026-12-10',end:'2026-12-25',extra:true,mixed:true,machine:'xmas',card:'ui/banner/xmas-card.webp?c2',promo:'ui/banner/xmas-promo.webp?c1',again:[],
    pal:{b1:'#e9545f',b2:'#fff4f4',b3:'#ffd7da',t1:'#ffffff',t2:'#b8202f',rib:'#3f9e6a',star:'#fff3c4'},pet:'cat:shiro',
    look:{gender:0,front:10,back:8,setup:29,hat:7,eyes:6,brow:12,mouth:13,illust:false},room:{wall:13,view:21},
    clothes:['girl-setup-29','girl-setup-30','girl-setup-31','girl-setup-32','girl-setup-33','boy-setup-30','boy-setup-31','boy-setup-32','boy-setup-33','boy-setup-34'],
@@ -4546,7 +4546,7 @@ function renderShop(){
     const st=document.createElement('b');st.className='stars';st.textContent=starsOf(item.r);
     card.append(pic,st);
     if(shopKind==='store'&&!item.owned){const pr=document.createElement('small');pr.className='shop-price';pr.innerHTML=`<i class="coin-ic" aria-hidden="true"></i>${priceOf(item).toLocaleString('ja-JP')}`;card.append(pr);}
-    if(item.owned){const g=document.createElement('i');g.className='got';g.textContent='✓';g.setAttribute('aria-label','もってる');card.append(g);}
+    if(item.owned){const n=1+((prog().dupOf||{})[item.key]||0), g=document.createElement('i');g.className='got';g.textContent=`×${n}`;g.setAttribute('aria-label',`${n}こ もってる`);card.append(g);}
     if(item.folder||item.slot){card.classList.add('pickable');card.dataset.key=item.key;card.onclick=()=>tryOn(item);}
     return card;
   }));
@@ -4736,8 +4736,9 @@ function buyStoreItem(){
 }
 get('shop-ticket').onclick=()=>drawGacha(true);
 get('shop-draw').onclick=()=>{if(shopKind==="store") buyStoreItem(); else drawGacha(false);};
-get('shop-trade').onclick=()=>{const p=prog();if(p.dupes<DUPES_PER_TICKET) return;p.dupes-=DUPES_PER_TICKET;p.tickets++;saveProgress();renderShop();get('shop-left').innerHTML='ダブり5こを'+IC('ticket')+'チケット1枚に交換したよ!';};
+get('shop-trade').onclick=()=>{const p=prog();if(p.dupes<DUPES_PER_TICKET) return;p.dupes-=DUPES_PER_TICKET;useDupes(p,DUPES_PER_TICKET);p.tickets++;saveProgress();renderShop();get('shop-left').innerHTML='ダブり5こを'+IC('ticket')+'チケット1枚に交換したよ!';};
 
+function useDupes(p,n){const d=p.dupOf||{};for(let i=0;i<n;i++){const k=Object.keys(d).sort((a,b)=>d[b]-d[a])[0];if(!k) break;if(--d[k]<=0) delete d[k];}}
 function openTicketInfo(){
   const d=get('ticket-info'),pr=prog();
   get('ti-left').textContent=pr.tickets;get('ti-dupes').textContent=pr.dupes;
@@ -4748,7 +4749,7 @@ function openTicketInfo(){
 }
 get('hub-tk').onclick=openTicketInfo;
 get('ti-close').onclick=()=>get('ticket-info').close();
-get('ti-trade').onclick=()=>{const p=prog();if(p.dupes<DUPES_PER_TICKET) return;p.dupes-=DUPES_PER_TICKET;p.tickets++;saveProgress();openTicketInfo();get('ti-note').textContent='ダブり5こを、チケット1枚に交換したよ！';get('hub-tickets').textContent=p.tickets;};
+get('ti-trade').onclick=()=>{const p=prog();if(p.dupes<DUPES_PER_TICKET) return;p.dupes-=DUPES_PER_TICKET;useDupes(p,DUPES_PER_TICKET);p.tickets++;saveProgress();openTicketInfo();get('ti-note').textContent='ダブり5こを、チケット1枚に交換したよ！';get('hub-tickets').textContent=p.tickets;};
 let lastDrawTicket=false;
 function drawGacha(useTicket){
   if(drawing) return;
@@ -4768,7 +4769,7 @@ function drawGacha(useTicket){
   const item={...pick,dup:!!pick.owned};const dup=item.dup;
   // the last one missing from this gacha → コンプリート show after the prize
   const complete=!dup&&all.every(x=>x.owned||x.key===pick.key), compName=gachaName();
-  if(dup){prog().dupes++;saveProgress();}
+  if(dup){const p=prog();p.dupes++;p.dupOf=p.dupOf||{};p.dupOf[item.key]=(p.dupOf[item.key]||0)+1;saveProgress();}
   else{(item.slot?player.owned.furniture:player.owned.clothes).push(item.key);saveProfile();}
   // おまけ: the matching hat (サンタコーデ)
   const bonusKey=shopTheme?.bonus?.[item.key], bonusNew=!!bonusKey&&!player.owned.clothes.includes(bonusKey);
@@ -5213,6 +5214,8 @@ function prog(){
   }
   saved.tickets=Number.isSafeInteger(saved.tickets)&&saved.tickets>=0?saved.tickets:0;
   saved.dupes=Number.isSafeInteger(saved.dupes)&&saved.dupes>=0?saved.dupes:0;
+  // ダブりの数 per item (owner 12/18: show how many you have, not a ✓)
+  saved.dupOf=saved.dupOf&&typeof saved.dupOf==='object'?Object.fromEntries(Object.entries(saved.dupOf).filter(([k,v])=>/^[a-z0-9-]{1,40}$/.test(k)&&Number.isSafeInteger(v)&&v>0)):{};
   progressData=saved;saveProgress(false);
   return saved;
 }
@@ -7487,6 +7490,11 @@ function checkSeasonGifts(){
     p.gifts.welcome=1;ownerAvatar.addCoins(1000,'ウェルカムコイン');saveProgress(false);window.nyanShowNavCoins?.();
     rankMsg({title:IC('gift')+'ようこそ！',text:'にゃわパズに来てくれてありがとう！\nウェルカムコインとして1,000コインをプレゼント！ガチャやショップで使ってね。',go:'ありがとう',act:()=>{}});
   }
+  // 動作確認用 (owner 12/18): フレンド TTK36T に 1回だけ 100,000コイン
+  if(!p.gifts.testTTK36T&&typeof social!=='undefined'&&social.me&&friendCode(social.me)==='TTK36T'){
+    p.gifts.testTTK36T=1;ownerAvatar.addCoins(100000,'運営からのプレゼント');saveProgress(false);window.nyanShowNavCoins?.();
+    rankMsg({title:IC('gift')+'運営からのプレゼント',text:'動作確認用に、100,000コインをプレゼント！',go:'ありがとう',act:()=>{}});
+  }
   for(const g of SEASON_GIFTS){
     const key=`${g.id}-${y}`;if(p.gifts[key]||!g.on(m,d)) continue;
     p.gifts[key]=1;
@@ -7528,6 +7536,7 @@ function openRanking(){
   get('rank-pop').showModal();get('rank-pop').scrollTop=0;
 }
 const NEWS=[
+  {d:'2026-12-18',t:'ガチャで持っている数がわかるよ',b:'ガチャのラインナップで、持っているものに「×2」のように何個持っているかが出るようになったよ。クリスマス特別ガチャは12月25日までだよ！'},
   {d:'2026-12-12',t:'服と髪の位置も自分で直せるよ',b:'着せ替えのセットアップ・前髪・後ろ髪で、上の絵を指でドラッグすると位置を、2本指でつまむと大きさを直せるよ。'},
   {d:'2026-12-12',t:'照明の左右反転・家具を全部外す',b:'模様替えで、スタンドの照明を左右反転できるようになったよ。家具の一覧の上の「家具を全部外す」で、家具を一度に片づけることもできるよ。'},
 {d:'2026-12-12',t:'クリスマスも特別なごあいさつ',b:'12月24日と25日は、ゲームを開くと「Merry Christmas」のごあいさつが出て、鈴の音のクリスマスの音楽が流れるよ。お楽しみに！'},
