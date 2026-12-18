@@ -192,24 +192,35 @@
   // per column: [upper shift, lower shift] = chosen eye's eyeline top (first dark run >= 5px, so lash spikes don't
   // count; owner 「まつ毛は計算に入れず、アイラインを基本に」) / lowest pixel minus the default eye's
   function defMid(f,w,s,y0){const [dx0,dt,db]=DEF_TOP[f],m=new Float32Array(w);for(let x=0;x<w;x++){const b=Math.round(x/s)-dx0;m[x]=dt[b]!=null&&dt[b]>=0?((dt[b]+db[b])/2)*s-y0:Math.round(367*s)-y0;}return m;}
+  const H_STRETCH=false;  // owner 12/18 「目尻はいいや」: no sideways stretch
   function lashTopShift(off,w,h,s,y0,hh,folder){
+    // returns per output column: [src column, upper shift, lower shift, split row (src), chosen eyeline row]
+    // owner 12/18 「目尻と下のアイシャドウは目の形に合わせて」: each half is also stretched sideways so the default eye's
+    // 目頭..目尻 lands on the chosen eye's 目頭..目尻 (columns where the eyeline is found)
     const t=surface(w,hh),tc=t.getContext('2d');tc.drawImage(off,0,-y0,w,h);const d=tc.getImageData(0,0,w,hh).data;
-    const [dx0,dt,db]=DEF_TOP[folder], up=new Float32Array(w).fill(NaN), dn=new Float32Array(w).fill(NaN);
-    const lo=Math.max(0,Math.round((folder==='girl'?318:338)*s)-y0), run=Math.max(2,Math.round(5*s)), mid=new Float32Array(w);
-    for(let x=0;x<w;x++){const bx=Math.round(x/s)-dx0, td=dt[bx], bd=db[bx];if(td==null||td<0) continue;
-      let n=0,top=-1,bot=-1;
+    const [dx0,dt,db]=DEF_TOP[folder], lo=Math.max(0,Math.round((folder==='girl'?318:338)*s)-y0), run=Math.max(2,Math.round(5*s));
+    const cT=new Float32Array(w).fill(NaN), cB=new Float32Array(w).fill(NaN);
+    for(let x=0;x<w;x++){let n=0,top=-1,bot=-1;
       for(let y=lo;y<hh;y++){const i=(y*w+x)*4;const a=d[i+3]>128;if(a) bot=y;
         if(top<0){if(a&&(d[i]+d[i+1]+d[i+2])/3<140){if(++n>=run) top=y-run+1;}else n=0;}}
-      if(top>=0) up[x]=(top+y0)-td*s;
-      if(bot>=0&&bd>=0) dn[x]=(bot+y0)-bd*s;
-      mid[x]=((td+bd)/2)*s-y0;}
+      if(top>=0){cT[x]=top;cB[x]=bot;}}
+    const src=new Float32Array(w);
+    for(const [a,b] of [[0,w>>1],[w>>1,w]]){
+      let cl=-1,cr=-1;for(let x=a;x<b;x++) if(!isNaN(cT[x])){if(cl<0) cl=x;cr=x;}
+      let dl=-1,dr=-1;for(let k=0;k<dt.length;k++){const x=(k+dx0)*s;if(dt[k]>=0&&x>=a&&x<b){if(dl<0) dl=x;dr=x;}}
+      for(let x=a;x<b;x++) src[x]=(!H_STRETCH||cl<0||dl<0||cr<=cl)?x:dl+(x-cl)*(dr-dl)/(cr-cl);}
+    const up=new Float32Array(w).fill(NaN), dn=new Float32Array(w).fill(NaN), mid=new Float32Array(w), eye=new Float32Array(w).fill(NaN);
+    for(let x=0;x<w;x++){const k=Math.round(src[x]/s)-dx0, td=dt[k], bd=db[k];
+      mid[x]=td!=null&&td>=0?((td+bd)/2)*s-y0:Math.round(367*s)-y0;
+      if(td==null||td<0||isNaN(cT[x])) continue;
+      up[x]=cT[x]-(td*s-y0);eye[x]=cT[x];if(bd>=0) dn[x]=cB[x]-(bd*s-y0);}
     const fix=a=>{let last=NaN;for(let x=0;x<w;x++){if(!isNaN(a[x])) last=a[x];else a[x]=last;}
       last=NaN;for(let x=w-1;x>=0;x--){if(!isNaN(a[x])) last=a[x];else if(!isNaN(last)) a[x]=last;}
       for(let x=0;x<w;x++) if(isNaN(a[x])) a[x]=0;
       const r=Math.max(1,Math.round(12*s)),o=new Float32Array(w);for(let x=0;x<w;x++){let q=0,c=0;for(let k=-r;k<=r;k++){const z=x+k;if(z>=0&&z<w){q+=a[z];c++;}}o[x]=q/c;}return o;};
-    let m0=NaN;for(let x=0;x<w;x++){if(mid[x]) m0=mid[x];else if(!isNaN(m0)) mid[x]=m0;}
-    for(let x=w-1;x>=0;x--){if(mid[x]) m0=mid[x];else mid[x]=m0||Math.round(367*s)-y0;}
-    return [fix(up),fix(dn),mid];
+    const U=fix(up);
+    for(let x=0;x<w;x++) if(isNaN(eye[x])){const k=Math.round(src[x]/s)-dx0,td=dt[k];eye[x]=td!=null&&td>=0?td*s-y0+U[x]:NaN;}
+    return [src,U,fix(dn),mid,eye,cB];
   }
   function applyMakeup(layer,arts,folder){
     const w=layer.width,h=layer.height,s=w/800,y0=Math.floor(270*s),hh=Math.ceil(500*s)-y0,lc=layer.getContext('2d');
@@ -234,14 +245,27 @@
         for(let j=0;j<w*hh;j++){ed[j*4]=rgb[0];ed[j*4+1]=rgb[1];ed[j*4+2]=rgb[2];ed[j*4+3]=Math.min(1,A[j]*(open?2.6:1.6))*peak;}
         tc.putImageData(e,0,0);mc.drawImage(t,0,0);continue;}
       if(masked===4){closed=true;  // no fixed iris oval: the eye moved, its own pixels are found by colour below
-        const t=surface(w,hh),tc=t.getContext('2d');tc.drawImage(art,0,-y0,w,h);const src=tc.getImageData(0,0,w,hh), sd=src.data;
-        const [su,sd2,mid]=off?lashTopShift(off,w,h,s,y0,hh,folder):[new Float32Array(w),new Float32Array(w),defMid(folder,w,s,y0)], dst=tc.createImageData(w,hh), dd=dst.data;
+        const t=surface(w,hh),tc=t.getContext('2d');tc.drawImage(art,0,-y0,w,h);const sd=tc.getImageData(0,0,w,hh).data;
+        let src,su,sd2,mid,eye,bot=null;
+        if(off) [src,su,sd2,mid,eye,bot]=lashTopShift(off,w,h,s,y0,hh,folder);
+        else{src=new Float32Array(w).map((_,x)=>x);su=new Float32Array(w);sd2=new Float32Array(w);mid=defMid(folder,w,s,y0);
+          const [dx0,dt]=DEF_TOP[folder];eye=new Float32Array(w).map((_,x)=>{const td=dt[Math.round(x/s)-dx0];return td!=null&&td>=0?td*s-y0:NaN;});}
+        const dst=tc.createImageData(w,hh), dd=dst.data;
         // owner 12/18 「うっすら。二重の幅まで」: lighter, and nothing above the 二重 (fades out 6-10px above the eyeline)
-        const [dx0,dt]=DEF_TOP[folder], f0=6*s, f1=10*s;
-        for(let x=0;x<w;x++){const ku=Math.round(su[x]),kd=Math.round(sd2[x]),m=mid[x];for(let y=0;y<hh;y++){
-          // upper half of the shadow art follows the eyeline, the under-eye part follows the lower lid
-          const k=(y-ku)<m?ku:kd, yy=y-k;if(yy<0||yy>=hh) continue;const i=(y*w+x)*4,j=(yy*w+x)*4;const td=dt[Math.round(x/s)-dx0];let fa=1;if(td!=null&&td>=0){const up=(td*s-y0+ku)-y;fa=up<=f0?1:up>=f1?0:(f1-up)/(f1-f0);}
-          dd[i]=sd[j];dd[i+1]=sd[j+1];dd[i+2]=sd[j+2];dd[i+3]=sd[j+3]*fa*0.6;}}
+        const f0=6*s, f1=10*s;
+        // owner 12/18 「下のシャドーの外側…目の形を無視してる」: for a chosen eye the under-eye part only shows under
+        // that eye's own lower lid (nothing past its 目尻/目頭, nothing more than a few px below the lid)
+        let bd=null;if(bot){bd=new Float32Array(w).fill(1e9);let l=-1e9;for(let x=0;x<w;x++){if(!isNaN(bot[x])) l=x;bd[x]=x-l;}
+          l=1e9;for(let x=w-1;x>=0;x--){if(!isNaN(bot[x])) l=x;bd[x]=Math.min(bd[x],l-x);}}
+        const near=x=>{if(!isNaN(bot[x])) return bot[x];for(let k=1;k<w;k++){if(x-k>=0&&!isNaN(bot[x-k])) return bot[x-k];if(x+k<w&&!isNaN(bot[x+k])) return bot[x+k];}return NaN;};
+        const bl=bot?new Float32Array(w).map((_,x)=>near(x)):null, g0=3*s, g1=7*s, h0=1*s, h1=5*s;
+        for(let x=0;x<w;x++){const sx=Math.max(0,Math.min(w-1,Math.round(src[x]))),ku=Math.round(su[x]),kd=Math.round(sd2[x]),m=mid[x],ey=eye[x];
+          for(let y=0;y<hh;y++){
+            // upper part of the shadow art follows the eyeline, the under-eye part follows the lower lid
+            const lower=(y-ku)>=m, k=lower?kd:ku, yy=y-k;if(yy<0||yy>=hh) continue;
+            const i=(y*w+x)*4,j=(yy*w+sx)*4;let fa=1;if(!isNaN(ey)){const u=ey-y;fa=u<=f0?1:u>=f1?0:(f1-u)/(f1-f0);}
+            if(lower&&bd){const e=bd[x],v=y-bl[x];fa*=(e<=h0?1:e>=h1?0:(h1-e)/(h1-h0))*(isNaN(v)||v<=g0?1:v>=g1?0:(g1-v)/(g1-g0));}
+            dd[i]=sd[j];dd[i+1]=sd[j+1];dd[i+2]=sd[j+2];dd[i+3]=sd[j+3]*fa*0.6;}}
         tc.putImageData(dst,0,0);mc.drawImage(t,0,0);continue;}
       if(masked===2){closed=true;
         if(off){for(const [i,[dx,dy,k=1]] of off.entries()){mc.save();mc.beginPath();mc.rect(i?w/2:0,0,w/2,hh);mc.clip();mc.drawImage(art,dx*s,dy*s-y0,w*k,h*k);mc.restore();}continue;}}
