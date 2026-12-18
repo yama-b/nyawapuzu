@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="d6f27f5">
+<meta name="nyawa-build" content="215d91f">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -7906,8 +7906,6 @@ dialog#ny-splash.out::backdrop{opacity:0;transition:opacity .5s}
 @media (prefers-reduced-motion:reduce){#ny-splash.go .ny-wrap{animation:none;opacity:1;transform:none}#ny-splash.go .ny-rays,#ny-splash.go .ny-sp i{animation:none}#ny-splash.go .ny-s{animation:none;opacity:1}}
 </style>
 <style id="home-dancer-css">
-/* owner 12/18 「アバターもう少し大きく」: with the dancer on, the ちょむGAMES logo moves to the left so the dancer has room */
-body.hd-on[data-screen="home"]:not(.has-steps) .home-team-logo{left:14px!important;transform:none!important}
 /* owner 12/18: smaller logo, everything (except the dancer) a bit higher */
 body[data-screen=home] #welcome .welcome-wordmark .nyawa-logo{width:min(74vw,330px)!important}
 body[data-screen=home] #welcome{margin-top:0!important;row-gap:12px!important}
@@ -7954,7 +7952,7 @@ dialog#gender-pick .gp-dance{position:absolute!important;left:4%;right:4%;top:ca
     let h=avail/frac;h=Math.max(120,Math.min(h,innerWidth*.52*H/W,240*H/W));
     // owner 12/18: never over the ちょむGAMES logo either (the painted left edge stays right of the logo, with room to sway)
     const lr=document.querySelector('.home-team-logo').getBoundingClientRect(), rOff=parseFloat(getComputedStyle(box).right)||6;
-    if(lr.width){const room=innerWidth-rOff-lr.right-12;if(room>0) h=Math.min(h,room/(1-artL/W)*H/W);}
+    if(lr.width){const room=innerWidth-rOff-lr.right+18; /* owner 12/18: logo stays centred, a little overlap is OK */if(room>0) h=Math.min(h,room/(1-artL/W)*H/W);}
     h=Math.max(100,h);
     const w=h*W/H;box.style.width=w+'px';box.style.bottom=`calc(${innerHeight-feetY}px - ${w*(H-1-artBot)/W}px)`;
     placeBubble();
