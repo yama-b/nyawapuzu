@@ -64,7 +64,7 @@
   const hairPresets = ['#c9c6ec','#f6f1f8','#f7d7e4','#d8c4f2','#bfe0fb','#c4efdf','#f6e3a8','#e6c3a5','#9b7b6a','#4a4458'];
   const clothesPresets = ['#a9c5ef','#c9b6f0','#f4b6cf','#f6d98f','#a8dcc4','#ffffff','#e8a0a0','#5a5170','#2f3a5c','#c49a6c'];
   const eyePresets = ['#6f8ff0','#a98ff2','#f07aa6','#e9506a','#f2b84b','#4cc6b8','#5fbf7a','#9aa7c2','#c9a2ff','#3a4c9a'];
-  const skinPresets = ['#fbe4df','#ffe9dc','#f6d2bd','#e3b394','#c48b6c','#8e5d48'];
+  const skinPresets = ['#fbe4df','#ffe9dc','#f6d2bd','#e3b394','#c48b6c','#c6a99a'];
   const skinBase = {girl:[246,221,220], boy:[247,225,220]};
   const hairBaseLum = .78;
   const baseHair = '#cdd5f8';  // matches the default illustrations' hair
