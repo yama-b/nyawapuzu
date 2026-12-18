@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="e361923">
+<meta name="nyawa-build" content="fbb5599">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -8095,7 +8095,7 @@ dialog#arrow-pz::backdrop{background:#efe6ff}
 .ac-pill{background:#ffffffe6;border-radius:999px;padding:5px 14px;font-weight:900;font-size:14px;box-shadow:0 2px 6px #8a6fc022}
 .ac-pill b{font-size:18px;color:#e0567f;margin-left:4px}
 .ac-hearts{color:#f38fb0;letter-spacing:2px;font-size:18px}.ac-hearts i{font-style:normal;color:#ddd3ea}
-.ac-board{position:relative;width:min(94vw,440px);flex:1;min-height:0;max-height:min(94vw,440px);display:grid;place-items:center;perspective:1100px;border-radius:24px;background:radial-gradient(circle at 50% 45%,#ffffffd0,#ffffff70 70%);cursor:grab;user-select:none;-webkit-user-select:none}
+.ac-board{position:relative;width:min(94vw,440px);flex:1;min-height:0;max-height:min(94vw,440px);display:grid;place-items:center;perspective:1100px;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 50% 45%,#ffffffd0,#ffffff70 70%);cursor:grab;user-select:none;-webkit-user-select:none}
 .ac-scene{position:relative;width:0;height:0;transform-style:preserve-3d}
 .ac-cube{position:absolute;left:0;top:0;transform-style:preserve-3d;transition:transform .45s cubic-bezier(.5,0,.9,.6),opacity .45s}
 .ac-cube.out{opacity:0}
@@ -8173,8 +8173,8 @@ dialog#arrow-pz::backdrop{background:#efe6ff}
   const moodOf=s=>(typeof stageMood==='function'?stageMood(s):'');
   // owner 12/18 「レベルが上がる毎に、キューブ数を増やして」: the block count goes up EVERY stage
   // (+2 early, then やさしい +1 / ふつう +2 / 難しい +4 so the 強弱 stays); the cube grows when it gets full
-  const wantOf=s=>{let w=6;for(let k=2;k<=s;k++){const m=moodOf(k);w+=k<=3?2:m==='easy'?1:m==='hard'?4:2;}return Math.min(w,190);};
-  function conf(s){const want=wantOf(s);let size=2;while(size<6&&size**3*.86<want) size++;
+  const wantOf=s=>{let w=6;for(let k=2;k<=s;k++){const m=moodOf(k);w+=k<=3?2:m==='easy'?1:m==='hard'?4:2;}return Math.min(w,440);};
+  function conf(s){const want=wantOf(s);let size=2;while(size<8&&size**3*.86<want) size++;
     return {size,want:Math.min(want,size**3),mood:moodOf(s)};}
   function rng(seed){return ()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};}
   const key=(x,y,z)=>x+','+y+','+z, inside=(x,y,z)=>x>=0&&y>=0&&z>=0&&x<N&&y<N&&z<N;
@@ -8194,10 +8194,13 @@ dialog#arrow-pz::backdrop{background:#efe6ff}
   function place(b,el=b.el,rot=''){b.pos=posOf(b);el.style.transform=`${rot} translate3d(${b.pos[0]}px,${b.pos[1]}px,${b.pos[2]}px)`;}
   function faces(b){const fs=b.el.querySelectorAll('.ac-f');FACES.forEach((f,i)=>{const du=dot(b.d,f.u), dv=dot(b.d,f.v);
     fs[i].innerHTML=(du||dv?DOGF(b.dog)+ARROW(Math.atan2(dv,du)*180/Math.PI):DOGF(b.dog,dot(b.d,f.n)<0));});}
-  function view(){scene.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg)`;}
+  let zoom=1, px=0, py=0, mul=1, crispT=0;
+  // pinch uses a quick CSS scale, then the blocks are rebuilt at the new size so they stay sharp
+  function crisp(){clearTimeout(crispT);if(Math.abs(zoom-1)<.01) return;mul=Math.max(.6,Math.min(3.2,mul*zoom));zoom=1;build();}
+  function view(){scene.style.transform=`translate(${px}px,${py}px) scale(${zoom}) rotateX(${rx}deg) rotateY(${ry}deg)`;}
   function hud(){get('ac-stage').textContent=save.stage;get('ac-left').textContent=left;get('ac-hearts').innerHTML='♥'.repeat(hearts)+'<i>'+'♥'.repeat(3-hearts)+'</i>';}
   function build(){
-    scene.replaceChildren();const box=Math.min(board.clientWidth,board.clientHeight)||320;S=Math.round(box/(N*1.9));scene.style.setProperty('--s',S+'px');
+    scene.replaceChildren();const box=Math.min(board.clientWidth,board.clientHeight)||320;S=Math.round(box/(N*1.9)*mul);scene.style.setProperty('--s',S+'px');
     const off=(N-1)/2;
     for(const [k,b] of blocks){const el=document.createElement('div');el.className='ac-cube';el.dataset.k=k;
       place(b,el);
@@ -8212,7 +8215,7 @@ dialog#arrow-pz::backdrop{background:#efe6ff}
   function start(){
     const mood=make(save.stage);
     // rebuild the map from the generator (make() fills a local map; redo with same seed into blocks)
-    blocks=lastMap;left=blocks.size;hearts=3;busy=false;over=false;done.hidden=true;rx=-28;ry=38;build();
+    blocks=lastMap;left=blocks.size;hearts=3;busy=false;over=false;done.hidden=true;rx=-28;ry=38;zoom=1;px=0;py=0;mul=1;build();
     msg.textContent=(mood?`【${{easy:'やさしい',normal:'ふつう',hard:'難しい'}[mood]}】`:'')+'指でなぞるとキューブが回るよ。矢印の先が空いているわんこをタップ！';hud();
     get('ac-map').hidden=true;
     tut=!save.tut&&save.stage===1?1:0;if(tut) tutStep();
@@ -8221,7 +8224,7 @@ dialog#arrow-pz::backdrop{background:#efe6ff}
   function freeOne(){let best=null;for(const [k,b] of blocks) if(!firstHit(blocks,b.p,b.d)){const fz=dot(b.d,[0,0,1]);if(!best||fz>best.fz) best={b,fz};}return best?.b;}
   function tutStep(){scene.querySelectorAll('.hint').forEach(h=>h.classList.remove('hint'));
     if(tut===1){freeOne()?.el.classList.add('hint');msg.textContent='はじめての案内：光っているわんこをタップしてみよう！ 矢印の向きに飛んでいくよ。';}
-    else if(tut===2) msg.textContent='いいね！ 次は、指でキューブをなぞって回してみよう。裏側のわんこも見えるよ。';
+    else if(tut===2) msg.textContent='いいね！ 次は、指でキューブをなぞって回してみよう。裏側のわんこも見えるよ。（2本の指で広げると大きくなるよ）';
     else if(tut===3) msg.textContent='矢印のない面は手前に、お尻の面は奥へ進むよ。ふさがった向きのわんこをタップすると♥が減るよ。全部出したらクリア！';}
   let lastMap=new Map();
   {const mk=make;make=s=>{const c=conf(s);N=c.size;const r=rng(s*7919+29), m=new Map(), cells=[];
@@ -8271,7 +8274,18 @@ dialog#arrow-pz::backdrop{background:#efe6ff}
   // owner 12/18 「ルービックキューブみたいに列を動かさなくていい」: layer twisting is off; any drag turns the whole cube
   const TWIST=false;
   let drag=null, twisting=false;
-  board.addEventListener('pointerdown',e=>{if(over||busy||twisting||e.target.closest?.('.ac-map,.ac-done')) return;const f=e.target.closest?.('.ac-f'), c=f?.closest('.ac-cube');
+  // owner 12/18 「スワイプして大きくできない？」: 1 finger turns the cube, 2 fingers spread/pinch = bigger/smaller, and moving 2 fingers slides it
+  const pts=new Map();let pinch=null;
+  const two=()=>{const [a,b]=[...pts.values()];return {d:Math.hypot(a.x-b.x,a.y-b.y)||1,x:(a.x+b.x)/2,y:(a.y+b.y)/2};};
+  const clampPan=()=>{const z=zoom*mul, w=board.clientWidth*.5*z, h=board.clientHeight*.5*z;px=Math.max(-w,Math.min(w,px));py=Math.max(-h,Math.min(h,py));if(z<1){px=0;py=0;}};
+  board.addEventListener('pointerdown',e=>{if(e.target.closest?.('.ac-map,.ac-done')) return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(pts.size===2){drag=null;const t=two();pinch={d0:t.d,x0:t.x,y0:t.y,z0:zoom,px0:px,py0:py};}});
+  board.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId)) return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(pinch&&pts.size>=2){const t=two();zoom=Math.max(.6/mul,Math.min(3.2/mul,pinch.z0*t.d/pinch.d0));px=pinch.px0+t.x-pinch.x0;py=pinch.py0+t.y-pinch.y0;clampPan();view();}});
+  const lift=e=>{pts.delete(e.pointerId);if(pts.size<2&&pinch){pinch=null;drag=null;crisp();}};
+  board.addEventListener('pointerup',lift);board.addEventListener('pointercancel',lift);
+  board.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.6/mul,Math.min(3.2/mul,zoom*Math.exp(-e.deltaY*.0015)));clampPan();view();clearTimeout(crispT);crispT=setTimeout(crisp,250);},{passive:false});
+  board.addEventListener('pointerdown',e=>{if(pinch||pts.size>1||over||busy||twisting||e.target.closest?.('.ac-map,.ac-done')) return;const f=e.target.closest?.('.ac-f'), c=f?.closest('.ac-cube');
     drag={x:e.clientX,y:e.clientY,rx,ry,moved:false,key:c?.dataset.k,n:f?f.dataset.n.split(',').map(Number):null,mode:null};board.setPointerCapture?.(e.pointerId);});
   board.addEventListener('pointermove',e=>{if(!drag) return;const dx=e.clientX-drag.x, dy=e.clientY-drag.y;
     if(!drag.moved&&Math.abs(dx)+Math.abs(dy)>8){drag.moved=true;
@@ -8309,7 +8323,7 @@ dialog#arrow-pz::backdrop{background:#efe6ff}
     get('ac-map').hidden=false;g.querySelector('.now')?.scrollIntoView({block:'center'});}
   get('ac-stage-btn').onclick=openMap;get('ac-map-close').onclick=()=>get('ac-map').hidden=true;
   get('ac-close').onclick=()=>dlg.close();
-  get('ac-rules').onclick=()=>{msg.innerHTML='指でなぞるとキューブが回るよ。わんこの矢印は出ていく向き（矢印がない面は、そのまま手前に出てくるよ）。その向きに他のわんこがいなければ、タップで飛んでいくよ。ふさがっているのにタップすると♥が1つ減るよ。クリアしたときに残った♥の数が★の数（★1=20・★2=30・★3=50コイン、初めては＋30、難しいは1.5倍）。「ステージ」を押すと、前のステージも選べるよ。';};
+  get('ac-rules').onclick=()=>{msg.innerHTML='指でなぞるとキューブが回るよ。2本の指で広げると大きく、つまむと小さくなるよ（2本指のまま動かすと位置も動くよ）。わんこの矢印は出ていく向き（矢印がない面は、そのまま手前に出てくるよ）。その向きに他のわんこがいなければ、タップで飛んでいくよ。ふさがっているのにタップすると♥が1つ減るよ。クリアしたときに残った♥の数が★の数（★1=20・★2=30・★3=50コイン、初めては＋30、難しいは1.5倍）。「ステージ」を押すと、前のステージも選べるよ。';};
   window.openArrowPuzzle=()=>{dlg.showModal();requestAnimationFrame(start);};window.__acTap=tap;
   if(/[?&]arrow\b/.test(location.search)) setTimeout(()=>window.openArrowPuzzle(),2500);
 })();
