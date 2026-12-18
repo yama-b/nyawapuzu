@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="3b7f4bb">
+<meta name="nyawa-build" content="34eacfa">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -8208,12 +8208,15 @@ dialog#arrow-pz::backdrop{background:#efe6ff}
       if(hearts<=0){over=true;done.innerHTML='ざんねん…<div class="ac-btns"><button type="button" id="ac-again">もう一回</button></div>';done.hidden=false;get('ac-again').onclick=start;msg.textContent='ぶつかりすぎちゃった。もう一回やってみよう！';}
       else msg.textContent='その向きはふさがってるよ！ ♥が1つへったよ。';
       return;}
-    busy=true;blocks.delete(k);left--;hud();const el=b.el, p=b.pos, far=S*(N+3);
-    el.style.transform=`translate3d(${p[0]+d[0]*far}px,${p[1]+d[1]*far}px,${p[2]+d[2]*far}px)`;el.classList.add('out');
+    // owner 12/18 「押したキューブが進行方向にスライドして消える」: it slides out along its arrow (speeding up), and fades only at the end
+    blocks.delete(k);left--;hud();const el=b.el, p=b.pos, far=S*(N+4), T=(m,o)=>`translate3d(${p[0]+d[0]*m}px,${p[1]+d[1]*m}px,${p[2]+d[2]*m}px)`;
+    el.style.transition='none';el.style.zIndex=3;
+    const an=el.animate([{transform:T(0),opacity:1},{transform:T(S*.12),opacity:1,offset:.12},{transform:T(far*.75),opacity:1,offset:.75},{transform:T(far),opacity:0}],{duration:720,easing:'cubic-bezier(.3,.15,.7,.6)',fill:'forwards'});
+    if(!left) busy=true;
     setTimeout(()=>{el.remove();busy=false;
       if(!left){over=true;const was=save.stage;save.stage++;try{localStorage.setItem(KEY,JSON.stringify(save));}catch{}
         done.innerHTML=`ステージ${was} クリア！<div style="font-size:14px;color:#7a5fa8">${'★'.repeat(hearts)}${'☆'.repeat(3-hearts)}</div><div class="ac-btns"><button type="button" id="ac-next">次へ</button></div>`;done.hidden=false;get('ac-next').onclick=start;msg.textContent='全部出せたね！';}
-    },300);
+    },740);
   }
   // finger: tap a block → send it out / drag on a block → turn that layer (like a ルービックキューブ) / drag outside → turn the whole cube
   const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
