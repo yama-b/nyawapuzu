@@ -169,6 +169,8 @@
   // (left/right [ax,ay,k]: shadow art scaled k and placed at a, from tools/blink_at.py)
   // 瞬き: where blink-lash / cshadow halves move for each open eye style (tools/blink_at.py; 0 = default eyes)
   const BLINK_AT={"girl":{"0":[[0,-17],[3,-17]],"1":[[-6,-18],[6,-18]],"2":[[-4,-14],[6,-14]],"3":[[-4,-13],[6,-12]],"4":[[-4,-19],[4,-18]],"5":[[-4,-17],[6,-16]],"6":[[-3,-13],[4,-13]],"7":[[-4,-16],[6,-16]],"8":[[-1,-13],[4,-14]],"9":[[-4,-14],[4,-15]],"10":[[-6,-16],[6,-17]],"17":[[0,-13],[0,-13]],"18":[[4,-8],[0,-10]],"19":[[2,-11],[2,-13]],"20":[[-2,4],[2,3]],"21":[[0,-14],[2,4]],"22":[[0,-13],[2,-10]],"23":[[0,0],[2,-10]],"24":[[-4,-13],[6,-12]],"25":[[18,6],[-17,6]]},"boy":{"0":[[3,5],[-2,1]],"1":[[-4,-15],[5,-17]],"2":[[-5,-16],[5,-16]],"3":[[-5,-16],[5,-18]],"4":[[-4,-15],[5,-14]],"5":[[-5,-12],[5,-14]],"6":[[-4,-13],[5,-16]],"7":[[-4,-16],[5,-16]],"8":[[-4,-16],[5,-17]],"9":[[-5,-14],[5,-15]],"10":[[-4,-16],[6,-18]],"17":[[5,-11],[-5,-10]],"18":[[8,-5],[-6,-8]],"19":[[7,-8],[-4,-12]],"20":[[4,5],[-4,3]],"21":[[6,-11],[-4,4]],"22":[[6,-10],[-4,-9]],"23":[[6,-1],[-4,-8]],"24":[[2,-5],[-1,-7]],"25":[[19,25],[-18,23]]}};
+  // closed-style shadow colour + strength per アイシャドウ (from the owner's wink samples, cshadow-NN)
+  const CLOSED_TINT=[[[251,76,75],110],[[252,192,185],160],[[245,163,192],140],[[245,190,163],120],[[145,171,232],135],[[90,70,200],150],[[68,75,92],190]];
   const CLOSED_SH={"girl":{"11":[[74.8,69.1,0.788],[79.6,57.2,0.82]],"12":[[92.1,87.3,0.737],[69.6,47.5,0.836]],"13":[[75.8,67.6,0.788],[66.8,46.1,0.845]],"14":[[69.8,61.0,0.805],[75.3,52.4,0.828]],"15":[[70.8,60.0,0.805],[60.0,41.3,0.859]],"16":[[75.8,68.1,0.788],[62.0,41.3,0.853]]},"boy":{"11":[[74.4,72.1,0.794],[74.5,57.9,0.83]],"12":[[94.0,95.6,0.733],[63.8,47.7,0.85]],"13":[[71.9,68.7,0.801],[58.4,44.3,0.86]],"14":[[67.8,64.3,0.812],[63.8,48.2,0.85]],"15":[[67.7,61.1,0.817],[54.0,41.4,0.869]],"16":[[71.9,69.1,0.801],[54.0,40.4,0.869]]}};
   function applyMakeup(layer,arts,folder){
     const w=layer.width,h=layer.height,s=w/800,y0=Math.floor(270*s),hh=Math.ceil(500*s)-y0,lc=layer.getContext('2d');
@@ -177,6 +179,19 @@
     const m=surface(w,hh),mc=m.getContext('2d');
     let closed=false;
     for(const [art,masked,off] of arts) if(masked){
+      // owner 12/18 「まつげの形に沿わせて」: closed eye styles 11-16 get a shadow grown up from their OWN lashes
+      // (each column: the lash's darkness carried upward with a soft fade, blurred sideways, in the shadow colour)
+      if(masked===3){closed=true;
+        const [rgb,peak]=art, t=surface(w,hh),tc=t.getContext('2d');tc.drawImage(off,0,-y0,w,h);
+        const e=tc.getImageData(0,0,w,hh), ed=e.data, A=new Float32Array(w*hh), S=new Float32Array(w*hh);
+        for(let j=0;j<w*hh;j++){const L=(ed[j*4]+ed[j*4+1]+ed[j*4+2])/3;A[j]=ed[j*4+3]/255*Math.max(0,Math.min(1,(175-L)/90));}
+        const up=Math.exp(-1/(17*s)), dn=Math.exp(-1/(2.5*s));
+        for(let x=0;x<w;x++){let r=0;for(let y=hh-1;y>=0;y--){const j=y*w+x;r=Math.max(A[j],r*up);S[j]=r;}
+          r=0;for(let y=0;y<hh;y++){const j=y*w+x;r=Math.max(A[j],r*dn);S[j]=Math.max(S[j],r);}}
+        const rad=Math.max(1,Math.round(5*s));
+        for(let y=0;y<hh;y++){let acc=0;const row=y*w;for(let x=-rad;x<w;x++){if(x+rad<w) acc+=S[row+x+rad];if(x-rad-1>=0) acc-=S[row+x-rad-1];if(x>=0) A[row+x]=acc/(2*rad+1);}}
+        for(let j=0;j<w*hh;j++){ed[j*4]=rgb[0];ed[j*4+1]=rgb[1];ed[j*4+2]=rgb[2];ed[j*4+3]=Math.min(1,A[j]*1.6)*peak;}
+        tc.putImageData(e,0,0);mc.drawImage(t,0,0);continue;}
       if(masked===2){closed=true;
         if(off){for(const [i,[dx,dy,k=1]] of off.entries()){mc.save();mc.beginPath();mc.rect(i?w/2:0,0,w/2,hh);mc.clip();mc.drawImage(art,dx*s,dy*s-y0,w*k,h*k);mc.restore();}continue;}}
       mc.drawImage(art,0,-y0,w,h);
@@ -451,7 +466,7 @@
     const irisMask=look.eyeColor&&!blink?image(dir+(look.eyes?`eyes-${pad(look.eyes)}-iris.webp?3`:'body-iris.webp?3')):null;
     const swimHair=swim?image(dir+'swim-hair.webp'):null;
     const glassArt=look.glasses?image(dir+`glasses-${pad(look.glasses)}.webp?g2`):null;
-    const makeArts=[['shadow',1],['cheek',1],['nose',0]].filter(([k])=>look[k]).map(([k,m])=>k==='shadow'&&closedEyes?[image(dir+`cshadow-${pad(look[k])}.webp?m1`),2,blink?blinkOff:CLOSED_SH[folder][look.eyes]]:[image(dir+`${k}-${pad(look[k])}.webp?m1`),m]);
+    const makeArts=[['shadow',1],['cheek',1],['nose',0]].filter(([k])=>look[k]).map(([k,m])=>k==='shadow'&&closedEyes&&!blink?[CLOSED_TINT[look[k]-1],3,eyeArt]:k==='shadow'&&closedEyes?[image(dir+`cshadow-${pad(look[k])}.webp?m1`),2,blink?blinkOff:CLOSED_SH[folder][look.eyes]]:[image(dir+`${k}-${pad(look[k])}.webp?m1`),m]);
     const extras=['acc','ear','hairacc','hat'].filter(k=>look[k]).map(k=>[k,image(dir+`${k}-${pad(look[k])}.webp${k==='hat'?'?h16':k==='hairacc'?'?a4':'?a2'}`)]);
     const front=look.front?image(dir+`hair-${pad(naturalHair[folder].front[look.front]||look.front)}.webp${folder==="boy"?"?h5":""}`):null;
     const back=look.back&&!swim?image(dir+`back-${pad(naturalHair[folder].back[look.back]||look.back)}.webp${folder==="boy"?"?h5":"?b30"}`):null;
