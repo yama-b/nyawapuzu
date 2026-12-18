@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="32c9994">
+<meta name="nyawa-build" content="ed0fe8e">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -7931,6 +7931,18 @@ dialog#gender-pick .gp-dance{position:absolute!important;left:4%;right:4%;top:ca
   const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(cfg));}catch{}};
   const W=400,H=510, SPLIT=Math.round(H*.66), F=Math.round(H*.05);
   const src=Object.assign(document.createElement('canvas'),{width:W,height:H}), shut=Object.assign(document.createElement('canvas'),{width:W,height:H});
+  let artTop=0, artBot=502;
+  // owner 12/18: as big as fits between the ガチャ banner and the ちょむGAMES logo line (never over the banner)
+  function fit(){
+    const promo=document.getElementById('home-promo'), pr=promo&&!promo.hidden&&promo.getClientRects().length?promo.getBoundingClientRect():null;
+    const tools=document.querySelector('#welcome .welcome-actions'), tr=tools?.getBoundingClientRect();
+    const topLimit=(pr&&pr.height?pr.bottom:(tr&&tr.height?tr.bottom:innerHeight*.6))+10;
+    const feetY=innerHeight-parseFloat(getComputedStyle(document.querySelector('.home-team-logo')).bottom||14);
+    const avail=feetY-topLimit, frac=(artBot-artTop)/H;
+    let h=avail/frac;h=Math.max(120,Math.min(h,innerWidth*.44*H/W,200*H/W));
+    const w=h*W/H;box.style.width=w+'px';box.style.bottom=`calc(${innerHeight-feetY}px - ${w*(H-1-artBot)/W}px)`;
+  }
+  addEventListener('resize',()=>fit());
   let lastKey='', ready=false, blinkUntil=0, nextBlink=Date.now()+2500;
   function split(from){
     // upper part (fades out just below the waist) and lower part (fades in just above it), so the top can sway
@@ -7946,7 +7958,11 @@ dialog#gender-pick .gp-dance{position:absolute!important;left:4%;right:4%;top:ca
     const look=typeof ownerAvatar!=='undefined'&&ownerAvatar.look?.();if(!look) return;
     const k=JSON.stringify(look);if(k===lastKey&&ready) return;
     const a=ownerAvatar.paintLook(src,look,'full'), b=ownerAvatar.paintLook(shut,look,'full',true);
-    if(a&&b){lastKey=k;ready=true;split(src);}else if(n<40) setTimeout(()=>refresh(n+1),250);
+    if(a&&b){lastKey=k;ready=true;split(src);
+      // rows actually painted (hat top .. feet), so the box can be sized to fit under the banner
+      const d=src.getContext('2d').getImageData(0,0,W,H).data;let t=-1,bt=H-1;for(let y=0;y<H&&t<0;y++)for(let x=0;x<W;x+=2)if(d[(y*W+x)*4+3]>30){t=y;break;}
+      for(let y=H-1;y>0;y--){let hit=false;for(let x=0;x<W;x+=2)if(d[(y*W+x)*4+3]>30){hit=true;break;}if(hit){bt=y;break;}}
+      artTop=Math.max(0,t);artBot=bt;fit();}else if(n<40) setTimeout(()=>refresh(n+1),250);
   }
   // 5 gentle dances: [period s, f(p) -> {up: upper-body tilt deg, ty: px up, rot: whole tilt deg, tx: px, sx: turn}]
   const S=Math.sin, A=Math.abs;
@@ -7970,7 +7986,7 @@ dialog#gender-pick .gp-dance{position:absolute!important;left:4%;right:4%;top:ca
     up.style.transform=`rotate(${m.up||0}deg)`;
   }
   requestAnimationFrame(frame);
-  setInterval(()=>{if(cfg.on&&document.body.dataset.screen==='home') refresh();},1000);
+  setInterval(()=>{if(cfg.on&&document.body.dataset.screen==='home'){refresh();if(ready) fit();}},1000);
   addEventListener('load',()=>refresh());
   // settings under どっちにする？
   const onoff=document.getElementById('gd-onoff'), moves=document.getElementById('gd-moves');
