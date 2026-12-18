@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="a4c0f4b">
+<meta name="nyawa-build" content="e361923">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -8171,8 +8171,11 @@ dialog#arrow-pz::backdrop{background:#efe6ff}
   let N=3, S=48, blocks=new Map(), left=0, hearts=3, busy=false, over=false, rx=-28, ry=38;
   const dlg=get('arrow-pz'), board=get('ac-board'), scene=get('ac-scene'), msg=get('ac-msg'), done=get('ac-done');
   const moodOf=s=>(typeof stageMood==='function'?stageMood(s):'');
-  function conf(s){const size=s<=1?2:s<=7?3:s<=15?4:5, mood=moodOf(s);
-    return {size,dens:s<=3?.75:mood==='easy'?.7:mood==='hard'?1:.85,mood};}
+  // owner 12/18 「レベルが上がる毎に、キューブ数を増やして」: the block count goes up EVERY stage
+  // (+2 early, then やさしい +1 / ふつう +2 / 難しい +4 so the 強弱 stays); the cube grows when it gets full
+  const wantOf=s=>{let w=6;for(let k=2;k<=s;k++){const m=moodOf(k);w+=k<=3?2:m==='easy'?1:m==='hard'?4:2;}return Math.min(w,190);};
+  function conf(s){const want=wantOf(s);let size=2;while(size<6&&size**3*.86<want) size++;
+    return {size,want:Math.min(want,size**3),mood:moodOf(s)};}
   function rng(seed){return ()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};}
   const key=(x,y,z)=>x+','+y+','+z, inside=(x,y,z)=>x>=0&&y>=0&&z>=0&&x<N&&y<N&&z<N;
   function firstHit(map,p,d){let [x,y,z]=p;x+=d[0];y+=d[1];z+=d[2];while(inside(x,y,z)){const k=key(x,y,z);if(map.has(k)) return k;x+=d[0];y+=d[1];z+=d[2];}return null;}
@@ -8180,7 +8183,7 @@ dialog#arrow-pz::backdrop{background:#efe6ff}
   function make(s){
     const c=conf(s);N=c.size;const r=rng(s*7919+29), m=new Map(), cells=[];
     for(let x=0;x<N;x++)for(let y=0;y<N;y++)for(let z=0;z<N;z++) cells.push([x,y,z]);
-    const want=Math.round(cells.length*c.dens);
+    const want=c.want;
     for(let pass=0;pass<60&&m.size<want;pass++){let moved=false;
       for(const p of cells.filter(p=>!m.has(key(...p))).sort(()=>r()-.5)){if(m.size>=want) break;
         for(const d of DIRS.slice().sort(()=>r()-.5)) if(!firstHit(m,p,d)&&r()<.8){m.set(key(...p),{p,d,dog:Math.floor(r()*10)});moved=true;break;}}
@@ -8223,7 +8226,7 @@ dialog#arrow-pz::backdrop{background:#efe6ff}
   let lastMap=new Map();
   {const mk=make;make=s=>{const c=conf(s);N=c.size;const r=rng(s*7919+29), m=new Map(), cells=[];
     for(let x=0;x<N;x++)for(let y=0;y<N;y++)for(let z=0;z<N;z++) cells.push([x,y,z]);
-    const want=Math.round(cells.length*c.dens);
+    const want=c.want;
     for(let pass=0;pass<60&&m.size<want;pass++){let moved=false;
       for(const p of cells.filter(p=>!m.has(key(...p))).sort(()=>r()-.5)){if(m.size>=want) break;
         for(const d of DIRS.slice().sort(()=>r()-.5)) if(!firstHit(m,p,d)&&r()<.8){m.set(key(...p),{p,d,dog:Math.floor(r()*10)});moved=true;break;}}
