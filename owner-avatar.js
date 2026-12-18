@@ -478,7 +478,7 @@
     const shoesOn=look.shoes&&!(look.setup&&setupHasShoes[folder].includes(look.setup));
     const shoes=shoesOn?image(dir+`shoes-${pad(look.shoes)}.webp`):null;
     const shoeIn=shoesOn&&folder==='boy'?image(dir+`shoes-${pad(look.shoes)}-in.webp`):null;
-    if(!body||!skin||!eyes||((look.browThrough>0||browCol)&&!look.brow&&!browMask)||(blankFace&&(!usual||!usualSkin))||(look.brow&&!browArt)||(look.mouth&&!mouthArt)||(look.eyes&&!eyeArt)||(look.eyeColor&&!irisMask)||(look.front&&!front)||(look.back&&!swim&&!back)||(swim&&!swimHair)||(look.glasses&&!glassArt)||makeArts.some(([im])=>!im)||extras.some(([,im])=>!im)||(look.setup&&!setup)||(look.setup&&!hands)||pieces.some(([,im])=>!im)||(pieces.length&&!hands)||(shoesOn&&!shoes)||(shoesOn&&folder==='boy'&&!shoeIn)) return null;
+    if(!body||!skin||!eyes||((look.browThrough>0||browCol)&&!look.brow&&!browMask)||(blankFace&&(!usual||!usualSkin))||(look.brow&&!browArt)||(look.mouth&&!mouthArt)||(look.eyes&&!eyeArt)||(look.eyeColor&&!blink&&!irisMask)||(look.front&&!front)||(look.back&&!swim&&!back)||(swim&&!swimHair)||(look.glasses&&!glassArt)||makeArts.some(([im])=>!im)||extras.some(([,im])=>!im)||(look.setup&&!setup)||(look.setup&&!hands)||pieces.some(([,im])=>!im)||(pieces.length&&!hands)||(shoesOn&&!shoes)||(shoesOn&&folder==='boy'&&!shoeIn)) return null;
     const stamp=JSON.stringify({...look,hatPos:0,hairaccPos:0})+scale;
     if(cache.has(stamp)) return cache.get(stamp);
     const face=blankFace?faceBase(folder,blink?{...look,eyes:-1}:look,body,skin,usual,usualSkin):null;
@@ -717,7 +717,7 @@
     for(const c of document.querySelectorAll('canvas')){
       const l=c.lastLook;
       // owner 12/18: every screen blinks (profile icon, card, みんなのコーデ…), not only the big ones
-      if(!l||l.illust||l.blink||c.width<200||!c.isConnected||!c.getClientRects().length) continue;
+      if(!l||l.illust||l.blink||c.width<100||!c.isConnected||!c.getClientRects().length) continue;
       const r=c.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight||r.width<50) continue;
       if(!blinkAt.has(c)){blinkAt.set(c,now+1500+Math.random()*3000);continue;}
       if(now<blinkAt.get(c)) continue;
@@ -726,7 +726,32 @@
       if(!render(c,shut,view)){render(c,l,view);continue;}
       setTimeout(()=>{if(c.lastLook===shut) render(c,l,view);},140);
     }
+    // flattened photos (写真館 etc.): a canvas over the picture draws only the blinking eye band for a moment
+    for(const [img,o] of blinkImgs){
+      if(!img.isConnected){blinkImgs.delete(img);o.ov.remove();continue;}
+      if(img.hidden||!img.getClientRects().length||!img.naturalWidth) continue;
+      const r=img.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight||r.width<60) continue;
+      if(!o.at){o.at=now+1500+Math.random()*3000;continue;}
+      if(now<o.at) continue;
+      o.at=now+2600+Math.random()*3600;
+      const shut={...o.look,blink:true}, off=o.off||(o.off=Object.assign(document.createElement('canvas'),{width:800,height:1020}));
+      if(!render(off,shut,'full')) continue;
+      const ov=o.ov;if(ov.parentNode!==img.parentNode) img.after(ov);
+      ov.style.left=img.offsetLeft+'px';ov.style.top=img.offsetTop+'px';ov.style.width=img.offsetWidth+'px';ov.style.height=img.offsetHeight+'px';
+      ov.width=img.naturalWidth;ov.height=img.naturalHeight;
+      const [x,y,w,h]=o.rect, k=w/800, oc=ov.getContext('2d');
+      oc.drawImage(off,0,BAND[0],800,BAND[1]-BAND[0],x,y+BAND[0]*k,w,(BAND[1]-BAND[0])*k);
+      setTimeout(()=>oc.clearRect(0,0,ov.width,ov.height),140);
+    }
   },250);
+  const BAND=[285,455], blinkImgs=new Map();
+  // img: a picture with the avatar drawn 'full' (800x1020) at rect [x,y,w,h] of the picture's own pixels
+  function blinkOn(img,look,rect){
+    if(!img) return;
+    const old=blinkImgs.get(img), ov=old?.ov||document.createElement('canvas');
+    ov.className='blink-over';ov.setAttribute('aria-hidden','true');ov.style.cssText='position:absolute;pointer-events:none;';
+    if(look&&!look.illust) blinkImgs.set(img,{look,rect,ov});else{blinkImgs.delete(img);ov.remove();}
+  }
   function render(canvas,look,view='full'){
     const scale=canvas.width<=160?.25:canvas.width>=560?1:.5;
     const art=compose(look,scale);
@@ -1337,6 +1362,7 @@
     return {
       resetIconDraft,
       paintFull(canvas){return render(canvas,state.avatar,'full');},
+      blinkOn,
       look(){return {...state.avatar};},
       sampleFor(g){const a=state.avatar;return g===a.gender?{...a}:state.looks[g]?{...state.looks[g]}:validLook({...defaults[g],...blankColors,gender:g});},
       exportState(){return JSON.parse(JSON.stringify(state));},

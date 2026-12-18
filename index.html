@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="e89b475">
+<meta name="nyawa-build" content="f5d9cab">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -2506,7 +2506,7 @@ window.nyanAsk=(onYes,text='保存されていませんが大丈夫ですか？'
   if(!d.open) d.showModal();
 };
 </script>
-<script src="owner-avatar.js?v=307"></script>
+<script src="owner-avatar.js?v=308"></script>
 <script>
 const cats = [
   {name:'茶トラ', tile:'#ffaca3', fur:'#ffc894', ink:'#b76741', ear:'#ffe3bd'},
@@ -5055,7 +5055,7 @@ function openAvatarZoom(look,room,favKey){
   paintSoon(c,look,'full');
   const shot=get('az-shot');shot.hidden=true;get('az-stage').classList.remove('has-shot');syncSaveButtons();
   avatarZoom.showModal();
-  shotAvatar(look,room,fav).then(u=>{if(avatarZoom.open){keepBytes(u);shot.src=u;shot.hidden=false;get('az-stage').classList.add('has-shot');syncSaveButtons();}}).catch(()=>{});
+  shotAvatar(look,room,fav).then(u=>{if(avatarZoom.open){keepBytes(u);shot.src=u;shot.hidden=false;ownerAvatar.blinkOn?.(shot,look,[24,24,800,1020]);get('az-stage').classList.add('has-shot');syncSaveButtons();}}).catch(()=>{});
 }
 avatarZoom.onclick=()=>avatarZoom.close();
 const roomZoom=get('room-zoom');
@@ -5443,7 +5443,7 @@ async function renderStudioShot(){
   get('studio-wait').hidden=false;img.hidden=true;studio.url='';
   const u=await shotStudio(ownerAvatar.look(),studio.bg,studio.pet?(player.favorite||'cat:shiro'):null,player.name).catch(()=>'');
   if(my!==studio.token||!u) return;
-  keepBytes(u);studio.url=u;img.src=u;img.hidden=false;get('studio-wait').hidden=true;window.nyanMission?.('photo');
+  keepBytes(u);studio.url=u;img.src=u;img.hidden=false;get('studio-wait').hidden=true;ownerAvatar.blinkOn?.(img,ownerAvatar.look(),[24,24,800,1020]);window.nyanMission?.('photo');
 }
 function renderStudio(){
   studioBgs();studioTags();
