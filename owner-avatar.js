@@ -721,7 +721,7 @@
       const r=c.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight||r.width<50) continue;
       if(!blinkAt.has(c)){blinkAt.set(c,now+1500+Math.random()*3000);continue;}
       if(now<blinkAt.get(c)) continue;
-      blinkAt.set(c,now+2600+Math.random()*3600);
+      blinkAt.set(c,now+1800+Math.random()*2400);
       const view=c.lastView, shut={...l,blink:true};
       if(!render(c,shut,view)){render(c,l,view);continue;}
       setTimeout(()=>{if(c.lastLook===shut) render(c,l,view);},140);
@@ -733,7 +733,7 @@
       const r=img.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight||r.width<60) continue;
       if(!o.at){o.at=now+1500+Math.random()*3000;continue;}
       if(now<o.at) continue;
-      o.at=now+2600+Math.random()*3600;
+      o.at=now+1800+Math.random()*2400;
       const shut={...o.look,blink:true}, off=o.off||(o.off=Object.assign(document.createElement('canvas'),{width:800,height:1020}));
       if(!render(off,shut,'full')) continue;
       const ov=o.ov;if(ov.parentNode!==img.parentNode) img.after(ov);
