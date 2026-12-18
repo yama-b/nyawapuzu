@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="c96fa58">
+<meta name="nyawa-build" content="35f3f43">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -2524,17 +2524,18 @@ const dogs = [
 ];
 // にゃんパズ cats: painted heads cut from the design sheet (nyan-cats.webp, 9 cells).
 // Each reuses one of the five meow recordings at its own pitch.
+// tile colours (owner 12/18, easier to tell apart): 白・グレー・水色・茶色・ピンク・緑・紫・黄色・ターコイズ・赤
 const nyanCats = [
-  {id:'shiro',name:'しろにゃん', tile:'#a8e6cc', voice:{file:3,rate:1}},
-  {id:'kuro', name:'くろにゃん', tile:'#f9c3d6', voice:{file:4,rate:1}},
-  {id:'sora', name:'ソラにゃん', tile:'#a7cdfa', voice:{file:1,rate:1.1}},
-  {id:'kiji', name:'キジにゃん', tile:'#f5dc8f', voice:{file:0,rate:1}},
-  {id:'momo', name:'ももにゃん', tile:'#f7b3cb', voice:{file:3,rate:1.14}},
-  {id:'mike', name:'ミケにゃん', tile:'#ffc2a3', voice:{file:2,rate:1}},
-  {id:'yume', name:'ゆめにゃん', tile:'#d4bdf7', voice:{file:2,rate:1.18}},
-  {id:'chato',name:'チャトにゃん',tile:'#f7a3a3', voice:{file:0,rate:.92}},
-  {id:'hachi',name:'ハチにゃん', tile:'#c9d6ea', voice:{file:1,rate:.9}},
-  {id:'fuwa', name:'ふわにゃん', tile:'#e3f2ff', voice:{file:4,rate:1.1}}
+  {id:'shiro',name:'しろにゃん', tile:'#ffffff', voice:{file:3,rate:1}},
+  {id:'kuro', name:'くろにゃん', tile:'#c9ccd3', voice:{file:4,rate:1}},
+  {id:'sora', name:'ソラにゃん', tile:'#9fd4f6', voice:{file:1,rate:1.1}},
+  {id:'kiji', name:'キジにゃん', tile:'#d8b08a', voice:{file:0,rate:1}},
+  {id:'momo', name:'ももにゃん', tile:'#f8b6cf', voice:{file:3,rate:1.14}},
+  {id:'mike', name:'ミケにゃん', tile:'#a9dca0', voice:{file:2,rate:1}},
+  {id:'yume', name:'ゆめにゃん', tile:'#cbb2f2', voice:{file:2,rate:1.18}},
+  {id:'chato',name:'チャトにゃん',tile:'#f9e07a', voice:{file:0,rate:.92}},
+  {id:'hachi',name:'ハチにゃん', tile:'#7fd8cc', voice:{file:1,rate:.9}},
+  {id:'fuwa', name:'ふわにゃん', tile:'#f38f8f', voice:{file:4,rate:1.1}}
 ];
 const spriteSheets={dog:new Image(),cat:new Image()};
 // full-body pictures for favourites, the profile and the room
@@ -7536,6 +7537,7 @@ function openRanking(){
   get('rank-pop').showModal();get('rank-pop').scrollTop=0;
 }
 const NEWS=[
+  {d:'2026-12-18',t:'にゃんパズのねこの色が見やすくなったよ',b:'ねこごとの背景の色を、白・グレー・水色・茶色・ピンク・緑・紫・黄色・ターコイズ・赤に変えたよ。違いがわかりやすくなったよ。'},
   {d:'2026-12-18',t:'ガチャで持っている数がわかるよ',b:'ガチャのラインナップで、持っているものに「×2」のように何個持っているかが出るようになったよ。クリスマス特別ガチャは12月25日までだよ！'},
   {d:'2026-12-12',t:'服と髪の位置も自分で直せるよ',b:'着せ替えのセットアップ・前髪・後ろ髪で、上の絵を指でドラッグすると位置を、2本指でつまむと大きさを直せるよ。'},
   {d:'2026-12-12',t:'照明の左右反転・家具を全部外す',b:'模様替えで、スタンドの照明を左右反転できるようになったよ。家具の一覧の上の「家具を全部外す」で、家具を一度に片づけることもできるよ。'},
