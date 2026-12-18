@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="168aaea">
+<meta name="nyawa-build" content="ba0154c">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -1775,7 +1775,7 @@ dialog.settings[open]{overflow-x:hidden!important;overscroll-behavior-x:none}
 <div class="wan-result" id="wan-result" hidden><strong id="wan-result-title"></strong><span id="wan-result-text"></span><span class="wan-result-actions" id="wan-result-actions"></span></div></div>
 <div class="wan-ladder" id="wan-ladder" aria-label="わんこの育ち順"></div>
 <div class="footer"><div class="actions wan-actions" hidden role="group" aria-label="わんこを動かす"><button class="pill wan-mv" type="button" id="wan-left-btn" aria-label="左へ">◀</button><button class="pill wan-dn" type="button" id="wan-down-btn">すぐ落とす</button><button class="pill wan-mv" type="button" id="wan-right-btn" aria-label="右へ">▶</button><button class="pill wan-rs" id="wan-reset" type="button">やり直す</button></div><p class="status" id="wan-status" role="status"></p></div>
-<nav class="wan-bar" id="wan-bar" aria-label="メニュー"><button type="button" id="wb-menu" aria-expanded="false" aria-controls="wan-menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg><span>メニュー</span></button><div class="wan-rise" id="wan-rise" aria-live="polite"></div><button type="button" id="wb-ladder" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19V13M12 19V9M19 19V5M3 19.5h18"/></svg><span>育ち順</span></button><div class="wan-menu" id="wan-menu" hidden><button type="button" id="wb-map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5 9 4.5l6 2 5-2v13l-5 2-6-2-5 2zM9 4.5v13M15 6.5v13"/></svg><span>マップ</span></button><button type="button" id="wb-guide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .9-1 1.6v.6M12 17h.01"/></svg><span>遊び方</span></button><button type="button" id="wb-settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4zM19.4 13.5l1.6 1.2-2 3.4-1.9-.7a7.6 7.6 0 0 1-2 1.2L14.8 21h-4l-.3-2.4a7.6 7.6 0 0 1-2-1.2l-1.9.7-2-3.4 1.6-1.2a7.7 7.7 0 0 1 0-3L4.6 9.3l2-3.4 1.9.7a7.6 7.6 0 0 1 2-1.2L10.8 3h4l.3 2.4a7.6 7.6 0 0 1 2 1.2l1.9-.7 2 3.4-1.6 1.2a7.7 7.7 0 0 1 0 3z"/></svg><span>設定</span></button></div></nav>
+<nav class="wan-bar" id="wan-bar" aria-label="メニュー"><button type="button" id="wb-menu" aria-expanded="false" aria-controls="wan-menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg><span>メニュー</span></button><div class="wan-rise" id="wan-rise" aria-live="polite"></div><button type="button" id="wb-ladder" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19V13M12 19V9M19 19V5M3 19.5h18"/></svg><span>育ち順</span></button><div class="wan-menu" id="wan-menu" hidden><button type="button" id="wb-map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5 9 4.5l6 2 5-2v13l-5 2-6-2-5 2zM9 4.5v13M15 6.5v13"/></svg><span>マップ</span></button><button type="button" id="wb-arrow" onclick="document.getElementById('wan-menu').hidden=true;openArrowPuzzle()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h13M12 6l6 6-6 6"/></svg><span>矢印(試作)</span></button><button type="button" id="wb-guide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .9-1 1.6v.6M12 17h.01"/></svg><span>遊び方</span></button><button type="button" id="wb-settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4zM19.4 13.5l1.6 1.2-2 3.4-1.9-.7a7.6 7.6 0 0 1-2 1.2L14.8 21h-4l-.3-2.4a7.6 7.6 0 0 1-2-1.2l-1.9.7-2-3.4 1.6-1.2a7.7 7.7 0 0 1 0-3L4.6 9.3l2-3.4 1.9.7a7.6 7.6 0 0 1 2-1.2L10.8 3h4l.3 2.4a7.6 7.6 0 0 1 2 1.2l1.9-.7 2 3.4-1.6 1.2a7.7 7.7 0 0 1 0 3z"/></svg><span>設定</span></button></div></nav>
 <div class="legend wan-legend"><p class="description wan-desc">わんこが上から落ちてくるよ。<br>盤を<b>指でなぞって</b>動かして、<b>離すと落ちる</b>よ。<br>同じ子を<b>3匹くっつける</b>と<b>合体</b>！<br>育った子がまたくっつくと<b>連鎖</b>！<br>点数がどんどんアップ。<br><b>つぎ</b>の子を見ながら、<b>キープ</b>も使ってみてね。<span class="item-help"><b class="item-help-title">あそびかた</b><span>お題の子を、残り手数のうちに作るとクリア</span><span>ほね：何回か置くと下からせり上がる</span><span>ほねの隣で合体すると、ほねが砕ける</span><span>キープ：今の子を取っておける</span><span>にじわんこ：隣の子に変身（ステージ4から）</span><span>手数がなくなったら（<i class="coin-ic" aria-hidden="true"></i>100）で＋5回</span></span></p></div>
 </section>
 </div>
@@ -1894,7 +1894,8 @@ dialog.settings[open]{overflow-x:hidden!important;overscroll-behavior-x:none}
       <li>アイテムはステージをまたいで持ちこせるよ。</li>
     </ul>
   </details>
-  <details class="how-to"><summary><span class="gd-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7.5c-2 0-3.5 2-3 5l2 1 M17 7.5c2 0 3.5 2 3 5l-2 1 M7 7.5c1.5-1.5 8.5-1.5 10 0 1 1.5 1 6 1 8a6 6 0 0 1-12 0c0-2 0-6.5 1-8z M10 12.5h.01 M14 12.5h.01 M11 15.5h2"/></svg></span><span class="gd-t"><b>わんパズ</b><small>わんこ合体</small></span><i class="gd-chev" aria-hidden="true"></i></summary>
+  <details class="how-to"><summary><span class="gd-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7.5c-2 0-3.5 2-3 5l2 1 M17 7.5c2 0 3.5 2 3 5l-2 1 M7 7.5c1.5-1.5 8.5-1.5 10 0 1 1.5 1 6 1 8a6 6 0 0 1-12 0c0-2 0-6.5 1-8z M10 12.5h.01 M14 12.5h.01 M11 15.5h2"/></svg></span><span class="gd-t"><b>わんパズ</b><small>リニューアル中</small></span><i class="gd-chev" aria-hidden="true"></i></summary>
+    <p><b>わんパズは今リニューアル中</b>で、遊べないよ。新しいわんパズができたらお知らせするね。（下は前のわんパズの遊び方だよ）</p>
     <ol>
       <li><b>スタート</b>を押すと、わんこが上から<b>自動で落ちてくる</b>よ。</li>
       <li>盤を<b>指で触って左右になぞる</b>と、わんこが指についてくるよ。<b>指を離すと、そこにストンと落ちる</b>よ。ステージが進むほど落ちるのが速くなるよ。</li>
@@ -2609,7 +2610,13 @@ function chooseStagePieces(level){
   stageCats=[others[start%others.length],pale,...Array.from({length:3},(_,i)=>others[(start+1+i)%others.length])];
 }
 let animal='cat';
-try {if(localStorage.getItem('nyan-animal')==='dog') animal='dog';} catch {}
+// owner 12/18: わんパズ is closed (リニューアル中) until the new game is ready — set to false to open it again
+const WAN_RENEWAL=true;
+// 制作者 (owner 12/18 「制作者のみ制作中のパズルみせて。サブの方はみんなと同じリニューアル中表記」): her MAIN account only,
+// by player id or フレンドID. Everyone else (incl. her sub account) sees リニューアル中.
+const CREATOR_IDS=[];
+const isCreator=()=>{try{const me=social.me;return !!me&&(CREATOR_IDS.includes(me)||CREATOR_IDS.includes(friendCode(me)));}catch{return false;}};
+try {if(localStorage.getItem('nyan-animal')==='dog'&&!WAN_RENEWAL) animal='dog';} catch {}
 const pieces=()=>animal==='dog'?stageDogs:stageCats;
 const noun=()=>animal==='dog'?'わんこ':'ねこ';
 function drawPiece(canvas,type){
@@ -6764,6 +6771,7 @@ function applyAnimal(){
 // Tapping にゃんパズ / わんパズ picks that puzzle and starts it.
 animalButtons.forEach(button=>button.onclick=()=>{
   unlock();
+  if(WAN_RENEWAL&&button.dataset.animal==='dog'){if(isCreator()) window.openArrowPuzzle?.();else get('wan-renewal').showModal();return;}
   if(button.dataset.animal!==animal){
     animal=button.dataset.animal;
     try {localStorage.setItem('nyan-animal',animal);} catch {}
@@ -7289,7 +7297,7 @@ get('open-home').onclick=()=>{
     nyan2:{text:'にゃんパズを2回クリア',need:2,on:'nyan'},
     wan1:{text:'わんパズを1回クリア',need:1,on:'wan'},
     wan2:{text:'わんパズを2回クリア',need:2,on:'wan'},
-    star3:{text:'どちらかのパズルで★3クリア',need:1,on:'star3'},
+    star3:{text:'にゃんパズで★3クリア',need:1,on:'star3'},
     gacha:{text:'ガチャを1回まわす',need:1,on:'gacha'},
     stamp:{text:'ほかの飼い主にスタンプを送る',need:1,on:'stamp'},
     save:{text:'着せ替えかお部屋を保存する',need:1,on:'save'},
@@ -7297,12 +7305,14 @@ get('open-home').onclick=()=>{
     coord:{text:'みんなのコーデにコーデを飾る',need:1,on:'coord',go:()=>openStudio(false)},
     love:{text:'みんなのコーデで♡を2つ送る',need:2,on:'love',go:()=>openStudio(true)}};
   // one 写真館 / みんなのコーデ mission every day, so new players find those places
-  const GROUPS=[['nyan1','nyan2','nyan1'],['wan1','wan2','star3','gacha','stamp','save'],['photo','coord','love']];
+  // owner 12/18: わんパズ is being renewed → no わんパズ missions for now (add 'wan1','wan2' back to the 2nd group when it returns)
+  const GROUPS=[['nyan1','nyan2','nyan1'],['star3','gacha','stamp','save'],['photo','coord','love']];
   const today=()=>{const d=new Date();return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;};
   const pick=day=>{let h=0;for(const c of day) h=(h*31+c.charCodeAt(0))>>>0;return GROUPS.map((g,i)=>g[(h>>>(i*4))%g.length]);};
   let st;
   const load=()=>{try {st=JSON.parse(localStorage.getItem(KEY)||'null');} catch {st=null;}
-    if(!st||st.day!==today()) st={day:today(),ids:pick(today()),n:{},got:{},all:false};return st;};
+    if(!st||st.day!==today()) st={day:today(),ids:pick(today()),n:{},got:{},all:false};
+    if(WAN_RENEWAL&&st.ids.some(i=>/^wan/.test(i))){const p=pick(today());st.ids=st.ids.map((i,k)=>/^wan/.test(i)?p[k]:i);save();}return st;};
   const save=()=>{try {localStorage.setItem(KEY,JSON.stringify(st));} catch {}};
   const ready=id=>(st.n[id]||0)>=POOL[id].need&&!st.got[id];
   const dot=()=>{load();const d=get('mission-dot');if(d) d.hidden=!st.ids.some(ready);};
@@ -7347,7 +7357,7 @@ get('open-home').onclick=()=>{
 // ---- 最初の案内: 3 steps for new players (パズルをクリア → ガチャ → 着せ替えを保存), each with a coin reward (once) ----
 (()=>{
   const STEPS=[
-    {text:'にゃんパズかわんパズを1回クリアしよう',go:'パズルで遊ぶ',coins:300,on:k=>k==='nyan'||k==='wan',open:()=>get('start-puzzle').click(),next:'コインがたまったね！ 次はガチャを回してみよう。'},
+    {text:'にゃんパズを1回クリアしよう',go:'パズルで遊ぶ',coins:300,on:k=>k==='nyan'||k==='wan',open:()=>get('start-puzzle').click(),next:'コインがたまったね！ 次はガチャを回してみよう。'},
     {text:'コインでガチャを1回まわそう',go:'ガチャへ',coins:100,on:k=>k==='gacha',open:()=>openGachaHub(),next:'服や家具が手に入ったね！ 次は着せ替えで着てみよう。'},
     {text:'着せ替えで服を着て「保存する」を押そう',go:'着せ替えへ',coins:300,on:k=>k==='dress',open:()=>get('open-owner').click(),next:'これで案内はおしまい！ お部屋の模様替えや写真館、お散歩でほかの飼い主さんに会うこともできるよ。わからないときは「遊び方」を見てね。'}];
   const load=()=>{let a=null;try{a=JSON.parse(localStorage.getItem('nyan-tut')||'null');}catch{}const p=prog().tut;if(p&&(!a||p.step>a.step)) a=p;return a&&typeof a.step==='number'?a:null;};
@@ -7591,7 +7601,8 @@ function openRanking(){
   get('rank-pop').showModal();get('rank-pop').scrollTop=0;
 }
 const NEWS=[
-  {d:'2026-12-18',t:'やさしい・ふつう・難しいのくり返しに',b:'にゃんパズ・わんパズのステージ4からは、やさしい → ふつう → 難しいを3ステージずつくり返すよ。やさしいステージでひと休みできるよ。難しいステージはクリアするとコイン1.5倍！'},
+  {d:'2026-12-18',t:'わんパズはリニューアル中',b:'わんパズは新しく作り直しているので、しばらくお休みだよ。完成したらお知らせするね。それまでは、にゃんパズで遊んでね。今日のミッションからも、わんパズはお休み中は外したよ。'},
+  {d:'2026-12-18',t:'やさしい・ふつう・難しいのくり返しに',b:'にゃんパズのステージ4からは、やさしい → ふつう → 難しいを3ステージずつくり返すよ。やさしいステージでひと休みできるよ。難しいステージはクリアするとコイン1.5倍！'},
   {d:'2026-12-18',t:'トップ画面でアバターが踊るよ',b:'トップ画面の右下で、自分のアバターがかわいく踊るよ（瞬きもするよ）。最初から表示されていて、いらないときはOFFにできるよ。着せ替えの「どっちにする？」の下で、表示する・しないと、ダンス5種類（ゆらゆら・ぴょんぴょん・ふりふり・ステップ・くるりん）が選べるよ。'},
   {d:'2026-12-18',t:'お手本コーデが毎日かわるよ',b:'みんなのコーデのお手本が、毎日6つ新しくなるよ。毎日♡を送れるよ。'},
   {d:'2026-12-18',t:'新しい目が25種類ふえたよ',b:'着せ替えの目に、ダイヤ・さくら・ぐるぐる・ねこ目など新しい目が25種類ふえたよ。男の子も選べるよ。前からあった同じデザインの目は、新しい絵に入れ替えたよ。ジト目も新しくなったよ。'},
@@ -7975,7 +7986,7 @@ dialog#gender-pick .gp-dance{position:absolute!important;left:4%;right:4%;top:ca
   // owner 12/18: a speech bubble left of the dancer pops in and out: 「〇〇ガチャ出たよ！」 for the newest gacha (changes by itself on the 15th)
   const bub=document.getElementById('hd-bubble');
   // owner 12/18: 15日〜1週間 「〇〇ガチャ出たよ！」 / 締切3日前から 「〇〇ガチャあと3日！」 / それ以外は適当におしゃべり
-  const CHAT=['今日もパズルがんばろう！','にゃんパズであそぼ♪','わんパズもたのしいよ！','お部屋の模様替えしたいな〜','着せ替えってたのしいね♡','今日のミッションできたかな？',
+  const CHAT=['今日もパズルがんばろう！','にゃんパズであそぼ♪','わんパズは新しくなる準備中だよ','お部屋の模様替えしたいな〜','着せ替えってたのしいね♡','今日のミッションできたかな？',
     'みんなのコーデに♡を送ろう！','お散歩に行こうよ〜','コインたまったかな？','ねこちゃんかわいいね','わんちゃんもかわいいね','ダンスたのしい〜♪','ショップものぞいてみてね','フレンドのお部屋も見に行こう！'];
   const timeChat=()=>{const h=new Date().getHours();return h<10&&h>=5?'おはよう！今日もよろしくね':h>=22||h<5?'夜ふかしはほどほどにね…ねむねむ':h>=17?'今日もおつかれさま！':null;};
   let msgs=[], msgI=0, chatLast=-1;
@@ -8070,6 +8081,139 @@ dialog#gender-pick .gp-dance{position:absolute!important;left:4%;right:4%;top:ca
     setTimeout(()=>document.getElementById('gp-dance').scrollIntoView({block:'nearest',behavior:'smooth'}),100);};
   box.onclick=()=>{box.blur();openSet();};box.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openSet();}};
 })();
+</script>
+<!-- わんパズ 試作: 矢印キューブ (owner 12/18 「わんパズの矢印キューブ案、試しに作って」) -->
+<style id="arrow-pz-css">
+dialog#arrow-pz{width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;padding:max(10px,env(safe-area-inset-top)) 12px max(14px,env(safe-area-inset-bottom));border:0;border-radius:0;background:#efe6ff url(ui/bg-game-wan.webp) center top/cover no-repeat;color:#5b4b7a;overflow:hidden}
+dialog#arrow-pz::backdrop{background:#efe6ff}
+.ac-wrap{height:100%;display:flex;flex-direction:column;align-items:center;gap:10px;max-width:480px;margin:0 auto}
+.ac-top{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ac-top button{flex:none;white-space:nowrap;font-size:13px;border:0;border-radius:999px;background:#fff;color:#7a5fa8;font-weight:900;padding:7px 12px;box-shadow:0 2px 6px #8a6fc033}
+#arrow-pz-title{margin:0;text-align:center;font-size:19px;color:#52758e;white-space:nowrap}#arrow-pz-title small{font-size:11px}
+#arrow-pz-title::before{content:attr(data-en);display:block;font-size:10px;letter-spacing:.2em;color:#9aa9c0}
+.ac-hud{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.ac-pill{background:#ffffffe6;border-radius:999px;padding:5px 14px;font-weight:900;font-size:14px;box-shadow:0 2px 6px #8a6fc022}
+.ac-pill b{font-size:18px;color:#e0567f;margin-left:4px}
+.ac-hearts{color:#f38fb0;letter-spacing:2px;font-size:18px}.ac-hearts i{font-style:normal;color:#ddd3ea}
+.ac-board{--n:5;position:relative;width:min(94vw,440px);aspect-ratio:1;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:4px;padding:8px;border-radius:20px;background:#ffffffb8;box-shadow:inset 0 0 0 2px #fff,0 4px 14px #8a6fc033}
+.ac-cell{position:relative;border:0;padding:0;border-radius:22%;background:var(--c);box-shadow:inset 0 -4px 0 #0000001c,inset 0 2px 0 #ffffffaa,0 2px 3px #6a4f9a33;cursor:pointer;transition:transform .38s cubic-bezier(.5,0,.9,.6),opacity .38s;-webkit-tap-highlight-color:transparent;outline:none}
+.ac-cell.gone{visibility:hidden}
+.ac-cell .dog{position:absolute;inset:14%;background:url(wan-heads.webp?v4) 0 0/1000% 100% no-repeat;pointer-events:none}
+.ac-cell .ar{position:absolute;width:42%;height:42%;left:29%;top:29%;pointer-events:none;filter:drop-shadow(0 1px 1px #0004)}
+.ac-cell[data-d=u] .ar{top:-6%}.ac-cell[data-d=d] .ar{top:64%}.ac-cell[data-d=l] .ar{left:-6%}.ac-cell[data-d=r] .ar{left:64%}
+.ac-cell.out{opacity:0}
+.ac-cell.bump{animation:ac-bump .32s ease-out}
+@keyframes ac-bump{30%{transform:translate(calc(var(--bx)*14%),calc(var(--by)*14%))}60%{transform:translate(calc(var(--bx)*-4%),calc(var(--by)*-4%))}}
+.ac-cell.hint{animation:ac-hint .7s ease-in-out infinite alternate;z-index:2}
+@keyframes ac-hint{to{transform:scale(1.1);box-shadow:0 0 0 3px #ffd86b,0 0 14px #ffd86b}}
+.ac-msg{min-height:2.6em;text-align:center;font-weight:800;font-size:14px;background:#ffffffcc;border-radius:14px;padding:6px 14px}
+.ac-btns{display:flex;gap:10px}
+.ac-btns button{border:0;border-radius:999px;padding:10px 20px;font-weight:900;font-size:15px;background:linear-gradient(#ffb3cd,#f087ad);color:#fff;box-shadow:0 3px 0 #d86a93}
+.ac-btns button.sub{background:#fff;color:#8a6fc0;box-shadow:0 3px 0 #d8cdee}
+.ac-done{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:12px;background:#ffffffd9;border-radius:20px;font-weight:900;font-size:22px;color:#e0567f;text-align:center}
+.ac-done[hidden]{display:none}
+</style>
+<dialog id="arrow-pz" aria-labelledby="arrow-pz-title">
+ <div class="ac-wrap">
+  <div class="ac-top"><button type="button" id="ac-close">もどる</button><h2 id="arrow-pz-title" data-en="ARROW CUBE">矢印キューブ<small>（試作）</small></h2><button type="button" id="ac-rules">遊び方</button></div>
+  <div class="ac-hud"><span class="ac-pill">ステージ<b id="ac-stage">1</b></span><span class="ac-pill">残り<b id="ac-left">0</b></span><span class="ac-pill ac-hearts" id="ac-hearts" aria-label="ライフ"></span></div>
+  <div class="ac-board" id="ac-board"><div class="ac-done" id="ac-done" hidden></div></div>
+  <p class="ac-msg" id="ac-msg"></p>
+  <div class="ac-btns"><button type="button" class="sub" id="ac-hint">ヒント</button><button type="button" class="sub" id="ac-retry">やり直す</button></div>
+ </div>
+</dialog>
+<script>
+// 矢印キューブ: tap a わんこ block, it slides out the way its arrow points if nothing is in the way.
+// Clear every block (残り 0). Tapping a block that is blocked costs a ♥ (3 per stage).
+(()=>{
+  const KEY='nyan-arrow', D={u:[0,-1],d:[0,1],l:[-1,0],r:[1,0]}, COLORS=['#ffc7d9','#bfe3ff','#cdeec0','#ffe49a','#dcc8ff','#ffd2b3','#b8ece3'];
+  const ARROW='<svg class="ar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 5.5 18 12h-3.6v6.5H9.6V12H6z" fill="#8a6fc0"/></svg>';
+  const ROT={u:0,r:90,d:180,l:270};
+  let save={stage:1};try{Object.assign(save,JSON.parse(localStorage.getItem(KEY))||{});}catch{}
+  let n=5, cells=[], left=0, hearts=3, busy=false, over=false;
+  const dlg=get('arrow-pz'), board=get('ac-board'), msg=get('ac-msg'), done=get('ac-done');
+  const moodOf=s=>(typeof stageMood==='function'?stageMood(s):'');
+  function conf(s){const size=s<=2?4:s<=5?5:s<=9?6:s<=14?7:8, mood=moodOf(s);
+    return {size,dens:s<=3?.7:mood==='easy'?.62:mood==='hard'?.9:.78,mood};}
+  function rng(seed){return ()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};}
+  // build backwards: a block may only be placed where its way out is empty right now,
+  // so taking them out in reverse order always works (every stage can be cleared)
+  function make(s){
+    const c=conf(s), N=c.size, r=rng(s*7919+13), g=Array(N*N).fill(null), want=Math.round(N*N*c.dens);
+    const clear=(i,d)=>{let x=i%N,y=(i/N)|0;const [dx,dy]=D[d];x+=dx;y+=dy;while(x>=0&&y>=0&&x<N&&y<N){if(g[y*N+x]) return false;x+=dx;y+=dy;}return true;};
+    let placed=0;
+    for(let pass=0;pass<40&&placed<want;pass++){
+      const order=[...g.keys()].filter(i=>!g[i]).sort(()=>r()-.5);let moved=false;
+      for(const i of order){if(placed>=want) break;
+        const dirs=['u','d','l','r'].sort(()=>r()-.5);
+        // prefer arrows that point inward-ish (more blocking = more puzzle), so try the "hard" ones first sometimes
+        for(const d of dirs){if(clear(i,d)&&r()<.85){g[i]={d,dog:Math.floor(r()*10),c:COLORS[Math.floor(r()*COLORS.length)]};placed++;moved=true;break;}}
+      }
+      if(!moved) break;
+    }
+    return {N,g,mood:c.mood};
+  }
+  function path(i){const [dx,dy]=D[cells[i].d];let x=i%n+dx,y=((i/n)|0)+dy;while(x>=0&&y>=0&&x<n&&y<n){const j=y*n+x;if(cells[j]) return j;x+=dx;y+=dy;}return -1;}
+  function hud(){get('ac-stage').textContent=save.stage;get('ac-left').textContent=left;
+    get('ac-hearts').innerHTML='♥'.repeat(hearts)+'<i>'+'♥'.repeat(3-hearts)+'</i>';}
+  function start(){
+    const st=make(save.stage);n=st.N;cells=st.g;left=cells.filter(Boolean).length;hearts=3;busy=false;over=false;
+    board.style.setProperty('--n',n);board.querySelectorAll('.ac-cell').forEach(e=>e.remove());done.hidden=true;
+    cells.forEach((b,i)=>{const e=document.createElement('button');e.type='button';e.className='ac-cell'+(b?'':' gone');e.dataset.i=i;
+      if(b){e.dataset.d=b.d;e.style.setProperty('--c',b.c);e.innerHTML=`<span class="dog" style="background-position:${b.dog*100/9}% 0"></span>`+ARROW.replace('class="ar"',`class="ar" style="transform:rotate(${ROT[b.d]}deg)"`);
+        e.setAttribute('aria-label',`わんこ（${{u:'上',d:'下',l:'左',r:'右'}[b.d]}向き）`);}
+      board.insertBefore(e,done);});
+    msg.textContent=(st.mood?`【${{easy:'やさしい',normal:'ふつう',hard:'難しい'}[st.mood]}】`:'')+'矢印の向きに道があいているわんこをタップしてね。全部出したらクリア！';hud();
+  }
+  board.addEventListener('click',ev=>{
+    const e=ev.target.closest('.ac-cell');if(!e||busy||over) return;const i=+e.dataset.i;if(!cells[i]) return;
+    board.querySelectorAll('.hint').forEach(h=>h.classList.remove('hint'));
+    const [dx,dy]=D[cells[i].d];
+    if(path(i)>=0){ // blocked
+      e.style.setProperty('--bx',dx);e.style.setProperty('--by',dy);e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump');
+      try{navigator.vibrate?.(30);}catch{}
+      hearts--;hud();
+      if(hearts<=0){over=true;done.innerHTML='ざんねん…<div class="ac-btns"><button type="button" id="ac-again">もう一回</button></div>';done.hidden=false;get('ac-again').onclick=start;msg.textContent='ぶつかりすぎちゃった。もう一回やってみよう！';}
+      else msg.textContent='その向きはふさがってるよ！ ♥が1つへったよ。';
+      return;}
+    busy=true;cells[i]=null;left--;hud();
+    e.style.transform=`translate(${dx*(n+1)*110}%,${dy*(n+1)*110}%)`;e.classList.add('out');
+    setTimeout(()=>{e.classList.add('gone');e.style.transform='';busy=false;
+      if(!left){over=true;const was=save.stage;save.stage++;try{localStorage.setItem(KEY,JSON.stringify(save));}catch{}
+        done.innerHTML=`ステージ${was} クリア！<div style="font-size:14px;color:#7a5fa8">${'★'.repeat(hearts)}${'☆'.repeat(3-hearts)}</div><div class="ac-btns"><button type="button" id="ac-next">次へ</button></div>`;done.hidden=false;get('ac-next').onclick=start;msg.textContent='全部出せたね！';}
+    },380);
+  });
+  get('ac-hint').onclick=()=>{if(over) return;const i=cells.findIndex((b,i)=>b&&path(i)<0);if(i<0) return;board.querySelector(`.ac-cell[data-i="${i}"]`)?.classList.add('hint');};
+  get('ac-retry').onclick=start;
+  get('ac-close').onclick=()=>dlg.close();
+  get('ac-rules').onclick=()=>{msg.innerHTML='わんこの矢印は、出ていく向きだよ。<br>その向きに他のわんこがいなければ、タップで外へ出ていくよ。ふさがっているのにタップすると♥が1つへるよ（3つまで）。';};
+  window.openArrowPuzzle=()=>{start();dlg.showModal();};
+  if(/[?&]arrow\b/.test(location.search)) setTimeout(()=>window.openArrowPuzzle(),2500);
+})();
+</script>
+<!-- わんパズ リニューアル中 (owner 12/18 「完成するまでは、わんパズページにリニューアル中の表記にして使えなくしといて」) -->
+<style id="wan-renewal-css">
+.animal-option[data-animal=dog]{position:relative}
+body.wan-renewal .animal-option[data-animal=dog] .animal-face,body.wan-renewal .animal-option[data-animal=dog] .animal-logo{filter:grayscale(.55) opacity(.7)!important}
+body.wan-renewal.wan-creator .animal-option[data-animal=dog]::after{content:"制作中（あなただけ）"}
+body.wan-renewal .animal-option[data-animal=dog]::after{content:"リニューアル中";position:absolute;left:50%;top:42%;transform:translate(-50%,-50%) rotate(-8deg);white-space:nowrap;padding:4px 12px;border-radius:999px;background:linear-gradient(#ffb3cd,#f087ad);color:#fff;font-weight:900;font-size:14px;box-shadow:0 0 0 2px #fff,0 3px 8px #d86a9355;z-index:3;pointer-events:none}
+dialog#wan-renewal{border:0;border-radius:24px;padding:22px 20px 18px;width:min(86vw,340px);text-align:center;background:#fff;color:#5b4b7a;box-shadow:0 10px 30px #8a6fc055}
+dialog#wan-renewal::backdrop{background:#3b2f5a55}
+#wan-renewal img{width:96px;height:auto;display:block;margin:0 auto 8px}
+#wan-renewal h2{margin:0 0 8px;font-size:20px;color:#e0567f}
+#wan-renewal p{margin:0 0 14px;font-weight:700;line-height:1.6}
+#wan-renewal button{border:0;border-radius:999px;padding:10px 26px;font-weight:900;font-size:15px;background:linear-gradient(#ffb3cd,#f087ad);color:#fff;box-shadow:0 3px 0 #d86a93}
+</style>
+<dialog id="wan-renewal" aria-labelledby="wan-renewal-title">
+ <img src="ui/face-dog.webp" alt="" id="wan-renewal-dog">
+ <h2 id="wan-renewal-title">わんパズはリニューアル中</h2>
+ <p>新しいわんパズを準備しているよ。<br>完成までもう少し待っててね！<br>それまでは、にゃんパズで遊んでね♪</p>
+ <form method="dialog"><button>OK</button></form>
+</dialog>
+<script>
+(()=>{if(typeof WAN_RENEWAL==='undefined'||!WAN_RENEWAL) return;document.body.classList.add('wan-renewal');
+  // the creator sees 制作中 on the card and plays the prototype instead
+  const mark=()=>document.body.classList.toggle('wan-creator',isCreator());mark();setInterval(mark,3000);})();
 </script>
 </body>
 </html>
