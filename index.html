@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="2dc4207">
+<meta name="nyawa-build" content="d6ffcf4">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -1319,8 +1319,8 @@ main:has(#play-area:not([hidden])):has(#wan[hidden]) #game-section .helpers{disp
 
 /* 写真館 / みんなのコーデ */
 .studio-dialog{width:min(460px,calc(100% - 16px))}
-.studio-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px}
-.studio-tabs .pill{font-size:15px;font-weight:900;padding:8px 4px;color:#7a93ad;background:#ffffffb0;border:0;box-shadow:0 0 0 2px #d8eefa}
+.studio-tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:0 0 10px}
+.studio-tabs .pill{font-size:14px;white-space:nowrap;font-weight:900;padding:8px 4px;color:#7a93ad;background:#ffffffb0;border:0;box-shadow:0 0 0 2px #d8eefa}
 .studio-tabs .pill[aria-selected=true]{color:#d1648f;background:linear-gradient(#fff6fa,#ffe3ee);box-shadow:0 0 0 2px #f6c3d8,0 3px 0 #f3b2cc}
 .studio-photo{display:grid;place-items:center;min-height:200px;margin:0 auto 8px;width:min(78%,300px)}
 .studio-photo img{width:100%;height:auto;display:block;filter:drop-shadow(0 6px 12px #8ab8d855)}
@@ -1988,12 +1988,12 @@ dialog.settings[open]{overflow-x:hidden!important;overscroll-behavior-x:none}
     <h4 class="how-sub">【みんなのコーデに飾る】</h4>
     <ul>
       <li>テーマ（かわいい・クール・ゆめかわ・おでかけ・パーティー・おうち・きせつ・おきにいり）を選んで<b>コーデを飾る</b>を押すと、みんなのコーデに並ぶよ。</li>
-      <li>お部屋の<b><i class="ic ic-camera" aria-hidden="true"></i></b>でスクショを撮って<b>写真館に飾る</b>を押すと、<b>お部屋の写真</b>もみんなのコーデに飾れるよ（<i class="ic ic-lock" aria-hidden="true"></i>の試し置き家具があると飾れないよ）。お部屋の写真にも♡がもらえるよ。</li>
+      <li>お部屋の<b><i class="ic ic-camera" aria-hidden="true"></i></b>でスクショを撮って<b>写真館に飾る</b>を押すと、<b>お部屋の写真</b>を写真館の<b>ルームの写真</b>タブに飾れるよ（<i class="ic ic-lock" aria-hidden="true"></i>の試し置き家具があると飾れないよ）。お部屋の写真にも♡がもらえるよ。</li>
       <li>飾れるのは、コーデとお部屋あわせて<b>6こ</b>まで。それより多いと古いものからはずれるよ。「じぶん」の中の<b>はずす</b>で自分ではずすこともできるよ。</li>
     </ul>
     <h4 class="how-sub">【みんなのコーデ】</h4>
     <ul>
-      <li>お散歩マップの<b>写真館</b>の「みんなのコーデ」タブで、みんなのコーデが見られるよ。</li>
+      <li>お散歩マップの<b>写真館</b>の「みんなのコーデ」タブで、みんなのコーデが見られるよ。みんなのお部屋の写真は、となりの<b>「ルームの写真」</b>タブで見られるよ。</li>
       <li>「<b>新着</b>」で新しい順、「<b>人気</b>」で♡の多い順、「<b>じぶん</b>」で自分の飾ったコーデが見られるよ。</li>
       <li>すてきなコーデには<b>♡</b>を送ろう。もう一度押すと取り消せるよ。自分のコーデには♡は送れないよ。</li>
       <li>♡を1回送るごとに<b>5コイン</b>もらえるよ（<b>1日50コインまで</b>）。同じコーデへの♡は1日1回だけ数えるよ。</li>
@@ -2364,7 +2364,7 @@ dialog.settings[open]{overflow-x:hidden!important;overscroll-behavior-x:none}
 </dialog>
 <dialog class="settings owner-card studio-dialog" id="photo-studio" aria-labelledby="studio-title">
   <h2 id="studio-title" data-en="PHOTO STUDIO">写真館</h2>
-  <div class="studio-tabs" role="tablist"><button class="pill" id="studio-tab-shoot" type="button" role="tab" aria-selected="true">写真を撮る</button><button class="pill" id="studio-tab-board" type="button" role="tab" aria-selected="false">みんなのコーデ</button></div>
+  <div class="studio-tabs" role="tablist"><button class="pill" id="studio-tab-shoot" type="button" role="tab" aria-selected="true">写真を撮る</button><button class="pill" id="studio-tab-board" type="button" role="tab" aria-selected="false">みんなのコーデ</button><button class="pill" id="studio-tab-room" type="button" role="tab" aria-selected="false">ルームの写真</button></div>
   <section id="studio-shoot">
     <div class="studio-photo"><img id="studio-shot" alt="今のコーデの写真" hidden><p class="studio-wait" id="studio-wait">写真を撮っているよ…</p><button class="undo-btn" id="studio-undo" type="button" aria-label="1つ前に戻る" title="1つ前に戻る" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6.5H14a5.5 5.5 0 0 1 0 11H8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M11 3.5 7.6 6.5 11 9.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
     <div class="st-card">
@@ -4226,7 +4226,7 @@ get('owner-studio').onclick=()=>{const go=()=>{window.nyanEditorGoing=true;get('
 const COACH={
   'owner-editor':[['owner-gacha','ガチャ'],['owner-shop','ショップ'],['owner-profile','プロフィール'],['owner-room','模様替え'],['owner-studio','写真館'],['owner-camera','スクショを撮る'],['owner-undo','1つ前に戻る'],['owner-save','保存']],
   'room-editor':[['room-gacha','ガチャ'],['room-profile','プロフィール'],['room-map','お散歩マップ'],['room-dress','着せ替え'],['room-camera','スクショを撮る'],['room-undo','1つ前に戻る'],['room-save','保存']],
-  'photo-studio':[['studio-tab-shoot','写真を撮る','below'],['studio-tab-board','みんなのコーデを見る','above'],['studio-undo','1つ前に戻る'],['studio-dress','着せ替えへ'],['studio-bgs','背景を選ぶ','below']],
+  'photo-studio':[['studio-tab-shoot','写真を撮る','below'],['studio-tab-board','みんなのコーデを見る','above'],['studio-tab-room','みんなのお部屋の写真を見る','above'],['studio-undo','1つ前に戻る'],['studio-dress','着せ替えへ'],['studio-bgs','背景を選ぶ','below']],
   shop:[['try-stage','お試し試着（指で動かせるよ）'],['.shop-tickets','ガチャチケット','below'],['shop-coins-btn','コイン（押すとコインショップ）','above'],['shop-draw','ガチャを引く','above']],
   'game-section':[['cheer','応援ゲージ','below'],['#nyan-hud .hud-moves','残り手数','above'],['nyan-goals','この面のお題','below2'],['nb-menu','メニュー（ヒントもここ）','above2'],['#nyan-bar .toolrow','アイテム（タップで使う）','above']],
   wan:[['#wan-hud .hud-goal','お題','below'],['#wan-hud .hud-moves','残り手数','above'],['wan-keep','キープ','below'],['.wan-queue .wan-now','今の子','above'],['wb-menu','メニュー','above'],['wb-ladder','育ち順','above']]
@@ -4304,7 +4304,7 @@ get('shot-post').onclick=async()=>{
   const post={id:Date.now().toString(36),kind:'room',room,look:ownerAvatar.look(),tag:'お部屋',pet:player.favorite||'cat:shiro',at:Date.now()};
   saveCoords([post,...myCoords()].slice(0,6));social.lastProfile='';
   await publishProfile();
-  b.textContent='飾ったよ！';st.textContent='写真館の「みんなのコーデ」に飾ったよ！';
+  b.textContent='飾ったよ！';st.textContent='写真館の「ルームの写真」に飾ったよ！';
 };
 get('owner-camera').onclick=async()=>{
   flashShot();const pv=get('owner-preview'), ed=get('owner-editor'), W=pv.width, H=pv.height;
@@ -5379,7 +5379,7 @@ const SAMPLE_COORDS=[
   {id:'s7',tag:'クール',bg:'aqua',pet:'cat:kuro',look:{gender:1,front:11,back:5,setup:17,eyes:22,brow:14,mouth:9,hairColor:'#4a4458',illust:false}},
   {id:'s8',tag:'きせつ',bg:'lilac',pet:'cat:mike',look:{gender:1,front:4,back:12,setup:23,eyes:20,brow:1,mouth:2,hairColor:'#e6c3a5',illust:false}}
 ];
-const studio={bg:'aqua',pet:true,tag:'かわいい',url:'',sort:'new',busy:false,token:0};
+const studio={bg:'aqua',pet:true,tag:'かわいい',url:'',sort:'new',kind:'coord',busy:false,token:0};
 function myCoords(){try {const a=JSON.parse(localStorage.getItem('nyan-coords')||'[]');return Array.isArray(a)?a.slice(0,6):[];} catch {return [];}}
 function saveCoords(a){try {localStorage.setItem('nyan-coords',JSON.stringify(a.slice(0,6)));} catch {}}
 // a new phone: bring back this player's own posts from the shared profile
@@ -5445,9 +5445,12 @@ function renderStudio(){
   const online=!!(social.db&&social.me);get('studio-post').disabled=!online;
   if(!online) get('studio-status').textContent='みんなのコーデは、オンラインのときに飾れるよ。';
 }
+// tabs (owner 12/18): 写真を撮る / みんなのコーデ (board) / ルームの写真 ('room'); board = false | true | 'room'
 function studioTab(board){
-  get('studio-shoot').hidden=board;get('studio-board').hidden=!board;
-  get('studio-tab-shoot').setAttribute('aria-selected',String(!board));get('studio-tab-board').setAttribute('aria-selected',String(board));
+  if(board) studio.kind=board==='room'?'room':'coord';
+  get('studio-shoot').hidden=!!board;get('studio-board').hidden=!board;
+  get('studio-tab-shoot').setAttribute('aria-selected',String(!board));get('studio-tab-board').setAttribute('aria-selected',String(!!board&&board!=='room'));get('studio-tab-room').setAttribute('aria-selected',String(board==='room'));
+  {const g=document.querySelector('#studio-board .board-gacha span');if(g) g.textContent=board==='room'?'あの子みたいな家具がほしい？':'あの子みたいな服がほしい？';}
   if(board) renderBoard();
 }
 const studioUndo=makeUndo(get('studio-undo'),()=>({bg:studio.bg,pet:studio.pet}),s=>{studio.bg=s.bg;studio.pet=s.pet;renderStudio();renderStudioShot();});
@@ -5457,6 +5460,7 @@ function openStudio(board=false){if(!get('photo-studio').open) studioUndo.reset(
 }
 get('studio-tab-shoot').onclick=()=>{studioTab(false);if(!studio.url) renderStudioShot();};
 get('studio-tab-board').onclick=()=>studioTab(true);
+get('studio-tab-room').onclick=()=>studioTab('room');
 get('studio-dress').onclick=()=>{get('photo-studio').close();openGenderPick();};
 get('studio-pet').onchange=e=>{studioUndo.push();studio.pet=e.target.checked;renderStudioShot();};
 get('studio-save').onclick=async()=>{
@@ -5542,10 +5546,11 @@ function renderBoard(){
   const grid=get('board-grid');if(!grid) return;
   for(const b of document.querySelectorAll('.board-sort .pill')) b.setAttribute('aria-pressed',String(b.dataset.sort===studio.sort));
   let list=allCoords();
+  list=list.filter(c=>(c.kind==='room')===(studio.kind==='room'));
   if(studio.sort==='mine') list=list.filter(c=>c.owner===social.me);
   list.sort((a,b)=>(a.sample?1:0)-(b.sample?1:0)||(studio.sort==='love'?b.love-a.love||(b.at||0)-(a.at||0):(b.at||0)-(a.at||0)));
   list=list.slice(0,60);
-  get('board-note').textContent=!social.db?'オンラインのときに見られるよ。':list.length?(studio.sort==='mine'?'じぶんが飾ったコーデやお部屋だよ（あわせて6こまで）。':'すてきなコーデに♡を送ろう！'):(studio.sort==='mine'?'まだ飾っていないよ。コーデは「写真を撮る」から、お部屋は模様替えのカメラから飾ってね。':'まだだれも飾っていないよ。一番乗りしよう！');
+  get('board-note').textContent=!social.db?'オンラインのときに見られるよ。':list.length?(studio.sort==='mine'?'じぶんが飾ったコーデやお部屋だよ（あわせて6こまで）。':(studio.kind==='room'?'すてきなお部屋に♡を送ろう！':'すてきなコーデに♡を送ろう！')):(studio.sort==='mine'?'まだ飾っていないよ。コーデは「写真を撮る」から、お部屋は模様替えのカメラから飾ってね。':'まだだれも飾っていないよ。一番乗りしよう！');
   const myLikes=social.likes.get(social.me)||{};
   grid.replaceChildren(...list.map(c=>{
     const card=document.createElement('div');card.className='board-card';
@@ -7537,6 +7542,7 @@ function openRanking(){
   get('rank-pop').showModal();get('rank-pop').scrollTop=0;
 }
 const NEWS=[
+  {d:'2026-12-18',t:'写真館に「ルームの写真」タブができたよ',b:'みんなのコーデとお部屋の写真が、別々のタブで見られるようになったよ。'},
   {d:'2026-12-18',t:'にゃんパズのねこの色が見やすくなったよ',b:'ねこごとの背景の色を、白・グレー・水色・茶色・ピンク・緑・紫・黄色・ターコイズ・赤に変えたよ。違いがわかりやすくなったよ。'},
   {d:'2026-12-18',t:'ガチャで持っている数がわかるよ',b:'ガチャのラインナップで、持っているものに「×2」のように何個持っているかが出るようになったよ。クリスマス特別ガチャは12月25日までだよ！'},
   {d:'2026-12-12',t:'前髪の位置も自分で直せるよ',b:'着せ替えの前髪で、上の絵を指でドラッグすると位置を、2本指でつまむと大きさを直せるよ。'},
