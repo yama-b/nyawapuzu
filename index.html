@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="318b3fa">
+<meta name="nyawa-build" content="b1661c4">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -1884,7 +1884,7 @@ dialog.settings[open]{overflow-x:hidden!important;overscroll-behavior-x:none}
       <li>ステージ4からは「<b>やさしい → ふつう → 難しい</b>」を3ステージずつくり返すよ。ステージが進むと少しずつ難しくなるけど、やさしいステージでひと休みできるよ。盤の右上に印が出るよ（やさしい＝みどり・ふつう＝みずいろ・難しい＝ピンク）。</li>
       <li>やさしいステージは手数が3多くて、おねがいの数も少なめ。</li>
       <li>難しいステージは手数が2少なくて、おねがいの数も多め。そのかわりクリアすると<b>コインが1.5倍</b>！</li>
-      <li>わんパズのステージも同じ順番で、やさしいときは落ちるのがゆっくり、難しいときは少し速いよ。</li>
+      <li>わんパズのステージも同じ順番で、やさしい・ふつう・難しいが来るよ。難しいときはわんこの数が多めで、クリアすると<b>コインが1.5倍</b>！</li>
     </ul>
     <h4 class="how-sub">【アイテム】</h4>
     <ul>
@@ -1897,31 +1897,22 @@ dialog.settings[open]{overflow-x:hidden!important;overscroll-behavior-x:none}
       <li>アイテムはステージをまたいで持ちこせるよ。</li>
     </ul>
   </details>
-  <details class="how-to"><summary><span class="gd-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7.5c-2 0-3.5 2-3 5l2 1 M17 7.5c2 0 3.5 2 3 5l-2 1 M7 7.5c1.5-1.5 8.5-1.5 10 0 1 1.5 1 6 1 8a6 6 0 0 1-12 0c0-2 0-6.5 1-8z M10 12.5h.01 M14 12.5h.01 M11 15.5h2"/></svg></span><span class="gd-t"><b>わんパズ</b><small>リニューアル中</small></span><i class="gd-chev" aria-hidden="true"></i></summary>
-    <p><b>わんパズは今リニューアル中</b>で、遊べないよ。新しいわんパズができたらお知らせするね。（下は前のわんパズの遊び方だよ）</p>
+  <details class="how-to"><summary><span class="gd-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7.5c-2 0-3.5 2-3 5l2 1 M17 7.5c2 0 3.5 2 3 5l-2 1 M7 7.5c1.5-1.5 8.5-1.5 10 0 1 1.5 1 6 1 8a6 6 0 0 1-12 0c0-2 0-6.5 1-8z M10 12.5h.01 M14 12.5h.01 M11 15.5h2"/></svg></span><span class="gd-t"><b>わんパズ</b><small>矢印キューブ</small></span><i class="gd-chev" aria-hidden="true"></i></summary>
+    <p>わんこのブロックでできた<b>立体のキューブ</b>から、わんこを全部出してあげるパズルだよ。</p>
     <ol>
-      <li><b>スタート</b>を押すと、わんこが上から<b>自動で落ちてくる</b>よ。</li>
-      <li>盤を<b>指で触って左右になぞる</b>と、わんこが指についてくるよ。<b>指を離すと、そこにストンと落ちる</b>よ。ステージが進むほど落ちるのが速くなるよ。</li>
-      <li>何回か置くと、下から<b>ほね</b>の段がせり上がってくるよ（盤の上に「あと何回」とゲージが出るよ。ゲージがいっぱいになると来るよ）。ほねは、<b>隣で合体が起きると砕ける</b>よ。</li>
-      <li>上のほうまで積み上がると、盤が赤く光って<b>「危ない！」</b>。曲も速くなってドキドキ…！ 連鎖で一気に減らそう。</li>
-      <li><b>同じわんこが3匹以上</b>、上下左右にくっつくと<b>合体</b>して、1つ大きいわんこに育つよ。わんこの右下の数字が大きさだよ。</li>
-      <li>育ったわんこがまたくっつくと、続けて合体する<b>連鎖</b>！ 連鎖するほど点数がアップするよ。</li>
-      <li>盤の下に<b>育ち順</b>が出ているよ。作ったことのある子は色がつくよ。一番大きい子が3匹そろうと、<b>ごほうびの大きな点数</b>！</li>
-      <li><b>つぎ・その次</b>で、あとから来るわんこが見えるよ。先を読んで置いてね。</li>
-      <li><b>キープ</b>をタップすると、「いま」のわんこを取っておけるよ（もう一度タップで入れかえ）。1回落とすと、また使えるよ。</li>
-      <li><b>ステージ4から</b>、虹色の<b>にじわんこ</b>がときどき落ちてくるよ。置いたところで、<b>隣の子に変身</b>するから、あと1匹足りないときのお助けになるよ。</li>
-      <li>どの列もいっぱいになるか、ほねがせり上がって上からあふれると、おしまい。</li>
+      <li>わんこの顔には<b>矢印</b>がついているよ。<b>タップ</b>すると、わんこが矢印の方へ<b>スーッと出ていく</b>よ。</li>
+      <li>矢印の先に<b>ほかのわんこがいると出られない</b>よ。ぶつかると<b>♥が1つ減る</b>よ（♥は3つ）。♥がなくなるとおしまい。</li>
+      <li>矢印のない顔のわんこは、<b>手前（こっち）に出てくる</b>よ。キューブの向こう側の顔には、わんこの<b>後ろ姿</b>が見えるよ。</li>
+      <li>指でなぞると<b>キューブがくるくる回る</b>よ。2本の指で広げると<b>大きく</b>、つまむと小さくなるよ（2本の指で動かすと位置も動かせるよ）。いろんな向きから見て、出られる子を探そう。</li>
+      <li>上の<b>バー</b>は進み具合、<b>残り</b>はキューブに残っているわんこの数だよ。全部出したら<b>クリア</b>！</li>
+      <li>ステージが進むほど<b>わんこの数が増えて</b>、キューブも大きくなるよ。やさしい・ふつう・難しいの順番でくり返すよ。</li>
+      <li><b>💤ねむりわんこ</b>（ステージ12から）：1回タップで起きて、もう1回タップで出ていくよ。</li>
+      <li><b>🔒と🔑</b>（ステージ20から）：🔒のわんこは、<b>同じ色の🔑のわんこ</b>を先に出すまで動けないよ（ぶつかっても♥は減らないよ）。</li>
+      <li><b>お題</b>：「〇〇わんを2匹 続けて出そう」のようなお題が出るよ。達成すると<b>コイン＋30</b>と、その子の<b>なかよし＋5</b>！</li>
+      <li>わんこを1匹出すたびに、図鑑のその子の<b>なかよし＋1</b>だよ。</li>
+      <li><b>ごほうび</b>：クリアするとコイン（残りの♥で★1は20・★2は30・★3は50、初めてクリアは＋30、難しいステージは1.5倍）。<b>10ステージ</b>ごとに初めてクリアすると<b>ガチャチケット</b>1枚！</li>
+      <li>上のタイトル「ステージ ▾」か、下の<b>ステージ</b>ボタンで、ステージを選べるよ。<b>やり直す</b>で今のステージを最初からやり直せるよ。</li>
     </ol>
-    <h4 class="how-sub">【ステージ】</h4>
-    <ul>
-      <li><b>お題</b>のわんこを、<b>残り手数</b>のうちに作るとクリア！ ステージが進むほど大きい子がお題になるよ。盤は<b>横8マス×縦10マス</b>だよ。手数がたくさん残るほど星が増えるよ。失敗したときは、盤の中の<b>やり直す</b>ボタンで、すぐにもう一回遊べるよ。</li>
-      <li>画面の上に、左から<b>お題</b>・真ん中の丸に<b>残り手数</b>・右に<b>スコア</b>が出るよ。丸の下の<b>★</b>は「今クリアしたら星いくつ」の目安だよ。</li>
-      <li>画面の下のバーの真ん中に「ほねが来るまで あと何回」が出るよ。左上の<b>トップ</b>ボタンでトップに戻れるよ。左下の<b>メニュー</b>からレベルマップ・遊び方・設定、右の<b>育ち順</b>でどの子がどの子に育つかを見られるよ。</li>
-      <li>わんこを動かしているとき、<b>落ちる場所のマスがピンク</b>に光るよ。</li>
-      <li>手数がなくなったら、<b>コイン100枚で＋5回</b>続けられるよ（1ステージ1回まで）。</li>
-      <li>レベルマップから、クリアしたステージをいつでも遊び直せるよ。</li>
-      <li>クリアの画面から、<b>次のステージ・もう一度・レベルマップ・トップへ</b>にすぐ行けるよ。</li>
-    </ul>
   </details>
   <details class="how-to"><summary><span class="gd-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4a5 5 0 1 0 0 10A5 5 0 0 0 9 4z M9 7v4 M14.5 10.5a5 5 0 1 1-4 4.5 M15 14l1 1.5 2-3"/></svg></span><span class="gd-t"><b>コインとごほうび</b><small>コインの集め方</small></span><i class="gd-chev" aria-hidden="true"></i></summary><ol>
     <li><b>初めて遊ぶとき</b>に、<b>500コイン</b>がもらえるよ。</li>
@@ -2526,7 +2517,7 @@ window.nyanAsk=(onYes,text='保存されていませんが大丈夫ですか？'
   if(!d.open) d.showModal();
 };
 </script>
-<script src="owner-avatar.js?v=490"></script>
+<script src="owner-avatar.js?v=491"></script>
 <script>
 const cats = [
   {name:'茶トラ', tile:'#ffaca3', fur:'#ffc894', ink:'#b76741', ear:'#ffe3bd'},
@@ -2615,12 +2606,12 @@ function chooseStagePieces(level){
 }
 let animal='cat';
 // owner 12/18: わんパズ is closed (リニューアル中) until the new game is ready — set to false to open it again
-const WAN_RENEWAL=true;
+const WAN_RENEWAL=false; // owner 12/19 「リニューアルオープン」: 矢印キューブ open for everyone
 // 制作者 (owner 12/18 「制作者のみ制作中のパズルみせて。サブの方はみんなと同じリニューアル中表記」): her MAIN account only,
 // by player id or フレンドID. Everyone else (incl. her sub account) sees リニューアル中.
 const CREATOR_IDS=['AZCK4M'];
 const isCreator=()=>{try{const me=social.me;return !!me&&(CREATOR_IDS.includes(me)||CREATOR_IDS.includes(friendCode(me)));}catch{return false;}};
-try {if(localStorage.getItem('nyan-animal')==='dog'&&!WAN_RENEWAL) animal='dog';} catch {}
+// the old falling わんパズ is retired: animal stays 'cat'; the わんパズ card opens 矢印キューブ
 const pieces=()=>animal==='dog'?stageDogs:stageCats;
 const noun=()=>animal==='dog'?'わんこ':'ねこ';
 function drawPiece(canvas,type){
@@ -6775,7 +6766,7 @@ function applyAnimal(){
 // Tapping にゃんパズ / わんパズ picks that puzzle and starts it.
 animalButtons.forEach(button=>button.onclick=()=>{
   unlock();
-  if(WAN_RENEWAL&&button.dataset.animal==='dog'){if(isCreator()) window.openArrowPuzzle?.();else get('wan-renewal').showModal();return;}
+  if(button.dataset.animal==='dog'){window.openArrowPuzzle?.();return;}
   if(button.dataset.animal!==animal){
     animal=button.dataset.animal;
     try {localStorage.setItem('nyan-animal',animal);} catch {}
@@ -7299,9 +7290,9 @@ get('open-home').onclick=()=>{
   const POOL={
     nyan1:{text:'にゃんパズを1回クリア',need:1,on:'nyan'},
     nyan2:{text:'にゃんパズを2回クリア',need:2,on:'nyan'},
-    wan1:{text:'わんパズを1回クリア',need:1,on:'wan'},
+    wan1:{text:'わんパズを1回クリア',need:1,on:'wan',go:()=>window.openArrowPuzzle?.()},
     wan2:{text:'わんパズを2回クリア',need:2,on:'wan'},
-    star3:{text:'にゃんパズで★3クリア',need:1,on:'star3'},
+    star3:{text:'パズルで★3クリア',need:1,on:'star3'},
     gacha:{text:'ガチャを1回まわす',need:1,on:'gacha'},
     stamp:{text:'ほかの飼い主にスタンプを送る',need:1,on:'stamp'},
     save:{text:'着せ替えかお部屋を保存する',need:1,on:'save'},
@@ -7310,7 +7301,7 @@ get('open-home').onclick=()=>{
     love:{text:'みんなのコーデで♡を2つ送る',need:2,on:'love',go:()=>openStudio(true)}};
   // one 写真館 / みんなのコーデ mission every day, so new players find those places
   // owner 12/18: わんパズ is being renewed → no わんパズ missions for now (add 'wan1','wan2' back to the 2nd group when it returns)
-  const GROUPS=[['nyan1','nyan2','nyan1'],['star3','gacha','stamp','save'],['photo','coord','love']];
+  const GROUPS=[['nyan1','nyan2','nyan1'],['star3','gacha','stamp','save','wan1'],['photo','coord','love']];
   const today=()=>{const d=new Date();return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;};
   const pick=day=>{let h=0;for(const c of day) h=(h*31+c.charCodeAt(0))>>>0;return GROUPS.map((g,i)=>g[(h>>>(i*4))%g.length]);};
   let st;
@@ -7605,9 +7596,10 @@ function openRanking(){
   get('rank-pop').showModal();get('rank-pop').scrollTop=0;
 }
 const NEWS=[
+{d:'2026-12-19',t:'わんパズ リニューアルオープン！',b:'わんパズが新しくなったよ！ わんこのブロックでできた立体のキューブを指でくるくる回して、矢印の方へわんこを出してあげよう。全部出せたらクリア！ 遊び方は「遊び方・できること」のわんパズを見てね。'},
 {d:'2026-12-19',t:'前髪にも「なし」ができたよ',b:'着せ替えの「前髪」に「なし」が増えたよ。後ろ髪も「なし」にすると、坊主頭にできるよ。'},
   {d:'2026-12-18',t:'眉と口の高さを選べるよ',b:'着せ替えの「眉毛」と「口」で、高さを上・中・下から選べるようになったよ。'},
-  {d:'2026-12-18',t:'わんパズはリニューアル中',b:'わんパズは新しく作り直しているので、しばらくお休みだよ。完成したらお知らせするね。それまでは、にゃんパズで遊んでね。今日のミッションからも、わんパズはお休み中は外したよ。'},
+  {d:'2026-12-18',hide:1,t:'わんパズはリニューアル中',b:'わんパズは新しく作り直しているので、しばらくお休みだよ。完成したらお知らせするね。それまでは、にゃんパズで遊んでね。今日のミッションからも、わんパズはお休み中は外したよ。'},
   {d:'2026-12-18',t:'やさしい・ふつう・難しいのくり返しに',b:'にゃんパズのステージ4からは、やさしい → ふつう → 難しいを3ステージずつくり返すよ。やさしいステージでひと休みできるよ。難しいステージはクリアするとコイン1.5倍！'},
   {d:'2026-12-18',t:'トップ画面でアバターが踊るよ',b:'トップ画面の右下で、自分のアバターがかわいく踊るよ（瞬きもするよ）。最初から表示されていて、いらないときはOFFにできるよ。着せ替えの「どっちにする？」の下で、表示する・しないと、ダンス5種類（ゆらゆら・ぴょんぴょん・ふりふり・ステップ・くるりん）が選べるよ。'},
   {d:'2026-12-18',t:'お手本コーデが毎日かわるよ',b:'みんなのコーデのお手本が、毎日6つ新しくなるよ。毎日♡を送れるよ。'},
@@ -7648,7 +7640,7 @@ const NEWS=[
     for(const t of GACHA_THEMES){if(t.draft) continue;const run=themeRun(t,now);if(!run) continue;
       const kind=t.mixed?'服も家具も出るよ！':'服ガチャと家具ガチャがあるよ。';
       out.push({d:iso(run.start),t:run.revival?`「${t.title}」が復刻中！`:`期間限定ガチャ「${t.title}」が始まったよ！`,b:`${kind}${md(run.end)}までだよ。`,gacha:1});}
-    for(const n of NEWS){const a=dayOf(n.d);if(a<=now&&now-a<60*864e5) out.push(n);}
+    for(const n of NEWS){const a=dayOf(n.d);if(!n.hide&&a<=now&&now-a<60*864e5) out.push(n);}
     const fans=fanStore.get();
     for(const [id,d] of Object.entries(fans)){const a=dayOf(d);if(social.owners.has(id)&&!isHiddenOwner(id)&&now-a<30*864e5) out.push({d,t:`${fanName(id)} さんがフレンドに追加しました`,b:'会いに行ってみましょう。',fan:id});}
     return out.sort((a,b)=>b.d.localeCompare(a.d));
@@ -7996,7 +7988,7 @@ dialog#gender-pick .gp-dance{position:absolute!important;left:4%;right:4%;top:ca
   // owner 12/18: a speech bubble left of the dancer pops in and out: 「〇〇ガチャ出たよ！」 for the newest gacha (changes by itself on the 15th)
   const bub=document.getElementById('hd-bubble');
   // owner 12/18: 15日〜1週間 「〇〇ガチャ出たよ！」 / 締切3日前から 「〇〇ガチャあと3日！」 / それ以外は適当におしゃべり
-  const CHAT=['今日もパズルがんばろう！','にゃんパズであそぼ♪','わんパズは新しくなる準備中だよ','お部屋の模様替えしたいな〜','着せ替えってたのしいね♡','今日のミッションできたかな？',
+  const CHAT=['今日もパズルがんばろう！','にゃんパズであそぼ♪','わんパズのキューブ、回してみてね','お部屋の模様替えしたいな〜','着せ替えってたのしいね♡','今日のミッションできたかな？',
     'みんなのコーデに♡を送ろう！','お散歩に行こうよ〜','コインたまったかな？','ねこちゃんかわいいね','わんちゃんもかわいいね','ダンスたのしい〜♪','ショップものぞいてみてね','フレンドのお部屋も見に行こう！'];
   const timeChat=()=>{const h=new Date().getHours();return h<10&&h>=5?'おはよう！今日もよろしくね':h>=22||h<5?'夜ふかしはほどほどにね…ねむねむ':h>=17?'今日もおつかれさま！':null;};
   let msgs=[], msgI=0, chatLast=-1;
@@ -8360,10 +8352,12 @@ dialog#arrow-pz{background:linear-gradient(#ffffff59,#ffffff8c),#efe6ff url(ui/b
       if(last&&!over&&g===gen){over=true;const was=save.stage, first=was>save.high, hard=moodOf(was)==='hard';
         // coins like にゃんパズ: ★1=20 ★2=30 ★3=50, +30 the first time, 難しい x1.5
         const tb=task?.done?30:0, coins=Math.round(([0,20,30,50][hearts]+(first?30:0))*(hard?1.5:1))+tb;
-        try{ownerAvatar.addCoins(coins,`矢印キューブ${was}クリア`);document.dispatchEvent(new Event('nyan:data-changed'));}catch{}
+        try{ownerAvatar.addCoins(coins,`わんパズ${was}クリア`);document.dispatchEvent(new Event('nyan:data-changed'));}catch{}
+        // owner 12/19 リニューアルオープン: missions, weekly ranking, a ticket every 10 stages (first clear) like にゃんパズ
+        const tk=first&&was%10===0?1:0;try{if(tk){prog().tickets+=tk;saveProgress(false);}window.nyanMission?.('wan',1,hearts);addWeekScore((hud.t||0)*30+hearts*100);}catch{}
         if(hearts>(save.stars[was]||0)) save.stars[was]=hearts;if(first) save.high=was;if(was===1) save.tut=1;tut=0;
         save.stage=was+1;store();
-        done.innerHTML=`ステージ${was} クリア！<div style="font-size:18px;color:#f0a72a">${'★'.repeat(hearts)}<span style="color:#ddd3ea">${'★'.repeat(3-hearts)}</span></div><div class="ac-coin">コイン＋${coins}${first?'（初めてクリア＋30）':''}${hard?'（難しいで1.5倍）':''}${tb?'<br>お題達成ボーナス＋30':''}</div><div class="ac-btns"><button type="button" class="sub" id="ac-same">もう一回</button><button type="button" id="ac-next">次へ</button></div>`;done.hidden=false;get('ac-next').onclick=start;get('ac-same').onclick=()=>{save.stage=was;store();start();};msg.textContent=hearts===3?'ノーミスで全部出せたね！':'全部出せたね！ ♥を減らさずにクリアすると★3だよ。';}
+        done.innerHTML=`ステージ${was} クリア！<div style="font-size:18px;color:#f0a72a">${'★'.repeat(hearts)}<span style="color:#ddd3ea">${'★'.repeat(3-hearts)}</span></div><div class="ac-coin">コイン＋${coins}${first?'（初めてクリア＋30）':''}${hard?'（難しいで1.5倍）':''}${tb?'<br>お題達成ボーナス＋30':''}${tk?'<br>ガチャチケット＋1まい！':''}</div><div class="ac-btns"><button type="button" class="sub" id="ac-same">もう一回</button><button type="button" id="ac-next">次へ</button></div>`;done.hidden=false;get('ac-next').onclick=start;get('ac-same').onclick=()=>{save.stage=was;store();start();};msg.textContent=hearts===3?'ノーミスで全部出せたね！':'全部出せたね！ ♥を減らさずにクリアすると★3だよ。';}
     },740);
   }
   // finger: tap a block → send it out / drag on a block → turn that layer (like a ルービックキューブ) / drag outside → turn the whole cube
