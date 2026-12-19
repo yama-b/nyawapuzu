@@ -853,7 +853,7 @@
   const blinkAt=new WeakMap();
   setInterval(()=>{
     if(document.hidden) return;
-    const now=Date.now();
+    const now=Date.now();let did=0;
     for(const c of document.querySelectorAll('canvas')){
       const l=c.lastLook;
       // owner 12/18: every screen blinks (profile icon, card, みんなのコーデ…), not only the big ones
@@ -861,6 +861,8 @@
       const r=c.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight||r.width<50) continue;
       if(!blinkAt.has(c)){blinkAt.set(c,now+1500+Math.random()*3000);continue;}
       if(now<blinkAt.get(c)) continue;
+      // owner 12/19 smooth (iPad): at most 2 avatars start a blink in the same moment, the rest wait a little, so a page full of avatars never stutters
+      if(did>=2){blinkAt.set(c,now+300+Math.random()*400);continue;}did++;
       blinkAt.set(c,now+1800+Math.random()*2400);
       const view=c.lastView, shut={...l,blink:true};
       if(!render(c,shut,view)){render(c,l,view);continue;}

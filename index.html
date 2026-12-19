@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="c4d1657">
+<meta name="nyawa-build" content="9e506d8">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -2519,7 +2519,7 @@ window.nyanAsk=(onYes,text='保存されていませんが大丈夫ですか？'
   if(!d.open) d.showModal();
 };
 </script>
-<script src="owner-avatar.js?v=506"></script>
+<script src="owner-avatar.js?v=507"></script>
 <script>
 const cats = [
   {name:'茶トラ', tile:'#ffaca3', fur:'#ffc894', ink:'#b76741', ear:'#ffe3bd'},
@@ -5014,7 +5014,16 @@ function showCardRoom(){
 
 }
 // paint an avatar, retrying until all its parts have loaded
-function paintSoon(c,look,view,n=0){if(!ownerAvatar.paintLook(c,look,view)&&n<40) setTimeout(()=>paintSoon(c,look,view,n+1),250);}
+// owner 12/19 「全体的にすべてスムーズに…iPadでも」: avatars are painted one per turn (a queue), so a page with many
+// avatars (ガチャ, みんなのコーデ…) opens and animates first instead of freezing while they are all drawn at once.
+// A newer request for the same canvas replaces the waiting one.
+const paintQ=new Map();let paintT=0;
+function paintPump(){paintT=0;const it=paintQ.entries().next();if(it.done) return;const [c,[look,view,n]]=it.value;paintQ.delete(c);
+  // a canvas that never made it onto the page (e.g. a ガチャ tile replaced by the owner's art) is not painted: one late check, then dropped
+  if(!c.isConnected){if(!c.__late){c.__late=1;setTimeout(()=>{if(c.isConnected) paintSoon(c,look,view,n);},500);}if(paintQ.size) paintT=setTimeout(paintPump,0);return;}
+  try{if(!ownerAvatar.paintLook(c,look,view)&&n<40) setTimeout(()=>paintSoon(c,look,view,n+1),250);}catch(e){console.warn(e);}
+  if(paintQ.size) paintT=setTimeout(paintPump,16);}
+function paintSoon(c,look,view,n=0){paintQ.delete(c);paintQ.set(c,[look,view,n]);if(!paintT) paintT=setTimeout(paintPump,0);}
 const avatarZoom=get('avatar-zoom');
 // ---- flatten a zoomed picture into one image (long-press to save) ----
 const loadImg=src=>new Promise(res=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>res(null);im.src=src;});
@@ -7921,6 +7930,8 @@ body .animal-option{filter:drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #f
 /* owner 12/19 「にゃんとわんのボタン大きさ揃えて。押しても大きさは変えないで。押したら…色が少し変わるように」: both cards look the same (no lift, no dimming), pressing only tints them */
 /* owner 12/19 「ボタン押した時に…背景一瞬四角い大枠の表示がでる」: iPhone grey tap flash on the clickable box around buttons is off everywhere (buttons tint themselves instead) */
 *,*::before,*::after{-webkit-tap-highlight-color:transparent!important}
+/* owner 12/19 「全体的にすべてスムーズに…iPadでも」: animations behind an open page/popup pause (the blurred backdrop then stays still instead of being redrawn every frame) */
+body:has(dialog[open])>:not(dialog),body:has(dialog[open])>:not(dialog) *,body:has(dialog[open])>:not(dialog) *::before,body:has(dialog[open])>:not(dialog) *::after{animation-play-state:paused!important}
 body .animal-option,body .animal-option[aria-pressed]{transform:none!important;opacity:1!important;transition:none!important;-webkit-tap-highlight-color:transparent}
 body .animal-option:active{filter:drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff) drop-shadow(0 1.5px 0 #fff) drop-shadow(0 -1.5px 0 #fff) drop-shadow(3px 4px 3px #6a96bd70) drop-shadow(1px 2px 2px #6a96bd70)!important}
 body #open-profile.profile-button,body #open-settings.pill,body .dlg-nav .nav-profile.nav-round,#gacha-hub .gh-feat,#gacha-hub .gh-tile,#gacha-hub .gh-hero,body #walk .walk-back{box-shadow:3px 4px 3px #6a96bd70!important}
@@ -8118,7 +8129,8 @@ dialog#gender-pick>.gp-shadow{filter:drop-shadow(3px 4px 3px #6a96bd70)!importan
   };
   function frame(){
     requestAnimationFrame(frame);
-    const show=cfg.on&&document.body.dataset.screen==='home'&&!document.hidden;
+    // owner 12/19 smooth: while a page/popup is open over the home screen the dancer holds still (the blurred backdrop had to be redrawn every frame)
+    const show=cfg.on&&document.body.dataset.screen==='home'&&!document.hidden&&!document.querySelector('dialog[open]');
     box.hidden=!cfg.on;if(document.body.classList.contains('hd-on')!==!!cfg.on){document.body.classList.toggle('hd-on',!!cfg.on);requestAnimationFrame(()=>fit());}if(!show||!ready) return;
     const now=Date.now();
     if(now>nextBlink){blinkUntil=now+140;nextBlink=now+1800+Math.random()*2400;split(shut);}
