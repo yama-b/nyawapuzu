@@ -2,6 +2,17 @@
 
 Newest entry on top. Each AI writes one entry when it stops.
 
+## 2026-12-19 Claude — hair tuning (paused, owner resumes 14:50)
+
+Done (all published, artifact v1164, site synced):
+- Boy hair done for now. Girl 前髪 「一旦OK」 (bob fronts 11-20 narrowed 4mm each side, wolf shine ring girl 23/26 + boy 12/16, girl wolf/short order like boy, new girl front 28 くろウルフ).
+- Girl 後ろ髪 tuning via tools/girl_back_move.py (source premove-girl-back-NN.webp; TOPDOWN / NOTCH / SCALE / LEFT_OUT / NARROW / MOVE). Done: crown 3mm lower (1-3, 6-8, 11-14, 16-18), 2 outline gaps, 17 -10mm, 13/19/20 -3mm, 16 -5mm, 18 -6mm, 19 down 2mm, 26 くろウルフ x1.06 + top inside canvas + left +1mm.
+
+Next:
+- Continue girl 後ろ髪 tuning with the owner (she refers to the numbers of the overview image: list order 1-22, 23 = くろウルフ file 26, 24 = レイヤーウルフ file 23, 25 = ツートンウルフ file 24).
+- Caches: girl back ?b37 → next ?b38, girl front ?gf13 → ?gf14, boy ?h117 → ?h118, owner-avatar.js?v=472 → 473.
+- LATER: boy default eye looks white around the eye.
+
 ## 2026-12-18 Claude (2)
 
 Done:
