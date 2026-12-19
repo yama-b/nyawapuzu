@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="b1661c4">
+<meta name="nyawa-build" content="ba56c12">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -2517,7 +2517,7 @@ window.nyanAsk=(onYes,text='保存されていませんが大丈夫ですか？'
   if(!d.open) d.showModal();
 };
 </script>
-<script src="owner-avatar.js?v=491"></script>
+<script src="owner-avatar.js?v=492"></script>
 <script>
 const cats = [
   {name:'茶トラ', tile:'#ffaca3', fur:'#ffc894', ink:'#b76741', ear:'#ffe3bd'},
@@ -3308,8 +3308,8 @@ let renderOwnerCard=function(){
   const st=ownerAvatar.stats();
   const today=new Date(), start=new Date(player.since+'T00:00:00');
   const days=Math.max(1,Math.floor((new Date(today.getFullYear(),today.getMonth(),today.getDate())-start)/86400000)+1);
-  get('card-stage').textContent=player.highest?`にゃん ${prog().cat.highest} ／ わん ${prog().dog.highest}`:'まだこれから';
-  get('card-best').textContent=best.toLocaleString('ja-JP');get('card-stage-cat').textContent=prog().cat.highest||0;get('card-stage-dog').textContent=prog().dog.highest||0;
+  get('card-stage').textContent=player.highest?`にゃん ${prog().cat.highest} ／ わん ${prog().arrow||0}`:'まだこれから';
+  get('card-best').textContent=best.toLocaleString('ja-JP');get('card-stage-cat').textContent=prog().cat.highest||0;get('card-stage-dog').textContent=prog().arrow||0; // owner 12/19: new わんパズ (矢印キューブ) record
   get('card-rewards').textContent=`${rewards.filter(r=>r.stage<=player.highest).length} / ${rewards.length}`;
   get('card-tickets').textContent=`${prog().tickets}枚`;
   get('card-streak').textContent=st.streak?`${st.streak}日`:'-';
@@ -3770,6 +3770,7 @@ function applySaveData(data){
   }
   if(data.progress&&typeof data.progress==='object'){
     const pr=prog();
+    if(Number.isSafeInteger(data.progress.arrow)&&data.progress.arrow>(pr.arrow||0)) pr.arrow=data.progress.arrow;
     for(const mode of ['cat','dog']){const c=data.progress[mode];if(c&&Number.isSafeInteger(c.highest)){pr[mode].highest=Math.max(pr[mode].highest,c.highest);if(Number.isSafeInteger(c.current)&&c.current>=1) pr[mode].current=Math.min(c.current,pr[mode].highest+1);}}
     if(Number.isSafeInteger(data.progress.tickets)&&data.progress.tickets>=0) pr.tickets=data.progress.tickets;
     if(Number.isSafeInteger(data.progress.dupes)&&data.progress.dupes>=0) pr.dupes=data.progress.dupes;
@@ -5238,6 +5239,9 @@ function prog(){
     saved[mode]={highest,current:Number.isSafeInteger(c.current)&&c.current>=1&&c.current<=highest+1?c.current:highest+1};
   }
   saved.tickets=Number.isSafeInteger(saved.tickets)&&saved.tickets>=0?saved.tickets:0;
+  // new わんパズ (矢印キューブ) highest cleared stage; also read the local 矢印キューブ save (players from before this field)
+  saved.arrow=Number.isSafeInteger(saved.arrow)&&saved.arrow>=0?saved.arrow:0;
+  try {const a=JSON.parse(localStorage.getItem('nyan-arrow')||'{}');if(Number.isSafeInteger(a.high)&&a.high>saved.arrow) saved.arrow=a.high;} catch {}
   saved.dupes=Number.isSafeInteger(saved.dupes)&&saved.dupes>=0?saved.dupes:0;
   // ダブりの数 per item (owner 12/18: show how many you have, not a ✓)
   saved.dupOf=saved.dupOf&&typeof saved.dupOf==='object'?Object.fromEntries(Object.entries(saved.dupOf).filter(([k,v])=>/^[a-z0-9-]{1,40}$/.test(k)&&Number.isSafeInteger(v)&&v>0)):{};
@@ -8215,7 +8219,9 @@ dialog#arrow-pz{background:linear-gradient(#ffffff59,#ffffff8c),#efe6ff url(ui/b
   let save={stage:1};try{Object.assign(save,JSON.parse(localStorage.getItem(KEY))||{});}catch{}
   // high = highest stage cleared, stars = best ★ per stage (★ = ♥ left at the clear), tut = 操作の案内 done
   if(!Number.isSafeInteger(save.high)) save.high=Math.max(0,(save.stage|0)-1);if(!save.stars||typeof save.stars!=='object') save.stars={};
-  const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(save));}catch{}};
+  // the highest cleared stage also goes into prog().arrow (profile card + cloud save); a higher cloud record is taken back on open
+  const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(save));}catch{}try{const pr=prog();if((pr.arrow||0)<save.high){pr.arrow=save.high;saveProgress();}}catch{}};
+  const pull=()=>{try{const h=prog().arrow||0;if(h>save.high){if(save.stage===save.high+1) save.stage=h+1;save.high=h;store();}}catch{}};
   let tut=0; // 0 off, 1 = tap the glowing one, 2 = turn the cube, 3 = last tip
   let N=3, S=48, blocks=new Map(), left=0, hearts=3, busy=false, over=false, rx=-28, ry=38;
   const dlg=get('arrow-pz'), board=get('ac-board'), scene=get('ac-scene'), msg=get('ac-msg'), done=get('ac-done');
@@ -8422,7 +8428,7 @@ dialog#arrow-pz{background:linear-gradient(#ffffff59,#ffffff8c),#efe6ff url(ui/b
   // messages are a small note that fades by itself (owner 12/19 シンプル): longer text stays longer
   {let tm=0;new MutationObserver(()=>{clearTimeout(tm);const t=msg.textContent.trim();msg.classList.toggle('show',!!t);if(t) tm=setTimeout(()=>msg.classList.remove('show'),2600+t.length*110);}).observe(msg,{childList:true,characterData:true,subtree:true});}
   get('ac-rules').onclick=()=>{msg.innerHTML='指でなぞるとキューブが回るよ。2本の指で広げると大きく、つまむと小さくなるよ（2本指のまま動かすと位置も動くよ）。わんこの矢印は出ていく向き（矢印がない面は、そのまま手前に出てくるよ）。その向きに他のわんこがいなければ、タップで飛んでいくよ。ふさがっているのにタップすると♥が1つ減るよ。クリアしたときに残った♥の数が★の数（★1=20・★2=30・★3=50コイン、初めては＋30、難しいは1.5倍）。「ステージ」を押すと、前のステージも選べるよ。お題（〇〇わんを続けて出す）を達成するとコイン＋30、図鑑のなかよしも増えるよ。💤の子は1回目で起きて2回目で飛んでいくよ。🔒の子は同じ色の🔑の子を先に出すと動けるよ。';};
-  window.openArrowPuzzle=()=>{dlg.showModal();requestAnimationFrame(start);};window.__acTap=tap;window.__acFree=()=>[...blocks].filter(([k,b])=>!firstHit(blocks,b.p,b.d)&&!(b.lock&&keys.has(b.lock))).map(([k,b])=>[k,b.dog]);window.__acSpecial=()=>[...blocks.values()].map(b=>({sleep:!!b.sleep,lock:b.lock||0,key:b.key||0,locked:!!(b.lock&&keys.has(b.lock))}));window.__acTask=()=>task;
+  window.openArrowPuzzle=()=>{pull();dlg.showModal();requestAnimationFrame(start);};window.__acTap=tap;window.__acFree=()=>[...blocks].filter(([k,b])=>!firstHit(blocks,b.p,b.d)&&!(b.lock&&keys.has(b.lock))).map(([k,b])=>[k,b.dog]);window.__acSpecial=()=>[...blocks.values()].map(b=>({sleep:!!b.sleep,lock:b.lock||0,key:b.key||0,locked:!!(b.lock&&keys.has(b.lock))}));window.__acTask=()=>task;
   if(/[?&]arrow\b/.test(location.search)) setTimeout(()=>window.openArrowPuzzle(),2500);
 })();
 </script>
