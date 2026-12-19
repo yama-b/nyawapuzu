@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="1d74b96">
+<meta name="nyawa-build" content="d62093e">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -396,6 +396,8 @@ body[data-animal] h1:has(.mode-logo){width:100%;justify-content:center;align-sel
 .color-slider small{grid-column:1/-1;color:#6f90a9;font-size:12px;margin-top:-4px}
 .color-slider.wide{background:#ffffffd0;border-radius:20px;padding:10px 12px!important;box-shadow:0 0 0 2px #d8eefa;margin:0 0 10px}
 .color-slider input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:14px;border-radius:999px;background:var(--track,linear-gradient(90deg,#dceefa,#9fd9f6));box-shadow:inset 0 0 0 1px #0001;margin:0}
+/* owner 12/19 「カラーバーを調整すると横に画面が動く」: sliders never pan the page, lists never scroll sideways */
+input[type=range]{touch-action:none}#owner-editor,#owner-scroll{overflow-x:hidden!important;overscroll-behavior-x:none}
 .color-slider input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;border:3px solid #f59fc0;box-shadow:0 2px 4px #0003}
 .color-slider input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid #f59fc0}
 .owner-options>.pill{margin-top:4px}
@@ -2517,7 +2519,7 @@ window.nyanAsk=(onYes,text='保存されていませんが大丈夫ですか？'
   if(!d.open) d.showModal();
 };
 </script>
-<script src="owner-avatar.js?v=496"></script>
+<script src="owner-avatar.js?v=497"></script>
 <script>
 const cats = [
   {name:'茶トラ', tile:'#ffaca3', fur:'#ffc894', ink:'#b76741', ear:'#ffe3bd'},
