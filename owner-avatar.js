@@ -1384,10 +1384,11 @@
       }else if(active==='makeup'){
         // メイク (owner 12/18): アイメイク (アイシャドウ) / チーク / 鼻光 (stacks with チーク); free for everyone
         const g=folder();
-        for(const [k,title,note] of [['shadow','アイメイク（アイシャドウ）',''],['cheek','チーク',''],['nose','鼻光','チークと重ねて使えるよ'],['lipc','リップカラー','口の「うるつや唇」専用だよ。選ぶと口がうるつや唇になるよ']]){
+        for(const [k,title,note] of [['shadow','アイメイク（アイシャドウ）',''],['cheek','チーク',''],['nose','鼻光','チークと重ねて使えるよ'],['lipc','リップカラー','口の「うるつや唇」専用だよ']]){
           if(MAKEUP[k].every((_,i)=>hidden[g][k].includes(i+1))) continue;
-          const box=document.createElement('fieldset'), legend=document.createElement('legend');legend.textContent=title;box.append(legend);
-          if(note){const n=document.createElement('p');n.className='place-hint';n.textContent=note;box.append(n);}
+          const box=document.createElement('fieldset'), legend=document.createElement('legend');legend.textContent=title;box.className='mk-sec';box.append(legend);
+          // owner 12/19: the label belongs to the grid BELOW (gap above), its note small beside the label
+          if(note){const n=document.createElement('p');n.className='place-hint mk-note';n.textContent=note;box.append(n);}
           const grid=document.createElement('div');grid.className='wardrobe-grid makeup-grid'+(k==='shadow'?' wide':'');box.append(grid);
           [{name:'なし',value:0},...MAKEUP[k].map((name,i)=>({name,value:i+1})).filter(o=>!hidden[g][k].includes(o.value))].forEach(({name,value})=>{
             const b=document.createElement('button');b.type='button';b.className='wardrobe-option makeup-option';b.setAttribute('aria-pressed',String(current[k]===value));b.title=name;
