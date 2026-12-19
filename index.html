@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="e0741a0">
+<meta name="nyawa-build" content="2324cfe">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -2519,7 +2519,7 @@ window.nyanAsk=(onYes,text='保存されていませんが大丈夫ですか？'
   if(!d.open) d.showModal();
 };
 </script>
-<script src="owner-avatar.js?v=502"></script>
+<script src="owner-avatar.js?v=503"></script>
 <script>
 const cats = [
   {name:'茶トラ', tile:'#ffaca3', fur:'#ffc894', ink:'#b76741', ear:'#ffe3bd'},
@@ -3033,8 +3033,26 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('button,summary,[role=button],input[type=checkbox]');
   // puzzle pieces have their own sounds
   if(!b||b.disabled||b.closest('#board,.wan-board,.tile')) return;
-  try {uiTap();} catch {}
+  // owner 12/19 「全てのボタンでも押すと反応」: on the first tap the sound was still asleep — wake it, then pop
+  try {if(audio&&audio.state!=='running') audio.resume().then(()=>uiTap()).catch(()=>{}); else uiTap();} catch {}
 },true);
+// owner 12/19 「全てのボタンでも押すと反応ほしい」: every button tints a little while pressed (size unchanged).
+// Done in JS so each button keeps its own shadow/outline filter and only gets brightness added on top.
+(()=>{
+  const SEL='button,summary,[role=button],.tool-simple,label.pill';
+  let cur=null;
+  const off=()=>{if(!cur) return;cur.style.filter=cur.dataset.pf||'';delete cur.dataset.pf;cur.classList.remove('is-pressing');cur=null;};
+  document.addEventListener('pointerdown',e=>{
+    off();
+    const b=e.target.closest?.(SEL);
+    if(!b||b.disabled||b.closest('#board,.wan-board,.tile,.ac-scene,.ac-board .ac-cube,canvas')) return;
+    const f=getComputedStyle(b).filter;
+    b.dataset.pf=b.style.filter||'';
+    b.style.setProperty('filter',(f&&f!=='none'?f+' ':'')+'brightness(.9) saturate(1.12)','important');
+    b.classList.add('is-pressing');cur=b;
+  },{passive:true,capture:true});
+  for(const ev of ['pointerup','pointercancel','pointerleave','dragstart','scroll']) document.addEventListener(ev,()=>setTimeout(off,ev==='pointerup'?90:0),{passive:true,capture:true});
+})();
 function scheduleMusic(){
   if(audio.state!=='running') return;
   if(noteTime<audio.currentTime) noteTime=audio.currentTime+.04;
@@ -6780,7 +6798,6 @@ function applyAnimal(){
 animalButtons.forEach(button=>button.onclick=()=>{
   unlock();
   // owner 12/19 「押したらボタン操作音」: the global tap sound is skipped while audio is still asleep on the first tap
-  try{if(audio&&audio.state!=='running') audio.resume().then(()=>uiTap()).catch(()=>{});}catch{}
   if(button.dataset.animal==='dog'){window.openArrowPuzzle?.();return;}
   if(button.dataset.animal!==animal){
     animal=button.dataset.animal;
@@ -7903,7 +7920,7 @@ dialog#gender-pick .gender-note{margin:14px 0 0!important;padding-top:9px;backgr
 body .animal-option{filter:drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff) drop-shadow(0 1.5px 0 #fff) drop-shadow(0 -1.5px 0 #fff) drop-shadow(3px 4px 3px #6a96bd70) drop-shadow(1px 2px 2px #6a96bd70)!important}
 /* owner 12/19 「にゃんとわんのボタン大きさ揃えて。押しても大きさは変えないで。押したら…色が少し変わるように」: both cards look the same (no lift, no dimming), pressing only tints them */
 body .animal-option,body .animal-option[aria-pressed]{transform:none!important;opacity:1!important;transition:none!important;-webkit-tap-highlight-color:transparent}
-body .animal-option:active{filter:drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff) drop-shadow(0 1.5px 0 #fff) drop-shadow(0 -1.5px 0 #fff) drop-shadow(3px 4px 3px #6a96bd70) drop-shadow(1px 2px 2px #6a96bd70) brightness(.92) saturate(1.15)!important}
+body .animal-option:active{filter:drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff) drop-shadow(0 1.5px 0 #fff) drop-shadow(0 -1.5px 0 #fff) drop-shadow(3px 4px 3px #6a96bd70) drop-shadow(1px 2px 2px #6a96bd70)!important}
 body #open-profile.profile-button,body #open-settings.pill,body .dlg-nav .nav-profile.nav-round,#gacha-hub .gh-feat,#gacha-hub .gh-tile,#gacha-hub .gh-hero,body #walk .walk-back{box-shadow:3px 4px 3px #6a96bd70!important}
 #owner-card .pr-rank{box-shadow:3px 4px 3px #6a96bd70!important}#owner-card .pr-rank:active{transform:translate(1px,2px);box-shadow:1px 1px 2px #6a96bd70!important}#open-walk.img-btn:active{transform:translate(1px,2px);filter:drop-shadow(1px 1px 2px #6a96bd70)}
 #owner-card .card-tools .tool-simple:active,#owner-card .card-pubopen:active{transform:translate(1px,2px)!important;box-shadow:1px 1px 2px #6a96bd70!important}
@@ -8029,7 +8046,7 @@ dialog#gender-pick .gp-dance{position:absolute!important;left:4%;right:4%;top:ca
   const bub=document.getElementById('hd-bubble');
   // owner 12/18: 15日〜1週間 「〇〇ガチャ出たよ！」 / 締切3日前から 「〇〇ガチャあと3日！」 / それ以外は適当におしゃべり
   const CHAT=['今日もパズルがんばろう！','にゃんパズであそぼ♪','わんパズのキューブ、回してみてね','お部屋の模様替えしたいな〜','着せ替えってたのしいね♡','今日のミッションできたかな？',
-    'みんなのコーデに♡を送ろう！','お散歩に行こうよ〜','コインたまったかな？','ねこちゃんかわいいね','わんちゃんもかわいいね','ダンスたのしい〜♪','ショップものぞいてみてね','フレンドのお部屋も見に行こう！'];
+    'みんなのコーデに♡を送ろう！','お散歩に行こうよ〜','コインたまったかな？','ねこちゃんかわいいね','わんちゃんもかわいいね','ダンスたのしい〜♪','ショップものぞいてみてね','フレンドのお部屋も見に行こう！','アバター押すとON/OFF<br>や動き設定できるよ'];
   const timeChat=()=>{const h=new Date().getHours();return h<10&&h>=5?'おはよう！今日もよろしくね':h>=22||h<5?'夜ふかしはほどほどにね…ねむねむ':h>=17?'今日もおつかれさま！':null;};
   let msgs=[], msgI=0, chatLast=-1;
   function bubbleMsgs(){
