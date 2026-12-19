@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="dd29d4e">
+<meta name="nyawa-build" content="f1205dd">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -765,7 +765,7 @@ body:has(#play-area:not([hidden])) .top{margin-bottom:4px}#play-area .puzzle-nav
 .team-credit img{margin:-6px 0 6px;width:min(70vw,200px);height:auto;display:block;filter:drop-shadow(0 0 1.5px #6294b8) drop-shadow(0 2px 5px #6294b8cc)}
 .team-credit a.x-link{display:flex;justify-content:center;box-sizing:border-box;width:min(70vw,200px);font-size:12.5px;white-space:nowrap;align-items:center;gap:6px;padding:6px 8px;border-radius:999px;background:#fff;color:#111;font-weight:800;text-decoration:none;box-shadow:0 2px 8px #6a93b033}
 .team-credit a.x-link svg{width:16px;height:16px;fill:#111}
-.home-team-logo{display:none}body[data-screen="home"] .home-team-logo{display:block;position:fixed;z-index:1;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(34vw,200px);height:auto;pointer-events:none;filter:drop-shadow(0 1px 2px #74a5c8aa) drop-shadow(0 0 6px #a6d1f088)}
+.home-team-logo{display:none}body[data-screen="home"] .home-team-logo{display:block;position:fixed;z-index:1;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(34vw,200px);height:auto;pointer-events:none;filter:drop-shadow(0 1px 2px #74a5c8aa) drop-shadow(0 0 6px #a6d1f088)}
 #card-pet-name,#visit-pet-name,#pc-pet-name{white-space:pre-line!important;word-break:keep-all;line-height:1.35}
 .card-comment-label[hidden],.card-save-row[hidden],.visit-comment[hidden]{display:none!important}
 .card-pet{border-radius:22px!important;padding:4px 16px 4px 6px!important;gap:8px!important}.card-pet span{line-height:1.35;padding:2px 0}
@@ -1717,7 +1717,7 @@ body[data-screen=home] #open-home .brand-mark,body[data-screen=home] #open-home 
 /* owner 12/19 「ログインボーナスボタンは消す」 (the bonus still pops up by itself each day) */#welcome-bonus{display:none!important}body .welcome-tools{grid-template-columns:repeat(3,minmax(0,1fr));width:255px;max-width:75%}
 /* owner 12/19 「背景すこーし薄く」: a light white veil over the home picture */body[data-screen=home]{background:linear-gradient(180deg,#fff0 60%,#ffffff70 100%) fixed,linear-gradient(#ffffff38,#ffffff38),linear-gradient(180deg,#ffffff55,#ffffff00 40%),url(home-bg.webp?c1) center bottom / cover no-repeat fixed,#b9d5e9!important}/* owner 12/19 「背景3分の1くらい下をグラデーションで少し薄く」: first layer */
 /* owner 12/19 「試作版はロゴの下のリボンの所に重ねて」 */.welcome-wordmark{position:relative}.welcome-wordmark::after{content:'試作版';position:absolute;left:50%;top:calc(86% - 5px);transform:translate(-50%,-50%);padding:1px 7px;border-radius:999px;background:#ffffffc8;box-shadow:0 0 0 1.5px #f6c9dcaa;color:#d1648f;font-size:10px;font-weight:800;line-height:1.5;white-space:nowrap;pointer-events:none}
-/* owner 12/19 「右上の設定ボタン。白い歯車だけにして。ドロップシャドウも適用」 */html body[data-screen=home] #open-settings.pill{background:none!important;border:0!important;box-shadow:none!important;padding:4px!important;min-height:0;filter:drop-shadow(3px 4px 3px #6a96bd70)}body[data-screen=home] #open-settings.pill:active{filter:drop-shadow(1px 1px 2px #6a96bd70);transform:translate(1px,2px)}body[data-screen=home] #open-settings .set-txt{display:none}body[data-screen=home] #open-settings .ic-gear{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222.5%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M19.19 10.24 L21.49 10.57 L21.49 13.43 L19.19 13.76 L18.33 15.84 L19.73 17.70 L17.70 19.73 L15.84 18.33 L13.76 19.19 L13.43 21.49 L10.57 21.49 L10.24 19.19 L8.16 18.33 L6.30 19.73 L4.27 17.70 L5.67 15.84 L4.81 13.76 L2.51 13.43 L2.51 10.57 L4.81 10.24 L5.67 8.16 L4.27 6.30 L6.30 4.27 L8.16 5.67 L10.24 4.81 L10.57 2.51 L13.43 2.51 L13.76 4.81 L15.84 5.67 L17.70 4.27 L19.73 6.30 L18.33 8.16Z M12 9.1a2.9 2.9 0 1 0 0 5.8a2.9 2.9 0 1 0 0-5.8z%22/%3E%3C/svg%3E");color:#fff!important;width:34px;height:34px;margin:0;vertical-align:middle}</style>
+/* owner 12/19 「右上の設定ボタン。白い歯車だけにして。ドロップシャドウも適用」 */html body[data-screen=home] #open-settings.pill{background:none!important;border:0!important;box-shadow:none!important;padding:4px!important;min-height:0;filter:drop-shadow(3px 4px 3px #6a96bd70)}body[data-screen=home] #open-settings.pill:active{filter:drop-shadow(1px 1px 2px #6a96bd70);transform:translate(1px,2px)}body[data-screen=home] #open-settings .set-txt{display:none}/* owner 12/19 red line: everything ABOVE the promo banner up 18px; the banner and below stay put */body[data-screen=home] header.top,body[data-screen=home] #welcome>.welcome-wordmark,body[data-screen=home] #welcome>#animal-choice,body[data-screen=home] #welcome>.welcome-tools{transform:translateY(-18px)}/* owner 12/19 「バナーも少しだけ上げて」 */body[data-screen=home] #welcome>#home-promo{transform:translateY(-8px) scale(.93)}body[data-screen=home] #welcome>#home-promo:active{transform:translateY(-8px) scale(.91)}body[data-screen=home] #open-settings .ic-gear{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222.5%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M19.19 10.24 L21.49 10.57 L21.49 13.43 L19.19 13.76 L18.33 15.84 L19.73 17.70 L17.70 19.73 L15.84 18.33 L13.76 19.19 L13.43 21.49 L10.57 21.49 L10.24 19.19 L8.16 18.33 L6.30 19.73 L4.27 17.70 L5.67 15.84 L4.81 13.76 L2.51 13.43 L2.51 10.57 L4.81 10.24 L5.67 8.16 L4.27 6.30 L6.30 4.27 L8.16 5.67 L10.24 4.81 L10.57 2.51 L13.43 2.51 L13.76 4.81 L15.84 5.67 L17.70 4.27 L19.73 6.30 L18.33 8.16Z M12 9.1a2.9 2.9 0 1 0 0 5.8a2.9 2.9 0 1 0 0-5.8z%22/%3E%3C/svg%3E");color:#fff!important;width:34px;height:34px;margin:0;vertical-align:middle}</style>
 </head>
 <body data-screen="home">
 <div class="team-splash" id="team-splash" role="img" aria-label="ちょむGAMES"><div class="ts-box"><div class="ts-halo"></div><span class="ts-spark">✦</span><span class="ts-spark">✦</span><span class="ts-spark">✧</span><span class="ts-spark">✦</span><img src="ui/chomu-logo.webp" width="527" height="608" alt="ちょむゲ"><p>PRESENTS</p></div></div>
@@ -2526,7 +2526,7 @@ window.nyanAsk=(onYes,text='保存されていませんが大丈夫ですか？'
   if(!d.open) d.showModal();
 };
 </script>
-<script src="owner-avatar.js?v=510"></script>
+<script src="owner-avatar.js?v=511"></script>
 <script>
 const cats = [
   {name:'茶トラ', tile:'#ffaca3', fur:'#ffc894', ink:'#b76741', ear:'#ffe3bd'},
