@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="741f2c6">
+<meta name="nyawa-build" content="2a5261f">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -2519,7 +2519,7 @@ window.nyanAsk=(onYes,text='保存されていませんが大丈夫ですか？'
   if(!d.open) d.showModal();
 };
 </script>
-<script src="owner-avatar.js?v=498"></script>
+<script src="owner-avatar.js?v=499"></script>
 <script>
 const cats = [
   {name:'茶トラ', tile:'#ffaca3', fur:'#ffc894', ink:'#b76741', ear:'#ffe3bd'},
@@ -7890,6 +7890,10 @@ dialog#gender-pick .gender-note{margin:14px 0 0!important;padding-top:9px;backgr
 /* プロフィール: みんなに見えるカード = one wide white button like the 6 tool cards (owner 12/12) */
 #owner-card .card-pubopen{gap:10px!important;margin:2px 0 12px!important;padding:8px 14px 8px 12px!important;min-height:64px;border-radius:18px!important;background:#fff!important;box-shadow:0 4px 14px #8fbfe022!important;color:#52758e!important}
 #owner-card .card-pubopen .cpo-ic{width:34px!important;height:34px!important;color:#e2a6c2!important}
+/* owner 12/19 「リンク先に飛べるボタンの下にドロップシャドウ…下と右側にずらした感じで」 (profile tool buttons + みんなに見えるカード) */
+#owner-card .card-tools .tool-simple,#owner-card .card-pubopen{box-shadow:3px 4px 3px #6a96bd70!important}
+#open-walk.img-btn{filter:drop-shadow(3px 4px 3px #6a96bd70)}#open-walk.img-btn:active{transform:translate(1px,2px);filter:drop-shadow(1px 1px 2px #6a96bd70)}
+#owner-card .card-tools .tool-simple:active,#owner-card .card-pubopen:active{transform:translate(1px,2px)!important;box-shadow:1px 1px 2px #6a96bd70!important}
 #owner-card .card-pubopen .cpo-ic svg{width:26px!important;height:26px!important}
 #owner-card .card-pubopen .cpo-txt{flex:1;display:grid;gap:1px;min-width:0}
 #owner-card .card-pubopen .cpo-txt b{font-size:14px;font-weight:800;color:#52758e;line-height:1.3}
