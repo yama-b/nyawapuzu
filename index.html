@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="959de23">
+<meta name="nyawa-build" content="5e3b0bb">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -122,7 +122,7 @@ main{max-width:1024px;margin:auto;padding:32px 24px 36px}.top{display:flex;justi
 .news-list{list-style:none;margin:12px 0;padding:0;display:grid;gap:8px;text-align:left;max-height:min(52vh,420px);overflow:auto}
 .news-list li{padding:10px 12px;border-radius:16px;background:#ffffffc8;box-shadow:0 0 0 2px #d8eefa;color:#46708f;font-size:13px;font-weight:700;line-height:1.5}
 .news-list li b{display:block;font-size:14px;font-weight:900;color:#3f6d93}.news-list li time{font-size:11px;color:#8aa6bd;font-weight:800}
-.news-list li.is-new b::after{content:"NEW";margin-left:6px;padding:1px 6px;border-radius:99px;background:#f59fc0;color:#fff;font-size:10px;vertical-align:2px}
+.news-list li.is-gift{background:#fff4f8;border-radius:14px}.news-list li.is-gift b .ic{color:#ef8fb3}.news-list li.is-new b::after{content:"NEW";margin-left:6px;padding:1px 6px;border-radius:99px;background:#f59fc0;color:#fff;font-size:10px;vertical-align:2px}
 .news-list li .pill{margin-top:6px;font-size:12px;padding:5px 12px;min-height:0}
 .rates-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}.rates-sum div{padding:7px 2px;border-radius:14px;background:#fff;font-size:12px;font-weight:800;color:#46708f;line-height:1.35}
 .rates-sum b{display:block;font-size:17px}.rates-sum small{font-size:10.5px;color:#8aa6bd}
@@ -2517,7 +2517,7 @@ window.nyanAsk=(onYes,text='保存されていませんが大丈夫ですか？'
   if(!d.open) d.showModal();
 };
 </script>
-<script src="owner-avatar.js?v=494"></script>
+<script src="owner-avatar.js?v=495"></script>
 <script>
 const cats = [
   {name:'茶トラ', tile:'#ffaca3', fur:'#ffc894', ink:'#b76741', ear:'#ffe3bd'},
@@ -7534,6 +7534,7 @@ window.nyanCheckRank=function(){
       const coins=prize?prize.coins:RANK_JOIN, tickets=prize?prize.tickets:0;
       ownerAvatar.addCoins(coins,'先週のランキング');if(tickets){p.tickets+=tickets;saveProgress(false);}window.nyanShowNavCoins?.();
       const got=`${coins}コイン`+(tickets?`・ガチャチケット${tickets}枚`:'');
+      giftNote('先週のランキングのごほうびが届いたよ',`${got}をもらったよ。`);
       rankMsg({title:IC('trophy')+'先週のランキング結果',text:(others.length?`先週は${others.length+1}人中 ${pos}位でした！（${my.toLocaleString('ja-JP')}点）\n`:`先週は ${my.toLocaleString('ja-JP')}点 でした！\n`)+`ごほうび：${got}をもらったよ。`+(others.length?'':'\n（フレンドと一緒に遊ぶと、1〜3位のごほうびがもらえるよ）'),go:'今週のランキングを見る',act:()=>openRanking()});
     }
   }
@@ -7541,12 +7542,15 @@ window.nyanCheckRank=function(){
 // ---- 季節のプレゼント (owner 12/12): every year 12/24 クリスマス 300 coins, 1/1 お年玉 1000 coins + 2 tickets,
 // and on the player's birthday (if registered in the profile card) 500 coins. Once per year each; checked when the
 // app opens, comes back, and every minute (so it arrives when the date changes while playing).
+// owner 12/19 「届いた時にわかるように通知出して」: every gift also leaves a line in お知らせ (pink dot until read), kept 30 days
+function giftNote(t,b){const p=prog(), n=new Date(), d=`${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}-${String(n.getDate()).padStart(2,'0')}`;
+  const old=Array.isArray(p.giftLog)?p.giftLog:[];p.giftLog=[{d,t,b},...old.filter(x=>x&&x.d&&n-dayOf(x.d)<30*864e5)].slice(0,20);saveProgress();}
 const SEASON_GIFTS=[
-  {id:'xmas',on:(m,d)=>m===12&&d===24,coins:300,tickets:0,title:'メリークリスマス！',text:'クリスマスプレゼントだよ！'},
-  {id:'otoshidama',on:(m,d)=>m===1&&d===1,coins:1000,tickets:2,title:'あけましておめでとう！',text:'お年玉だよ！今年もよろしくね。'},
+  {id:'xmas',note:'クリスマスプレゼントが届いたよ',on:(m,d)=>m===12&&d===24,coins:300,tickets:0,title:'メリークリスマス！',text:'クリスマスプレゼントだよ！'},
+  {id:'otoshidama',note:'お年玉が届いたよ',on:(m,d)=>m===1&&d===1,coins:1000,tickets:2,title:'あけましておめでとう！',text:'お年玉だよ！今年もよろしくね。'},
   // birthday (owner 12/19): can be received from the birthday until 6 days after (1 week); the key uses the birthday's year,
   // so a 12/28 birthday opened on 1/2 still counts once for that birthday
-  {id:'bday',year:()=>{const b=validPub(player.pub||{}).bday;if(!b) return 0;const now=new Date(), t=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  {id:'bday',note:'お誕生日プレゼントが届いたよ',year:()=>{const b=validPub(player.pub||{}).bday;if(!b) return 0;const now=new Date(), t=new Date(now.getFullYear(),now.getMonth(),now.getDate());
     for(const y of [t.getFullYear(),t.getFullYear()-1]){const bd=new Date(y,+b.slice(0,2)-1,+b.slice(3));const diff=Math.round((t-bd)/864e5);if(diff>=0&&diff<7) return y;}return 0;},on:()=>false,coins:500,tickets:0,title:'お誕生日おめでとう！',text:'お誕生日プレゼントだよ！すてきな1年になりますように。'}];
 function checkSeasonGifts(){
   if(!get('launch').hidden) return;
@@ -7554,12 +7558,12 @@ function checkSeasonGifts(){
   p.gifts=p.gifts&&typeof p.gifts==='object'?p.gifts:{};
   // ウェルカムコイン (owner 12/12): 1000 coins once to every player (new ones, and those who started before it existed)
   if(!p.gifts.welcome){
-    p.gifts.welcome=1;ownerAvatar.addCoins(1000,'ウェルカムコイン');saveProgress(false);window.nyanShowNavCoins?.();
+    p.gifts.welcome=1;ownerAvatar.addCoins(1000,'ウェルカムコイン');saveProgress(false);giftNote('ウェルカムコインが届いたよ','1,000コインをプレゼント！ガチャやショップで使ってね。');window.nyanShowNavCoins?.();
     rankMsg({title:IC('gift')+'ようこそ！',text:'にゃわパズに来てくれてありがとう！\nウェルカムコインとして1,000コインをプレゼント！ガチャやショップで使ってね。',go:'ありがとう',act:()=>{}});
   }
   // 動作確認用 (owner 12/18): フレンド TTK36T に 1回だけ 100,000コイン
   if(!p.gifts.testTTK36T&&typeof social!=='undefined'&&social.me&&friendCode(social.me)==='TTK36T'){
-    p.gifts.testTTK36T=1;ownerAvatar.addCoins(100000,'運営からのプレゼント');saveProgress(false);window.nyanShowNavCoins?.();
+    p.gifts.testTTK36T=1;ownerAvatar.addCoins(100000,'運営からのプレゼント');saveProgress(false);giftNote('運営からのプレゼントが届いたよ','動作確認用に100,000コイン。');window.nyanShowNavCoins?.();
     rankMsg({title:IC('gift')+'運営からのプレゼント',text:'動作確認用に、100,000コインをプレゼント！',go:'ありがとう',act:()=>{}});
   }
   for(const g of SEASON_GIFTS){
@@ -7567,6 +7571,7 @@ function checkSeasonGifts(){
     p.gifts[key]=1;
     ownerAvatar.addCoins(g.coins,g.title.replace(/！$/,''));if(g.tickets) p.tickets+=g.tickets;
     saveProgress(false);window.nyanShowNavCoins?.();
+    giftNote(g.note,`${g.text} ${g.coins.toLocaleString('ja-JP')}コイン`+(g.tickets?`とガチャチケット${g.tickets}枚`:'')+'をプレゼント！');
     rankMsg({title:IC('gift')+g.title,text:`${g.text}\n${g.coins.toLocaleString('ja-JP')}コイン`+(g.tickets?`とガチャチケット${g.tickets}枚`:'')+'をプレゼント！',go:'ありがとう',act:()=>{}});
   }
 }
@@ -7649,9 +7654,10 @@ const NEWS=[
       const kind=t.mixed?'服も家具も出るよ！':'服ガチャと家具ガチャがあるよ。';
       out.push({d:iso(run.start),t:run.revival?`「${t.title}」が復刻中！`:`期間限定ガチャ「${t.title}」が始まったよ！`,b:`${kind}${md(run.end)}までだよ。`,gacha:1});}
     for(const n of NEWS){const a=dayOf(n.d);if(!n.hide&&a<=now&&now-a<60*864e5) out.push(n);}
+    for(const g of (Array.isArray(prog().giftLog)?prog().giftLog:[])) if(g&&g.d&&now-dayOf(g.d)<30*864e5) out.push({d:g.d,t:g.t,b:g.b,gift:1});
     const fans=fanStore.get();
     for(const [id,d] of Object.entries(fans)){const a=dayOf(d);if(social.owners.has(id)&&!isHiddenOwner(id)&&now-a<30*864e5) out.push({d,t:`${fanName(id)} さんがフレンドに追加しました`,b:'会いに行ってみましょう。',fan:id});}
-    return out.sort((a,b)=>b.d.localeCompare(a.d));
+    return out.sort((a,b)=>b.d.localeCompare(a.d)||(b.gift?1:0)-(a.gift?1:0)); // gifts first on the same day
   }
   const seenKey='nyan-news-seen';
   const seen=()=>{let v='';try{v=localStorage.getItem(seenKey)||'';}catch{}const p=prog().newsSeen||'';return v>p?v:p;};
@@ -7664,7 +7670,7 @@ const NEWS=[
     const last=seen(), list=items(), ks=seenKeys();
     get('news-list').replaceChildren(...(list.length?list.map(n=>{const li=document.createElement('li');if(isNew(n,last,ks)) li.className='is-new';
       const tm=document.createElement('time');tm.textContent=n.d.replace(/^\d+-0?(\d+)-0?(\d+)$/,'$1/$2');
-      const b=document.createElement('b');b.textContent=n.t;const sp=document.createElement('span');sp.textContent=n.b;li.append(tm,b,sp);
+      const b=document.createElement('b');b.textContent=n.t;if(n.gift){li.classList.add('is-gift');b.insertAdjacentHTML('afterbegin',IC('gift'));}const sp=document.createElement('span');sp.textContent=n.b;li.append(tm,b,sp);
       if(n.gacha){const g=document.createElement('button');g.type='button';g.className='pill';g.textContent='ガチャを見る';g.onclick=()=>{get('news').close();openGachaHub();};li.append(document.createElement('br'),g);}
       if(n.fan){const g=document.createElement('button');g.type='button';g.className='pill';g.textContent='会いに行く';g.onclick=()=>{get('news').close();openVisit(n.fan);};li.append(document.createElement('br'),g);}
       return li;}):[Object.assign(document.createElement('li'),{textContent:'今はお知らせがないよ'})]));
