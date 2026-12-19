@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="d62093e">
+<meta name="nyawa-build" content="741f2c6">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -2519,7 +2519,7 @@ window.nyanAsk=(onYes,text='保存されていませんが大丈夫ですか？'
   if(!d.open) d.showModal();
 };
 </script>
-<script src="owner-avatar.js?v=497"></script>
+<script src="owner-avatar.js?v=498"></script>
 <script>
 const cats = [
   {name:'茶トラ', tile:'#ffaca3', fur:'#ffc894', ink:'#b76741', ear:'#ffe3bd'},
@@ -8152,6 +8152,10 @@ dialog#arrow-pz::backdrop{background:#efe6ff}
 #arrow-pz .ac-done,#arrow-pz .ac-map{inset:max(120px,18%) 5% max(150px,22%);box-shadow:0 8px 30px #8a6fc040}
 #arrow-pz .ac-done{background:#ffffffee}
 .ac-done .ac-coin{font-size:15px;color:#c98a12}
+/* owner 12/19 「白いフレーム無くして。文字は見やすく」: clear screen has no white card; text gets a thick white outline glow */
+#arrow-pz .ac-done{background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;font-size:30px;text-shadow:0 0 2px #fff,0 0 4px #fff,0 0 8px #fff,0 0 14px #fff,0 0 22px #fff;-webkit-text-stroke:0}
+#arrow-pz .ac-done .ac-coin{font-size:18px;color:#9a6408;line-height:1.6}
+#arrow-pz .ac-done>div:not(.ac-coin):not(.ac-btns){font-size:30px!important;filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 3px #fff)}
 .ac-pill.ac-stage-btn{border:0;font:inherit;font-weight:900;font-size:14px;color:inherit;cursor:pointer}
 .ac-pill.ac-stage-btn::after{content:'▾';font-size:11px;margin-left:4px;color:#a08cc8}
 .ac-map{position:absolute;inset:0;z-index:6;background:#fffffff2;border-radius:24px;display:flex;flex-direction:column;padding:12px;gap:8px}
