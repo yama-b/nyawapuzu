@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="2324cfe">
+<meta name="nyawa-build" content="793fdc7">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -2519,7 +2519,7 @@ window.nyanAsk=(onYes,text='保存されていませんが大丈夫ですか？'
   if(!d.open) d.showModal();
 };
 </script>
-<script src="owner-avatar.js?v=503"></script>
+<script src="owner-avatar.js?v=504"></script>
 <script>
 const cats = [
   {name:'茶トラ', tile:'#ffaca3', fur:'#ffc894', ink:'#b76741', ear:'#ffe3bd'},
@@ -8012,6 +8012,8 @@ body[data-screen="home"] .hd-bubble.on{opacity:1;transform:scale(1)}
 @media (prefers-reduced-motion:reduce){.hd-bubble{transition:opacity .3s}}
 dialog#gender-pick[open]{margin-top:max(6px,env(safe-area-inset-top))!important;margin-bottom:auto!important}
 dialog#gender-pick .gp-dance{position:absolute!important;left:4%;right:4%;top:calc(100% + 10px);z-index:1;padding:10px 12px 12px;border-radius:18px;background:#fff;box-shadow:0 0 0 2px #d8eefa,0 4px 12px #7d9bb855;text-align:center}
+/* owner 12/19 「影の幅、さっきお願いした影と揃えて」: frame, the two cards and the dance card use the same tight shadow as the buttons */
+dialog#gender-pick>.gp-shadow{filter:drop-shadow(3px 4px 3px #6a96bd70)!important}dialog#gender-pick .gender-option{filter:drop-shadow(3px 4px 3px #6a96bd70)!important}dialog#gender-pick .gp-dance{box-shadow:0 0 0 2px #d8eefa,3px 4px 3px #6a96bd70!important;background:#ffffff8c!important;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
 .gp-dance .gd-title{margin:2px 0 6px;font-size:13px;font-weight:800;color:#3d6596}
 .gp-dance .gd-row{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-bottom:6px}
 .gp-dance .gd-row button{min-height:34px;padding:4px 12px;border-radius:999px;border:2px solid #d8eefa;background:#f6fbff;color:#4a6f96;font-weight:800;font-size:13px}
@@ -8135,6 +8137,12 @@ dialog#gender-pick .gp-dance{position:absolute!important;left:4%;right:4%;top:ca
   onoff.onclick=e=>{const b=e.target.closest('button');if(!b) return;cfg.on=b.dataset.on==='1';save();paint();if(cfg.on) refresh();};
   moves.onclick=e=>{const b=e.target.closest('button');if(!b) return;cfg.d=+b.dataset.d;cfg.on=true;save();paint();refresh();};
   paint();
+  // owner 12/19 「全体的に上と下の余白が同じになるように配置して」: the frame + the dance card under it sit in the middle of the screen
+  {const gp=document.getElementById('gender-pick'), card=document.getElementById('gp-dance');
+   const center=()=>{if(!gp.open) return;const h=gp.offsetHeight+10+card.offsetHeight, vh=(window.visualViewport?.height)||innerHeight;
+     gp.style.setProperty('margin-top',Math.max(6,Math.round((vh-h)/2))+'px','important');};
+   new MutationObserver(()=>{center();requestAnimationFrame(center);setTimeout(center,300);}).observe(gp,{attributes:true,attributeFilter:['open']});
+   addEventListener('resize',center);}
   // owner 12/18: tapping the dancer opens its settings (どっちにする？ + the dance card under it)
   const openSet=()=>{if(typeof openGenderPick==='function') openGenderPick();else document.getElementById('gender-pick').showModal();
     setTimeout(()=>document.getElementById('gp-dance').scrollIntoView({block:'nearest',behavior:'smooth'}),100);};
