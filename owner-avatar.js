@@ -576,7 +576,7 @@
     const glassArt=look.glasses?image(dir+`glasses-${pad(look.glasses)}.webp?g2`):null;
     const makeArts=[['shadow',1],['cheek',1],['nose',0]].filter(([k])=>look[k]).map(([k,m])=>k==='shadow'&&!blink&&closedEyes?[[...CLOSED_TINT[look[k]-1],false],3,eyeArt]:k==='shadow'&&!blink?[image(dir+`shadow-${pad(look[k])}.webp?m1`),4,eyeArt]:k==='shadow'&&closedEyes?[image(dir+`cshadow-${pad(look[k])}.webp?m1`),2,blink?blinkOff:CLOSED_SH[folder][look.eyes]]:[image(dir+(k==='cheek'&&look[k]===5?'nose-02':`${k}-${pad(look[k])}`)+'.webp?m1'),m]);  // ほっぺ照 (チーク 5) uses the old 鼻光2 art
     const extras=['acc','ear','hairacc','hat'].filter(k=>look[k]).map(k=>[k,image(dir+`${k}-${pad(look[k])}.webp${k==='hat'?'?h116':k==='hairacc'?'?a4':'?a2'}`)]);
-    const front=look.front?image(dir+`hair-${pad(naturalHair[folder].front[look.front]||look.front)}.webp${folder==="boy"?"?h116":"?gf3"}`):null;
+    const front=look.front?image(dir+`hair-${pad(naturalHair[folder].front[look.front]||look.front)}.webp${folder==="boy"?"?h116":"?gf4"}`):null;
     const back=look.back&&!swim?image(dir+`back-${pad(naturalHair[folder].back[look.back]||look.back)}.webp${folder==="boy"?"?h116":"?b34"}`):null;
     let setup=look.setup?image(dir+`setup-${pad(look.setup)}.webp${folder==="boy"?"?s14":"?s4"}`):null;
     // outfits can no longer be moved by finger (owner 12/18: やりにくい); old setupPos is ignored. 前髪 still can (frontPos)
@@ -740,7 +740,8 @@
     const capSource=hairLayers[1]||hairLayers[0];
     // 前髪なし (owner 12/19 「普通ならアバターの頭まで同じ肌色になるはず」): no cap, so the
     // head shows the body's own skin (and follows the chosen skin colour).
-    if(capSource&&folder!=='boy'&&hairLayers[1]) c.drawImage(hairCap(folder,body,capSource,out.width,out.height),0,0);
+    // owner 12/19: the hair cap is OFF for good (it showed as a beige/grey patch on the forehead); the head is the body's own skin.
+    if(false&&capSource) c.drawImage(hairCap(folder,body,capSource,out.width,out.height),0,0);
     let eyeTop=null;
     if(hairLayers[1]){
       c.drawImage(hairLayers[1],0,0);
