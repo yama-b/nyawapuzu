@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="e4e434b">
+<meta name="nyawa-build" content="e83e5c0">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -1711,6 +1711,12 @@ dialog.settings[open]{overflow-x:hidden!important;overscroll-behavior-x:none}
 #walk .walk-town{height:52px;margin:14px -18px 0;background:url(ui/town-strip.webp) repeat-x center bottom/auto 52px}
 @media (prefers-reduced-motion:reduce){#walk .walk-pair{animation:none;transform:scaleX(var(--fx))}}
 </style>
+
+<style id="home-trial-only">/* owner 12/19 「アイコンと文字を消す。試作版は左に寄せる」: home top-left shows only the 試作版 tag, at the left edge */
+body[data-screen=home] #open-home .brand-mark,body[data-screen=home] #open-home .brand-name{display:none!important}body[data-screen=home] #open-home{gap:0!important}body[data-screen=home] #open-home .trial-tag{display:none!important}
+/* owner 12/19 「ログインボーナスボタンは消す」 (the bonus still pops up by itself each day) */#welcome-bonus{display:none!important}body .welcome-tools{grid-template-columns:repeat(3,minmax(0,1fr));width:255px;max-width:75%}
+/* owner 12/19 「背景すこーし薄く」: a light white veil over the home picture */body[data-screen=home]{background:linear-gradient(180deg,#fff0 60%,#ffffff70 100%) fixed,linear-gradient(#ffffff38,#ffffff38),linear-gradient(180deg,#ffffff55,#ffffff00 40%),url(home-bg.webp?c1) center bottom / cover no-repeat fixed,#b9d5e9!important}/* owner 12/19 「背景3分の1くらい下をグラデーションで少し薄く」: first layer */
+/* owner 12/19 「試作版はロゴの下のリボンの所に重ねて」 */.welcome-wordmark{position:relative}.welcome-wordmark::after{content:'試作版';position:absolute;left:50%;top:86%;transform:translate(-50%,-50%);padding:1px 7px;border-radius:999px;background:#ffffffc8;box-shadow:0 0 0 1.5px #f6c9dcaa;color:#d1648f;font-size:10px;font-weight:800;line-height:1.5;white-space:nowrap;pointer-events:none}</style>
 </head>
 <body data-screen="home">
 <div class="team-splash" id="team-splash" role="img" aria-label="ちょむGAMES"><div class="ts-box"><div class="ts-halo"></div><span class="ts-spark">✦</span><span class="ts-spark">✦</span><span class="ts-spark">✧</span><span class="ts-spark">✦</span><img src="ui/chomu-logo.webp" width="527" height="608" alt="ちょむゲ"><p>PRESENTS</p></div></div>
@@ -1721,7 +1727,7 @@ dialog.settings[open]{overflow-x:hidden!important;overscroll-behavior-x:none}
   <button class="pill launch-skip" id="launch-skip" type="button">スキップ</button>
 </div>
 <main id="game-main" inert>
-<header class="top"><button class="brand brand-home" id="open-home" type="button" aria-label="にゃわパズのホームへ"><span class="brand-mark" aria-hidden="true"><img src="nyan-emblem.webp" alt=""></span> にゃわパズ<small class="trial-tag">試作版</small></button><div class="header-actions"><button class="pill profile-button" id="open-profile" type="button" aria-label="プロフィールを開く"><span class="avatar" id="header-avatar"><canvas aria-hidden="true"></canvas></span><span>プロフィール</span></button><button class="pill" id="open-settings" type="button"><i class="ic ic-gear" aria-hidden="true"></i>設定</button></div></header>
+<header class="top"><button class="brand brand-home" id="open-home" type="button" aria-label="にゃわパズのホームへ"><span class="brand-mark" aria-hidden="true"><img src="nyan-emblem.webp" alt=""></span><span class="brand-name"> にゃわパズ</span><small class="trial-tag">試作版</small></button><div class="header-actions"><button class="pill profile-button" id="open-profile" type="button" aria-label="プロフィールを開く"><span class="avatar" id="header-avatar"><canvas aria-hidden="true"></canvas></span><span>プロフィール</span></button><button class="pill" id="open-settings" type="button"><i class="ic ic-gear" aria-hidden="true"></i>設定</button></div></header>
 <section class="welcome" id="welcome" aria-label="にゃわパズのホーム">
   <div class="welcome-wordmark"><h1 class="nyawa-title"><img class="nyawa-logo" src="nyawa-logo2.webp" width="900" height="465" alt="にゃわパズ"></h1></div>
   <div class="animal-choice" id="animal-choice" role="group" aria-label="遊ぶパズルを選ぶ"><button class="animal-option" type="button" data-animal="cat" aria-pressed="true"><img class="animal-face" src="ui/face-cat.webp" alt="" aria-hidden="true"><img class="animal-logo" src="nyan-logo.webp?l2" alt="にゃんパズ"></button><button class="animal-option" type="button" data-animal="dog" aria-pressed="false"><img class="animal-face" src="ui/face-dog.webp" alt="" aria-hidden="true"><img class="animal-logo" src="wan-logo.webp?l2" alt="わんパズ"></button></div>
@@ -2519,7 +2525,7 @@ window.nyanAsk=(onYes,text='保存されていませんが大丈夫ですか？'
   if(!d.open) d.showModal();
 };
 </script>
-<script src="owner-avatar.js?v=508"></script>
+<script src="owner-avatar.js?v=509"></script>
 <script>
 const cats = [
   {name:'茶トラ', tile:'#ffaca3', fur:'#ffc894', ink:'#b76741', ear:'#ffe3bd'},
