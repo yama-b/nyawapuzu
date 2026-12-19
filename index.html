@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="03bdc05">
+<meta name="nyawa-build" content="e0741a0">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -2519,7 +2519,7 @@ window.nyanAsk=(onYes,text='保存されていませんが大丈夫ですか？'
   if(!d.open) d.showModal();
 };
 </script>
-<script src="owner-avatar.js?v=501"></script>
+<script src="owner-avatar.js?v=502"></script>
 <script>
 const cats = [
   {name:'茶トラ', tile:'#ffaca3', fur:'#ffc894', ink:'#b76741', ear:'#ffe3bd'},
@@ -6779,6 +6779,8 @@ function applyAnimal(){
 // Tapping にゃんパズ / わんパズ picks that puzzle and starts it.
 animalButtons.forEach(button=>button.onclick=()=>{
   unlock();
+  // owner 12/19 「押したらボタン操作音」: the global tap sound is skipped while audio is still asleep on the first tap
+  try{if(audio&&audio.state!=='running') audio.resume().then(()=>uiTap()).catch(()=>{});}catch{}
   if(button.dataset.animal==='dog'){window.openArrowPuzzle?.();return;}
   if(button.dataset.animal!==animal){
     animal=button.dataset.animal;
@@ -7894,6 +7896,15 @@ dialog#gender-pick .gender-note{margin:14px 0 0!important;padding-top:9px;backgr
 #owner-card .card-tools .tool-simple,#owner-card .card-pubopen{box-shadow:3px 4px 3px #6a96bd70!important}
 #open-walk.img-btn{filter:drop-shadow(3px 4px 3px #6a96bd70)}
 .dlg-nav .nav-gacha{filter:drop-shadow(3px 4px 3px #6a96bd70)!important}.dlg-nav .nav-gacha:active{transform:translate(1px,2px);filter:drop-shadow(1px 1px 2px #6a96bd70)!important}
+/* owner 12/19 「他のページも、別リンクに飛べるバナーには影つけて。丸いボタンも」: same tight down-right shadow (#6a96bd70) everywhere */
+.dlg-nav .nav-back,.dlg-nav .nav-top,#close-profile,#home-promo,#walk-gacha,.welcome-tools .home-tool{filter:drop-shadow(3px 4px 3px #6a96bd70)!important}
+.dlg-nav .nav-back:active,.dlg-nav .nav-top:active,#close-profile:active,#home-promo:active,#walk-gacha:active,.welcome-tools .home-tool:active{filter:drop-shadow(1px 1px 2px #6a96bd70)!important}
+/* にゃんパズ/わんパズ cards (owner 12/19 「にゃんとわんのゲームのボタンの下も」): white rim kept + the shadow drawn twice so it shows on the blue sky */
+body .animal-option{filter:drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff) drop-shadow(0 1.5px 0 #fff) drop-shadow(0 -1.5px 0 #fff) drop-shadow(3px 4px 3px #6a96bd70) drop-shadow(1px 2px 2px #6a96bd70)!important}
+/* owner 12/19 「にゃんとわんのボタン大きさ揃えて。押しても大きさは変えないで。押したら…色が少し変わるように」: both cards look the same (no lift, no dimming), pressing only tints them */
+body .animal-option,body .animal-option[aria-pressed]{transform:none!important;opacity:1!important;transition:none!important;-webkit-tap-highlight-color:transparent}
+body .animal-option:active{filter:drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff) drop-shadow(0 1.5px 0 #fff) drop-shadow(0 -1.5px 0 #fff) drop-shadow(3px 4px 3px #6a96bd70) drop-shadow(1px 2px 2px #6a96bd70) brightness(.92) saturate(1.15)!important}
+body #open-profile.profile-button,body #open-settings.pill,body .dlg-nav .nav-profile.nav-round,#gacha-hub .gh-feat,#gacha-hub .gh-tile,#gacha-hub .gh-hero,body #walk .walk-back{box-shadow:3px 4px 3px #6a96bd70!important}
 #owner-card .pr-rank{box-shadow:3px 4px 3px #6a96bd70!important}#owner-card .pr-rank:active{transform:translate(1px,2px);box-shadow:1px 1px 2px #6a96bd70!important}#open-walk.img-btn:active{transform:translate(1px,2px);filter:drop-shadow(1px 1px 2px #6a96bd70)}
 #owner-card .card-tools .tool-simple:active,#owner-card .card-pubopen:active{transform:translate(1px,2px)!important;box-shadow:1px 1px 2px #6a96bd70!important}
 #owner-card .card-pubopen .cpo-ic svg{width:26px!important;height:26px!important}
