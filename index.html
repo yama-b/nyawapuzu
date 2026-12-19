@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="1b3352b">
+<meta name="nyawa-build" content="318b3fa">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -2526,7 +2526,7 @@ window.nyanAsk=(onYes,text='保存されていませんが大丈夫ですか？'
   if(!d.open) d.showModal();
 };
 </script>
-<script src="owner-avatar.js?v=489"></script>
+<script src="owner-avatar.js?v=490"></script>
 <script>
 const cats = [
   {name:'茶トラ', tile:'#ffaca3', fur:'#ffc894', ink:'#b76741', ear:'#ffe3bd'},
@@ -8158,14 +8158,42 @@ dialog#arrow-pz::backdrop{background:#efe6ff}
 .ac-cube.wake{animation:ac-wake .35s ease-out}
 @keyframes ac-wake{40%{scale:1.12}}
 @keyframes ac-glow{to{box-shadow:inset 0 0 0 3px #ffcf4d,0 0 18px #ffc93d}}
+/* シンプル操作の見た目 (owner 12/19, reference = a simple arrow-cube app; keep our pastel world): small round top buttons,
+   stage title in the middle, ♥ + progress bar + 残り in one row, short fading messages, icon tool buttons at the bottom */
+dialog#arrow-pz{background:linear-gradient(#ffffff59,#ffffff8c),#efe6ff url(ui/bg-game-wan.webp) center top/cover no-repeat}
+#arrow-pz .ac-wrap{gap:8px}
+#arrow-pz .ac-top button.ac-ic{width:40px;height:40px;padding:0;display:grid;place-items:center;border-radius:50%;font-size:20px;color:#8a6fc0;background:#ffffffe6}
+#arrow-pz .ac-ic svg{width:22px;height:22px}
+#arrow-pz-title{display:flex;flex-direction:column;align-items:center;line-height:1.1}
+#arrow-pz-title::before{margin-bottom:2px}
+#arrow-pz .ac-top .ac-stage-btn{background:none;box-shadow:none;padding:0;font-size:20px;color:#52758e;font-weight:900}
+.ac-stage-btn b{color:#e0567f;font-size:22px}
+.ac-stage-btn::after{content:'▾';font-size:11px;margin-left:3px;color:#a08cc8}
+#ac-mood{font-size:11px;font-weight:900;margin-top:3px;padding:1px 10px;border-radius:999px;color:#fff;background:#b9a8dc}
+#ac-mood:empty{display:none}
+#ac-mood[data-mood=easy]{background:#5fc49e}#ac-mood[data-mood=normal]{background:#78aee0}#ac-mood[data-mood=hard]{background:#ef8fb3}
+#arrow-pz .ac-hud{width:100%;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:6px 14px;box-sizing:border-box;background:#ffffffd9;border-radius:999px;box-shadow:0 2px 8px #8a6fc022}
+#arrow-pz .ac-hearts{font-size:16px;letter-spacing:1px}
+.ac-prog{flex:1;height:10px;border-radius:999px;background:#ece3fb;overflow:hidden}
+.ac-prog i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,#ffb3cd,#c9a8f5);transition:width .35s}
+.ac-leftn{font-weight:900;font-size:13px;white-space:nowrap}.ac-leftn b{color:#e0567f;font-size:16px;margin-left:3px}
+#arrow-pz .ac-hud .ac-task{margin-bottom:2px}
+#arrow-pz .ac-msg{min-height:0;font-size:13px;max-width:340px;opacity:0;transform:translateY(6px);transition:opacity .35s,transform .35s;box-shadow:0 2px 8px #8a6fc022}
+#arrow-pz .ac-msg.show{opacity:1;transform:none}
+#arrow-pz .ac-tools{gap:22px}
+#arrow-pz .ac-tools .ac-tool{width:64px;height:64px;padding:0;border-radius:20px;background:#ffffffe6;color:#8a6fc0;box-shadow:0 3px 0 #d8cdee;display:grid;place-items:center;align-content:center;gap:2px;font-size:11px}
+.ac-tool svg{width:26px;height:26px}
+/* stage list (owner 12/19 「ステージ背景は少し透過。位置も上と離して。もう少し下に」) */
+#arrow-pz .ac-map{inset:calc(max(200px,26%) - 4px) 5% calc(max(175px,21%) + 4px);background:#ffffffb8;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+#arrow-pz .ac-map-grid button:not(.now):not(:disabled){background:#f3ecffd9}
 </style>
 <dialog id="arrow-pz" aria-labelledby="arrow-pz-title">
  <div class="ac-wrap">
-  <div class="ac-top"><button type="button" id="ac-close">もどる</button><h2 id="arrow-pz-title" data-en="ARROW CUBE">矢印キューブ<small>（試作）</small></h2><button type="button" id="ac-rules">遊び方</button></div>
-  <div class="ac-hud"><button type="button" class="ac-pill ac-stage-btn" id="ac-stage-btn" aria-label="ステージを選ぶ">ステージ<b id="ac-stage">1</b></button><span class="ac-pill">残り<b id="ac-left">0</b></span><span class="ac-pill ac-hearts" id="ac-hearts" aria-label="ライフ"></span><span class="ac-task" id="ac-task" hidden></span></div>
+  <div class="ac-top"><button type="button" id="ac-close" class="ac-ic" aria-label="もどる"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2 id="arrow-pz-title" data-en="ARROW CUBE"><button type="button" class="ac-stage-btn" id="ac-stage-btn" aria-label="ステージを選ぶ">ステージ <b id="ac-stage">1</b></button><small id="ac-mood"></small></h2><button type="button" id="ac-rules" class="ac-ic" aria-label="遊び方">?</button></div>
+  <div class="ac-hud"><span class="ac-hearts" id="ac-hearts" aria-label="ライフ"></span><span class="ac-prog" aria-hidden="true"><i id="ac-bar"></i></span><span class="ac-leftn">残り<b id="ac-left">0</b></span><span class="ac-task" id="ac-task" hidden></span></div>
   <div class="ac-board" id="ac-board"><div class="ac-scene" id="ac-scene"></div><div class="ac-done" id="ac-done" hidden></div><div class="ac-map" id="ac-map" hidden><h3>ステージを選ぶ</h3><div class="ac-map-grid" id="ac-map-grid"></div><div class="ac-btns"><button type="button" class="sub" id="ac-map-close">閉じる</button></div></div></div>
   <p class="ac-msg" id="ac-msg"></p>
-  <div class="ac-btns"><button type="button" class="sub" id="ac-hint" hidden>ヒント</button><button type="button" class="sub" id="ac-retry">やり直す</button></div>
+  <div class="ac-btns ac-tools"><button type="button" class="sub" id="ac-hint" hidden>ヒント</button><button type="button" class="ac-tool" id="ac-retry"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12a7 7 0 1 1-2.1-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M18.5 3.5v4.2h-4.2" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>やり直す</span></button><button type="button" class="ac-tool" id="ac-map-open"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></g></svg><span>ステージ</span></button></div>
  </div>
 </dialog>
 <script>
@@ -8237,7 +8265,11 @@ dialog#arrow-pz::backdrop{background:#efe6ff}
     fe.style.transform=`${f.rot} translateZ(${S/2}px)`;const du=dot(b.d,f.u), dv=dot(b.d,f.v);
     fe.innerHTML=(du||dv?DOGF(b.dog)+ARROW(Math.atan2(dv,du)*180/Math.PI):DOGF(b.dog,dot(b.d,f.n)<0));b.fe[i]=fe;if(b.lock&&keys.has(b.lock)) fe.classList.add('lk');fe.insertAdjacentHTML('beforeend',MARK(b));b.el.append(fe);}
   function view(){scene.style.transform=`translate(${px}px,${py}px) scale(${zoom}) rotateX(${rx}deg) rotateY(${ry}deg)`;}
-  function hud(){get('ac-stage').textContent=save.stage;get('ac-left').textContent=left;get('ac-hearts').innerHTML='♥'.repeat(hearts)+'<i>'+'♥'.repeat(3-hearts)+'</i>';}
+  function hud(){get('ac-stage').textContent=save.stage;get('ac-left').textContent=left;get('ac-hearts').innerHTML='♥'.repeat(hearts)+'<i>'+'♥'.repeat(3-hearts)+'</i>';
+    // simple HUD (owner 12/19 「世界観は変えずに。シンプル操作みたいな」): mood under the stage, progress bar = blocks sent out
+    if(hud.s!==save.stage||left>(hud.t||0)) hud.t=left;hud.s=save.stage;
+    const md=moodOf(save.stage);get('ac-mood').textContent=md?{easy:'やさしい',normal:'ふつう',hard:'難しい'}[md]:'';get('ac-mood').dataset.mood=md;
+    get('ac-bar').style.width=(hud.t?100*(hud.t-left)/hud.t:0)+'%';}
   function build(){
     scene.replaceChildren();const box=Math.min(board.clientWidth,board.clientHeight-280,480)||320;S=Math.round(box/(N*1.9)*mul);scene.style.setProperty('--s',S+'px');
     const off=(N-1)/2;
@@ -8391,8 +8423,10 @@ dialog#arrow-pz::backdrop{background:#efe6ff}
       b.innerHTML=`${n}<small>${n<=save.high?'★'.repeat(st)+'☆'.repeat(3-st):n===top?'NEW':''}</small>`;if(m) b.classList.add(m);
       if(n===save.stage) b.classList.add('now');b.disabled=n>top;b.onclick=()=>{save.stage=n;store();start();};g.append(b);}
     get('ac-map').hidden=false;g.querySelector('.now')?.scrollIntoView({block:'center'});}
-  get('ac-stage-btn').onclick=openMap;get('ac-map-close').onclick=()=>get('ac-map').hidden=true;
+  get('ac-stage-btn').onclick=openMap;get('ac-map-open').onclick=openMap;get('ac-map-close').onclick=()=>get('ac-map').hidden=true;
   get('ac-close').onclick=()=>dlg.close();
+  // messages are a small note that fades by itself (owner 12/19 シンプル): longer text stays longer
+  {let tm=0;new MutationObserver(()=>{clearTimeout(tm);const t=msg.textContent.trim();msg.classList.toggle('show',!!t);if(t) tm=setTimeout(()=>msg.classList.remove('show'),2600+t.length*110);}).observe(msg,{childList:true,characterData:true,subtree:true});}
   get('ac-rules').onclick=()=>{msg.innerHTML='指でなぞるとキューブが回るよ。2本の指で広げると大きく、つまむと小さくなるよ（2本指のまま動かすと位置も動くよ）。わんこの矢印は出ていく向き（矢印がない面は、そのまま手前に出てくるよ）。その向きに他のわんこがいなければ、タップで飛んでいくよ。ふさがっているのにタップすると♥が1つ減るよ。クリアしたときに残った♥の数が★の数（★1=20・★2=30・★3=50コイン、初めては＋30、難しいは1.5倍）。「ステージ」を押すと、前のステージも選べるよ。お題（〇〇わんを続けて出す）を達成するとコイン＋30、図鑑のなかよしも増えるよ。💤の子は1回目で起きて2回目で飛んでいくよ。🔒の子は同じ色の🔑の子を先に出すと動けるよ。';};
   window.openArrowPuzzle=()=>{dlg.showModal();requestAnimationFrame(start);};window.__acTap=tap;window.__acFree=()=>[...blocks].filter(([k,b])=>!firstHit(blocks,b.p,b.d)&&!(b.lock&&keys.has(b.lock))).map(([k,b])=>[k,b.dog]);window.__acSpecial=()=>[...blocks.values()].map(b=>({sleep:!!b.sleep,lock:b.lock||0,key:b.key||0,locked:!!(b.lock&&keys.has(b.lock))}));window.__acTask=()=>task;
   if(/[?&]arrow\b/.test(location.search)) setTimeout(()=>window.openArrowPuzzle(),2500);
