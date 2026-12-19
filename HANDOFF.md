@@ -37,3 +37,9 @@ Next:
 ## 2026-12-19 Claude
 - Boy 後ろ髪: 01 ふわふわショート / 02 まるマッシュ replaced by ChatGPT redraws (tools/back_redraw.py). 03-10 slimmed (width x0.86, bottom +24px) and some right halves widened (RIGHT_EACH). Boy hair cache ?h22.
 - Owner thinks the redraws for the rest may not be needed any more; she tunes width/height per hair by message ("右側を少し広げて" = screen right).
+
+
+## 2026-12-19 (later)
+- Hair work finished for now: owner 「髪の毛は一旦全部OK！」 (boy + girl, front + back). Tools: tools/girl_back_move.py (all girl back moves, see its tables), tools/girl_back_keep.py (takes numbers), tools/girl_front28_wide.py, tools/front_tune.py (boy fronts), tools/back_crown.py.
+- Published v1170. Caches: boy hair ?h117, girl front ?gf14, girl back ?b43, owner-avatar.js?v=478.
+- Remembered for later: boy default eye looks white around the eye (owner 「目は後にしよう」).

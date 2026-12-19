@@ -768,6 +768,12 @@
           }
           s.globalCompositeOperation='source-over';s.clearRect(0,0,W,H);s.putImageData(full,0,0);
         }
+        // owner 12/19 「目の縁に残ってる白い透過処理モレを綺麗に消して」: the eye mask also holds the skin around the eye
+        // (pale, warm), which showed over the hair as a whitish rim. Drop warm pixels (skin, lid lines); lashes (purple-brown),
+        // iris (blue) and the white of the eye (neutral / bluish) are not warm.
+        {const W=out.width,H=out.height,im0=s.getImageData(0,0,W,H),e=im0.data;
+          for(let i=0;i<e.length;i+=4) if(e[i+3]){const warm=e[i]-e[i+2];if(warm>8) e[i+3]=e[i+3]*Math.max(0,1-(warm-8)/14);}
+          s.globalCompositeOperation='source-over';s.clearRect(0,0,W,H);s.putImageData(im0,0,0);}
         // chosen eyes come through as strongly as the usual eyes do (owner 12/12: the covered eye looked faded)
         const t=Math.min(1,look.eyeThrough/100*2); // owner 12/12: the usual eyes too (53% looked faded)
         // owner 12/12 (iPhone: 0% and 100% looked exactly the same): Safari did not draw this layer straight after the
