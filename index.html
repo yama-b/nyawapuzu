@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="7ea0f9b">
+<meta name="nyawa-build" content="c4d1657">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -2519,7 +2519,7 @@ window.nyanAsk=(onYes,text='保存されていませんが大丈夫ですか？'
   if(!d.open) d.showModal();
 };
 </script>
-<script src="owner-avatar.js?v=505"></script>
+<script src="owner-avatar.js?v=506"></script>
 <script>
 const cats = [
   {name:'茶トラ', tile:'#ffaca3', fur:'#ffc894', ink:'#b76741', ear:'#ffe3bd'},
@@ -8008,8 +8008,9 @@ body[data-screen="home"] .hd-bubble:not([hidden]){display:block;position:fixed;z
 body[data-screen="home"] .hd-bubble.on{opacity:1;transform:scale(1)}
 /* owner 12/18: 楕円の吹き出し + 小さな丸が2つアバターの方へ（思考の吹き出し風） */
 .hd-bubble::before,.hd-bubble::after{content:"";position:absolute;background:#fff;border:1.5px solid #d3d6dc;border-radius:50%}
-.hd-bubble::before{width:11px;height:9px;right:15px;bottom:-5px}
-.hd-bubble::after{width:7px;height:6px;right:5px;bottom:-12px}
+/* owner 12/19 「1個目の丸。重なってたのにいつの間にか離れてる」: the oval's edge moves with the text length, so the circles sit at a % place ON the ellipse (92% across = 22.9% up from the bottom; owner wants them at the right end toward the avatar) */
+.hd-bubble::before{width:11px;height:9px;right:calc(8% - 5.5px);bottom:calc(22.9% - 7px)}
+.hd-bubble::after{width:7px;height:6px;right:calc(8% - 14px);bottom:calc(22.9% - 15px)}
 .hd-bubble b{color:#7d838d}
 @media (prefers-reduced-motion:reduce){.hd-bubble{transition:opacity .3s}}
 dialog#gender-pick[open]{margin-top:max(6px,env(safe-area-inset-top))!important;margin-bottom:auto!important}
@@ -8061,12 +8062,10 @@ dialog#gender-pick>.gp-shadow{filter:drop-shadow(3px 4px 3px #6a96bd70)!importan
       if(since<7&&left>3) out.push({h:t.run.revival?`<b>${name}</b><br>が復刻したよ！`:`<b>${name}</b><br>出たよ！`,g:1});}
     return out;
   }
+  // owner 12/19 「吹き出しのコメントも、順番に表示して」: gacha news, then the time-of-day line, then every CHAT line, one after another, then again
   function bubbleText(){
-    if(!msgs.length||msgI>=msgs.length){msgs=bubbleMsgs();msgI=0;}
-    if(msgs.length) return msgs[msgI++];
-    // nothing about gachas now: chatter (a time-of-day line now and then)
-    const tc=timeChat();if(tc&&Math.random()<.25) return {h:tc};
-    let k;do{k=Math.floor(Math.random()*CHAT.length);}while(k===chatLast&&CHAT.length>1);chatLast=k;return {h:CHAT[k]};
+    if(!msgs.length||msgI>=msgs.length){const tc=timeChat();msgs=[...bubbleMsgs(),...(tc?[{h:tc}]:[]),...CHAT.map(h=>({h}))];msgI=0;}
+    return msgs[msgI++];
   }
   function placeBubble(){
     const r=box.getBoundingClientRect();if(!r.width) return;
