@@ -103,7 +103,7 @@
   // owner 12/19: 元の色 hair styles removed from the lists; saved ones map to the normal style
   const HAIR_NAT=(f,k,v)=>hidden[f][k].includes(v)&&naturalHair[f][k][v]?naturalHair[f][k][v]:v;
   // owner 12/19: list order of boy hair (file numbers stay; only the order shown changes)
-  const HAIR_ORDER={girl:{front:[1,2,12,3,4,5,6,7,8,9,10,11,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27]},boy:{front:[11,1,2,3,4,5,6,7,8,9,10,13,14,15,12,16,17,18],back:[11,19,1,2,3,4,5,6,7,8,9,10,13,14,15,12,16,17,18]}};
+  const HAIR_ORDER={girl:{front:[1,2,12,3,4,5,6,7,8,9,10,11,13,14,15,16,17,18,19,20,21,22,24,25,23,26,27],back:[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,26,23,24,25,27]},boy:{front:[11,1,2,3,4,5,6,7,8,9,10,13,14,15,12,16,17,18],back:[11,19,1,2,3,4,5,6,7,8,9,10,13,14,15,12,16,17,18]}};
   const hairRank=(f,k,v)=>{const i=HAIR_ORDER[f][k].indexOf(v);return i<0?999+v:i;};
   function validLook(look){
     const gender=look?.gender===1?1:0, folder=gender?'boy':'girl';
@@ -575,9 +575,9 @@
     const swimHair=swim?image(dir+'swim-hair.webp'):null;
     const glassArt=look.glasses?image(dir+`glasses-${pad(look.glasses)}.webp?g2`):null;
     const makeArts=[['shadow',1],['cheek',1],['nose',0]].filter(([k])=>look[k]).map(([k,m])=>k==='shadow'&&!blink&&closedEyes?[[...CLOSED_TINT[look[k]-1],false],3,eyeArt]:k==='shadow'&&!blink?[image(dir+`shadow-${pad(look[k])}.webp?m1`),4,eyeArt]:k==='shadow'&&closedEyes?[image(dir+`cshadow-${pad(look[k])}.webp?m1`),2,blink?blinkOff:CLOSED_SH[folder][look.eyes]]:[image(dir+(k==='cheek'&&look[k]===5?'nose-02':`${k}-${pad(look[k])}`)+'.webp?m1'),m]);  // ほっぺ照 (チーク 5) uses the old 鼻光2 art
-    const extras=['acc','ear','hairacc','hat'].filter(k=>look[k]).map(k=>[k,image(dir+`${k}-${pad(look[k])}.webp${k==='hat'?'?h116':k==='hairacc'?'?a4':'?a2'}`)]);
-    const front=look.front?image(dir+`hair-${pad(naturalHair[folder].front[look.front]||look.front)}.webp${folder==="boy"?"?h116":"?gf11"}`):null;
-    const back=look.back&&!swim?image(dir+`back-${pad(naturalHair[folder].back[look.back]||look.back)}.webp${folder==="boy"?"?h116":"?b34"}`):null;
+    const extras=['acc','ear','hairacc','hat'].filter(k=>look[k]).map(k=>[k,image(dir+`${k}-${pad(look[k])}.webp${k==='hat'?'?h117':k==='hairacc'?'?a4':'?a2'}`)]);
+    const front=look.front?image(dir+`hair-${pad(naturalHair[folder].front[look.front]||look.front)}.webp${folder==="boy"?"?h117":"?gf12"}`):null;
+    const back=look.back&&!swim?image(dir+`back-${pad(naturalHair[folder].back[look.back]||look.back)}.webp${folder==="boy"?"?h117":"?b34"}`):null;
     let setup=look.setup?image(dir+`setup-${pad(look.setup)}.webp${folder==="boy"?"?s14":"?s4"}`):null;
     // outfits can no longer be moved by finger (owner 12/18: やりにくい); old setupPos is ignored. 前髪 still can (frontPos)
     {const sp=null;if(setup&&sp&&(sp[0]||sp[1]||sp[2]!==1)) setup=posedSetup(setup,sp);}
@@ -937,7 +937,7 @@
     let art=itemCache.get(key);
     if(!art){
       const src=kind==='setup'?`setup-${pad(v)}.webp${folder==='boy'?'?s14':'?s4'}`:kind==='shoes'?`shoes-${pad(v)}.webp`:`${kind}-${pad(v)}.webp?a2`;
-      const im=image(dir+src), hm=hat?image(dir+(hk==='hat'?`hat-${pad(hn)}.webp?h116`:`${hk}-${pad(hn)}.webp?a2`)):null;
+      const im=image(dir+src), hm=hat?image(dir+(hk==='hat'?`hat-${pad(hn)}.webp?h117`:`${hk}-${pad(hn)}.webp?a2`)):null;
       if(!im||(hat&&!hm)) return false;
       const bbox=(cv,W,H)=>{const d=cv.getContext('2d').getImageData(0,0,W,H).data;let x0=W,y0=H,x1=0,y1=0;
         for(let y=0;y<H;y+=3) for(let x=0;x<W;x+=3) if(d[(y*W+x)*4+3]>20){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;}
@@ -1002,7 +1002,7 @@
     const folder=gender?'boy':'girl', key=folder+kind+v;
     let art=partCache.get(key);
     if(!art){
-      const im=image(`parts/${folder}/${kind}-${pad(v)}.webp${kind==='hat'?'?h116':kind==='hairacc'?'?a4':'?a2'}`);
+      const im=image(`parts/${folder}/${kind}-${pad(v)}.webp${kind==='hat'?'?h117':kind==='hairacc'?'?a4':'?a2'}`);
       if(!im) return false;
       const [W,H]=kind==='hat'?[960,1140]:[800,1020];
       const t=document.createElement('canvas');t.width=W;t.height=H;const g=t.getContext('2d');g.drawImage(im,0,0,W,H);
