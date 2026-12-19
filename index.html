@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="0a49229">
+<meta name="nyawa-build" content="959de23">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -1922,7 +1922,7 @@ dialog.settings[open]{overflow-x:hidden!important;overscroll-behavior-x:none}
     <li>にゃんパズ・わんパズそれぞれで、<b>10ステージ</b>ごとに<b>ガチャチケット</b>が1枚もらえるよ。</li>
     <li>ログインボーナスの<b>7日目</b>にも、<b>ガチャチケット</b>が<b>2枚</b>もらえるよ。</li>
     <li><b>ウェルカムコイン</b>：はじめて遊ぶと、ウェルカムコインとして<b>1000コイン</b>が1回だけ届くよ。</li>
-    <li><b>季節のプレゼント</b>：毎年<b>12月24日</b>はクリスマスプレゼントで<b>300コイン</b>、<b>1月1日</b>はお年玉で<b>1000コインとガチャチケット2枚</b>！プロフィールカードに<b>誕生日</b>を登録しておくと、誕生日に<b>500コイン</b>のプレゼントが届くよ。</li>
+    <li><b>季節のプレゼント</b>：毎年<b>12月24日</b>はクリスマスプレゼントで<b>300コイン</b>、<b>1月1日</b>はお年玉で<b>1000コインとガチャチケット2枚</b>！プロフィールカードに<b>誕生日</b>を登録しておくと、誕生日に<b>500コイン</b>のプレゼントが届くよ（誕生日から<b>1週間以内</b>にゲームを開けば受け取れるよ）。</li>
     <li>記録はにゃん・わん別々。止めたところから続きを遊べるよ。</li>
     <li><b>コインの数</b>（プロフィール右上・パズルのレベルマップの横・お店）をタップすると<b>コインショップ</b>が開くよ。今は<b>試作版</b>なので、コインを買うことはまだできないよ。<b>正式リリース</b>したら、コインショップでコインを買えるようになるよ。ショップの「コインの記録を見る」から、<b>コインの記録</b>（いつ・何で・何枚増えた／減った）が見られるよ。</li>
   </ol></details>
@@ -2517,7 +2517,7 @@ window.nyanAsk=(onYes,text='保存されていませんが大丈夫ですか？'
   if(!d.open) d.showModal();
 };
 </script>
-<script src="owner-avatar.js?v=493"></script>
+<script src="owner-avatar.js?v=494"></script>
 <script>
 const cats = [
   {name:'茶トラ', tile:'#ffaca3', fur:'#ffc894', ink:'#b76741', ear:'#ffe3bd'},
@@ -7544,7 +7544,10 @@ window.nyanCheckRank=function(){
 const SEASON_GIFTS=[
   {id:'xmas',on:(m,d)=>m===12&&d===24,coins:300,tickets:0,title:'メリークリスマス！',text:'クリスマスプレゼントだよ！'},
   {id:'otoshidama',on:(m,d)=>m===1&&d===1,coins:1000,tickets:2,title:'あけましておめでとう！',text:'お年玉だよ！今年もよろしくね。'},
-  {id:'bday',on:(m,d)=>{const b=validPub(player.pub||{}).bday;return !!b&&+b.slice(0,2)===m&&+b.slice(3)===d;},coins:500,tickets:0,title:'お誕生日おめでとう！',text:'お誕生日プレゼントだよ！すてきな1年になりますように。'}];
+  // birthday (owner 12/19): can be received from the birthday until 6 days after (1 week); the key uses the birthday's year,
+  // so a 12/28 birthday opened on 1/2 still counts once for that birthday
+  {id:'bday',year:()=>{const b=validPub(player.pub||{}).bday;if(!b) return 0;const now=new Date(), t=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+    for(const y of [t.getFullYear(),t.getFullYear()-1]){const bd=new Date(y,+b.slice(0,2)-1,+b.slice(3));const diff=Math.round((t-bd)/864e5);if(diff>=0&&diff<7) return y;}return 0;},on:()=>false,coins:500,tickets:0,title:'お誕生日おめでとう！',text:'お誕生日プレゼントだよ！すてきな1年になりますように。'}];
 function checkSeasonGifts(){
   if(!get('launch').hidden) return;
   const now=new Date(), y=now.getFullYear(), m=now.getMonth()+1, d=now.getDate(), p=prog();
@@ -7560,7 +7563,7 @@ function checkSeasonGifts(){
     rankMsg({title:IC('gift')+'運営からのプレゼント',text:'動作確認用に、100,000コインをプレゼント！',go:'ありがとう',act:()=>{}});
   }
   for(const g of SEASON_GIFTS){
-    const key=`${g.id}-${y}`;if(p.gifts[key]||!g.on(m,d)) continue;
+    const gy=g.year?g.year():(g.on(m,d)?y:0);const key=`${g.id}-${gy}`;if(!gy||p.gifts[key]) continue;
     p.gifts[key]=1;
     ownerAvatar.addCoins(g.coins,g.title.replace(/！$/,''));if(g.tickets) p.tickets+=g.tickets;
     saveProgress(false);window.nyanShowNavCoins?.();
@@ -7622,6 +7625,7 @@ const NEWS=[
   {d:'2026-12-12',t:'お正月は特別なごあいさつ',b:'1月1日から3日までのお正月三が日は、ゲームを開くと「Happy New Year」のごあいさつが出て、お琴のお正月の音楽が流れるよ。お楽しみに！'},
   {d:'2026-12-12',t:'ウェルカムコインをプレゼント',b:'にゃわパズを遊んでくれるみんなに、ウェルカムコイン1,000コインをプレゼント！ゲームを開くと1回だけ届くよ。ガチャやショップで使ってね。'},
   {d:'2026-12-12',t:'男の子もチョーカーが付けられるよ',b:'女の子と同じ3つのチョーカー（ブラック・リボン・すみれベルト）を、男の子も着せ替えの「ネックレス」で付けられるようになったよ。iPadの大きな画面でも、パズルが真ん中に見やすく出るようになったよ。'},
+  {d:'2026-12-19',t:'誕生日プレゼントは1週間受け取れるよ',b:'プロフィールカードに誕生日を登録しておくと届く500コインのプレゼントが、誕生日から1週間以内にゲームを開けば受け取れるようになったよ。'},
   {d:'2026-12-12',t:'季節のプレゼントが届くよ',b:'毎年12月24日はクリスマスプレゼント（300コイン）、1月1日はお年玉（1000コインとガチャチケット2枚）！プロフィールカードに誕生日を登録すると、誕生日に500コインのプレゼントが届くよ。'},
   {d:'2026-12-12',t:'雪のおとぎ話に星のお部屋家具',b:'雪のおとぎ話の家具ガチャに、星のソファ・サイドテーブル・ローテーブル・鳥かごランプ・月と星のラグ・ねこベッドが入ったよ（すみれ・ピンク・ホワイト・みずいろの4色）。ねこベッドは新しい「ペットベッド」だよ。'},
   {d:'2026-12-12',t:'ショップにテーブルとソファが入ったよ',b:'ショップに、新しく「テーブル」が仲間入り！みずいろのプリンセステーブルと、プリンセスソファ（みずいろ・ラベンダー）が買えるよ。テーブルは模様替えの「ソファ」の中にあって、ソファと一緒に置けるよ。'},
