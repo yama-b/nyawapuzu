@@ -141,6 +141,7 @@
       setupColor:hex(look?.setupColor??''), shoesColor:hex(look?.shoesColor??''),
       eyeThrough:Number.isFinite(look?.eyeThrough)?clamp(look.eyeThrough,0,100):blankColors.eyeThrough,
       browThrough:Number.isFinite(look?.browThrough)?clamp(look.browThrough,0,100):0,
+      noseA:Number.isFinite(look?.noseA)?clamp(look.noseA,10,200):100,  // 鼻光の濃さ % (owner 12/19)
       // 眉・口の高さ (owner 12/18): -1 上 / 0 中 / 1 下
       browY:[-1,1].includes(look?.browY)?look.browY:0, mouthY:[-1,1].includes(look?.mouthY)?look.mouthY:0,
       hatPos:posMap(look?.hatPos), hairaccPos:posMap(look?.hairaccPos), setupPos:posMap(look?.setupPos), frontPos:posMap(look?.frontPos), backPos:posMap(look?.backPos),
@@ -301,7 +302,8 @@
       q[i+3]=q[i+3]*(1-e);
     }
     mc.putImageData(md,0,0);lc.drawImage(m,0,y0);
-    for(const [art,masked] of arts) if(!masked) lc.drawImage(art,0,0,w,h);
+    // 鼻光の濃さ (owner 12/19): al 0.1-2 (over 1 = drawn again on top)
+    for(const [art,masked,,al=1] of arts) if(!masked){for(let a=al;a>0.001;a-=1){lc.globalAlpha=Math.min(1,a);lc.drawImage(art,0,0,w,h);}lc.globalAlpha=1;}
   }
   function surface(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;if(tmpCanvases) tmpCanvases.push(c);return c;}
   const pad=n=>String(n).padStart(2,'0');
@@ -585,7 +587,7 @@
     const irisMask=look.eyeColor&&!blink?image(dir+(look.eyes?`eyes-${pad(look.eyes)}-iris.webp?3`:'body-iris.webp?3')):null;
     const swimHair=swim?image(dir+'swim-hair.webp'):null;
     const glassArt=look.glasses?image(dir+`glasses-${pad(look.glasses)}.webp?g2`):null;
-    const makeArts=[['shadow',1],['cheek',1],['nose',0]].filter(([k])=>look[k]).map(([k,m])=>k==='shadow'&&!blink&&closedEyes?[[...CLOSED_TINT[look[k]-1],false],3,eyeArt]:k==='shadow'&&!blink?[image(dir+`shadow-${pad(look[k])}.webp?m1`),4,eyeArt]:k==='shadow'&&closedEyes?[image(dir+`cshadow-${pad(look[k])}.webp?m1`),2,blink?blinkOff:CLOSED_SH[folder][look.eyes]]:[image(dir+(k==='cheek'&&look[k]===5?'nose-02':`${k}-${pad(look[k])}`)+'.webp?m1'),m]);  // ほっぺ照 (チーク 5) uses the old 鼻光2 art
+    const makeArts=[['shadow',1],['cheek',1],['nose',0]].filter(([k])=>look[k]).map(([k,m])=>k==='shadow'&&!blink&&closedEyes?[[...CLOSED_TINT[look[k]-1],false],3,eyeArt]:k==='shadow'&&!blink?[image(dir+`shadow-${pad(look[k])}.webp?m1`),4,eyeArt]:k==='shadow'&&closedEyes?[image(dir+`cshadow-${pad(look[k])}.webp?m1`),2,blink?blinkOff:CLOSED_SH[folder][look.eyes]]:[image(dir+(k==='cheek'&&look[k]===5?'nose-02':`${k}-${pad(look[k])}`)+'.webp?m1'),m,null,k==='nose'?look.noseA/100:1]);  // ほっぺ照 (チーク 5) uses the old 鼻光2 art
     const extras=['acc','ear','hairacc','hat'].filter(k=>look[k]).map(k=>[k,image(dir+`${k}-${pad(look[k])}.webp${k==='hat'?'?h117':k==='hairacc'?'?a4':'?a2'}`)]);
     const front=look.front?image(dir+`hair-${pad(naturalHair[folder].front[look.front]||look.front)}.webp${folder==="boy"?"?h117":"?gf14"}`):null;
     const back=look.back&&!swim?image(dir+`back-${pad(naturalHair[folder].back[look.back]||look.back)}.webp${folder==="boy"?"?h117":"?b43"}`):null;
@@ -1398,6 +1400,7 @@
             b.onclick=()=>{change(k==='lipc'&&value?{lipc:value,mouth:LIPM[g]}:{[k]:value});for(const o of grid.children) o.setAttribute('aria-pressed',String(o===b));};
             grid.append(b);
           });
+          if(k==='nose') box.append(slider('鼻光の濃さ','noseA',10,200,'数字を小さくするとうっすら、大きくするとくっきり光るよ'));
           mount.append(box);
         }
       }else if(active==='color'){
