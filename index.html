@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="5e3b0bb">
+<meta name="nyawa-build" content="1d74b96">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -1999,7 +1999,7 @@ dialog.settings[open]{overflow-x:hidden!important;overscroll-behavior-x:none}
     <h4 class="how-sub">【みんなのコーデに飾る】</h4>
     <ul>
       <li>テーマ（かわいい・クール・ゆめかわ・おでかけ・パーティー・おうち・きせつ・おきにいり）を選んで<b>コーデを飾る</b>を押すと、みんなのコーデに並ぶよ。</li>
-      <li>お部屋の<b><i class="ic ic-camera" aria-hidden="true"></i></b>でスクショを撮って<b>写真館に飾る</b>を押すと、<b>お部屋の写真</b>を写真館の<b>ルームの写真</b>タブに飾れるよ（<i class="ic ic-lock" aria-hidden="true"></i>の試し置き家具があると飾れないよ）。お部屋の写真にも♡がもらえるよ。</li>
+      <li>お部屋の<b><i class="ic ic-camera" aria-hidden="true"></i></b>でスクショを撮って<b>写真館に飾る</b>を押すと、<b>お部屋の写真</b>を写真館の<b>ルームの写真</b>タブに飾れるよ（<i class="ic ic-lock" aria-hidden="true"></i>の試し置き家具があると飾れないよ）。お部屋の写真にも♡がもらえるよ。写真館の「写真を撮る」で背景を<b>お部屋</b>にして飾っても、<b>ルームの写真</b>に飾られるよ。</li>
       <li>飾れるのは、コーデとお部屋あわせて<b>6こ</b>まで。それより多いと古いものからはずれるよ。「じぶん」の中の<b>はずす</b>で自分ではずすこともできるよ。</li>
     </ul>
     <h4 class="how-sub">【みんなのコーデ】</h4>
@@ -2517,7 +2517,7 @@ window.nyanAsk=(onYes,text='保存されていませんが大丈夫ですか？'
   if(!d.open) d.showModal();
 };
 </script>
-<script src="owner-avatar.js?v=495"></script>
+<script src="owner-avatar.js?v=496"></script>
 <script>
 const cats = [
   {name:'茶トラ', tile:'#ffaca3', fur:'#ffc894', ink:'#b76741', ear:'#ffe3bd'},
@@ -5513,11 +5513,15 @@ get('studio-share').onclick=async()=>{
 get('studio-post').onclick=async()=>{
   if(!social.db||!social.me||studio.busy) return;
   studio.busy=true;const st=get('studio-status');
-  const post={id:Date.now().toString(36),look:ownerAvatar.look(),bg:studio.bg,tag:studio.tag,pet:studio.pet?(player.favorite||'cat:shiro'):'',at:Date.now()};
+  // owner 12/19 「ルームの写真に反映されない」: with the お部屋 background the photo goes to ルームの写真 (with the room itself)
+  const asRoom=studio.bg==='room', room=asRoom?validRoom(player.room):null;
+  if(asRoom&&['wall','floor',...Object.keys(ROOM.slots)].some(sl=>!ownsFurniture(sl,room[sl]))){st.innerHTML=IC('lock')+'の家具（試し置き）があると飾れないよ。';studio.busy=false;return;}
+  const post=asRoom?{id:Date.now().toString(36),kind:'room',room,look:ownerAvatar.look(),tag:'お部屋',pet:studio.pet?(player.favorite||'cat:shiro'):'',at:Date.now()}
+    :{id:Date.now().toString(36),look:ownerAvatar.look(),bg:studio.bg,tag:studio.tag,pet:studio.pet?(player.favorite||'cat:shiro'):'',at:Date.now()};
   const list=[post,...myCoords()].slice(0,6);saveCoords(list);social.lastProfile='';
   await publishProfile();
-  st.textContent='みんなのコーデに飾ったよ！';window.nyanMission?.('coord');
-  studio.busy=false;setTimeout(()=>{studio.sort='new';studioTab(true);},700);
+  st.textContent=asRoom?'写真館の「ルームの写真」に飾ったよ！':'みんなのコーデに飾ったよ！';window.nyanMission?.('coord');
+  studio.busy=false;setTimeout(()=>{studio.sort='new';studioTab(asRoom?'room':true);},700);
 };
 const likeKey=(owner,id)=>owner+'~'+id;
 // ♡ をおくると5コイン（1日50コインまで）。同じコーデへの♡は1日1回だけ数える（取り消して押し直しても増えない）
@@ -5586,9 +5590,12 @@ function allCoords(){
   for(const [owner,o] of social.owners){
     if(isHiddenOwner(owner)) continue;
     const list=owner===social.me?myCoords():(Array.isArray(o.coords)?o.coords:[]);
-    for(const c of list.slice(0,6)) if(c&&typeof c.id==='string'&&c.look&&typeof c.look==='object'&&(c.kind!=='room'||(c.room&&typeof c.room==='object'))) out.push({owner,name:owner===social.me?(player.name||'あなた'):(o.name||'ななしの飼い主'),...c,love:likeCount(owner,c.id)});
+    // coords posted earlier with the お部屋 background show in ルームの写真 with that owner's room
+    const ownRoom=owner===social.me?player.room:o.room;
+    for(let c of list.slice(0,6)){if(c&&c.kind!=='room'&&c.bg==='room') c={...c,kind:'room',room:validRoom(ownRoom)};
+      if(c&&typeof c.id==='string'&&c.look&&typeof c.look==='object'&&(c.kind!=='room'||(c.room&&typeof c.room==='object'))) out.push({owner,name:owner===social.me?(player.name||'あなた'):(o.name||'ななしの飼い主'),...c,love:likeCount(owner,c.id)});}
   }
-  if(social.me&&!social.owners.has(social.me)) for(const c of myCoords()) out.push({owner:social.me,name:player.name||'あなた',...c,love:0});
+  if(social.me&&!social.owners.has(social.me)) for(const c of myCoords()) out.push({owner:social.me,name:player.name||'あなた',...c,...(c.kind!=='room'&&c.bg==='room'?{kind:'room',room:validRoom(player.room)}:{}),love:0});
   const sl=sampleLikes();
   for(const c of dailySamples()) out.push({owner:SAMPLE_OWNER,name:'お手本',...c,at:0,sample:true,love:sl[c.id]?1:0});
   return out;
