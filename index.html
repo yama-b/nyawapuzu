@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="793fdc7">
+<meta name="nyawa-build" content="7ea0f9b">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -2519,7 +2519,7 @@ window.nyanAsk=(onYes,text='保存されていませんが大丈夫ですか？'
   if(!d.open) d.showModal();
 };
 </script>
-<script src="owner-avatar.js?v=504"></script>
+<script src="owner-avatar.js?v=505"></script>
 <script>
 const cats = [
   {name:'茶トラ', tile:'#ffaca3', fur:'#ffc894', ink:'#b76741', ear:'#ffe3bd'},
@@ -7919,6 +7919,8 @@ dialog#gender-pick .gender-note{margin:14px 0 0!important;padding-top:9px;backgr
 /* にゃんパズ/わんパズ cards (owner 12/19 「にゃんとわんのゲームのボタンの下も」): white rim kept + the shadow drawn twice so it shows on the blue sky */
 body .animal-option{filter:drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff) drop-shadow(0 1.5px 0 #fff) drop-shadow(0 -1.5px 0 #fff) drop-shadow(3px 4px 3px #6a96bd70) drop-shadow(1px 2px 2px #6a96bd70)!important}
 /* owner 12/19 「にゃんとわんのボタン大きさ揃えて。押しても大きさは変えないで。押したら…色が少し変わるように」: both cards look the same (no lift, no dimming), pressing only tints them */
+/* owner 12/19 「ボタン押した時に…背景一瞬四角い大枠の表示がでる」: iPhone grey tap flash on the clickable box around buttons is off everywhere (buttons tint themselves instead) */
+*,*::before,*::after{-webkit-tap-highlight-color:transparent!important}
 body .animal-option,body .animal-option[aria-pressed]{transform:none!important;opacity:1!important;transition:none!important;-webkit-tap-highlight-color:transparent}
 body .animal-option:active{filter:drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff) drop-shadow(0 1.5px 0 #fff) drop-shadow(0 -1.5px 0 #fff) drop-shadow(3px 4px 3px #6a96bd70) drop-shadow(1px 2px 2px #6a96bd70)!important}
 body #open-profile.profile-button,body #open-settings.pill,body .dlg-nav .nav-profile.nav-round,#gacha-hub .gh-feat,#gacha-hub .gh-tile,#gacha-hub .gh-hero,body #walk .walk-back{box-shadow:3px 4px 3px #6a96bd70!important}
