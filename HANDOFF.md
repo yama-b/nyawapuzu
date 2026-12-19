@@ -1,7 +1,7 @@
 # 引き継ぎメモ / Hand-off
 
 ## 2026-12-19 Claude — stopped by the owner (「一旦作業ストップ」)
-Done today (all published, last v1191, owner-avatar.js v=499, next v=500; 写真館 お部屋 bg → ルームの写真; also birthday gift receivable for 1 week + gift notices in お知らせ): brows 15-19 + order + gap tweaks, 鼻光/チークの濃さ sliders,
+Done today (all published, last v1192, owner-avatar.js v=500, next v=501; 写真館 お部屋 bg → ルームの写真; also birthday gift receivable for 1 week + gift notices in お知らせ): brows 15-19 + order + gap tweaks, 鼻光/チークの濃さ sliders,
 わんパズ (矢印キューブ) simple design + リニューアルオープン for everyone (missions, ranking, tickets, guide, NEWS),
 profile card わんパズ = prog().arrow, わんパズ line icons instead of emoji.
 Next (owner): 男の子のセットアップのズレ修正 — overview boy-setups.png (all visible boy setups, made by scratchpad setall.js).
