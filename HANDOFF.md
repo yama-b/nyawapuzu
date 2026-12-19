@@ -10,6 +10,7 @@ Done:
 - Artifact republished, site synced.
 
 Next:
+- LATER (owner 12/19): boy default eye looks white around the eye (big eye white) — look at it after the hair work.
 - Add a わんパズ section to the guide when わんパズ opens to everyone (WAN_RENEWAL=false).
 - Owner: check iPhone smoothness at stage 60+ and how 💤/🔒 feel.
 - Ideas if the owner wants more: 🧊 ice (needs 2 hits from neighbours), rainbow わんこ for お題.
