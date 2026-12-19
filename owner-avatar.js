@@ -112,7 +112,7 @@
   // owner 12/19: 元の色 hair styles removed from the lists; saved ones map to the normal style
   const HAIR_NAT=(f,k,v)=>hidden[f][k].includes(v)&&naturalHair[f][k][v]?naturalHair[f][k][v]:v;
   // owner 12/19: list order of boy hair (file numbers stay; only the order shown changes)
-  const HAIR_ORDER={girl:{front:[1,2,12,3,4,5,6,7,8,9,10,11,13,14,15,16,17,18,19,20,21,22,24,25,28,23,26,27],back:[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,26,23,24,25,27]},boy:{front:[11,1,2,3,4,5,6,7,8,9,10,13,14,15,12,16,17,18],back:[11,19,1,2,3,4,5,6,7,8,9,10,13,14,15,12,16,17,18]}};
+  const HAIR_ORDER={girl:{brow:[1,2,4,17,15,18,5,3,16,19,6,7,8,9,10,11,12,13,14],front:[1,2,12,3,4,5,6,7,8,9,10,11,13,14,15,16,17,18,19,20,21,22,24,25,28,23,26,27],back:[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,26,23,24,25,27]},boy:{brow:[1,2,4,17,15,18,5,3,16,19,6,7,8,9,10,11,12,13,14],front:[11,1,2,3,4,5,6,7,8,9,10,13,14,15,12,16,17,18],back:[11,19,1,2,3,4,5,6,7,8,9,10,13,14,15,12,16,17,18]}};
   const hairRank=(f,k,v)=>{const i=HAIR_ORDER[f][k].indexOf(v);return i<0?999+v:i;};
   function validLook(look){
     const gender=look?.gender===1?1:0, folder=gender?'boy':'girl';
