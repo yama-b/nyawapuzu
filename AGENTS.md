@@ -37,6 +37,9 @@ It holds the owner's decisions (in English, with the owner's Japanese quotes), a
 
 ## Publishing
 
+- AUTO (owner 12/20): every push/merge to `main` of this repo runs `.github/workflows/publish-site.yml`, which copies the game
+  to the public site repo by itself (secret `SITE_TOKEN`). So Codex only needs its work on `main`: commit + push, or
+  「PRを作成」 → the owner merges. You do NOT need access to `yama-b/nyawapuzu`. Check the Actions tab if the site did not change.
 - Public site: GitHub Pages repo `yama-b/nyawapuzu` (public). `tools/sync_site.sh "message"` copies the game files from this repo
   into a checkout of that repo at `../nyawapuzu` and pushes. Only game files go there — never `art-src/` or `tools/`.
 - The claude.ai artifact copy can only be updated by Claude; if you are not Claude, just note in `HANDOFF.md` that it needs a republish.
