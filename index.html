@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="40117bd">
+<meta name="nyawa-build" content="cfde5f3">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -1734,6 +1734,9 @@ html body main .play-home:active{filter:drop-shadow(1px 1px 2px #6a96bd70);trans
 html body #arrow-pz .ac-top button#ac-close.ac-ic{width:50px;height:50px;border-radius:0;background:url(ui/btn-top.webp?t3) center/contain no-repeat!important;box-shadow:none;outline:none;filter:drop-shadow(3px 4px 3px #6a96bd70);margin-top:-5px}
 html body #arrow-pz #ac-close svg{display:none}
 html body #arrow-pz #ac-close:active{filter:drop-shadow(1px 1px 2px #6a96bd70);transform:scale(.94)}
+
+/* owner 12/20 「ショップに試し置きした後に、なしボタンもしくは戻るボタン」: ⊘ なし under the profile button puts the room back without the trial piece */
+#shop .try-off{top:132px}#shop .try-off[hidden]{display:none}
 </style>
 </head>
 <body data-screen="home">
@@ -2320,7 +2323,7 @@ html body #arrow-pz #ac-close:active{filter:drop-shadow(1px 1px 2px #6a96bd70);t
   <h2 id="shop-title" data-en="SHOP">服ガチャ</h2>
   <p class="shop-until" id="shop-until" hidden></p>
   <div class="shop-top">
-    <div class="try-stage" id="try-stage"><canvas id="try-canvas" width="840" height="900" role="img" aria-label="お試し試着"></canvas><div class="room try-room" id="try-room"></div><span class="try-tag" id="try-tag" hidden><i class="ic ic-dress" aria-hidden="true"></i>お試し試着中<br>2本指で拡大</span><button type="button" class="try-prof" id="try-prof" aria-label="プロフィール" onclick="window.nyanJump('profile')"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.4" y="5" width="19.2" height="14" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="5.4" y="8.2" width="6.4" height="7.6" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8.6" cy="10.9" r="1.35" fill="currentColor"/><path d="M6.4 15.1c.3-1.4 1.1-2.1 2.2-2.1s1.9.7 2.2 2.1z" fill="currentColor"/><path d="M14.2 10.2h4.6M14.2 13.6h4.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></i></button><button type="button" class="try-prof try-shop" id="try-shop" aria-label="ショップ" onclick="window.nyanJump('store')"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.6 9.2h18.8l-.8 9.9a1.6 1.6 0 0 1-1.6 1.5H5a1.6 1.6 0 0 1-1.6-1.5z" fill="currentColor"/><path d="M8.6 11.2V7.6a3.4 3.4 0 0 1 6.8 0v3.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="8.6" cy="11.8" r="1.1" fill="#fff"/><circle cx="15.4" cy="11.8" r="1.1" fill="#fff"/></svg></i></button><button type="button" class="try-hat" id="try-hat" hidden><i class="ic ic-hat" aria-hidden="true"></i>帽子を動かす</button></div>
+    <div class="try-stage" id="try-stage"><canvas id="try-canvas" width="840" height="900" role="img" aria-label="お試し試着"></canvas><div class="room try-room" id="try-room"></div><span class="try-tag" id="try-tag" hidden><i class="ic ic-dress" aria-hidden="true"></i>お試し試着中<br>2本指で拡大</span><button type="button" class="try-prof try-off" id="try-off" aria-label="試し置きをやめる" hidden><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6.5 17.5 17.5 6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></i>なし</button><button type="button" class="try-prof" id="try-prof" aria-label="プロフィール" onclick="window.nyanJump('profile')"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.4" y="5" width="19.2" height="14" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="5.4" y="8.2" width="6.4" height="7.6" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8.6" cy="10.9" r="1.35" fill="currentColor"/><path d="M6.4 15.1c.3-1.4 1.1-2.1 2.2-2.1s1.9.7 2.2 2.1z" fill="currentColor"/><path d="M14.2 10.2h4.6M14.2 13.6h4.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></i></button><button type="button" class="try-prof try-shop" id="try-shop" aria-label="ショップ" onclick="window.nyanJump('store')"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.6 9.2h18.8l-.8 9.9a1.6 1.6 0 0 1-1.6 1.5H5a1.6 1.6 0 0 1-1.6-1.5z" fill="currentColor"/><path d="M8.6 11.2V7.6a3.4 3.4 0 0 1 6.8 0v3.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="8.6" cy="11.8" r="1.1" fill="#fff"/><circle cx="15.4" cy="11.8" r="1.1" fill="#fff"/></svg></i></button><button type="button" class="try-hat" id="try-hat" hidden><i class="ic ic-hat" aria-hidden="true"></i>帽子を動かす</button></div>
     <div class="gacha-machine" id="gacha-machine" aria-hidden="true"><img class="gm-art" id="gm-art" src="gacha-machine-pink.webp" alt="" width="520" height="494"><div class="gm-capsule" id="gm-capsule"></div></div>
     <div class="shop-side">
       <p class="shop-coins sc-simple"><span class="sc-item shop-tickets" aria-label="チケット"><i class="tk-ic" aria-hidden="true"></i><b id="shop-tickets">0</b></span><button type="button" class="sc-item" id="shop-coins-btn" aria-label="コインショップを開く"><i class="coin-ic" aria-hidden="true"></i><b id="shop-coins">0</b></button><button type="button" class="sc-item sc-rates" id="shop-rates-btn" aria-label="ガチャの確率を見る">確率</button></p>
@@ -4648,6 +4651,7 @@ function tryFolder(){return ownerAvatar.look().gender===1?'boy':'girl';}
 function tryOn(item){
   tryKey=item.key;if(shopKind==='store') storeButton(item);shop.dataset.try=item.slot?'furniture':'clothes';
   for(const c of get('shop-items').children) c.classList.toggle('trying',c.dataset.key===item.key);
+  {const off=get('try-off');off.hidden=!item.slot;if(!off.dataset.wired){off.dataset.wired=1;off.onclick=tryOff;}}
   if(item.slot){const hb=get('try-hat');hb.hidden=true;hb.setAttribute('aria-pressed','false');hb.innerHTML=IC('hat')+'帽子を動かす';}
   get('try-tag').innerHTML=item.slot?IC('chair')+'試し置き中':IC('dress')+'お試し試着中<br>2本指で拡大';
   if(item.slot){
@@ -4790,6 +4794,13 @@ let drawing=false;
 // ショップ (owner, 12/11): the 定番 clothes and furniture are bought one by one with coins
 const STORE_PRICE={1:400,2:1000,3:3000};
 const priceOf=item=>item.slot==='set'?3000:STORE_PRICE[item.r||1];   // ルームセットはいつも3000 (owner 12/12)
+// owner 12/20: なし = stop the ためし置き, show the player's own room as it is
+function tryOff(){
+  tryKey=null;for(const c of get('shop-items').children) c.classList.remove('trying');
+  get('try-off').hidden=true;get('try-tag').innerHTML=IC('chair')+'いまのお部屋';
+  renderRoom(get('try-room'),{...validRoom(player.room)},ownerAvatar.look(),player.favorite);
+  if(shopKind==='store'){const b=get('shop-draw');b.innerHTML='アイテムを選んでね';b.disabled=true;}
+}
 function storeButton(item){
   const b=get('shop-draw'), coins=ownerAvatar.stats().coins, p=priceOf(item);
   b.innerHTML=item.owned?'もってるよ':`買う<small>${p.toLocaleString('ja-JP')}コイン</small>`;
