@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="df6be32">
+<meta name="nyawa-build" content="da747b0">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -1032,7 +1032,8 @@ body[data-animal] #legend #instructions{text-align:left!important}
 .shop-cat .tab-ic{width:24px;height:24px}
 .shop-cats{align-items:center}.shop-grp{flex:none;display:flex;gap:6px;position:relative;padding:14px 6px 5px;border-radius:14px}.shop-grp>small{position:absolute;left:10px;top:1px;font-size:9.5px;font-weight:900;letter-spacing:.04em;white-space:nowrap}
 .shop-grp.av{background:#fff1f6}.shop-grp.av>small{color:#d77aa0}.shop-grp.in{background:#edf5fc}.shop-grp.in>small{color:#6f9cc4}.shop-grp .shop-cat{background:#ffffffd9}
-.shop-cat{position:relative}.shop-cat .shoe-mark{position:absolute;right:2px;top:1px;width:17px!important;height:17px!important;margin:0;background:var(--c)}.shop-cat .shoe-mark.girl{--c:#e0789f}.shop-cat .shoe-mark.boy{--c:#5f95c8}
+.shop-item{position:relative}.shop-item .shoe-mark{position:absolute;right:6px;top:6px;width:20px;height:20px;margin:0;background:var(--c);z-index:2}.shop-item .shoe-mark.girl{--c:#e0789f}.shop-item .shoe-mark.boy{--c:#5f95c8}
+.shop-empty{grid-column:1/-1;margin:18px 0;text-align:center;font-weight:900;font-size:18px;color:#9fb3c6;letter-spacing:.04em}.shop-empty small{display:block;margin-top:4px;font-size:12px;letter-spacing:0}
 .shop-cat.shop-all{width:59px;height:59px;min-width:0;padding:0;border-radius:50%;align-self:center;font-size:14px}  /* round, as tall as the group boxes (owner 12/20) */
 .shop-cat.shop-sub{min-width:34px;height:30px;align-self:center;padding:0 6px}.shop-cat.shop-sub .tab-ic{width:19px;height:19px}
 .shop-sep{flex:none;align-self:center;width:2px;height:34px;border-radius:2px;background:#d9e3ec;margin:0 1px}
@@ -2565,7 +2566,7 @@ window.nyanAsk=(onYes,text='保存されていませんが大丈夫ですか？'
   if(!d.open) d.showModal();
 };
 </script>
-<script src="owner-avatar.js?v=524"></script>
+<script src="owner-avatar.js?v=525"></script>
 <script>
 const cats = [
   {name:'茶トラ', tile:'#ffaca3', fur:'#ffc894', ink:'#b76741', ear:'#ffe3bd'},
@@ -4652,11 +4653,15 @@ function renderShop(){
     const pic=prizePic(item);
     const st=document.createElement('b');st.className='stars';st.textContent=starsOf(item.r);
     card.append(pic,st);
+    // 靴 for girl / boy: a small mark top-right of each item (owner 12/20)
+    if(item.kind==='shoes'){const m=document.createElement('i');m.className='tab-ic shoe-mark '+item.folder;m.title=item.folder==='boy'?'男の子':'女の子';m.style.setProperty('--ic',window.NyanIC(`ic-${item.folder}.svg`));card.append(m);}
     if(shopKind==='store'&&!item.owned){const pr=document.createElement('small');pr.className='shop-price';pr.innerHTML=`<i class="coin-ic" aria-hidden="true"></i>${priceOf(item).toLocaleString('ja-JP')}`;card.append(pr);}
     if(item.owned){const n=1+((prog().dupOf||{})[item.key]||0), g=document.createElement('i');g.className='got';g.textContent=`×${n}`;g.setAttribute('aria-label',`${n}こ もってる`);card.append(g);}
     if(item.folder||item.slot){card.classList.add('pickable');card.dataset.key=item.key;card.onclick=()=>tryOn(item);}
     return card;
   }));
+  // an empty category stays and says Coming soon (owner 12/20)
+  if(!get('shop-items').children.length&&shopCat!=='all'){const e=document.createElement('p');e.className='shop-empty';e.innerHTML='Coming soon<small>まだないよ。お楽しみに！</small>';get('shop-items').append(e);}
   // 服ガチャ: lineup right under the try-on picture (like the owner's sample); 家具: under the buttons
   {const ln=get('shop-lineup'), st=get('try-stage'), co=shop.querySelector('.shop-coins'), un=get('shop-until');
    const sd=shop.querySelector('.shop-side');st.after(ln);st.prepend(un);ln.after(sd);st.append(co);}
@@ -4670,20 +4675,22 @@ let shopFromHub=false, tryKey=null, shopCat='all', shopShoeG=null, tryLooks={};
 // category row over the lineup (like the owner's sample): ALL + 女の子/男の子, or ALL + furniture kinds
 const SHOP_IC={ceil:'lamp',lamp:'lamp',tree:'xmas',xdeco:'xmas',kotatsu:'xmas',set:'set',wall:'wall',floor:'floor',view:'view',window:'window',bed:'bed',sofa:'chair',table:'chair',petbed:'chair',desk:'storage',shelf:'storage',chest:'storage',rug:'rug'};
 const SHOP_CAT_NAME={lamp:'照明',xmas:'季節',storage:'収納家具',chair:'ソファ'};
-const catOf=x=>x.kind==='shoes'?'shoes-'+x.folder:x.folder?x.folder:(SHOP_IC[x.slot]||x.slot);
+const catOf=x=>x.kind==='shoes'?'shoes':x.folder?x.folder:(SHOP_IC[x.slot]||x.slot);
 function shopCats(pool){
-  const nav=get('shop-cats'), cats=[...new Set(pool.map(catOf))];
+  const nav=get('shop-cats');
+  // every category stays, even with nothing in it yet (owner 12/20: 中身がなくても消さない → Coming soon)
+  const have=[...new Set(pool.map(catOf))], hasC=pool.some(x=>x.folder), hasF=pool.some(x=>x.slot);
+  const INT=['set','wall','floor','view','window','bed','chair','storage','rug','lamp','xmas'];
+  const cats=[...(hasC?['girl','boy','shoes']:[]),...(hasF?[...INT,...have.filter(k=>!INT.includes(k)&&!['girl','boy','shoes'].includes(k))]:[])];
   if(shopCat!=='all'&&!cats.includes(shopCat)) shopCat='all';
   const mk=(k,label,ic)=>{const b=document.createElement('button');b.type='button';b.className='shop-cat';b.title=label;b.setAttribute('aria-label',label);b.setAttribute('aria-pressed',String(k===shopCat));
     if(ic){const i=document.createElement('i');i.className='tab-ic';i.style.setProperty('--ic',window.NyanIC(`ic-${ic}.${['set','spot','chair','xmas','girl','boy','shoes'].includes(ic)?'svg':'png'}`));b.append(i);} else b.textContent=label;
     b.onclick=()=>{shopCat=k;renderShop();};return b;};
   // owner 12/20: ALL, then アバター (女の子・男の子・靴 icons) and インテリア (家具) as two groups split by a line
-  const AV=['girl','boy','shoes-girl','shoes-boy'], av=AV.filter(k=>cats.includes(k)), inn=cats.filter(k=>!AV.includes(k));
+  const AV=['girl','boy','shoes'], av=AV.filter(k=>cats.includes(k)), inn=cats.filter(k=>!AV.includes(k));
   const grp=(cls,label,items)=>{const g=document.createElement('div');g.className='shop-grp '+cls;const t=document.createElement('small');t.textContent=label;g.append(t,...items);return g;};
   const sep=()=>{const d=document.createElement('span');d.className='shop-sep';return d;};
-  // 靴 is per gender (owner 12/20 「女の子は女の子マーク…男の子は男の子マーク」): two shoe buttons, each with a small girl/boy badge
-  const shoeB=f=>{const b=mk('shoes-'+f,f==='girl'?'女の子の靴':'男の子の靴','shoes');const m=document.createElement('i');m.className='tab-ic shoe-mark '+f;m.style.setProperty('--ic',window.NyanIC(`ic-${f}.svg`));b.append(m);return b;};
-  const avB=av.map(k=>k.startsWith('shoes-')?shoeB(k.slice(6)):mk(k,{girl:'女の子',boy:'男の子'}[k],k)), inB=inn.map(k=>mk(k,SHOP_CAT_NAME[k]||(k==='wall'?'壁紙':k==='floor'?'ゆか':ROOM.slots[k]?.label||k),k));
+  const avB=av.map(k=>mk(k,{girl:'女の子',boy:'男の子',shoes:'靴'}[k],k)), inB=inn.map(k=>mk(k,SHOP_CAT_NAME[k]||(k==='wall'?'壁紙':k==='floor'?'ゆか':ROOM.slots[k]?.label||k),k));
   const allB=mk('all','ALL');allB.classList.add('shop-all');
   nav.replaceChildren(allB,...(av.length?[sep(),grp('av','アバター',avB)]:[]),...(inn.length?[sep(),grp('in','インテリア',inB)]:[]));
   nav.hidden=cats.length<2;

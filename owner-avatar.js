@@ -603,7 +603,7 @@
     const shoesOn=look.shoes&&!(look.setup&&setupHasShoes[folder].includes(look.setup));
     const shoes=shoesOn?image(dir+`shoes-${pad(look.shoes)}.webp`):null;
     const shoeIn=null;  // the old boy shoes with an -in mask are gone (boy 草履 12/20 have none)
-    if(!body||!skin||!eyes||((look.browThrough>0||browCol)&&!look.brow&&!look.browY&&!browMask)||(blankFace&&(!usual||!usualSkin))||(look.brow&&!browArt)||(look.mouth&&!lipOn&&!mouthArt)||(lipOn&&!lipArt)||(look.eyes&&!eyeArt)||(look.eyeColor&&!blink&&!irisMask)||(look.front&&!front)||(look.back&&!swim&&!back)||(swim&&!swimHair)||(look.glasses&&!glassArt)||makeArts.some(([im])=>!im)||extras.some(([,im])=>!im)||(look.setup&&!setup)||(look.setup&&!hands)||pieces.some(([,im])=>!im)||(pieces.length&&!hands)||(shoesOn&&!shoes)||(shoesOn&&folder==='boy'&&!shoeIn)) return null;
+    if(!body||!skin||!eyes||((look.browThrough>0||browCol)&&!look.brow&&!look.browY&&!browMask)||(blankFace&&(!usual||!usualSkin))||(look.brow&&!browArt)||(look.mouth&&!lipOn&&!mouthArt)||(lipOn&&!lipArt)||(look.eyes&&!eyeArt)||(look.eyeColor&&!blink&&!irisMask)||(look.front&&!front)||(look.back&&!swim&&!back)||(swim&&!swimHair)||(look.glasses&&!glassArt)||makeArts.some(([im])=>!im)||extras.some(([,im])=>!im)||(look.setup&&!setup)||(look.setup&&!hands)||pieces.some(([,im])=>!im)||(pieces.length&&!hands)||(shoesOn&&!shoes)) return null;
     const stamp=JSON.stringify({...look,hatPos:0,hairaccPos:0})+scale;
     if(cache.has(stamp)) return cache.get(stamp);
     if(!look.brow&&look.browY) browArt=usualFeature(folder,'brow',usual,body);
