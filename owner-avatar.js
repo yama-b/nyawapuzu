@@ -948,6 +948,7 @@
     }
     // finger zoom (zoomable canvases): z times closer, moved by (px,py) art pixels
     canvas.lastLook=look;canvas.lastView=view;
+    if(canvas.frontPreview&&view==='face') y+=Math.min(h*.105,Math.max(0,15-y));
     const zm=canvas.zoom;
     if(zm&&zm.z>1){const cx=x+w/2+zm.px, cy=y+h/2+zm.py;w/=zm.z;h/=zm.z;x=cx-w/2;y=cy-h/2;}
     const k=Math.min(canvas.width/w,canvas.height/h)*margin;
@@ -1224,6 +1225,7 @@
          if(r.width>40&&r.height>40){const w=Math.round(r.width*d), h=Math.round(r.height*d);if(preview.width!==w||preview.height!==h){preview.width=w;preview.height=h;}}}
         editor.dataset.g=look().gender?'boy':'girl';
         const zoom=active==='front'||active==='makeup'||active==='eyes'||active==='brow'||active==='mouth'||active==='glasses'||active==='color'&&colorFocus==='eyes';
+        preview.frontPreview=active==='front';
         render(preview,look(),zoom?'face':'full');
       });
     }
@@ -1451,8 +1453,8 @@
       }else if(['front','back','eyes','brow','mouth','setup','shoes','hairacc','hat','acc','ear','glasses'].includes(active)){
         if(!list[active].length){const p=document.createElement('p');p.className='outfit-status';p.textContent='準備中だよ。もうすぐ追加されるよ！';mount.append(p);}
         else mount.append(optionGrid({front:'前髪',back:'後ろ髪',eyes:'目',brow:'眉毛',mouth:'口',setup:'セットアップ',hairacc:'ヘアアクセ',hat:'帽子',acc:'ネックレス',ear:'ピアス',glasses:'メガネ',top:'トップス',bottom:'ボトムス',outer:'アウター',shoes:'靴'}[active],
-          [...(active==='eyes'?[{name:'いつもの目',value:0}]:active==='brow'?[{name:'いつもの眉',value:0}]:active==='mouth'?[{name:'いつもの口',value:0}]:[{name:'なし',value:0}]),...list[active].map((name,i)=>({name,value:i+1})).filter(item=>!hidden[folder()][active].includes(item.value)&&!(active==='hairacc'&&folder()==='girl'&&retiredGirlHairAcc.has(item.value))).sort((a,b)=>active==='eyes'?(a.value>=26?a.value-100:a.value)-(b.value>=26?b.value-100:b.value):(CLOTH.includes(active)||active==='shoes')&&window.nyanItemRank?window.nyanItemRank(active,folder(),a.value)-window.nyanItemRank(active,folder(),b.value):HAIR_ORDER[folder()]?.[active]?hairRank(folder(),active,a.value)-hairRank(folder(),active,b.value):0)].map(item=>({...item,sample:{...current,illust:false,...(active==='front'||active==='back'||active==='hairacc'||active==='setup'?{hat:0}:{}),/* hair tiles: no hat (owner) */...((active==='top'||active==='bottom')&&item.value?{setup:0}:active==='setup'&&item.value?{top:0,bottom:0}:{}),[active]:item.value}})),
-          current[active],{front:'face',back:'hair',eyes:'eyes',brow:'eyes',mouth:'eyes',glasses:'face',hairacc:'hair',hat:'hair',acc:'face',ear:'face',setup:'full',top:'full',bottom:'full',outer:'full',shoes:'feet'}[active],value=>change({...(active==='setup'&&value?{setup:value,top:0,bottom:0}:(active==='top'||active==='bottom')&&value?{[active]:value,setup:0}:{[active]:value}),...(CLOTH.includes(active)||active==='shoes'?{[active+'Color']:''}:{})},true),CLOTH.includes(active)||active==='shoes'||active==='hat'?active:null));
+          [...(active==='eyes'?[{name:'いつもの目',value:0}]:active==='brow'?[{name:'いつもの眉',value:0}]:active==='mouth'?[{name:'いつもの口',value:0}]:[{name:'なし',value:0}]),...list[active].map((name,i)=>({name,value:i+1})).filter(item=>!hidden[folder()][active].includes(item.value)&&!(active==='hairacc'&&folder()==='girl'&&retiredGirlHairAcc.has(item.value))).sort((a,b)=>active==='eyes'?(a.value>=26?a.value-100:a.value)-(b.value>=26?b.value-100:b.value):(CLOTH.includes(active)||active==='shoes')&&window.nyanItemRank?window.nyanItemRank(active,folder(),a.value)-window.nyanItemRank(active,folder(),b.value):HAIR_ORDER[folder()]?.[active]?hairRank(folder(),active,a.value)-hairRank(folder(),active,b.value):0)].map(item=>({...item,sample:{...current,illust:false,...(active==='front'||active==='back'||active==='hairacc'||active==='setup'?{hat:0}:{}),...(active==='front'||active==='back'?{hairacc:0}:{}),...((active==='top'||active==='bottom')&&item.value?{setup:0}:active==='setup'&&item.value?{top:0,bottom:0}:{}),[active]:item.value}})),
+          current[active],{front:'hair',back:'hair',eyes:'eyes',brow:'eyes',mouth:'eyes',glasses:'face',hairacc:'hair',hat:'hair',acc:'face',ear:'face',setup:'full',top:'full',bottom:'full',outer:'full',shoes:'feet'}[active],value=>change({...(active==='setup'&&value?{setup:value,top:0,bottom:0}:(active==='top'||active==='bottom')&&value?{[active]:value,setup:0}:{[active]:value}),...(CLOTH.includes(active)||active==='shoes'?{[active+'Color']:''}:{})},true),CLOTH.includes(active)||active==='shoes'||active==='hat'?active:null));
         // colour settings live in each category
         if(active==='front') mount.append(colorControl('髪の色','hairColor',hairPresets),colorControl('毛先の色','tipColor',hairPresets,slider('前髪のグラデーション','frontTipRange',0,100,'前髪にも毛先の色を入れる長さ（0でなし）')),slider('髪から目を見せる','eyeThrough',0,100,'前髪や横の髪で目がかくれるときに使うよ。数字を大きくするほど、髪の上から目とまつ毛がはっきり見えるよ'),slider('髪から眉を見せる','browThrough',0,100,'ふだんは0%がおすすめ。数字を大きくすると、髪の上から眉がうっすら見えるよ'));
         if(active==='back') mount.append(colorControl('髪の色','hairColor',hairPresets),colorControl('毛先の色','tipColor',hairPresets,slider('毛先の範囲','tipRange',5,100,'毛先の色が入る長さ')));
