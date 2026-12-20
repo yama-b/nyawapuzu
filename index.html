@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="f560e40">
+<meta name="nyawa-build" content="ca0ccca">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -5797,18 +5797,25 @@ function renderBoard(){
   if(studio.sort==='odai'&&social.db) get('board-note').innerHTML=`<b class="odai-title">今週のお題「${od.t}」</b>あと${odaiDaysLeft()}日。♡の多い1〜3位にごほうび！`+(list.length?'':'<br>写真館の「みんなのコーデに飾る」で「今週のお題に参加」を選んでね。');
   const odRank=studio.sort==='odai'?odaiRanking(od.k):[];
   const myLikes=social.likes.get(social.me)||{};
+  // Reuse visible photos across likes, live updates and ranking changes.
+  const photos=new Map(Array.from(grid.querySelectorAll('.board-pic,.board-room'),el=>[el.photoKey,el]));
   grid.replaceChildren(...list.map(c=>{
     const card=document.createElement('div');card.className='board-card';
     const isRoom=c.kind==='room';
-    const pic=document.createElement('div');pic.className=isRoom?'room board-room':'board-pic';
-    if(isRoom){card.classList.add('is-room');renderRoom(pic,c.room,c.look,c.pet);pic.onclick=()=>openRoomZoom(c.room,c.look,c.pet);}
-    else{
-    const bgc=document.createElement('canvas');bgc.width=200;bgc.height=255;bgc.className='board-bg';
-    {const g=bgc.getContext('2d');g.fillStyle='#eaf4ff';g.fillRect(0,0,200,255);drawStudioBg(g,200,255,c.bg==='room'?'aqua':c.bg);}
-    const av=document.createElement('canvas');av.width=600;av.height=765;av.className='board-av';paintSoon(av,c.look,'full');
-    pic.append(bgc,av);
-    if(c.pet){const pc=document.createElement('canvas');pc.className='board-petpic';drawRibbonPet(pc,petOf(c.pet));pic.append(pc);}
-    pic.onclick=()=>openAvatarZoom(c.look,social.owners.get(c.owner)?.room||player.room,c.pet||'');}
+    const photoKey=JSON.stringify([c.owner,c.id,isRoom,c.look,c.pet,isRoom?c.room:c.bg]);
+    const pic=photos.get(photoKey)||document.createElement('div');
+    if(isRoom) card.classList.add('is-room');
+    if(!photos.delete(photoKey)){
+      pic.photoKey=photoKey;pic.className=isRoom?'room board-room':'board-pic';
+      if(isRoom){renderRoom(pic,c.room,c.look,c.pet);pic.onclick=()=>openRoomZoom(c.room,c.look,c.pet);}
+      else{
+      const bgc=document.createElement('canvas');bgc.width=200;bgc.height=255;bgc.className='board-bg';
+      {const g=bgc.getContext('2d');g.fillStyle='#eaf4ff';g.fillRect(0,0,200,255);drawStudioBg(g,200,255,c.bg==='room'?'aqua':c.bg);}
+      const av=document.createElement('canvas');av.width=600;av.height=765;av.className='board-av';paintSoon(av,c.look,'full');
+      pic.append(bgc,av);
+      if(c.pet){const pc=document.createElement('canvas');pc.className='board-petpic';drawRibbonPet(pc,petOf(c.pet));pic.append(pc);}
+      pic.onclick=()=>openAvatarZoom(c.look,social.owners.get(c.owner)?.room||player.room,c.pet||'');}
+    }
     const tag=document.createElement('span');tag.className='board-tag';tag.textContent=isRoom?'お部屋':c.odai?'お題・'+String(c.odaiT||'').slice(0,12):(c.sample?'お手本・':'')+(COORD_TAGS.includes(c.tag)?c.tag:'コーデ');if(c.odai) tag.classList.add('is-odai');if(c.sample) tag.classList.add('is-sample');
     const who=document.createElement('button');who.type='button';who.className='board-who';who.textContent=String(c.name).slice(0,20);
     if(c.sample){who.disabled=true;who.textContent='にゃわパズのお手本';} else who.onclick=()=>openPubCard(c.owner===social.me?'__me':c.owner);
