@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="0fd13b6">
+<meta name="nyawa-build" content="37e37f3">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -2017,7 +2017,7 @@ html body #arrow-pz #ac-close:active{filter:drop-shadow(1px 1px 2px #6a96bd70);t
     <li><i class="ic ic-lock" aria-hidden="true"></i>のものはガチャで手に入るよ（今のガチャに入っていなくて、<b>これからのガチャ</b>で出るものもあるよ）。持っていない家具も<b>試し置き</b>して見られるけど、保存はできないよ。変えたらお部屋の下の<b>保存</b>を押してね。</li>
   </ol></details>
   <details class="how-to"><summary><span class="gd-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8h17v4h-17z M5 12v8h14v-8 M12 8v12 M12 8C10.5 4.5 7 4.5 7 6.5S10 8 12 8z M12 8c1.5-3.5 5-3.5 5-1.5S14 8 12 8z"/></svg></span><span class="gd-t"><b>ガチャ・ショップ</b><small>服や家具を集めよう</small></span><i class="gd-chev" aria-hidden="true"></i></summary><ol>
-    <li><b>ショップ</b>：お散歩マップの<b>ショップ</b>や、着せ替えの画面の<b><i class="ic ic-bag" aria-hidden="true"></i></b>、ガチャの画面の右上の<b><i class="ic ic-bag" aria-hidden="true"></i></b>から行けるよ。いつもの服・壁紙・床・家具を、<b>コインで1つずつ買える</b>よ。★1は500コイン・★2は1000コイン・★3は3000コイン。<b>ルームセット</b>は★の数にかかわらず<b>3000コイン</b>だよ。タップすると<b>お試し試着・試し置き</b>できるよ。</li>
+    <li><b>ショップ</b>：お散歩マップの<b>ショップ</b>や、着せ替えの画面の<b><i class="ic ic-bag" aria-hidden="true"></i></b>、ガチャの画面の右上の<b><i class="ic ic-bag" aria-hidden="true"></i></b>から行けるよ。いつもの服・壁紙・床・家具を、<b>コインで1つずつ買える</b>よ。セットアップは1000・2000・3000コインのいずれか、ピアスは700コインだよ。ほかの商品は基本的に★1は500コイン・★2は1000コイン・★3は3000コイン。<b>ルームセット</b>は★の数にかかわらず<b>3000コイン</b>だよ。タップすると<b>お試し試着・試し置き</b>できるよ。</li>
     <li>プロフィールの<b>ガチャ</b>ボタンや、お散歩マップのまん中の<b>ガチャマシン</b>から、ガチャのページに行けるよ。みんなのコーデの<b>ガチャへ</b>からも行けるよ。</li>
     <li>ガチャのページでは、上に<b>コイン</b>と<b>ガチャチケット</b>の数、その下に開催中のガチャが並んでいるよ。<b>服ガチャ</b>で服、<b>家具ガチャ</b>で壁紙・床・ルームセット・景色・家具・照明が出るよ。押すとそのガチャのお店に行けるよ。</li>
     <li>ガチャの中で<b>女の子</b>・<b>男の子</b>を選ぶと、その性別の服の<b>残りの数</b>が出るよ。全部集めると<b>「コンプリート！」</b>のお祝いが出るよ。一番下に<b>1回の値段</b>と<b>確率</b>ものっているよ。</li>
@@ -4861,7 +4861,12 @@ get('gacha-hub').addEventListener('close',()=>setTimeout(()=>{if(!document.query
 let drawing=false;
 // ショップ (owner, 12/11): the 定番 clothes and furniture are bought one by one with coins
 const STORE_PRICE={1:500,2:1000,3:3000};   // ★1 400→500 (owner 12/20 「400の価格すべて500から」)
-const priceOf=item=>item.slot==='set'?3000:item.kind==='ear'?500:STORE_PRICE[item.r||1];   // ピアス 500 (owner 12/20)   // ルームセットはいつも3000 (owner 12/12)
+// Shop prices by outfit ID, independent of rarity and display order.
+const SETUP_PRICE={
+  girl:{3:3000,12:1000,13:2000,20:3000,15:1000,16:1000,22:1000,23:1000},
+  boy:{3:3000,26:3000,15:3000,21:1000,27:2000,29:2000,10:1000,11:1000,22:1000,23:1000,28:2000}
+};
+const priceOf=item=>item.slot==='set'?3000:item.kind==='ear'?700:(item.kind==='setup'&&SETUP_PRICE[item.folder]?.[item.v])||STORE_PRICE[item.r||1];
 // owner 12/20: なし = stop the ためし置き, show the player's own room as it is
 function tryOff(){
   tryKey=null;for(const c of get('shop-items').children) c.classList.remove('trying');
