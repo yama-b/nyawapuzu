@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="4dcf772">
+<meta name="nyawa-build" content="cb351fd">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -1917,9 +1917,12 @@ html body #arrow-pz #ac-close:active{filter:drop-shadow(1px 1px 2px #6a96bd70);t
 #shop-cats .shop-grp{padding:2px 5px}
 #shop-cats>.shop-cat{width:44px!important;height:44px!important;min-width:44px!important;padding:0;font-size:12px}
 #shop-cats{padding-block:5px;margin-bottom:4px}
-.shop-dialog[data-store="1"] #shop-draw:has(small){display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:1px!important;font-size:21px!important;line-height:1.12!important;padding-block:2px!important;height:56px!important}
- .shop-dialog[data-store="1"] #shop-draw small{display:block!important;font-size:14px!important;line-height:1.15!important;margin:0!important}
- .shop-dialog[data-store="1"] #shop-draw:has(small)::after{display:none!important}
+.shop-dialog .shop-side .shop-actions{display:flex!important;justify-content:center!important;align-items:center;gap:10px!important;flex-wrap:nowrap}
+.shop-dialog .shop-side .shop-actions :is(#shop-draw,#shop-ticket,button.dye-open){flex:0 0 min(42vw,200px)!important;width:min(42vw,200px)!important;height:48px!important;min-width:0!important;max-width:200px!important;margin:0!important;box-sizing:border-box;padding:0!important}
+.shop-dialog .shop-side .shop-actions #shop-draw{display:flex!important;align-items:center!important;justify-content:center!important;flex-direction:column!important;gap:0!important}
+.shop-dialog .shop-side .shop-actions #shop-draw::after{display:none!important}
+.shop-dialog .shop-side #shop-draw .buy-label{display:flex;flex-direction:column;align-items:center;gap:1px;text-align:center;font-size:19px;line-height:1.1;white-space:nowrap}
+.shop-dialog .shop-side #shop-draw .buy-price{font-size:13px}
 #dye-grid{gap:10px 9px!important;margin:12px 5px 0}
 #dye-grid button{outline:none!important;box-shadow:none!important;min-height:38px;white-space:nowrap}
 #dye-grid button:focus-visible{text-decoration:underline}
@@ -4815,7 +4818,7 @@ function renderShop(){
    else if(shopCat==='girl'||shopCat==='boy'){const gp=pool.filter(x=>x.folder===shopCat&&!x.slot), gl=gp.filter(x=>!x.owned).length;el.hidden=false;el.textContent=gl?`${shopCat==='boy'?'男の子':'女の子'} 残り ${gl} / ${gp.length} 種類`:`${shopCat==='boy'?'男の子':'女の子'}の服 ぜんぶ集めたよ！`;}
    else{el.hidden=true;el.textContent='';}}
   const over=!!shopTheme&&!themeRun(shopTheme);
-  get('shop-draw').disabled=over||!pool.length||coins<GACHA_COST;if(shopKind!=='store') get('shop-draw').innerHTML=`1回引く<small>${GACHA_COST}コイン</small>`;
+  get('shop-draw').disabled=over||!pool.length||coins<GACHA_COST;if(shopKind!=='store') get('shop-draw').innerHTML=`<span class="buy-label">1回引く<span class="buy-price">${GACHA_COST}コイン</span></span>`;
   const tk=prog().tickets, tb=get('shop-ticket');tb.hidden=!tk;tb.setAttribute('aria-label',`チケットで引く（残り${tk}枚）`);tb.innerHTML=`<i class="tk-ic tk-big" aria-hidden="true"></i>で引く<small>残り${tk}枚</small>`;tb.disabled=over||!pool.length;
   const du=prog().dupes;get('shop-dupes').textContent=`ダブり ${du} / ${DUPES_PER_TICKET}`;get('shop-trade').disabled=du<DUPES_PER_TICKET;
   shopCats(pool);
@@ -5069,7 +5072,7 @@ function tryOff(){
 }
 function storeButton(item){
   const b=get('shop-draw'), coins=ownerAvatar.stats().coins, p=priceOf(item);
-  b.innerHTML=item.owned?'もってるよ':`買う<small>${p.toLocaleString('ja-JP')}コイン</small>`;
+  b.innerHTML=item.owned?'もってるよ':`<span class="buy-label">買う<span class="buy-price">${p.toLocaleString('ja-JP')}コイン</span></span>`;
   b.disabled=item.owned||coins<p;
 }
 function buyStoreItem(){
