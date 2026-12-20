@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="306d8d5">
+<meta name="nyawa-build" content="048b767">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -1507,6 +1507,8 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
 .coach{position:fixed;inset:0;z-index:200;background:#24384c8c;animation:coach-in .3s ease both}@keyframes coach-in{from{opacity:0}}.coach-ring{position:fixed;box-sizing:border-box;border:3px dashed #ff9cc4;box-shadow:0 0 0 3px #ffffffcc,0 0 14px #ffd1e4;pointer-events:none;animation:coach-pulse 1.2s ease-in-out infinite}@keyframes coach-pulse{50%{transform:scale(1.08)}}.coach-tag{position:fixed;transform:translateY(-50%);padding:4px 11px;border-radius:999px;background:#fff;color:#d1648f;font-size:13px;font-weight:900;white-space:nowrap;box-shadow:0 2px 8px #0000002e}.coach-tag::after{content:'';position:absolute;top:50%;left:-6px;margin-top:-6px;border:6px solid transparent;border-left:0;border-right-color:#fff}.coach-tag.on-top{transform:translate(-50%,-50%)}.coach-tag.on-top::after{display:none}.coach-tag.to-right::after{left:auto;right:-6px;border-right:0;border-left:6px solid #fff}.coach-note{position:fixed;left:50%;transform:translateX(-50%);margin:0;padding:6px 16px;border-radius:999px;background:#ffffffee;color:#4f8fc0;font-weight:900;font-size:15px;white-space:nowrap}.coach-ok{position:fixed;left:50%;transform:translateX(-50%);min-width:140px}
 .coach-shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 2px}.coach-shot{display:grid;gap:3px;padding:4px;border:0;border-radius:12px;background:#fff;box-shadow:0 0 0 2px #d8eefa;color:#46708f;font-weight:800;font-size:12px;cursor:pointer}.coach-shot span,.coach-big span{display:block;aspect-ratio:300/649;border-radius:8px;background:url(ui/guide-coach.webp?c2) calc(var(--i)*20%) 0/600% 100% no-repeat}.coach-big{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:#24384cb3;cursor:pointer}.coach-big span{height:min(86dvh,calc(92vw * 649 / 300));box-shadow:0 6px 24px #0006}.coach-big small{position:absolute;bottom:max(10px,env(safe-area-inset-bottom));color:#fff;font-weight:800;font-size:13px}.room-option.is-none{justify-content:center;align-items:center}.room-option.is-none .room-option-pic{display:grid;place-items:center;margin:auto}.room-option.is-none .room-option-pic{background:transparent;box-shadow:none}.room-option-pic .none-mark{width:80%;height:auto}#room-tabs .pill{position:relative}.new-dot{position:absolute;top:3px;right:3px;width:9px;height:9px;border-radius:50%;background:#ff4d6d;box-shadow:0 0 0 2px #fff;pointer-events:none}
 /* owner: tickets / coins shown simply at the bottom-left of the picture (icon + number) */
+#shop-dye{display:none}
+.shop-dialog[data-store="1"] #shop-dye{position:absolute;bottom:calc(100% + 5px);left:5px;display:flex;align-items:center;gap:5px;background:#ffffffdc;border-radius:22px;padding:2px 9px;font-size:14px;color:#323445;font-weight:900;white-space:nowrap;pointer-events:none}
 .try-stage .shop-coins.sc-simple{position:absolute;left:6px;bottom:6px;margin:0!important;display:flex;gap:4px;transform:none;max-width:none;justify-content:flex-start;z-index:3}
 .sc-simple .sc-item{display:flex;align-items:center;gap:4px;padding:2px 9px 2px 4px;border:0;border-radius:999px;background:radial-gradient(closest-side,#fffffff2 55%,#ffffff99);box-shadow:none;color:#2f3440;font:inherit;cursor:pointer}
 .sc-simple .sc-item b{font-size:13px;font-weight:900;line-height:1}
@@ -1903,7 +1905,7 @@ html body #arrow-pz #ac-close:active{filter:drop-shadow(1px 1px 2px #6a96bd70);t
   <div class="gd-card gd-first">
   <img class="guide-first" src="ui/first-steps.webp" width="900" height="442" alt="はじめての方へ　1. パズルで遊んでコインをためよう　2. コインでガチャを回して、服や家具をゲット　3. 着せ替えやお部屋を、好きなように飾ろう">
   <p class="guide-tut">初めて遊ぶときは、ホーム画面に<b>はじめての案内</b>（3ステップ）が出るよ。パズルをクリア → ガチャを回す → 着せ替えで保存、の順にやってみてね。できるとコインがもらえるよ（1回だけ）。</p>
-  <p class="guide-tut"><b>染色チケット</b>　虹色のしずくが付いた服と靴はショップで別々に買えます。購入時は白。9色の試着は無料です。着せ替えで対象品を選び「染色」から決定すると、1点につき1枚使います。元に戻す時も1枚必要です。色は脱いでも残ります。初回と連続ログイン30日ごとに2枚ずつ、最大10枚まで受け取れます。9枚なら1枚、10枚なら受け取れません。ログインが途切れると次は1日目からです。</p>
+  <p class="guide-tut"><b>染色チケット</b>　虹色のしずくが付いた服と靴はショップで別々に買えます。残り枚数はショップ左下のコインの上に表示されます。購入時は白。9色の試着は無料です。着せ替えで対象品を選び「染色」から決定すると、1点につき1枚使います。元に戻す時も1枚必要です。色は脱いでも残ります。初回と連続ログイン30日ごとに2枚ずつ、最大10枚まで受け取れます。9枚なら1枚、10枚なら受け取れません。ログインが途切れると次は1日目からです。</p>
   <button class="gd-replay" id="tut-replay" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17z M10 8.5v7l5.5-3.5z"/></svg>はじめての案内をもう一度見る</button>
   </div>
   <h3 class="gd-sec">にゃわパズでできること</h3><p class="gd-sec-note">気になる項目をタップしてね。</p>
@@ -2382,7 +2384,7 @@ html body #arrow-pz #ac-close:active{filter:drop-shadow(1px 1px 2px #6a96bd70);t
     <div class="try-stage" id="try-stage"><canvas id="try-canvas" width="840" height="900" role="img" aria-label="お試し試着"></canvas><div class="room try-room" id="try-room"></div><span class="try-tag" id="try-tag" hidden><i class="ic ic-dress" aria-hidden="true"></i>お試し試着中<br>2本指で拡大</span><button type="button" class="try-prof try-off" id="try-off" aria-label="試し置きをやめる" hidden><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6.5 17.5 17.5 6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></i>なし</button><button type="button" class="try-prof" id="try-prof" aria-label="プロフィール" onclick="window.nyanJump('profile')"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.4" y="5" width="19.2" height="14" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="5.4" y="8.2" width="6.4" height="7.6" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8.6" cy="10.9" r="1.35" fill="currentColor"/><path d="M6.4 15.1c.3-1.4 1.1-2.1 2.2-2.1s1.9.7 2.2 2.1z" fill="currentColor"/><path d="M14.2 10.2h4.6M14.2 13.6h4.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></i></button><button type="button" class="try-prof try-shop" id="try-shop" aria-label="ショップ" onclick="window.nyanJump('store')"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.6 9.2h18.8l-.8 9.9a1.6 1.6 0 0 1-1.6 1.5H5a1.6 1.6 0 0 1-1.6-1.5z" fill="currentColor"/><path d="M8.6 11.2V7.6a3.4 3.4 0 0 1 6.8 0v3.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="8.6" cy="11.8" r="1.1" fill="#fff"/><circle cx="15.4" cy="11.8" r="1.1" fill="#fff"/></svg></i></button><button type="button" id="try-reset" hidden>↶ 元の服に戻す</button><button type="button" class="try-hat" id="try-hat" hidden><i class="ic ic-hat" aria-hidden="true"></i>帽子を動かす</button></div>
     <div class="gacha-machine" id="gacha-machine" aria-hidden="true"><img class="gm-art" id="gm-art" src="gacha-machine-pink.webp" alt="" width="520" height="494"><div class="gm-capsule" id="gm-capsule"></div></div>
     <div class="shop-side">
-      <p class="shop-coins sc-simple"><span class="sc-item shop-tickets" aria-label="チケット"><i class="tk-ic" aria-hidden="true"></i><b id="shop-tickets">0</b></span><button type="button" class="sc-item" id="shop-coins-btn" aria-label="コインショップを開く"><i class="coin-ic" aria-hidden="true"></i><b id="shop-coins">0</b></button><button type="button" class="sc-item sc-rates" id="shop-rates-btn" aria-label="ガチャの確率を見る">確率</button></p>
+      <p class="shop-coins sc-simple"><span id="shop-dye"><img class="dye-mark" src="ui/dye.svg" alt="染色チケット"><b id="shop-dye-count">0枚</b></span><span class="sc-item shop-tickets" aria-label="チケット"><i class="tk-ic" aria-hidden="true"></i><b id="shop-tickets">0</b></span><button type="button" class="sc-item" id="shop-coins-btn" aria-label="コインショップを開く"><i class="coin-ic" aria-hidden="true"></i><b id="shop-coins">0</b></button><button type="button" class="sc-item sc-rates" id="shop-rates-btn" aria-label="ガチャの確率を見る">確率</button></p>
       <div class="shop-actions"><button class="primary" id="shop-draw" type="button">1回引く<small>300コイン</small></button>
       <button class="pill shop-ticket" id="shop-ticket" type="button" hidden></button></div>
       <p class="shop-left" id="shop-left"></p>
@@ -4750,7 +4752,12 @@ function prizePic(item){
   paint();
   box.append(c);return box;
 }
+function updateShopDye(){
+  if(shopKind==='store'&&shop.open) get('shop-dye-count').textContent=(prog().dye?.count??0)+'枚';
+}
+document.addEventListener('nyan:data-changed',updateShopDye);
 function renderShop(){
+  updateShopDye();
   get('shop-title').textContent=shopKind==='store'?'ショップ':shopKind==='mixed'?shopTheme.title:shopTheme||shopKind==='clothes'?kindLabel(shopKind):shopSub==='room'?'壁紙・床':'家具ガチャ';
   {const u=get('shop-until'), run=shopTheme&&themeRun(shopTheme);
    u.className='shop-until'+(shopTheme?' limited':'')+(run&&daysLeft(run.end)<=14?' soon':'');
