@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="eb49862">
+<meta name="nyawa-build" content="e49c164">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -1756,6 +1756,8 @@ html body #arrow-pz #ac-close:active{filter:drop-shadow(1px 1px 2px #6a96bd70);t
 .board-card{position:relative}.odai-medal{position:absolute;z-index:3;left:6px;top:6px;padding:2px 9px;border-radius:999px;font-style:normal;font-size:11px;font-weight:900;color:#fff;background:linear-gradient(#ffd66b,#e7a72e);box-shadow:0 0 0 2px #fff,2px 3px 3px #6a96bd70}
 .odai-medal.m2{background:linear-gradient(#e3ebf3,#a9b8c8)}.odai-medal.m3{background:linear-gradient(#f3c9a5,#c98a5a)}
 </style>
+<style id="hub-no-count">/* owner 12/20: no 残り / コンプリート on the ガチャ page (tiles, hero pills, banners, card status) */
+#gacha-hub .gh-tile>small,#gacha-hub .gh-hero-foot,.gb-got,#gacha-hub .gh-feat button.gh-feat-info{display:none!important}</style>
 </head>
 <body data-screen="home">
 <div class="team-splash" id="team-splash" role="img" aria-label="ちょむGAMES"><div class="ts-box"><div class="ts-halo"></div><span class="ts-spark">✦</span><span class="ts-spark">✦</span><span class="ts-spark">✧</span><span class="ts-spark">✦</span><img src="ui/chomu-logo.webp" width="527" height="608" alt="ちょむゲ"><p>PRESENTS</p></div></div>
@@ -2018,7 +2020,7 @@ html body #arrow-pz #ac-close:active{filter:drop-shadow(1px 1px 2px #6a96bd70);t
     <li><b>ショップ</b>：お散歩マップの<b>ショップ</b>や、着せ替えの画面の<b><i class="ic ic-bag" aria-hidden="true"></i></b>、ガチャの画面の右上の<b><i class="ic ic-bag" aria-hidden="true"></i></b>から行けるよ。いつもの服・壁紙・床・家具を、<b>コインで1つずつ買える</b>よ。★1は400コイン・★2は1000コイン・★3は3000コイン。<b>ルームセット</b>は★の数にかかわらず<b>3000コイン</b>だよ。タップすると<b>お試し試着・試し置き</b>できるよ。</li>
     <li>プロフィールの<b>ガチャ</b>ボタンや、お散歩マップのまん中の<b>ガチャマシン</b>から、ガチャのページに行けるよ。みんなのコーデの<b>ガチャへ</b>からも行けるよ。</li>
     <li>ガチャのページでは、上に<b>コイン</b>と<b>ガチャチケット</b>の数、その下に開催中のガチャが並んでいるよ。<b>服ガチャ</b>で服、<b>家具ガチャ</b>で壁紙・床・ルームセット・景色・家具・照明が出るよ。押すとそのガチャのお店に行けるよ。</li>
-    <li>それぞれのガチャに<b>残りの数</b>が出るよ。全部集めると<b>「コンプリート！」</b>になるよ。<b>すべて／未コンプ／コンプ済み</b>のタブで見たいガチャだけ選べるよ。一番下に<b>1回の値段</b>と<b>確率</b>ものっているよ。</li>
+    <li>ガチャの中で<b>女の子</b>・<b>男の子</b>を選ぶと、その性別の服の<b>残りの数</b>が出るよ。全部集めると<b>「コンプリート！」</b>のお祝いが出るよ。一番下に<b>1回の値段</b>と<b>確率</b>ものっているよ。</li>
     <li><b>期間限定ガチャ</b>：テーマごとに<b>服ガチャ</b>と<b>家具ガチャ</b>があって、それぞれ<b>8〜10種類</b>くらい入っているよ。<b>毎月15日</b>に新しいテーマが出るよ。季節のテーマは1ヶ月早めに出るよ（クリスマスは11月、お正月は12月）。新しいテーマが<b>一番上</b>で、いつも3テーマ並んでいるよ。期間は出てから<b>2ヶ月後の14日 23:59</b>まで（12月15日に出たら2月14日まで）。バナーに<b>いつまでか</b>と<b>あと何日</b>が出るよ。終わりが近いと「もうすぐ終わり！」になるよ。</li>
     <li>ときどき<b>特別なガチャ</b>が出るよ。一番上に並ぶよ。<b>クリスマス特別ガチャ</b>（12月25日まで）は、<b>服も家具も1つのガチャ</b>から出るよ。サンタのコーデには<b>おそろいの帽子</b>がおまけでついてくるよ（ダブりも出るよ）。家具は、クリスマスの<b>外の景色</b>・<b>ツリー</b>・<b>雪だるま</b>・<b>プレゼントの山</b>だよ。<b>★3はクリスマスの外の景色2つだけ</b>だよ。模様替えの「季節」のところで置けるよ。</li>
     <li>期間限定ガチャの中には、出た服に<b>おそろいの髪飾り</b>（かんざしなど）がおまけでつくものもあるよ。ヘアアクセから着けられるよ。</li>
@@ -2031,7 +2033,7 @@ html body #arrow-pz #ac-close:active{filter:drop-shadow(1px 1px 2px #6a96bd70);t
     <li>カプセルは3種類。<b>ピンク＝★3 超レア</b>、<b>水色＝★2 レア</b>、<b>黄色＝★1 普通</b>だよ。出る確率は、どのガチャも★3 10%・★2 20%・★1 70%。ラインナップで、どれが何★かわかるよ。</li>
     <li>ガチャのお店の左下（コインの隣）の<b>「確率」</b>を押すと、そのガチャのレア度ごとの確率と、<b>1つずつの確率</b>が見られるよ。</li>
     <li>出るものは、もう持っているものも同じ確率で選ばれるよ。持っているものが出たら<b>ダブり</b>だよ。集めるほどダブりが出やすくなって、全部集めたあとはダブりだけが出るよ。バナーとラインナップで集めた数がわかるよ。ラインナップでは、持っているものに<b>×2</b>のように<b>何個持っているか</b>が出るよ（ダブりをチケットに交換すると減るよ）。</li>
-    <li>そのガチャの最後の1種類が出て<b>全部そろう</b>と、<b>コンプリート！</b>のお祝いが出るよ。バナーにも「コンプリート！」と出るよ。</li>
+    <li>そのガチャの最後の1種類が出て<b>全部そろう</b>と、<b>コンプリート！</b>のお祝いが出るよ。</li>
     <li>ガチャの結果画面の<b>もう1回まわす</b>で、そのまま続けて引けるよ（チケットで引いたときは、チケットがあるあいだはチケットを使うよ）。</li>
     <li>ガチャのページの<b><i class="ic ic-ticket" aria-hidden="true"></i>チケット</b>を押すと、残りのチケットとダブりの数が見られるよ。ダブりが<b>5こ</b>たまると、そこの<b>チケットと交換</b>ボタンでガチャチケット1枚にできるよ。ダブりは全部のガチャの合計で数えるよ。</li>
   </ol></details>
@@ -4647,7 +4649,11 @@ function renderShop(){
   {const r=get('shop-rates');r.dataset.orig??=r.innerHTML;r.innerHTML=shopTheme?.bonus?r.dataset.orig+'・'+(Object.values(shopTheme.bonus)[0].includes('-hat-')?IC('gift')+'おそろいの帽子つき':IC('gift')+'おそろいの髪飾りつき'):r.dataset.orig;}
   const pool=shopPool(), left=pool.filter(x=>!x.owned).length, coins=ownerAvatar.stats().coins;
   get('shop-coins').textContent=coins.toLocaleString('ja-JP');get('shop-tickets').textContent=prog().tickets;
-  get('shop-left').textContent=shopKind==='store'?`もってる ${pool.length-left} / ${pool.length} 種類`:left?`残り ${left} / ${pool.length} 種類`:'ぜんぶ集めたよ!（ここからはダブりが出るよ）';
+  // ガチャ: 残り only while a gender category is picked, counting that gender's clothes (owner 12/20); ALL / furniture tabs show none
+  {const el=get('shop-left');
+   if(shopKind==='store'){el.hidden=false;el.textContent=`もってる ${pool.length-left} / ${pool.length} 種類`;}
+   else if(shopCat==='girl'||shopCat==='boy'){const gp=pool.filter(x=>x.folder===shopCat&&!x.slot), gl=gp.filter(x=>!x.owned).length;el.hidden=false;el.textContent=gl?`${shopCat==='boy'?'男の子':'女の子'} 残り ${gl} / ${gp.length} 種類`:`${shopCat==='boy'?'男の子':'女の子'}の服 ぜんぶ集めたよ！`;}
+   else{el.hidden=true;el.textContent='';}}
   const over=!!shopTheme&&!themeRun(shopTheme);
   get('shop-draw').disabled=over||!pool.length||coins<GACHA_COST;if(shopKind!=='store') get('shop-draw').innerHTML=`1回引く<small>${GACHA_COST}コイン</small>`;
   const tk=prog().tickets, tb=get('shop-ticket');tb.hidden=!tk;tb.setAttribute('aria-label',`チケットで引く（残り${tk}枚）`);tb.innerHTML=`<i class="tk-ic tk-big" aria-hidden="true"></i>で引く<small>残り${tk}枚</small>`;tb.disabled=over||!pool.length;
