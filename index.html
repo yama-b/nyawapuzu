@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="e3c33b1">
+<meta name="nyawa-build" content="21f3dc5">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -4557,16 +4557,20 @@ const BASIC_FURN=new Set(['wall-7','wall-16','floor-7','floor-8','view-13','view
   'bed-8','sofa-15','shelf-8','shelf-7','rug-7','rug-12','ceil-2','ceil-6','ceil-8','lamp-2','lamp-4','lamp-9',
   'bed-13','bed-14','bed-19','bed-20','sofa-3','sofa-4','sofa-5','sofa-8','sofa-11','sofa-12','sofa-13','desk-2','desk-5','shelf-2','shelf-5','chest-2','chest-5',
   'rug-4','rug-6','rug-8','rug-10','ceil-11','ceil-12','ceil-13','ceil-15','lamp-11','lamp-12','lamp-14','lamp-17','lamp-19']);
-SHOP_FURN=BASIC_FURN;
+// Owner 12/20 「今後振り分ける予定だった家具、セットはすべてショップに」: every furniture piece that is not in a gacha theme
+// (incl. drafts バレンタイン/ホワイトデー/春のお茶会 and the past ones, which stay out) is sold in the ショップ now. No more とっておき.
+SHOP_FURN={has:k=>!LIMITED_KEYS.has(k)&&!/^(girl|boy)-/.test(k)};
 const furnKey=key=>key.replace(/^window[23]-/,'window-');
 function isStocked(key){
   const m=/^([a-z]+\d?)-(\d+)$/.exec(key);if(!m) return false;
   const k=furnKey(key), slot=k.split('-')[0], i=+m[2];
   if(i<=(slot==='wall'||slot==='floor'?3:slot==='tree'||slot==='xdeco'||slot==='kotatsu'||slot==='table'||slot==='petbed'?0:1)) return false;
-  return !BASIC_FURN.has(k)&&!LIMITED_KEYS.has(k);
+  return false;  // no とっておき any more (owner 12/20): everything not in a theme is in the shop
 }
 // take とっておき pieces back and put the room back to defaults where one was placed; own what else is placed
 function stockSweep(){
+  // pieces taken back as とっておき before are given back (they are shop items now)
+  if(player.stashed?.length){for(const k of player.stashed) if(!player.owned.furniture.includes(k)) player.owned.furniture.push(k);player.stashed=[];saveProfile();}
   const keep=[], gone=new Set(player.stashed||[]);
   for(const k of player.owned.furniture) (isStocked(k)?gone.add(k):keep.push(k));
   let changed=keep.length!==player.owned.furniture.length;
@@ -4584,7 +4588,7 @@ const untilText=end=>`${end.getMonth()+1}月${end.getDate()}日まで`;
 const gachaName=()=>shopKind==='mixed'?shopTheme.title:(shopTheme?`${shopTheme.title}`:'定番')+' '+kindLabel(shopKind,shopTheme?null:shopSub);
 const CLOTHES_NAMES={girl:{hat:[],setup:[null,null,'さくら振袖',null,null,null,'ゴシックニット',null,'みずいろフリル','モノトーンジャケット','ブラックタイ','モノクロメイド','モノクロ和ゴシック','ゴシックウィング','ブラックリボン','しろくろフリル','ブラックセーラー','ゴシックケープ','ブルーロリィタ','ピンクフリル','ラベンダーケープ','ミントフリル','レモンフリル',null,null,null,null,null,'レッドサンタ','スノーサンタ','ブルーサンタ','ピンクサンタ','クリームサンタ','あか晴れ着','みずいろ晴れ着','さくら晴れ着','レモン晴れ着','ふじいろ晴れ着','星月夜のドレス','月夜のファーケープ','星降るゴシックドレス'],top:[],bottom:[],outer:[],shoes:['ゴシックニットの靴', 'みずいろフリルの靴', 'モノトーンジャケットの靴', 'ブラックタイの靴', 'モノクロメイドの靴', 'モノクロ和ゴシックの靴', 'ゴシックウィングの靴', 'ブラックリボンの靴', 'しろくろフリルの靴', 'ブラックセーラーの靴', 'ゴシックケープの靴', 'ブルーロリィタの靴', 'ピンクフリルの靴', 'ラベンダーケープの靴', 'ミントフリルの靴', 'レモンフリルの靴', null, 'うさぎのもこもこの靴', 'みずいろセーラーフリルの靴', null, 'ゆめいろファーリボンの靴', 'レッドサンタの靴', 'スノーサンタの靴', 'ブルーサンタの靴', 'ピンクサンタの靴', 'クリームサンタの靴', 'あか晴れ着の草履', 'みずいろ晴れ着の草履', 'さくら晴れ着の草履', 'レモン晴れ着の草履', 'ふじいろ晴れ着の草履', '星降るゴシックドレスの靴']},boy:{hat:[null,null,null,null,null,null,'星月夜の白シルクハット','星月夜の紫シルクハット','月夜のファーぼうし'],setup:[null,null,'むらさきの袴',null,null,null,'テックジャケット',null,null,'ストリートパーカー','ハーネスシャツ','カーディガン制服',null,'ゴシックコート','黒い袴','白いロングコート','ブラックパーカー','ライダース','白いケープ','ホーリーケープ','ラベンダーパーカー','ミントカーディガン','ピンクストライプ','ブルーロングコート','ホワイトファーコート','ラベンダーフリル','みずいろリボンコート','クリームロングコート','セーラーマリン','レッドサンタ','スノーサンタ','ブルーサンタ','ピンクサンタ','クリームサンタ','しろ羽織袴','みずいろ羽織袴','さくら羽織袴','ふじいろ羽織袴','くろ羽織袴','星月夜の白コート','星月夜の紫コート','月夜のファーコート'],top:[],bottom:[],outer:[],shoes:['草履（くろ）','草履（しろ）','草履（みずいろ）','草履（さくら）','草履（ふじいろ）','草履（はいいろ）']}};
 function shopPool(){
-  const keep=x=>shopTheme?shopTheme.clothes.concat(shopTheme.furniture).includes(x.key):!LIMITED_KEYS.has(x.key)&&!SHOE_LIMITED.has(x.key)&&(!x.slot||BASIC_FURN.has(x.key))&&(!shopSub||!x.slot||ROOM_SLOTS.includes(x.slot)===(shopSub==='room'));
+  const keep=x=>shopTheme?shopTheme.clothes.concat(shopTheme.furniture).includes(x.key):!LIMITED_KEYS.has(x.key)&&!SHOE_LIMITED.has(x.key)&&(!x.slot||SHOP_FURN.has(furnKey(x.key)))&&(!shopSub||!x.slot||ROOM_SLOTS.includes(x.slot)===(shopSub==='room'));
   return shopPoolAll().filter(keep);
 }
 function shopPoolAll(){
@@ -8039,7 +8043,9 @@ dialog#gender-pick .gender-note{margin:14px 0 0!important;padding-top:9px;backgr
 #owner-card .card-pubopen .cpo-ic{width:34px!important;height:34px!important;color:#e2a6c2!important}
 /* owner 12/19 「リンク先に飛べるボタンの下にドロップシャドウ…下と右側にずらした感じで」 (profile tool buttons + みんなに見えるカード) */
 #owner-card .card-tools .tool-simple,#owner-card .card-pubopen{box-shadow:3px 4px 3px #6a96bd70!important}
-#open-walk.img-btn{filter:drop-shadow(3px 4px 3px #6a96bd70)}
+/* お散歩: shadow as a box-shadow with the art's own round corners (filter drop-shadow got cut on iPhone/iPad, owner 12/20) */
+#open-walk.img-btn,#owner-card #open-walk.img-btn{filter:none!important;border-radius:13.3%/21.9%!important;box-shadow:3px 4px 3px #6a96bd70!important}
+#open-walk.img-btn:active,#owner-card #open-walk.img-btn:active{filter:none!important;box-shadow:1px 1px 2px #6a96bd70!important}
 .dlg-nav .nav-gacha{filter:drop-shadow(3px 4px 3px #6a96bd70)!important}.dlg-nav .nav-gacha:active{transform:translate(1px,2px);filter:drop-shadow(1px 1px 2px #6a96bd70)!important}
 /* owner 12/19 「他のページも、別リンクに飛べるバナーには影つけて。丸いボタンも」: same tight down-right shadow (#6a96bd70) everywhere */
 .dlg-nav .nav-back,.dlg-nav .nav-top,#close-profile,#home-promo,#walk-gacha,.welcome-tools .home-tool{filter:drop-shadow(3px 4px 3px #6a96bd70)!important}
