@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="cfde5f3">
+<meta name="nyawa-build" content="f131a69">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -1737,6 +1737,8 @@ html body #arrow-pz #ac-close:active{filter:drop-shadow(1px 1px 2px #6a96bd70);t
 
 /* owner 12/20 「ショップに試し置きした後に、なしボタンもしくは戻るボタン」: ⊘ なし under the profile button puts the room back without the trial piece */
 #shop .try-off{top:132px}#shop .try-off[hidden]{display:none}
+/* owner 12/20 「お散歩のボタンの下の影が切れてる」 (iPad Safari clipped the drop shadow at the box bottom): extra room under the button, layout unchanged */
+#owner-card .card-hero,#owner-card .card-hero .card-name{padding-bottom:12px!important;margin-bottom:-12px!important}
 </style>
 </head>
 <body data-screen="home">
