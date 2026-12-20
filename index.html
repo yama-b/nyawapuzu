@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="c5c7838">
+<meta name="nyawa-build" content="56bff27">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -1508,7 +1508,11 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
 .coach-shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 2px}.coach-shot{display:grid;gap:3px;padding:4px;border:0;border-radius:12px;background:#fff;box-shadow:0 0 0 2px #d8eefa;color:#46708f;font-weight:800;font-size:12px;cursor:pointer}.coach-shot span,.coach-big span{display:block;aspect-ratio:300/649;border-radius:8px;background:url(ui/guide-coach.webp?c2) calc(var(--i)*20%) 0/600% 100% no-repeat}.coach-big{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:#24384cb3;cursor:pointer}.coach-big span{height:min(86dvh,calc(92vw * 649 / 300));box-shadow:0 6px 24px #0006}.coach-big small{position:absolute;bottom:max(10px,env(safe-area-inset-bottom));color:#fff;font-weight:800;font-size:13px}.room-option.is-none{justify-content:center;align-items:center}.room-option.is-none .room-option-pic{display:grid;place-items:center;margin:auto}.room-option.is-none .room-option-pic{background:transparent;box-shadow:none}.room-option-pic .none-mark{width:80%;height:auto}#room-tabs .pill{position:relative}.new-dot{position:absolute;top:3px;right:3px;width:9px;height:9px;border-radius:50%;background:#ff4d6d;box-shadow:0 0 0 2px #fff;pointer-events:none}
 /* owner: tickets / coins shown simply at the bottom-left of the picture (icon + number) */
 #shop-dye{display:none}
-.shop-dialog[data-store="1"] #shop-dye{position:absolute;bottom:calc(100% + 5px);left:5px;display:flex;align-items:center;gap:5px;background:#ffffffdc;border-radius:22px;padding:2px 9px;font-size:14px;color:#323445;font-weight:900;white-space:nowrap;pointer-events:none}
+.shop-dialog[data-store="1"] .try-stage .shop-coins.sc-simple{display:grid;grid-template-columns:auto;gap:5px;left:11px}
+.shop-dialog[data-store="1"] #shop-dye{position:static;order:2;pointer-events:none}
+.shop-dialog[data-store="1"] :is(#shop-dye,#shop-coins-btn){display:grid;grid-template-columns:32px auto;align-items:center;justify-items:center;justify-content:start;gap:4px;padding:2px 7px;background:#ffffffdc;border-radius:22px;min-width:78px;height:26px;box-sizing:border-box;font-size:14px;font-weight:900;color:#323445;white-space:nowrap}
+.shop-dialog[data-store="1"] #shop-coins-btn .coin-ic{width:21px;height:21px}
+.shop-dialog[data-store="1"] #shop-coins{font-size:14px}
 .try-stage .shop-coins.sc-simple{position:absolute;left:6px;bottom:6px;margin:0!important;display:flex;gap:4px;transform:none;max-width:none;justify-content:flex-start;z-index:3}
 .sc-simple .sc-item{display:flex;align-items:center;gap:4px;padding:2px 9px 2px 4px;border:0;border-radius:999px;background:radial-gradient(closest-side,#fffffff2 55%,#ffffff99);box-shadow:none;color:#2f3440;font:inherit;cursor:pointer}
 .sc-simple .sc-item b{font-size:13px;font-weight:900;line-height:1}
@@ -1884,9 +1888,13 @@ html body #arrow-pz #ac-close:active{filter:drop-shadow(1px 1px 2px #6a96bd70);t
 </dialog>
 <style>
 .dye-mark{width:32px!important;height:22px!important;object-fit:contain;pointer-events:none}
-.shop-item>.dye-mark,#owner-editor .plain>.dye-mark{position:absolute;z-index:3;left:3px;top:23%}
+.shop-item>.dye-mark{position:absolute;z-index:3;right:5px;bottom:18%;width:29px!important;height:20px!important}
+#owner-editor .plain>.dye-mark{position:absolute;z-index:3;left:3px;top:23%}
 .dye-open,#dye-box button{display:flex;align-items:center;justify-content:center;gap:4px;background:white;color:#995075;border:2px solid #f3c4d9;border-radius:18px;font:bold 14px sans-serif;padding:7px}
-#try-stage>.dye-open{position:absolute;bottom:16%;right:4px;z-index:9;font-size:12px}
+.shop-dialog .shop-side .shop-actions:has(.dye-open){display:flex!important;flex-wrap:nowrap;justify-content:center;width:100%;max-width:none;gap:7px}
+.shop-dialog .shop-actions:has(.dye-open) :is(#shop-draw,.dye-open){height:54px;box-sizing:border-box;min-width:0;width:auto;margin:0;padding-inline:4px;border-radius:36px;white-space:nowrap}
+.shop-dialog .shop-actions:has(.dye-open) #shop-draw{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;flex:0 0 min(51vw,270px)}
+.shop-dialog .shop-actions:has(#shop-draw) button.dye-open{flex:0 0 min(34vw,180px);background:linear-gradient(white,#fff1f8);font-size:clamp(12px,3.6vw,14px)}
 #owner-editor .dye-open{margin:3px auto}
 #dye-box{width:min(340px,92vw);max-height:94dvh;overflow:auto;box-sizing:border-box;padding:13px;background:#fff7fb;border:3px solid white;border-radius:24px;text-align:center;color:#526e85;font:bold 14px sans-serif;margin:auto}
 #dye-box::backdrop{background:#44526977}
@@ -1905,7 +1913,7 @@ html body #arrow-pz #ac-close:active{filter:drop-shadow(1px 1px 2px #6a96bd70);t
   <div class="gd-card gd-first">
   <img class="guide-first" src="ui/first-steps.webp" width="900" height="442" alt="はじめての方へ　1. パズルで遊んでコインをためよう　2. コインでガチャを回して、服や家具をゲット　3. 着せ替えやお部屋を、好きなように飾ろう">
   <p class="guide-tut">初めて遊ぶときは、ホーム画面に<b>はじめての案内</b>（3ステップ）が出るよ。パズルをクリア → ガチャを回す → 着せ替えで保存、の順にやってみてね。できるとコインがもらえるよ（1回だけ）。</p>
-  <p class="guide-tut"><b>染色チケット</b>　虹色のしずくが付いた服と靴はショップで別々に買えます。残り枚数はショップ左下のコインの上に表示されます。購入時は白。9色の試着は無料です。着せ替えで対象品を選び「染色」から決定すると、1点につき1枚使います。元に戻す時も1枚必要です。色は脱いでも残ります。初回と連続ログイン30日ごとに2枚ずつ、最大10枚まで受け取れます。9枚なら1枚、10枚なら受け取れません。ログインが途切れると次は1日目からです。</p>
+  <p class="guide-tut"><b>染色チケット</b>　虹色のしずくが付いた服と靴はショップで別々に買えます。残り枚数はショップ左下のコインの下に表示されます。対象商品を選ぶと「買う」の右に「9色を試着」が出ます。購入時は白。9色の試着は無料です。着せ替えで対象品を選び「染色」から決定すると、1点につき1枚使います。元に戻す時も1枚必要です。色は脱いでも残ります。初回と連続ログイン30日ごとに2枚ずつ、最大10枚まで受け取れます。9枚なら1枚、10枚なら受け取れません。ログインが途切れると次は1日目からです。</p>
   <button class="gd-replay" id="tut-replay" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17z M10 8.5v7l5.5-3.5z"/></svg>はじめての案内をもう一度見る</button>
   </div>
   <h3 class="gd-sec">にゃわパズでできること</h3><p class="gd-sec-note">気になる項目をタップしてね。</p>
@@ -4865,7 +4873,7 @@ get('try-reset').onclick=()=>{
   paintSoon(get('try-canvas'),ownerAvatar.look(),'stage');
 };
 function tryOn(item){
-  get('try-stage').querySelector('.dye-open')?.remove();
+  shop.querySelector('.shop-actions .dye-open')?.remove();
   get('try-reset').hidden=!!item.slot||shopKind==='store';
   if(shopKind!=='store'&&!item.slot&&tryKey!==item.key&&get('try-canvas').zoom) resetTryView();
   tryKey=item.key;if(shopKind==='store') storeButton(item);shop.dataset.try=item.slot?'furniture':'clothes';
@@ -4890,7 +4898,7 @@ function tryOn(item){
       Object.assign(look,{setup:g?43:42,setupDye:1,top:0,bottom:0});
     }
     look[item.kind+'Dye']=window.nyanDyeColor(item.key);
-    get('try-stage').append(window.dyeButton(item.key,look));
+    get('shop-draw').after(window.dyeButton(item.key,look));
   }
   {const cv=get('try-canvas'), hb=get('try-hat');
    if(!cv.dataset.wired){cv.dataset.wired=1;
