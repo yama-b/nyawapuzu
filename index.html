@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="b96cf65">
+<meta name="nyawa-build" content="87aa7e4">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -4521,7 +4521,7 @@ const LIMITED_KEYS=new Set(GACHA_THEMES.flatMap(t=>[...t.clothes,...t.furniture]
 // 靴 (owner 12/20): the shoes were cut off the outfits and are their own items (着せ替え・ショップの「靴」).
 // Shoes of an outfit from an announced (期間限定) gacha are not sold: they arrive as a present with the outfit.
 // The first time, everyone gets the shoes of every outfit they already have.
-const SHOE_OF={girl:{7:1,9:2,10:3,11:4,12:5,13:6,14:7,15:8,16:9,17:10,18:11,19:12,20:13,21:14,22:15,23:16,24:17,25:18,26:19,27:20,28:21,29:22,30:23,31:24,32:25,33:26,34:27,35:28,36:29,37:30,38:31,41:32},boy:{}};
+const SHOE_OF={girl:{7:1,9:2,10:3,11:4,12:5,13:6,14:7,15:8,16:9,17:10,18:11,19:12,20:13,21:14,22:15,23:16,25:18,26:19,28:21,29:22,30:23,31:24,32:25,33:26,34:27,35:28,36:29,37:30,38:31,41:32},boy:{}};
 const SHOE_LIMITED=new Set(Object.entries(SHOE_OF).flatMap(([f,m])=>Object.entries(m).filter(([s])=>LIMITED_KEYS.has(`${f}-setup-${s}`)).map(([,n])=>`${f}-shoes-${n}`)));
 window.nyanShoeLimited=(f,n)=>SHOE_LIMITED.has(`${f}-shoes-${n}`);
 function giveShoes(){
@@ -4573,7 +4573,7 @@ stockSweep();
 const daysLeft=end=>Math.max(0,Math.ceil((end-new Date())/864e5));
 const untilText=end=>`${end.getMonth()+1}月${end.getDate()}日まで`;
 const gachaName=()=>shopKind==='mixed'?shopTheme.title:(shopTheme?`${shopTheme.title}`:'定番')+' '+kindLabel(shopKind,shopTheme?null:shopSub);
-const CLOTHES_NAMES={girl:{hat:[],setup:[null,null,'さくら振袖',null,null,null,'ゴシックニット',null,'みずいろフリル','モノトーンジャケット','ブラックタイ','モノクロメイド','モノクロ和ゴシック','ゴシックウィング','ブラックリボン','しろくろフリル','ブラックセーラー','ゴシックケープ','ブルーロリィタ','ピンクフリル','ラベンダーケープ','ミントフリル','レモンフリル',null,null,null,null,null,'レッドサンタ','スノーサンタ','ブルーサンタ','ピンクサンタ','クリームサンタ','あか晴れ着','みずいろ晴れ着','さくら晴れ着','レモン晴れ着','ふじいろ晴れ着','星月夜のドレス','月夜のファーケープ','星降るゴシックドレス'],top:[],bottom:[],outer:[],shoes:['ゴシックニットの靴', 'みずいろフリルの靴', 'モノトーンジャケットの靴', 'ブラックタイの靴', 'モノクロメイドの靴', 'モノクロ和ゴシックの靴', 'ゴシックウィングの靴', 'ブラックリボンの靴', 'しろくろフリルの靴', 'ブラックセーラーの靴', 'ゴシックケープの靴', 'ブルーロリィタの靴', 'ピンクフリルの靴', 'ラベンダーケープの靴', 'ミントフリルの靴', 'レモンフリルの靴', 'すみれハートフリルの靴', 'うさぎのもこもこの靴', 'みずいろセーラーフリルの靴', 'ラベンダーローズフリルの靴', 'ゆめいろファーリボンの靴', 'レッドサンタの靴', 'スノーサンタの靴', 'ブルーサンタの靴', 'ピンクサンタの靴', 'クリームサンタの靴', 'あか晴れ着の草履', 'みずいろ晴れ着の草履', 'さくら晴れ着の草履', 'レモン晴れ着の草履', 'ふじいろ晴れ着の草履', '星降るゴシックドレスの靴']},boy:{hat:[null,null,null,null,null,null,'星月夜の白シルクハット','星月夜の紫シルクハット','月夜のファーぼうし'],setup:[null,null,'むらさきの袴',null,null,null,'テックジャケット',null,null,'ストリートパーカー','ハーネスシャツ','カーディガン制服',null,'ゴシックコート','黒い袴','白いロングコート','ブラックパーカー','ライダース','白いケープ','ホーリーケープ','ラベンダーパーカー','ミントカーディガン','ピンクストライプ','ブルーロングコート','ホワイトファーコート','ラベンダーフリル','みずいろリボンコート','クリームロングコート','セーラーマリン','レッドサンタ','スノーサンタ','ブルーサンタ','ピンクサンタ','クリームサンタ','しろ羽織袴','みずいろ羽織袴','さくら羽織袴','ふじいろ羽織袴','くろ羽織袴','星月夜の白コート','星月夜の紫コート','月夜のファーコート'],top:[],bottom:[],outer:[],shoes:[]}};
+const CLOTHES_NAMES={girl:{hat:[],setup:[null,null,'さくら振袖',null,null,null,'ゴシックニット',null,'みずいろフリル','モノトーンジャケット','ブラックタイ','モノクロメイド','モノクロ和ゴシック','ゴシックウィング','ブラックリボン','しろくろフリル','ブラックセーラー','ゴシックケープ','ブルーロリィタ','ピンクフリル','ラベンダーケープ','ミントフリル','レモンフリル',null,null,null,null,null,'レッドサンタ','スノーサンタ','ブルーサンタ','ピンクサンタ','クリームサンタ','あか晴れ着','みずいろ晴れ着','さくら晴れ着','レモン晴れ着','ふじいろ晴れ着','星月夜のドレス','月夜のファーケープ','星降るゴシックドレス'],top:[],bottom:[],outer:[],shoes:['ゴシックニットの靴', 'みずいろフリルの靴', 'モノトーンジャケットの靴', 'ブラックタイの靴', 'モノクロメイドの靴', 'モノクロ和ゴシックの靴', 'ゴシックウィングの靴', 'ブラックリボンの靴', 'しろくろフリルの靴', 'ブラックセーラーの靴', 'ゴシックケープの靴', 'ブルーロリィタの靴', 'ピンクフリルの靴', 'ラベンダーケープの靴', 'ミントフリルの靴', 'レモンフリルの靴', null, 'うさぎのもこもこの靴', 'みずいろセーラーフリルの靴', null, 'ゆめいろファーリボンの靴', 'レッドサンタの靴', 'スノーサンタの靴', 'ブルーサンタの靴', 'ピンクサンタの靴', 'クリームサンタの靴', 'あか晴れ着の草履', 'みずいろ晴れ着の草履', 'さくら晴れ着の草履', 'レモン晴れ着の草履', 'ふじいろ晴れ着の草履', '星降るゴシックドレスの靴']},boy:{hat:[null,null,null,null,null,null,'星月夜の白シルクハット','星月夜の紫シルクハット','月夜のファーぼうし'],setup:[null,null,'むらさきの袴',null,null,null,'テックジャケット',null,null,'ストリートパーカー','ハーネスシャツ','カーディガン制服',null,'ゴシックコート','黒い袴','白いロングコート','ブラックパーカー','ライダース','白いケープ','ホーリーケープ','ラベンダーパーカー','ミントカーディガン','ピンクストライプ','ブルーロングコート','ホワイトファーコート','ラベンダーフリル','みずいろリボンコート','クリームロングコート','セーラーマリン','レッドサンタ','スノーサンタ','ブルーサンタ','ピンクサンタ','クリームサンタ','しろ羽織袴','みずいろ羽織袴','さくら羽織袴','ふじいろ羽織袴','くろ羽織袴','星月夜の白コート','星月夜の紫コート','月夜のファーコート'],top:[],bottom:[],outer:[],shoes:[]}};
 function shopPool(){
   const keep=x=>shopTheme?shopTheme.clothes.concat(shopTheme.furniture).includes(x.key):!LIMITED_KEYS.has(x.key)&&!SHOE_LIMITED.has(x.key)&&(!x.slot||BASIC_FURN.has(x.key))&&(!shopSub||!x.slot||ROOM_SLOTS.includes(x.slot)===(shopSub==='room'));
   return shopPoolAll().filter(keep);
