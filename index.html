@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="3a446ce">
+<meta name="nyawa-build" content="e31e798">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -2017,7 +2017,7 @@ html body #arrow-pz #ac-close:active{filter:drop-shadow(1px 1px 2px #6a96bd70);t
     <li><i class="ic ic-lock" aria-hidden="true"></i>のものはガチャで手に入るよ（今のガチャに入っていなくて、<b>これからのガチャ</b>で出るものもあるよ）。持っていない家具も<b>試し置き</b>して見られるけど、保存はできないよ。変えたらお部屋の下の<b>保存</b>を押してね。</li>
   </ol></details>
   <details class="how-to"><summary><span class="gd-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8h17v4h-17z M5 12v8h14v-8 M12 8v12 M12 8C10.5 4.5 7 4.5 7 6.5S10 8 12 8z M12 8c1.5-3.5 5-3.5 5-1.5S14 8 12 8z"/></svg></span><span class="gd-t"><b>ガチャ・ショップ</b><small>服や家具を集めよう</small></span><i class="gd-chev" aria-hidden="true"></i></summary><ol>
-    <li><b>ショップ</b>：お散歩マップの<b>ショップ</b>や、着せ替えの画面の<b><i class="ic ic-bag" aria-hidden="true"></i></b>、ガチャの画面の右上の<b><i class="ic ic-bag" aria-hidden="true"></i></b>から行けるよ。いつもの服・壁紙・床・家具を、<b>コインで1つずつ買える</b>よ。セットアップは1000・2000・3000コインのいずれか、ピアスは700コインだよ。ほかの商品は基本的に★1は500コイン・★2は1000コイン・★3は3000コイン。<b>ルームセット</b>は★の数にかかわらず<b>3000コイン</b>だよ。タップすると<b>お試し試着・試し置き</b>できるよ。</li>
+    <li><b>ショップ</b>：お散歩マップの<b>ショップ</b>や、着せ替えの画面の<b><i class="ic ic-bag" aria-hidden="true"></i></b>、ガチャの画面の右上の<b><i class="ic ic-bag" aria-hidden="true"></i></b>から行けるよ。いつもの服・壁紙・床・家具を、<b>コインで1つずつ買える</b>よ。商品は値段の高い順に並んでいるよ。セットアップは1000・2000・3000コインのいずれか、ピアスは700コインだよ。ほかの商品は基本的に★1は500コイン・★2は1000コイン・★3は3000コイン。<b>ルームセット</b>は★の数にかかわらず<b>3000コイン</b>だよ。タップすると<b>お試し試着・試し置き</b>できるよ。</li>
     <li>プロフィールの<b>ガチャ</b>ボタンや、お散歩マップのまん中の<b>ガチャマシン</b>から、ガチャのページに行けるよ。みんなのコーデの<b>ガチャへ</b>からも行けるよ。</li>
     <li>ガチャのページでは、上に<b>コイン</b>と<b>ガチャチケット</b>の数、その下に開催中のガチャが並んでいるよ。<b>服ガチャ</b>で服、<b>家具ガチャ</b>で壁紙・床・ルームセット・景色・家具・照明が出るよ。押すとそのガチャのお店に行けるよ。</li>
     <li>ガチャの中で<b>女の子</b>・<b>男の子</b>を選ぶと、その性別の服の<b>残りの数</b>が出るよ。全部集めると<b>「コンプリート！」</b>のお祝いが出るよ。一番下に<b>1回の値段</b>と<b>確率</b>ものっているよ。</li>
@@ -4661,7 +4661,8 @@ function renderShop(){
   const tk=prog().tickets, tb=get('shop-ticket');tb.hidden=!tk;tb.setAttribute('aria-label',`チケットで引く（残り${tk}枚）`);tb.innerHTML=`<i class="tk-ic tk-big" aria-hidden="true"></i>で引く<small>残り${tk}枚</small>`;tb.disabled=over||!pool.length;
   const du=prog().dupes;get('shop-dupes').textContent=`ダブり ${du} / ${DUPES_PER_TICKET}`;get('shop-trade').disabled=du<DUPES_PER_TICKET;
   shopCats(pool);
-  get('shop-items').replaceChildren(...pool.map((x,i)=>[x,i]).filter(([x])=>shopCat==='all'||catOf(x)===shopCat).sort((p,q)=>q[0].r-p[0].r||p[1]-q[1]).map(([item])=>{
+  get('shop-items').replaceChildren(...pool.map((x,i)=>[x,i]).filter(([x])=>shopCat==='all'||catOf(x)===shopCat).sort((p,q)=>
+    (shopKind==='store'?priceOf(q[0])-priceOf(p[0]):0)||q[0].r-p[0].r||p[1]-q[1]).map(([item])=>{
     // owner: every prize is shown from the start, with its rarity only (the name shows when it is won)
     const card=document.createElement('div');card.className='shop-item r'+item.r+(item.owned?' owned':'')+(item.slot?' is-furn':' is-cloth');
     const pic=prizePic(item);
