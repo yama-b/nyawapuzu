@@ -930,12 +930,12 @@
       }
     }
     // Keep the pre-zoom framing independent of moving accessory bounds.
-    if(canvas.id==='try-canvas'){
+    if(canvas.id==='try-canvas'||canvas.accessoryTab){
       const frame=canvas.lockedFrame;
       if(frame&&frame.aspect===aspect) ({x,y,w,h,margin}=frame);
       else {
         canvas.tryFrame={x,y,w,h,margin,aspect};
-        if(frame) canvas.lockedFrame=canvas.tryFrame;
+        if(frame||canvas.accessoryTab) canvas.lockedFrame=canvas.tryFrame;
       }
     }
     // finger zoom (zoomable canvases): z times closer, moved by (px,py) art pixels
@@ -1368,7 +1368,7 @@
         else{start=null;const kind=placing();if(kind){const p=posOf(kind);setPos(kind,[Math.round(p[0]),Math.round(p[1]),p[2],Math.round(p[3])]);}}
       };
       preview.addEventListener('pointerup',end);preview.addEventListener('pointercancel',end);
-      zoomable(preview,()=>!placing());
+      zoomable(preview,()=>!preview.accessoryTab);
     }
     function slider(title,field,min,max,hint){
       const box=document.createElement('label');box.className='color-slider wide';
@@ -1405,6 +1405,11 @@
     // Closet only: keep saved outfits intact.
     const retiredGirlHairAcc=new Set([6,8,9,11]);
     function showTab(){
+      const accessoryTab=active==='hat'||active==='hairacc';
+      const key=accessoryTab?active+'-'+look().gender+'-'+look()[active]:null;
+      if(preview.accessoryTab!==key) preview.lockedFrame=null;
+      preview.accessoryTab=key;
+      if(accessoryTab) preview.zoom={z:1,px:0,py:0};
       tabButtons.forEach(({button,id})=>button.setAttribute('aria-pressed',String(id===active)));
       mount.replaceChildren();
       preview.classList.toggle('placing',!!placing());
