@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="048b767">
+<meta name="nyawa-build" content="55af962">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -4678,16 +4678,28 @@ function openDye(key,look,apply){
   const covered=k==='shoes'&&window.NyanOwner.setupHasShoes[f].includes(look.setup);
   const sample=covered?{...look,setup:f==='boy'?43:42,setupDye:1,top:0,bottom:0}:look;
   const current=d.colors[key]||1, field=k+'Dye';
-  let selected=current,confirming=false;
+  let selected=current,confirming=false,retry;
+  const view=get('dye-view');
+  view.replaceChildren();
+  box.onclose=()=>clearTimeout(retry);
   function choose(n){
     selected=n;confirming=false;
     const cv=document.createElement('canvas');cv.width=560;cv.height=714;
-    get('dye-view').replaceChildren(cv);
-    paintSoon(cv,{...sample,[field]:n},'full');
+    // Keep the visible preview intact until the selected art is ready.
+    clearTimeout(retry);
+    const next={...sample,[field]:n};
+    const blocked=!!apply&&(n===current||!d.count);
+    ok.disabled=true;
+    function draw(attempt){
+      if(ownerAvatar.paintLook(cv,next,'full')){view.replaceChildren(cv);ok.disabled=blocked;}
+      else if(attempt<100) retry=setTimeout(()=>draw(attempt+1),100);
+      else msg.textContent='画像を読み込めませんでした。もう一度色を選んでね。';
+    }
+    if(!view.firstChild) view.append(cv);
+    draw(0);
     [...grid.children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i+1===n)));
     msg.textContent=apply?'所持 '+d.count+' / 10枚 ・ 連続ログイン '+d.streak+'日':'試着は無料です。購入時の色は白です。';
     if(covered) msg.textContent+=' 靴付きの服のため、見本の服で表示中です。';
-    ok.disabled=!!apply&&(n===current||!d.count);
     ok.textContent=!apply?'この色を試着':n===current?'今の色です':!d.count?'チケットが足りません':'染色する（1枚）';
   }
   grid.replaceChildren(...dyeNames.map((name,i)=>{
