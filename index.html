@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="475ef89">
+<meta name="nyawa-build" content="3b0893c">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -1030,6 +1030,10 @@ body[data-animal] #legend #instructions{text-align:left!important}
 .shop-cats::-webkit-scrollbar{display:none}
 .shop-cat{flex:none;min-width:44px;height:40px;padding:0 10px;border-radius:999px;border:0;background:#f3f6fa;color:#7c8ea0;font-size:13px;font-weight:900;display:grid;place-items:center}
 .shop-cat .tab-ic{width:24px;height:24px}
+.shop-cats{align-items:flex-end}.shop-grp{flex:none;display:flex;gap:6px;position:relative;padding:14px 6px 5px;border-radius:14px}.shop-grp>small{position:absolute;left:10px;top:1px;font-size:9.5px;font-weight:900;letter-spacing:.04em;white-space:nowrap}
+.shop-grp.av{background:#fff1f6}.shop-grp.av>small{color:#d77aa0}.shop-grp.in{background:#edf5fc}.shop-grp.in>small{color:#6f9cc4}.shop-grp .shop-cat{background:#ffffffd9}
+.shop-cat.shop-sub{min-width:34px;height:30px;align-self:center;padding:0 6px}.shop-cat.shop-sub .tab-ic{width:19px;height:19px}
+.shop-sep{flex:none;align-self:center;width:2px;height:34px;border-radius:2px;background:#d9e3ec;margin:0 1px}
 .shop-cat[aria-pressed=true]{background:#ffe3ee;color:#d1648f;box-shadow:0 0 0 2px #f6c3d8 inset}.shop-cat[aria-pressed=true] .tab-ic{filter:none}
 /* 着せ替え・模様替え: whole screen like the gacha (owner): picture fixed on top, category icons kept, options scroll */
 #owner-editor[open],#room-editor[open]{position:fixed;inset:0;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;outline:0!important;background:#fff!important;display:flex!important;flex-direction:column;gap:0!important;overflow:hidden!important}
@@ -1980,6 +1984,7 @@ html body #arrow-pz #ac-close:active{filter:drop-shadow(1px 1px 2px #6a96bd70);t
     <li>髪・毛先・前髪のグラデーション・肌・目（カラコン）・服の<b>色</b>は、それぞれの項目の中で変えられるよ。</li>
     <li>お気に入りの組み合わせは<b>コーデ</b>に保存して、いつでも呼び出せるよ。</li>
     <li><b>靴</b>は服とは別に選べるよ（女の子）。靴はショップで買えるよ。期間限定ガチャの服の靴は、その服を手に入れるとプレゼントで届くよ。</li>
+    <li>ショップの上の並びは、<b>アバター</b>（女の子・男の子・靴）と<b>インテリア</b>（家具）に分かれているよ。</li>
     <li>変えたら<b>保存する</b>を押してね。<i class="ic ic-lock" aria-hidden="true"></i>の服は服ガチャで手に入るよ。</li>
     <li>間違えたときは、左下の<b>↶（1つ前に戻る）</b>ボタンで、1つ前の姿に戻せるよ。何回でも戻れるよ。</li>
     <li>着せ替えの画面の右がわに、上から<b>ガチャ</b>・<b><i class="ic ic-bag" aria-hidden="true"></i>ショップ</b>・<b><i class="ic ic-sofa" aria-hidden="true"></i>模様替え</b>・<b><i class="ic ic-picture" aria-hidden="true"></i>写真館</b>・<b><i class="ic ic-camera" aria-hidden="true"></i>カメラ</b>のアイコンと<b>保存</b>ボタンがあるよ。<b><i class="ic ic-person" aria-hidden="true"></i>プロフィール</b>は左下（↶の上）にあるよ。<b><i class="ic ic-picture" aria-hidden="true"></i>写真館</b>を押すと、そのまま写真がとれるよ（保存していないときは、先に聞いてくれるよ）。</li>
@@ -2558,7 +2563,7 @@ window.nyanAsk=(onYes,text='保存されていませんが大丈夫ですか？'
   if(!d.open) d.showModal();
 };
 </script>
-<script src="owner-avatar.js?v=522"></script>
+<script src="owner-avatar.js?v=523"></script>
 <script>
 const cats = [
   {name:'茶トラ', tile:'#ffaca3', fur:'#ffc894', ink:'#b76741', ear:'#ffe3bd'},
@@ -4639,7 +4644,7 @@ function renderShop(){
   const tk=prog().tickets, tb=get('shop-ticket');tb.hidden=!tk;tb.setAttribute('aria-label',`チケットで引く（残り${tk}枚）`);tb.innerHTML=`<i class="tk-ic tk-big" aria-hidden="true"></i>で引く<small>残り${tk}枚</small>`;tb.disabled=over||!pool.length;
   const du=prog().dupes;get('shop-dupes').textContent=`ダブり ${du} / ${DUPES_PER_TICKET}`;get('shop-trade').disabled=du<DUPES_PER_TICKET;
   shopCats(pool);
-  get('shop-items').replaceChildren(...pool.map((x,i)=>[x,i]).filter(([x])=>shopCat==='all'||catOf(x)===shopCat).sort((p,q)=>q[0].r-p[0].r||p[1]-q[1]).map(([item])=>{
+  get('shop-items').replaceChildren(...pool.map((x,i)=>[x,i]).filter(([x])=>shopCat==='all'||catOf(x)===shopCat&&(shopCat!=='shoes'||!shopShoeG||x.folder===shopShoeG)).sort((p,q)=>q[0].r-p[0].r||p[1]-q[1]).map(([item])=>{
     // owner: every prize is shown from the start, with its rarity only (the name shows when it is won)
     const card=document.createElement('div');card.className='shop-item r'+item.r+(item.owned?' owned':'')+(item.slot?' is-furn':' is-cloth');
     const pic=prizePic(item);
@@ -4659,7 +4664,7 @@ function renderShop(){
     if(keep||first) tryOn(keep||first);
   }
 }
-let shopFromHub=false, tryKey=null, shopCat='all';
+let shopFromHub=false, tryKey=null, shopCat='all', shopShoeG=null;
 // category row over the lineup (like the owner's sample): ALL + 女の子/男の子, or ALL + furniture kinds
 const SHOP_IC={ceil:'lamp',lamp:'lamp',tree:'xmas',xdeco:'xmas',kotatsu:'xmas',set:'set',wall:'wall',floor:'floor',view:'view',window:'window',bed:'bed',sofa:'chair',table:'chair',petbed:'chair',desk:'storage',shelf:'storage',chest:'storage',rug:'rug'};
 const SHOP_CAT_NAME={lamp:'照明',xmas:'季節',storage:'収納家具',chair:'ソファ'};
@@ -4668,9 +4673,18 @@ function shopCats(pool){
   const nav=get('shop-cats'), cats=[...new Set(pool.map(catOf))];
   if(shopCat!=='all'&&!cats.includes(shopCat)) shopCat='all';
   const mk=(k,label,ic)=>{const b=document.createElement('button');b.type='button';b.className='shop-cat';b.title=label;b.setAttribute('aria-label',label);b.setAttribute('aria-pressed',String(k===shopCat));
-    if(ic){const i=document.createElement('i');i.className='tab-ic';i.style.setProperty('--ic',window.NyanIC(`ic-${ic}.${['set','spot','chair','xmas'].includes(ic)?'svg':'png'}`));b.append(i);} else b.textContent=label;
+    if(ic){const i=document.createElement('i');i.className='tab-ic';i.style.setProperty('--ic',window.NyanIC(`ic-${ic}.${['set','spot','chair','xmas','girl','boy','shoes'].includes(ic)?'svg':'png'}`));b.append(i);} else b.textContent=label;
     b.onclick=()=>{shopCat=k;renderShop();};return b;};
-  nav.replaceChildren(mk('all','ALL'),...cats.map(k=>k==='girl'?mk(k,'女の子'):k==='boy'?mk(k,'男の子'):k==='shoes'?mk(k,'靴'):mk(k,SHOP_CAT_NAME[k]||(k==='wall'?'壁紙':k==='floor'?'ゆか':ROOM.slots[k]?.label||k),k)));
+  // owner 12/20: ALL, then アバター (女の子・男の子・靴 icons) and インテリア (家具) as two groups split by a line
+  const AV=['girl','boy','shoes'], av=AV.filter(k=>cats.includes(k)), inn=cats.filter(k=>!AV.includes(k));
+  const grp=(cls,label,items)=>{const g=document.createElement('div');g.className='shop-grp '+cls;const t=document.createElement('small');t.textContent=label;g.append(t,...items);return g;};
+  const sep=()=>{const d=document.createElement('span');d.className='shop-sep';return d;};
+  // 靴 for both genders (boy shoes later, owner 12/20): with 靴 chosen, two small 女の子/男の子 chips sit right of it (default = own avatar)
+  const shoeFs=[...new Set(pool.filter(x=>catOf(x)==='shoes').map(x=>x.folder))];
+  if(shopCat!=='shoes'||shoeFs.length<2) shopShoeG=null; else if(!shoeFs.includes(shopShoeG)) shopShoeG=tryFolder();
+  const sub=f=>{const b=mk('shoes',f==='girl'?'女の子の靴':'男の子の靴',f);b.classList.add('shop-sub');b.setAttribute('aria-pressed',String(shopShoeG===f));b.onclick=()=>{shopShoeG=f;renderShop();};return b;};
+  const avB=[...av.map(k=>mk(k,{girl:'女の子',boy:'男の子',shoes:'靴'}[k],k)),...(shopShoeG?['girl','boy'].map(sub):[])], inB=inn.map(k=>mk(k,SHOP_CAT_NAME[k]||(k==='wall'?'壁紙':k==='floor'?'ゆか':ROOM.slots[k]?.label||k),k));
+  nav.replaceChildren(mk('all','ALL'),...(av.length?[sep(),grp('av','アバター',avB)]:[]),...(inn.length?[sep(),grp('in','インテリア',inB)]:[]));
   nav.hidden=cats.length<2;
 }
 // お試し試着: the player's own look (of that item's gender) wearing the item, plus its bonus hat
