@@ -1,6 +1,12 @@
 # 引き継ぎメモ / Hand-off
 
-## 2026-12-20 Claude — newest (read this first)
+## 2026-12-20 (late) Claude — handing over to Codex
+- Done + on main (site auto-published): ピアス 右/左/両方 (look.earSide), boy さくら房ピアス ear-01..05 in 晴れ着のお正月 ★1, girl ear-04..08 in the shop (500), old girl ear 1-3 hidden, shop ★1 = 500, girl 晴れ着 V collar (tools/girl_kimono_vneck.py), try-on zoom fills the frame. Details: bottom of CLAUDE.md.
+- Open / next: Valentine clothes (when the owner sends them) → cut shoes off + back cut (rule in CLAUDE.md). Boy 和小物 hair art may still come from ChatGPT (would be お正月 ★1).
+- Cache keys now: owner-avatar.js?v=535 (next 536), atlas sheets ?v62 (next ?v63), girl setup ?s6, boy setup ?s21. New earring art: tools/earrings.py (sheets in art-src/*-earrings/src.png), then python3 tools/pack_atlas.py and paste tools/atlas.json into `const ATLAS=` (one-line regex).
+- The claude.ai artifact can only be updated by Claude; Codex just pushes to main (the public site updates by itself).
+
+## 2026-12-20 Claude — earlier
 Done 12/19-12/20 (all published: artifact v1240, owner-avatar.js v=526 → next v=527; site synced):
 - Home: square にゃんパズ/わんパズ icon buttons (owner logos) + あそぶ, bubble see-through, gear 8px higher, paler bg top, sharper dancer.
 - わんパズ (矢印キューブ): logo on top (blue), yellow background, お題 above the message band with pop/hop/clear.
