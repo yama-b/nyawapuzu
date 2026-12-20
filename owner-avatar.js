@@ -39,7 +39,7 @@
     }
   };
   // Styles hidden from a list (kept by number so saved looks stay stable).
-  // owner 12/20 「チョーカー 一旦全部消して」: acc 1-3 hidden for girl + boy (saved looks fall back to なし), ネックレス tab removed until new necklaces come
+  // owner 12/20 「チョーカー 一旦全部消して」: acc 1-3 hidden for girl + boy (saved looks fall back to なし), ネックレス tab kept, empty (owner 「中身を全部消して…カテゴリーは残して」)
   const hidden = {boy:{front:[8,17,18],back:[17,18],setup:[1,2,4,5,6,8,9,13],top:[],bottom:[],outer:[],eyes:[1,2,3,4,5,6,7,8,9,10],brow:[],mouth:[],shoes:[],hairacc:[],hat:[],acc:[1,2,3],ear:[],glasses:[]}, girl:{front:[21,27],back:[25,27],setup:[1,2,4,5,6,8],top:[],bottom:[],outer:[],eyes:[1,2,3,4,5,6,7,8,9,10],brow:[],mouth:[],shoes:[17,20],hairacc:[],hat:[],acc:[1,2,3],ear:[],glasses:[]}};
   // メイク (owner 12/18): アイシャドウ・チーク・鼻光, the same for girl and boy, free for everyone (tools/makeup.py)
   // preview tiles (tools/makeup_tiles.py)
@@ -1157,7 +1157,7 @@
     saveButton.onclick=commit;
     const folder=()=>look().gender?'boy':'girl';
 
-    const tabs=[['🙂','体','body'],['✂','前髪','front'],['♡','後ろ髪','back'],['👁','目','eyes'],['〰','眉毛','brow'],['👄','口','mouth'],['💄','メイク','makeup'],['👗','セットアップ','setup'],['👢','靴','shoes'],['🎀','ヘアアクセ','hairacc'],['👒','帽子','hat'],['✧','ピアス','ear'],['👓','メガネ','glasses'],['✦','コーデ','outfits']];
+    const tabs=[['🙂','体','body'],['✂','前髪','front'],['♡','後ろ髪','back'],['👁','目','eyes'],['〰','眉毛','brow'],['👄','口','mouth'],['💄','メイク','makeup'],['👗','セットアップ','setup'],['👢','靴','shoes'],['🎀','ヘアアクセ','hairacc'],['👒','帽子','hat'],['💎','ネックレス','acc'],['✧','ピアス','ear'],['👓','メガネ','glasses'],['✦','コーデ','outfits']];
     // 顔 holds 目・眉毛・口; the last one opened is remembered
     const FACE=['eyes','brow','mouth'];let faceTab='eyes';
     let active='body', colorFocus='hair';
