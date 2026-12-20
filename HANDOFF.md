@@ -1,10 +1,21 @@
 # 引き継ぎメモ / Hand-off
 
+## 2026-12-20 Claude — newest (read this first)
+Done 12/19-12/20 (all published: artifact v1210, owner-avatar.js v=518 → next v=519; site synced):
+- Home: square にゃんパズ/わんパズ icon buttons (owner logos) + あそぶ, bubble see-through, gear 8px higher, paler bg top, sharper dancer.
+- わんパズ (矢印キューブ): logo on top (blue), yellow background, お題 above the message band with pop/hop/clear.
+- にゃんパズ: board frame removed, 連続クリア/難しい badges in their own strip, top-left = トップ art button (わんパズ too).
+- Auto site publish: push/merge to main → site updates by itself (.github/workflows/publish-site.yml, secret SITE_TOKEN).
+Next: NOTHING open. Wait for the owner's request.
+- 男の子のセットアップのズレ修正 is ON HOLD — do it ONLY when the owner asks (「これは後にして」).
+- RULE: never change finished things as a side effect; change only what the owner names now. Always show a before/after image first.
+- Codex: you cannot update the claude.ai artifact; write here 「artifact needs a republish」 when you change the game.
+
 ## 2026-12-19 Claude — stopped by the owner (「一旦作業ストップ」)
 Done today (all published, last v1210, owner-avatar.js v=518, next v=519; 写真館 お部屋 bg → ルームの写真; also birthday gift receivable for 1 week + gift notices in お知らせ): brows 15-19 + order + gap tweaks, 鼻光/チークの濃さ sliders,
 わんパズ (矢印キューブ) simple design + リニューアルオープン for everyone (missions, ranking, tickets, guide, NEWS),
 profile card わんパズ = prog().arrow, わんパズ line icons instead of emoji.
-Next (owner, 12/19: 「今日はセトアはいい。また明日以降」 — start 12/20 or later): 男の子のセットアップのズレ修正 — overview boy-setups.png (all visible boy setups, made by scratchpad setall.js).
+(old) Next: 男の子のセットアップのズレ修正 — ON HOLD until the owner asks — overview boy-setups.png (all visible boy setups, made by scratchpad setall.js).
 Then keep fixing わんパズ design while it is public.
 
 
