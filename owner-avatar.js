@@ -38,6 +38,13 @@
       shoes: ["草履（くろ）", "草履（しろ）", "草履（みずいろ）", "草履（さくら）", "草履（ふじいろ）", "草履（はいいろ）"]
     }
   };
+  const dyeItems={};
+  for(const [f,k,v,name] of [['girl','setup',42,'ハートリボンのドレス'],['boy','setup',43,'ハートリボンの王子服'],['girl','shoes',33,'ハートリボンの靴'],['boy','shoes',7,'王子のハート靴']]){
+    parts[f][k][v-1]=name;
+    dyeItems[f+'-'+k+'-'+v]={f,k,v,name};
+  }
+  const dyeIndex=n=>Number.isInteger(n)&&n>=1&&n<=9?n:1;
+  const dyeFile=(f,k,v,n)=>dyeItems[f+'-'+k+'-'+v]?'dye-'+k+'-'+dyeIndex(n)+'.webp':'';
   // Styles hidden from a list (kept by number so saved looks stay stable).
   // owner 12/20 「チョーカー 一旦全部消して」: acc 1-3 hidden for girl + boy (saved looks fall back to なし), ネックレス tab kept, empty (owner 「中身を全部消して…カテゴリーは残して」)
   const hidden = {boy:{front:[8,17,18],back:[17,18],setup:[1,2,4,5,6,8,9,13],top:[],bottom:[],outer:[],eyes:[1,2,3,4,5,6,7,8,9,10],brow:[],mouth:[],shoes:[],hairacc:[],hat:[],acc:[1,2,3],ear:[],glasses:[]}, girl:{front:[21,27],back:[25,27],setup:[1,2,4,5,6,8],top:[],bottom:[],outer:[],eyes:[1,2,3,4,5,6,7,8,9,10],brow:[],mouth:[],shoes:[17,20],hairacc:[],hat:[],acc:[1,2,3],ear:[1,2,3],glasses:[]}};
@@ -140,6 +147,7 @@
       tipRange:Number.isFinite(look?.tipRange)?clamp(look.tipRange,5,100):blankColors.tipRange,
       frontTipRange:Number.isFinite(look?.frontTipRange)?clamp(look.frontTipRange,0,100):0,
       skinColor:hex(look?.skinColor??''),
+      setupDye:dyeIndex(look?.setupDye),shoesDye:dyeIndex(look?.shoesDye),
       setupColor:hex(look?.setupColor??''), shoesColor:hex(look?.shoesColor??''),
       eyeThrough:Number.isFinite(look?.eyeThrough)?clamp(look.eyeThrough,0,100):blankColors.eyeThrough,
       browThrough:Number.isFinite(look?.browThrough)?clamp(look.browThrough,0,100):0,
@@ -596,13 +604,13 @@
     const extras=['acc','ear','hairacc','hat'].filter(k=>look[k]).map(k=>[k,image(dir+`${k}-${pad(look[k])}.webp${k==='hat'?'?h117':k==='hairacc'?'?a4':'?a2'}`)]);
     const front=look.front?image(dir+`hair-${pad(naturalHair[folder].front[look.front]||look.front)}.webp${folder==="boy"?"?h117":"?gf14"}`):null;
     const back=look.back&&!swim?image(dir+`back-${pad(naturalHair[folder].back[look.back]||look.back)}.webp${folder==="boy"?"?h117":"?b43"}`):null;
-    let setup=look.setup?image(dir+`setup-${pad(look.setup)}.webp${folder==="boy"?"?s21":"?s6"}`):null;
+    let setup=look.setup?image(dir+(dyeFile(folder,'setup',look.setup,look.setupDye)||`setup-${pad(look.setup)}.webp${folder==="boy"?"?s21":"?s6"}`)):null;
     // outfits can no longer be moved by finger (owner 12/18: やりにくい); old setupPos is ignored. 前髪 still can (frontPos)
     {const sp=null;if(setup&&sp&&(sp[0]||sp[1]||sp[2]!==1)) setup=posedSetup(setup,sp);}
     const pieces=['bottom','top','outer'].filter(k=>look[k]&&!(look.setup&&k!=='outer')).map(k=>[k,image(dir+`${k}-${pad(look[k])}.webp?a2`)]);
     const hands=image(dir+'body-hands.webp');
     const shoesOn=look.shoes&&!(look.setup&&setupHasShoes[folder].includes(look.setup));
-    const shoes=shoesOn?image(dir+`shoes-${pad(look.shoes)}.webp`):null;
+    const shoes=shoesOn?image(dir+(dyeFile(folder,'shoes',look.shoes,look.shoesDye)||`shoes-${pad(look.shoes)}.webp`)):null;
     const shoeIn=null;  // the old boy shoes with an -in mask are gone (boy 草履 12/20 have none)
     if(!body||!skin||!eyes||((look.browThrough>0||browCol)&&!look.brow&&!look.browY&&!browMask)||(blankFace&&(!usual||!usualSkin))||(look.brow&&!browArt)||(look.mouth&&!lipOn&&!mouthArt)||(lipOn&&!lipArt)||(look.eyes&&!eyeArt)||(look.eyeColor&&!blink&&!irisMask)||(look.front&&!front)||(look.back&&!swim&&!back)||(swim&&!swimHair)||(look.glasses&&!glassArt)||makeArts.some(([im])=>!im)||extras.some(([,im])=>!im)||(look.setup&&!setup)||(look.setup&&!hands)||pieces.some(([,im])=>!im)||(pieces.length&&!hands)||(shoesOn&&!shoes)) return null;
     const stamp=JSON.stringify({...look,hatPos:0,hairaccPos:0})+scale;
@@ -713,8 +721,8 @@
     if(hairLayers[0]) c.drawImage(hairLayers[0],0,0);
     c.drawImage(bodyLayer,0,0);
     // Clothes sit over the body, under the front hair.
-    const shoesArt=shoes&&recolor(shoes,look.shoesColor,out.width,out.height);
-    const setupArt=setup&&recolor(setup,look.setupColor,out.width,out.height);
+    const shoesArt=shoes&&recolor(shoes,dyeFile(folder,'shoes',look.shoes)?'':look.shoesColor,out.width,out.height);
+    const setupArt=setup&&recolor(setup,dyeFile(folder,'setup',look.setup)?'':look.setupColor,out.width,out.height);
     if(shoes){
       c.drawImage(shoesArt,0,0);
       // the leg goes into the shoe: redraw the body over the shoe opening
@@ -977,7 +985,7 @@
     let art=itemCache.get(key);
     if(!art){
       const src=kind==='setup'?`setup-${pad(v)}.webp${folder==='boy'?'?s21':'?s6'}`:kind==='shoes'?`shoes-${pad(v)}.webp`:`${kind}-${pad(v)}.webp?a2`;
-      const im=image(dir+src), hm=hat?image(dir+(hk==='hat'?`hat-${pad(hn)}.webp?h117`:`${hk}-${pad(hn)}.webp?a2`)):null;
+      const im=image(dir+(dyeFile(folder,kind,v,1)||src)), hm=hat?image(dir+(hk==='hat'?`hat-${pad(hn)}.webp?h117`:`${hk}-${pad(hn)}.webp?a2`)):null;
       if(!im||(hat&&!hm)) return false;
       const bbox=(cv,W,H)=>{const d=cv.getContext('2d').getImageData(0,0,W,H).data;let x0=W,y0=H,x1=0,y1=0;
         for(let y=0;y<H;y+=3) for(let x=0;x<W;x+=3) if(d[(y*W+x)*4+3]>20){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;}
@@ -1176,7 +1184,15 @@
       saveButton.disabled=!dirty;
       saveButton.textContent=dirty?'保存する':'保存済み ✓';
     }
+    function syncDyes(l){
+      if(!l) return;
+      for(const k of ['setup','shoes']){
+        const id=(l.gender?'boy':'girl')+'-'+k+'-'+l[k];
+        if(dyeItems[id]) l[k+'Dye']=window.nyanDyeColor(id);
+      }
+    }
     function commit(){
+      syncDyes(draft);
       state.avatar={...draft};state.looks[draft.gender]={...draft};save();markDirty(false);
       saveStatus.textContent='保存したよ！';
       document.dispatchEvent(new Event('nyan:owner-saved'));
@@ -1245,8 +1261,10 @@
         else if(plain){button.append(canvas);const g=look().gender,k=active,paint=(n=0)=>{if(!(k==='setup'||k==='shoes'?paintItem(canvas,g,k,value):paintPart(canvas,g,k,value))&&n<40) setTimeout(()=>paint(n+1),250);};paint();}
         else{button.append(canvas,label);render(canvas,sample,view);}
         // clothes not won yet are locked (window.nyanLocked comes from the shops)
+        const dyeable=dyeItems[folder()+'-'+kind+'-'+value];
+        if(dyeable) button.append(window.dyeMark());
         const locked=kind&&value&&value!==current&&window.nyanLocked?.(kind,folder(),value);
-        if(locked){button.disabled=true;button.classList.add('locked');const tag=document.createElement('small');tag.className='lock-tag';tag.textContent=kind==='hat'?'🔒 ガチャのおまけ':kind==='shoes'?(window.nyanShoeLimited?.(folder(),value)?'🔒 服のおまけ':'🔒 ショップ'):'🔒 服ガチャ';button.append(tag);}
+        if(locked){button.disabled=true;button.classList.add('locked');const tag=document.createElement('small');tag.className='lock-tag';tag.textContent=dyeable?'🔒 ショップ':kind==='hat'?'🔒 ガチャのおまけ':kind==='shoes'?(window.nyanShoeLimited?.(folder(),value)?'🔒 服のおまけ':'🔒 ショップ'):'🔒 服ガチャ';button.append(tag);}
         button.onclick=()=>{
           choose(value);
           for(const other of grid.children) other.setAttribute('aria-pressed',String(other===button));
@@ -1405,6 +1423,7 @@
     // Closet only: keep saved outfits intact.
     const retiredGirlHairAcc=new Set([6,8,9,11]);
     function showTab(){
+      syncDyes(draft);
       const accessoryTab=active==='hat'||active==='hairacc';
       const key=accessoryTab?active+'-'+look().gender+'-'+look()[active]:null;
       if(preview.accessoryTab!==key) preview.lockedFrame=null;
@@ -1415,6 +1434,13 @@
       preview.classList.toggle('placing',!!placing());
       if(FACE.includes(active)) faceTab=active;
       const current=look(), list=parts[folder()];
+      const dyeKey=folder()+'-'+active+'-'+current[active];
+      if(dyeItems[dyeKey]&&!window.nyanLocked(active,folder(),current[active])){
+        mount.append(window.dyeButton(dyeKey,current,()=>{
+          [state.avatar,state.avatarIcon,...state.looks,...state.avatarOutfits,draft].forEach(syncDyes);
+          save();showTab();refresh();onChange();
+        }));
+      }
       if(active==='body'){
         const reset=document.createElement('button');reset.type='button';reset.className='pill';reset.textContent='初期アバターに戻す';
         reset.onclick=()=>change({...defaults[look().gender],...blankColors},true);
@@ -1435,7 +1461,7 @@
         if(active==='mouth') mount.append(heightRow('mouthY'));
         if(active==='ear') mount.append(sideRow());
         if(active==='brow') mount.append(heightRow('browY'),colorControl('眉の色','browColor',hairPresets),slider('髪から眉を見せる','browThrough',0,100,'ふだんは0%がおすすめ。数字を大きくすると、髪の上から眉がうっすら見えるよ'));
-        if((CLOTH.includes(active)||active==='shoes')&&current[active]) mount.append(colorControl({setup:'服の色',top:'トップスの色',bottom:'ボトムスの色',outer:'アウターの色',shoes:'靴の色'}[active],active+'Color',clothesPresets));
+        if(!dyeItems[dyeKey]&&(CLOTH.includes(active)||active==='shoes')&&current[active]) mount.append(colorControl({setup:'服の色',top:'トップスの色',bottom:'ボトムスの色',outer:'アウターの色',shoes:'靴の色'}[active],active+'Color',clothesPresets));
       }else if(active==='makeup'){
         // メイク (owner 12/18): アイメイク (アイシャドウ) / チーク / 鼻光 (stacks with チーク); free for everyone
         const g=folder();
@@ -1548,7 +1574,7 @@
       claim.textContent=claimed?'閉じる':'もらう';
       get('daily-bonus-later').hidden=claimed;
     }
-    function openBonus(){shownDay=localDate();status.innerHTML=`<i class="coin-ic" aria-hidden="true"></i> ${(state.coins+state.paidCoins).toLocaleString('ja-JP')} コイン`;renderBonus();if(!bonus.open) bonus.showModal();}
+    function openBonus(){window.showDyeBonus?.();shownDay=localDate();status.innerHTML=`<i class="coin-ic" aria-hidden="true"></i> ${(state.coins+state.paidCoins).toLocaleString('ja-JP')} コイン`;renderBonus();if(!bonus.open) bonus.showModal();}
     function maybeShowBonus(){
       const today=localDate();
       if(!get('launch').hidden||today===shownDay||bonusInfo(state,today).claimed||document.visibilityState==='hidden'||document.querySelector('dialog[open]')) return;
@@ -1626,5 +1652,5 @@
       }
     };
   }
-  window.NyanOwner={init};
+  window.NyanOwner={init,dyeItems,setupHasShoes};
 })();

@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="02c4937">
+<meta name="nyawa-build" content="306d8d5">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -1880,11 +1880,30 @@ html body #arrow-pz #ac-close:active{filter:drop-shadow(1px 1px 2px #6a96bd70);t
   <div class="level-grid" id="level-grid"></div>
   <div class="owner-footer card-footer"><form method="dialog"><button class="primary">閉じる</button></form></div>
 </dialog>
+<style>
+.dye-mark{width:32px!important;height:22px!important;object-fit:contain;pointer-events:none}
+.shop-item>.dye-mark,#owner-editor .plain>.dye-mark{position:absolute;z-index:3;left:3px;top:23%}
+.dye-open,#dye-box button{display:flex;align-items:center;justify-content:center;gap:4px;background:white;color:#995075;border:2px solid #f3c4d9;border-radius:18px;font:bold 14px sans-serif;padding:7px}
+#try-stage>.dye-open{position:absolute;bottom:16%;right:4px;z-index:9;font-size:12px}
+#owner-editor .dye-open{margin:3px auto}
+#dye-box{width:min(340px,92vw);max-height:94dvh;overflow:auto;box-sizing:border-box;padding:13px;background:#fff7fb;border:3px solid white;border-radius:24px;text-align:center;color:#526e85;font:bold 14px sans-serif;margin:auto}
+#dye-box::backdrop{background:#44526977}
+#dye-view canvas{height:min(39dvh,340px);max-width:100%;object-fit:contain}
+#dye-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+#dye-grid button{font-size:12px;padding:6px 0;border-color:white}
+#dye-grid button:before{content:'';width:17px;height:17px;background:var(--d);border-radius:50%;border:1px solid #0001}
+#dye-grid button[aria-pressed=true]{border-color:#e6669f}
+#dye-box footer{display:flex;justify-content:center;gap:6px}
+#dye-box #dye-ok{background:#d95791;color:white}
+#dye-box #dye-ok:disabled{background:#967f8a}
+</style>
+<dialog id="dye-box" aria-label="染色チケット"><strong>染色チケット</strong><div id="dye-view"></div><div id="dye-grid"></div><p id="dye-msg"></p><footer><button id="dye-close">やめる</button><button id="dye-ok"></button></footer></dialog>
 <dialog class="settings owner-card guide-dialog" id="guide" aria-labelledby="guide-title">
   <h2 id="guide-title"><small>PLAY GUIDE</small><span>遊び方・できること</span><em>にゃわパズをもっと楽しもう！</em></h2>
   <div class="gd-card gd-first">
   <img class="guide-first" src="ui/first-steps.webp" width="900" height="442" alt="はじめての方へ　1. パズルで遊んでコインをためよう　2. コインでガチャを回して、服や家具をゲット　3. 着せ替えやお部屋を、好きなように飾ろう">
   <p class="guide-tut">初めて遊ぶときは、ホーム画面に<b>はじめての案内</b>（3ステップ）が出るよ。パズルをクリア → ガチャを回す → 着せ替えで保存、の順にやってみてね。できるとコインがもらえるよ（1回だけ）。</p>
+  <p class="guide-tut"><b>染色チケット</b>　虹色のしずくが付いた服と靴はショップで別々に買えます。購入時は白。9色の試着は無料です。着せ替えで対象品を選び「染色」から決定すると、1点につき1枚使います。元に戻す時も1枚必要です。色は脱いでも残ります。初回と連続ログイン30日ごとに2枚ずつ、最大10枚まで受け取れます。9枚なら1枚、10枚なら受け取れません。ログインが途切れると次は1日目からです。</p>
   <button class="gd-replay" id="tut-replay" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17z M10 8.5v7l5.5-3.5z"/></svg>はじめての案内をもう一度見る</button>
   </div>
   <h3 class="gd-sec">にゃわパズでできること</h3><p class="gd-sec-note">気になる項目をタップしてね。</p>
@@ -2564,6 +2583,7 @@ html body #arrow-pz #ac-close:active{filter:drop-shadow(1px 1px 2px #6a96bd70);t
   <h2 id="daily-bonus-title" data-en="DAILY BONUS">毎日コインをゲット！</h2>
   <p>連続で受け取ると、コインが増えるよ。</p>
   <ol class="bonus-days" id="daily-bonus-days"></ol>
+  <div id="dye-status" style="font-size:13px;color:#995075;text-align:center"></div>
   <p class="bonus-status" id="daily-bonus-status" role="status"></p>
   <div class="bonus-buttons"><button class="primary" id="daily-bonus-claim" type="button">もらう</button><form method="dialog" id="daily-bonus-later"><button class="pill">あとで</button></form></div>
 </dialog>
@@ -2583,7 +2603,7 @@ window.nyanAsk=(onYes,text='保存されていませんが大丈夫ですか？'
   if(!d.open) d.showModal();
 };
 </script>
-<script src="owner-avatar.js?v=539"></script>
+<script src="owner-avatar.js?v=540"></script>
 <script>
 const cats = [
   {name:'茶トラ', tile:'#ffaca3', fur:'#ffc894', ink:'#b76741', ear:'#ffe3bd'},
@@ -4619,9 +4639,73 @@ const daysLeft=end=>Math.max(0,Math.ceil((end-new Date())/864e5));
 const untilText=end=>`${end.getMonth()+1}月${end.getDate()}日まで`;
 const gachaName=()=>shopKind==='mixed'?shopTheme.title:(shopTheme?`${shopTheme.title}`:'定番')+' '+kindLabel(shopKind,shopTheme?null:shopSub);
 const CLOTHES_NAMES={girl:{ear:[null,null,null,'さくらリボンピアス','月と星のピアス','藤とちょうのピアス','紅白てまりピアス','雪の結晶リボンピアス'],hairacc:[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,'あかのかんざし','みずいろかんざし','さくらかんざし','レモンかんざし','ふじいろかんざし'],hat:[],setup:[null,null,'さくら振袖',null,null,null,'ゴシックニット',null,'みずいろフリル','モノトーンジャケット','ブラックタイ','モノクロメイド','モノクロ和ゴシック','ゴシックウィング','ブラックリボン','しろくろフリル','ブラックセーラー','ゴシックケープ','ブルーロリィタ','ピンクフリル','ラベンダーケープ','ミントフリル','レモンフリル',null,null,null,null,null,'レッドサンタ','スノーサンタ','ブルーサンタ','ピンクサンタ','クリームサンタ','あか晴れ着','みずいろ晴れ着','さくら晴れ着','レモン晴れ着','ふじいろ晴れ着','星月夜のドレス','月夜のファーケープ','星降るゴシックドレス'],top:[],bottom:[],outer:[],shoes:['ゴシックニットの靴', 'みずいろフリルの靴', 'モノトーンジャケットの靴', 'ブラックタイの靴', 'モノクロメイドの靴', 'モノクロ和ゴシックの靴', 'ゴシックウィングの靴', 'ブラックリボンの靴', 'しろくろフリルの靴', 'ブラックセーラーの靴', 'ゴシックケープの靴', 'ブルーロリィタの靴', 'ピンクフリルの靴', 'ラベンダーケープの靴', 'ミントフリルの靴', 'レモンフリルの靴', null, 'うさぎのもこもこの靴', 'みずいろセーラーフリルの靴', null, 'ゆめいろファーリボンの靴', 'レッドサンタの靴', 'スノーサンタの靴', 'ブルーサンタの靴', 'ピンクサンタの靴', 'クリームサンタの靴', 'あか晴れ着の草履', 'みずいろ晴れ着の草履', 'さくら晴れ着の草履', 'レモン晴れ着の草履', 'ふじいろ晴れ着の草履', '星降るゴシックドレスの靴']},boy:{ear:['さくら房ピアス しろ','さくら房ピアス みずいろ','さくら房ピアス ピンク','さくら房ピアス むらさき','さくら房ピアス あか'],hat:[null,null,null,null,null,null,'星月夜の白シルクハット','星月夜の紫シルクハット','月夜のファーぼうし'],setup:[null,null,'むらさきの袴',null,null,null,'テックジャケット',null,null,'ストリートパーカー','ハーネスシャツ','カーディガン制服',null,'ゴシックコート','黒い袴','白いロングコート','ブラックパーカー','ライダース','白いケープ','ホーリーケープ','ラベンダーパーカー','ミントカーディガン','ピンクストライプ','ブルーロングコート','ホワイトファーコート','ラベンダーフリル','みずいろリボンコート','クリームロングコート','セーラーマリン','レッドサンタ','スノーサンタ','ブルーサンタ','ピンクサンタ','クリームサンタ','しろ羽織袴','みずいろ羽織袴','さくら羽織袴','ふじいろ羽織袴','くろ羽織袴','星月夜の白コート','星月夜の紫コート','月夜のファーコート'],top:[],bottom:[],outer:[],shoes:['草履（くろ）','草履（しろ）','草履（みずいろ）','草履（さくら）','草履（ふじいろ）','草履（はいいろ）']}};
+const dyeItems=window.NyanOwner.dyeItems;
+for(const {f,k,v,name} of Object.values(dyeItems)) CLOTHES_NAMES[f][k][v-1]=name;
+const dyeNames=['白','水色','ピンク','黄色','緑','紫','赤','黒','ネイビー'];
+const dyeSwatches=['#f8f7f4','#cbdef7','#f5c9dd','#fae9b4','#cde6c9','#dfc9f0','#b74f64','#37343d','#414a71'];
+function dyeLogin(now=new Date()){
+  const p=prog(), day=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/86400000;
+  const d=p.dye??={count:0,colors:{},streak:0};
+  if(day<=d.day) return d;
+  const first=d.day==null;
+  d.streak=day===d.day+1?d.streak+1:1;
+  d.day=day;
+  if(first||d.streak%30===0){
+    const n=Math.min(2,10-d.count);
+    d.count+=n;
+    giftNote(first?'初めての染色チケット':d.streak+'日連続ログイン',n?'染色チケットを'+n+'枚受け取ったよ（所持上限10枚）':'染色チケットは10枚あるので受け取れません。');
+  }else saveProgress();
+  return d;
+}
+window.showDyeBonus=()=>{
+  const d=dyeLogin();
+  get('dye-status').textContent='染色チケット '+d.count+'/10枚 ・ '+d.streak+'日連続ログイン';
+};
+window.nyanDyeColor=key=>prog().dye?.colors?.[key]||1;
+window.dyeMark=()=>{
+  const m=new Image();m.src='ui/dye.svg';m.alt='染色対応';m.className='dye-mark';return m;
+};
+window.dyeButton=(key,look,apply)=>{
+  const b=document.createElement('button'); b.type='button';b.className='dye-open';
+  b.append(window.dyeMark(),apply?'染色 '+(prog().dye?.count??0)+'枚':'9色を試着');
+  b.onclick=()=>openDye(key,look,apply);
+  return b;
+};
+function openDye(key,look,apply){
+  const {k,f,v}=dyeItems[key], d=dyeLogin(), box=get('dye-box'), grid=get('dye-grid'), ok=get('dye-ok'), msg=get('dye-msg');
+  const covered=k==='shoes'&&window.NyanOwner.setupHasShoes[f].includes(look.setup);
+  const sample=covered?{...look,setup:f==='boy'?43:42,setupDye:1,top:0,bottom:0}:look;
+  const current=d.colors[key]||1, field=k+'Dye';
+  let selected=current,confirming=false;
+  function choose(n){
+    selected=n;confirming=false;
+    const cv=document.createElement('canvas');cv.width=560;cv.height=714;
+    get('dye-view').replaceChildren(cv);
+    paintSoon(cv,{...sample,[field]:n},'full');
+    [...grid.children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i+1===n)));
+    msg.textContent=apply?'所持 '+d.count+' / 10枚 ・ 連続ログイン '+d.streak+'日':'試着は無料です。購入時の色は白です。';
+    if(covered) msg.textContent+=' 靴付きの服のため、見本の服で表示中です。';
+    ok.disabled=!!apply&&(n===current||!d.count);
+    ok.textContent=!apply?'この色を試着':n===current?'今の色です':!d.count?'チケットが足りません':'染色する（1枚）';
+  }
+  grid.replaceChildren(...dyeNames.map((name,i)=>{
+    const b=document.createElement('button');b.textContent=name;b.style.setProperty('--d',dyeSwatches[i]);b.onclick=()=>choose(i+1);return b;
+  }));
+  get('dye-close').onclick=()=>box.close();
+  ok.onclick=()=>{
+    if(!apply){look[field]=selected;paintSoon(get('try-canvas'),look,'stage');box.close();return;}
+    if(!ownsClothes(k,f,v)||d!==prog().dye||!d.count||selected===(d.colors[key]||1)) return;
+    if(!confirming){
+      confirming=true;msg.textContent='チケット '+d.count+'枚 → '+(d.count-1)+'枚。元に戻す時も1枚必要です。';
+      ok.textContent=dyeNames[selected-1]+'に決定する';return;
+    }
+    d.count--;d.colors[key]=selected;saveProgress();box.close();apply(selected);
+  };
+  choose(apply?current:look[field]||current);box.showModal();
+}
 function shopPool(){
   const keep=x=>shopTheme?shopTheme.clothes.concat(shopTheme.furniture).includes(x.key):!LIMITED_KEYS.has(x.key)&&!SHOE_LIMITED.has(x.key)&&(!x.slot||SHOP_FURN.has(furnKey(x.key)))&&(!shopSub||!x.slot||ROOM_SLOTS.includes(x.slot)===(shopSub==='room'));
-  return shopPoolAll().filter(keep);
+  return shopPoolAll().filter(x=>!dyeItems[x.key]||shopKind==='store').filter(keep);
 }
 function shopPoolAll(){
   if(shopKind==='mixed'||shopKind==='store'){const k=shopKind;try{shopKind='clothes';const a=shopPoolAll();shopKind='furniture';return a.concat(shopPoolAll());}finally{shopKind=k;}}
@@ -4695,7 +4779,7 @@ function renderShop(){
     const card=document.createElement('div');card.className='shop-item r'+item.r+(item.owned?' owned':'')+(item.slot?' is-furn':' is-cloth');
     const pic=prizePic(item);
     const st=document.createElement('b');st.className='stars';st.textContent=starsOf(item.r);
-    card.append(pic);if(shopKind!=='store') card.append(st);  // ショップ: no ★, only the coin price (owner 12/20 「星のマークいらない…コイン数だけ」)
+    card.append(pic);if(dyeItems[item.key]) card.append(window.dyeMark());if(shopKind!=='store') card.append(st);  // ショップ: no ★, only the coin price (owner 12/20 「星のマークいらない…コイン数だけ」)
     if(shopKind==='store') card.classList.add('in-store');
     // every avatar item (setup, hat, shoes…) in shop AND gacha: small girl / boy mark top-right (owner 12/20)
     if(item.folder&&!item.slot){const m=document.createElement('i');m.className='tab-ic shoe-mark '+item.folder;m.title=item.folder==='boy'?'男の子':'女の子';m.style.setProperty('--ic',window.NyanIC(`ic-${item.folder}.svg`));card.append(m);}
@@ -4762,6 +4846,7 @@ get('try-reset').onclick=()=>{
   paintSoon(get('try-canvas'),ownerAvatar.look(),'stage');
 };
 function tryOn(item){
+  get('try-stage').querySelector('.dye-open')?.remove();
   get('try-reset').hidden=!!item.slot||shopKind==='store';
   if(shopKind!=='store'&&!item.slot&&tryKey!==item.key&&get('try-canvas').zoom) resetTryView();
   tryKey=item.key;if(shopKind==='store') storeButton(item);shop.dataset.try=item.slot?'furniture':'clothes';
@@ -4781,6 +4866,13 @@ function tryOn(item){
   // お試し試着 keeps what was tried before (owner 12/20: 服を選んで靴を選んでも服はそのまま), per gender; reset when the shop opens
   const g=item.folder==='boy'?1:0, base=tryLooks[item.folder]||ownerAvatar.sampleFor(g);
   const look=tryLooks[item.folder]={...base,illust:false,[item.kind]:item.v,[item.kind+'Color']:'',...(item.kind==='setup'?{top:0,bottom:0,hat:ownerAvatar.sampleFor(g).hat||0,hairacc:ownerAvatar.sampleFor(g).hairacc||0}:{}),...(hat?{hat}:{}),...(ha?{hairacc:ha,hat:0}:{})};
+  if(dyeItems[item.key]){
+    if(item.kind==='shoes'&&window.NyanOwner.setupHasShoes[item.folder].includes(look.setup)){
+      Object.assign(look,{setup:g?43:42,setupDye:1,top:0,bottom:0});
+    }
+    look[item.kind+'Dye']=window.nyanDyeColor(item.key);
+    get('try-stage').append(window.dyeButton(item.key,look));
+  }
   {const cv=get('try-canvas'), hb=get('try-hat');
    if(!cv.dataset.wired){cv.dataset.wired=1;
      ownerAvatar.zoomable(cv,()=>hb.getAttribute('aria-pressed')!=='true');
@@ -4921,7 +5013,7 @@ const SETUP_PRICE={
   girl:{3:3000,12:1000,13:2000,20:3000,15:1000,16:1000,22:1000,23:1000},
   boy:{3:3000,26:3000,15:3000,21:1000,27:2000,29:2000,10:1000,11:1000,22:1000,23:1000,28:2000}
 };
-const priceOf=item=>item.slot==='set'?3000:item.kind==='ear'?700:(item.kind==='setup'&&SETUP_PRICE[item.folder]?.[item.v])||STORE_PRICE[item.r||1];
+const priceOf=item=>dyeItems[item.key]?(item.kind==='setup'?3000:1000):item.slot==='set'?3000:item.kind==='ear'?700:(item.kind==='setup'&&SETUP_PRICE[item.folder]?.[item.v])||STORE_PRICE[item.r||1];
 // owner 12/20: なし = stop the ためし置き, show the player's own room as it is
 function tryOff(){
   tryKey=null;for(const c of get('shop-items').children) c.classList.remove('trying');
@@ -7810,6 +7902,7 @@ function checkSeasonGifts(){
   const now=new Date(), y=now.getFullYear(), m=now.getMonth()+1, d=now.getDate(), p=prog();
   p.gifts=p.gifts&&typeof p.gifts==='object'?p.gifts:{};
   // ウェルカムコイン (owner 12/12): 1000 coins once to every player (new ones, and those who started before it existed)
+  dyeLogin(now);
   giveShoes();
   if(!p.gifts.welcome){
     p.gifts.welcome=1;ownerAvatar.addCoins(1000,'ウェルカムコイン');saveProgress(false);giftNote('ウェルカムコインが届いたよ','1,000コインをプレゼント！ガチャやショップで使ってね。');window.nyanShowNavCoins?.();
@@ -7862,6 +7955,7 @@ function openRanking(){
   get('rank-pop').showModal();get('rank-pop').scrollTop=0;
 }
 const NEWS=[
+  {d:'2026-12-21',t:'ハートリボンの服と靴が登場！',b:'ショップで服は3,000コイン、靴は1,000コイン。染色チケットで9色から選べるよ！ 初回と連続ログイン30日ごとに2枚、最大10枚まで。'},
   {d:'2026-12-21',t:'音量を調節できるようになったよ',b:'設定の「サウンド」で、BGMと鳴き声・効果音をそれぞれ0〜100％で調節できるよ。'},
   {d:'2026-12-21',t:'服ガチャの試着が便利になったよ',b:'服や靴を足元まで確認できるよ。2本指で拡大・縮小して、試着が終わったら「元の服に戻す」を押してね。'},
   {d:'2026-12-20',t:'ガチャで出る服は自分のアバターの性別だけ',b:'男の子アバターで回すと男の子の服、女の子アバターで回すと女の子の服だけが出るよ。'},
