@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="82aac9f">
+<meta name="nyawa-build" content="ab15703">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -4657,7 +4657,7 @@ function renderShop(){
     if(shopKind==='store') card.classList.add('in-store');
     // 靴 for girl / boy: a small mark top-right of each item (owner 12/20)
     if(item.kind==='shoes'){const m=document.createElement('i');m.className='tab-ic shoe-mark '+item.folder;m.title=item.folder==='boy'?'男の子':'女の子';m.style.setProperty('--ic',window.NyanIC(`ic-${item.folder}.svg`));card.append(m);}
-    if(shopKind==='store'&&!item.owned){const pr=document.createElement('small');pr.className='shop-price';pr.innerHTML=`<i class="coin-ic" aria-hidden="true"></i>${priceOf(item).toLocaleString('ja-JP')}`;card.append(pr);}
+    if(shopKind==='store'){const pr=document.createElement('small');pr.className='shop-price';pr.innerHTML=`<i class="coin-ic" aria-hidden="true"></i>${priceOf(item).toLocaleString('ja-JP')}`;card.append(pr);}
     if(item.owned){const n=1+((prog().dupOf||{})[item.key]||0), g=document.createElement('i');g.className='got';g.textContent=`×${n}`;g.setAttribute('aria-label',`${n}こ もってる`);card.append(g);}
     if(item.folder||item.slot){card.classList.add('pickable');card.dataset.key=item.key;card.onclick=()=>tryOn(item);}
     return card;
