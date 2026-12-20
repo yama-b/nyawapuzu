@@ -595,7 +595,7 @@
     const extras=['acc','ear','hairacc','hat'].filter(k=>look[k]).map(k=>[k,image(dir+`${k}-${pad(look[k])}.webp${k==='hat'?'?h117':k==='hairacc'?'?a4':'?a2'}`)]);
     const front=look.front?image(dir+`hair-${pad(naturalHair[folder].front[look.front]||look.front)}.webp${folder==="boy"?"?h117":"?gf14"}`):null;
     const back=look.back&&!swim?image(dir+`back-${pad(naturalHair[folder].back[look.back]||look.back)}.webp${folder==="boy"?"?h117":"?b43"}`):null;
-    let setup=look.setup?image(dir+`setup-${pad(look.setup)}.webp${folder==="boy"?"?s18":"?s5"}`):null;
+    let setup=look.setup?image(dir+`setup-${pad(look.setup)}.webp${folder==="boy"?"?s19":"?s5"}`):null;
     // outfits can no longer be moved by finger (owner 12/18: やりにくい); old setupPos is ignored. 前髪 still can (frontPos)
     {const sp=null;if(setup&&sp&&(sp[0]||sp[1]||sp[2]!==1)) setup=posedSetup(setup,sp);}
     const pieces=['bottom','top','outer'].filter(k=>look[k]&&!(look.setup&&k!=='outer')).map(k=>[k,image(dir+`${k}-${pad(look[k])}.webp?a2`)]);
@@ -964,7 +964,7 @@
     const key=[folder,kind,v,hat||0].join('-');
     let art=itemCache.get(key);
     if(!art){
-      const src=kind==='setup'?`setup-${pad(v)}.webp${folder==='boy'?'?s18':'?s5'}`:kind==='shoes'?`shoes-${pad(v)}.webp`:`${kind}-${pad(v)}.webp?a2`;
+      const src=kind==='setup'?`setup-${pad(v)}.webp${folder==='boy'?'?s19':'?s5'}`:kind==='shoes'?`shoes-${pad(v)}.webp`:`${kind}-${pad(v)}.webp?a2`;
       const im=image(dir+src), hm=hat?image(dir+(hk==='hat'?`hat-${pad(hn)}.webp?h117`:`${hk}-${pad(hn)}.webp?a2`)):null;
       if(!im||(hat&&!hm)) return false;
       const bbox=(cv,W,H)=>{const d=cv.getContext('2d').getImageData(0,0,W,H).data;let x0=W,y0=H,x1=0,y1=0;
