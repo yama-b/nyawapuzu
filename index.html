@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="df6ead7">
+<meta name="nyawa-build" content="e397c64">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -1739,6 +1739,14 @@ html body #arrow-pz #ac-close:active{filter:drop-shadow(1px 1px 2px #6a96bd70);t
 #shop .try-off{top:132px}#shop .try-off[hidden]{display:none}
 /* owner 12/20 「お散歩のボタンの下の影が切れてる」 (iPad Safari clipped the drop shadow at the box bottom): extra room under the button, layout unchanged */
 #owner-card .card-hero,#owner-card .card-hero .card-name{padding-bottom:12px!important;margin-bottom:-12px!important}
+/* 今週のコーデお題 (owner 12/20) */
+.st-tag.st-odai{grid-column:1/-1;grid-auto-flow:column;justify-content:center;align-items:center;gap:8px;padding:10px 8px;background:linear-gradient(#fff8dc,#ffeeb8);color:#b07a1c;white-space:normal}
+.st-tag.st-odai svg{color:#e0a92e}.st-tag.st-odai b{display:block;font-size:min(13px,3.4vw);color:#a0601a}
+.st-tag.st-odai[aria-pressed=true]{background:linear-gradient(#fff3c4,#ffe08a);border-color:#e7b54a;color:#9a6312}
+.board-tag.is-odai{background:#fff0c4;color:#a86d12}
+.odai-title{display:block;color:#b07a1c;font-size:14px;margin-bottom:2px}
+.board-card{position:relative}.odai-medal{position:absolute;z-index:3;left:6px;top:6px;padding:2px 9px;border-radius:999px;font-style:normal;font-size:11px;font-weight:900;color:#fff;background:linear-gradient(#ffd66b,#e7a72e);box-shadow:0 0 0 2px #fff,2px 3px 3px #6a96bd70}
+.odai-medal.m2{background:linear-gradient(#e3ebf3,#a9b8c8)}.odai-medal.m3{background:linear-gradient(#f3c9a5,#c98a5a)}
 </style>
 </head>
 <body data-screen="home">
@@ -2030,6 +2038,7 @@ html body #arrow-pz #ac-close:active{filter:drop-shadow(1px 1px 2px #6a96bd70);t
     <h4 class="how-sub">【みんなのコーデに飾る】</h4>
     <ul>
       <li>テーマ（かわいい・クール・ゆめかわ・おでかけ・パーティー・おうち・きせつ・おきにいり）を選んで<b>コーデを飾る</b>を押すと、みんなのコーデに並ぶよ。</li>
+      <li><b>今週のコーデお題</b>：毎週月曜日に新しいお題が出るよ。「今週のお題に参加」を選んで飾ると、みんなのコーデの<b>今週のお題</b>に並ぶよ。次の月曜日に、♡が多かった1位は500コインとガチャチケット1枚、2位は300コイン、3位は200コイン、参加した人は50コインがもらえるよ（1位〜3位は♡が1つ以上のとき）。</li>
       <li>お部屋の<b><i class="ic ic-camera" aria-hidden="true"></i></b>でスクショを撮って<b>写真館に飾る</b>を押すと、<b>お部屋の写真</b>を写真館の<b>ルームの写真</b>タブに飾れるよ（<i class="ic ic-lock" aria-hidden="true"></i>の試し置き家具があると飾れないよ）。お部屋の写真にも♡がもらえるよ。写真館の「写真を撮る」で背景を<b>お部屋</b>にして飾っても、<b>ルームの写真</b>に飾られるよ。</li>
       <li>飾れるのは、コーデとお部屋あわせて<b>6こ</b>まで。それより多いと古いものからはずれるよ。「じぶん」の中の<b>はずす</b>で自分ではずすこともできるよ。</li>
     </ul>
@@ -2432,7 +2441,7 @@ html body #arrow-pz #ac-close:active{filter:drop-shadow(1px 1px 2px #6a96bd70);t
     </div>
   </section>
   <section id="studio-board" hidden>
-    <div class="studio-chips board-sort"><button class="pill" type="button" data-sort="new" aria-pressed="true">新着</button><button class="pill" type="button" data-sort="love" aria-pressed="false">人気</button><button class="pill" type="button" data-sort="mine" aria-pressed="false">じぶん</button></div>
+    <div class="studio-chips board-sort"><button class="pill" type="button" data-sort="new" aria-pressed="true">新着</button><button class="pill" type="button" data-sort="odai" aria-pressed="false">今週のお題</button><button class="pill" type="button" data-sort="love" aria-pressed="false">人気</button><button class="pill" type="button" data-sort="mine" aria-pressed="false">じぶん</button></div>
     <p class="visit-note" id="board-note"></p>
     <div class="board-grid" id="board-grid"></div>
     <div class="board-gacha"><span>あの子みたいな服がほしい？</span><button class="pill" id="board-to-gacha" type="button">ガチャへ</button></div>
@@ -5270,7 +5279,7 @@ document.addEventListener('nyan:owner-saved',publishSoon);
   get('open-walk').hidden=false;
   db.collection('owners').onSnapshot(snap=>{
     social.owners=new Map(snap.docs.map(d=>[d.id,d.data()]));
-    window.nyanCheckFans?.();window.nyanCheckRank?.();
+    window.nyanCheckFans?.();window.nyanCheckRank?.();checkOdai();
     restoreCoords();if(get('photo-studio').open) renderBoard();
     if(visitList.open) renderVisitList(); if(visitCard.open) renderVisit(); if(walk.open||footprints.open) renderMyStamps();
   },()=>{});
@@ -5280,7 +5289,7 @@ document.addEventListener('nyan:owner-saved',publishSoon);
     social.reports=new Map(snap.docs.map(d=>{const r=d.data().reports;return [d.id,r&&typeof r==='object'?r:{}];}));
     const obj=x=>x&&typeof x==='object'?x:{};
     social.gifts=new Map(snap.docs.map(d=>[d.id,obj(d.data().gifts)]));social.visits=new Map(snap.docs.map(d=>[d.id,obj(d.data().visits)]));
-    window.nyanCheckGifts?.();
+    social.likesReady=true;window.nyanCheckGifts?.();checkOdai();
     if(get('photo-studio').open) renderBoard();
     if(visitList.open) renderVisitList(); if(visitCard.open) renderVisit(); if(walk.open||footprints.open) renderMyStamps();
   },()=>{});
@@ -5461,6 +5470,27 @@ const STUDIO_BGS=[
 ];
 const studioBg=id=>STUDIO_BGS.find(x=>x.id===id)||STUDIO_BGS[0];
 const COORD_TAGS=['かわいい','クール','ゆめかわ','おでかけ','パーティー','おうち','きせつ','おきにいり'];
+// ---- 今週のコーデお題 (owner 12/20): a new theme every Monday; posts with odai:<week> join; top ♡ get prizes next week ----
+const ODAI_THEMES=['雪の日コーデ','ピンクいっぱい','おでかけコーデ','パジャマパーティー','ゆめかわプリンセス','モノトーンでクール','ペットとおそろい','帽子でおしゃれ','カフェデート','きらきらパーティー','メガネでおしゃれ','季節のイベント'];
+function odaiOf(back=0){const k=weekKey(back),[y,m,d]=k.split('-').map(Number),n=Math.round(Date.UTC(y,m-1,d)/6048e5),L=ODAI_THEMES.length;return {k,t:ODAI_THEMES[((n%L)+L)%L]};}
+function odaiDaysLeft(){const d=new Date();return 7-((d.getDay()+6)%7);}
+const ODAI_PRIZE=[{coins:500,tickets:1},{coins:300,tickets:0},{coins:200,tickets:0}], ODAI_JOIN=50;
+function odaiRanking(k){const by=new Map();for(const c of allCoords()) if(c.odai===k&&!c.sample&&c.kind!=='room'){const o=by.get(c.owner);if(!o||c.love>o.love) by.set(c.owner,c);}
+  return [...by.values()].sort((a,b)=>b.love-a.love||(a.at||0)-(b.at||0));}
+// last week's prize, once (only after ♡ data arrived)
+function checkOdai(){
+  if(!social.me||!social.owners.size||!social.likesReady) return;
+  const p=prog(), last=odaiOf(1);if(p.odaiPaid===last.k) return;
+  const rank=odaiRanking(last.k), i=rank.findIndex(c=>c.owner===social.me);
+  p.odaiPaid=last.k;saveProgress();
+  if(i<0) return;
+  const me=rank[i], pos=1+rank.filter(c=>c.love>me.love).length, prize=me.love>0&&pos<=3?ODAI_PRIZE[pos-1]:null;
+  const coins=prize?prize.coins:ODAI_JOIN, tickets=prize?prize.tickets:0;
+  ownerAvatar.addCoins(coins,'今週のコーデお題');if(tickets){p.tickets+=tickets;saveProgress(false);}window.nyanShowNavCoins?.();
+  const got=`${coins}コイン`+(tickets?`・ガチャチケット${tickets}枚`:'');
+  giftNote('コーデお題のごほうびが届いたよ',`お題「${last.t}」${prize?pos+'位':'参加'}のごほうび：${got}`);
+  rankMsg({title:IC('trophy')+'コーデお題の結果',text:`先週のお題「${last.t}」\n`+(prize?`${rank.length}人中 ${pos}位でした！（♡${me.love}）\n`:`参加ありがとう！（♡${me.love}）\n`)+`ごほうび：${got}をもらったよ。`,go:'今週のお題を見る',act:()=>{studio.sort='odai';openStudio(true);}});
+}
 // お手本コーデ: always on the board (after real posts), so it never looks empty; ♡ for these stay on this phone
 const SAMPLE_OWNER='__sample';
 const SAMPLE_COORDS=[
@@ -5510,7 +5540,9 @@ function studioChips(box,list,cur,on){
 const TAG_ICON={"かわいい": "M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.3a4.2 4.2 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z", "クール": "M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z", "ゆめかわ": "M10 4c.5 3.6 2.4 5.5 6 6-3.6.5-5.5 2.4-6 6-.5-3.6-2.4-5.5-6-6 3.6-.5 5.5-2.4 6-6z M18 3.5v4 M16 5.5h4", "おでかけ": "M5 8.5h14l-1 11.5H6z M9 8.5V7a3 3 0 0 1 6 0v1.5", "パーティー": "M4.5 20 9 8l7 7z M13 6.5l1-2.5 M17 10l2.5-1 M15.5 7.5 19 4 M10.5 4.5h.01 M19.5 13.5h.01", "おうち": "M4 11 12 4.5l8 6.5 M6 9.5V20h12V9.5 M10 20v-5h4v5", "きせつ": "M12 4.5a2.3 2.3 0 0 1 2.3 2.3A2.3 2.3 0 0 1 14.3 11.3 2.3 2.3 0 0 1 9.7 11.3 2.3 2.3 0 0 1 9.7 6.8 2.3 2.3 0 0 1 12 4.5z M12 8.2a.9.9 0 1 0 0 1.8.9.9 0 0 0 0-1.8z M12 13.5V20.5 M12 17.5c-1.2-1.6-3-2-4.5-1.6.8 1.8 2.8 2.3 4.5 1.6z M12 16.5c1.2-1.6 3-2 4.5-1.6-.8 1.8-2.8 2.3-4.5 1.6z", "おきにいり": "M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"};
 const stSvg=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
 function studioTags(){
-  get('studio-tags').replaceChildren(...COORD_TAGS.map(t=>{const b=document.createElement('button');b.type='button';b.className='st-tag';b.setAttribute('aria-pressed',String(t===studio.tag));
+  const od=odaiOf(), ob=document.createElement('button');ob.type='button';ob.className='st-tag st-odai';ob.setAttribute('aria-pressed',String(studio.tag==='__odai'));
+  ob.innerHTML=stSvg('M12 3.5l2.5 5.2 5.6.8-4 4 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4-4 5.6-.8z')+`<span>今週のお題に参加<b>「${od.t}」</b></span>`;ob.onclick=()=>{studio.tag='__odai';studioTags();};
+  get('studio-tags').replaceChildren(ob,...COORD_TAGS.map(t=>{const b=document.createElement('button');b.type='button';b.className='st-tag';b.setAttribute('aria-pressed',String(t===studio.tag));
     b.innerHTML=stSvg(TAG_ICON[t]||TAG_ICON['おきにいり']);const n=document.createElement('span');n.textContent=t;b.append(n);b.onclick=()=>{studio.tag=t;studioTags();};return b;}));
 }
 let stRoomThumb='';
@@ -5545,6 +5577,7 @@ function studioTab(board){
   get('studio-shoot').hidden=!!board;get('studio-board').hidden=!board;
   get('studio-tab-shoot').setAttribute('aria-selected',String(!board));get('studio-tab-board').setAttribute('aria-selected',String(!!board&&board!=='room'));get('studio-tab-room').setAttribute('aria-selected',String(board==='room'));
   {const g=document.querySelector('#studio-board .board-gacha span');if(g) g.textContent=board==='room'?'あの子みたいな家具がほしい？':'あの子みたいな服がほしい？';}
+  {const ob=document.querySelector('.board-sort [data-sort=odai]');if(ob){ob.hidden=board==='room';if(board==='room'&&studio.sort==='odai') studio.sort='new';}}
   if(board) renderBoard();
 }
 const studioUndo=makeUndo(get('studio-undo'),()=>({bg:studio.bg,pet:studio.pet}),s=>{studio.bg=s.bg;studio.pet=s.pet;renderStudio();renderStudioShot();});
@@ -5583,11 +5616,11 @@ get('studio-post').onclick=async()=>{
   const asRoom=studio.bg==='room', room=asRoom?validRoom(player.room):null;
   if(asRoom&&['wall','floor',...Object.keys(ROOM.slots)].some(sl=>!ownsFurniture(sl,room[sl]))){st.innerHTML=IC('lock')+'の家具（試し置き）があると飾れないよ。';studio.busy=false;return;}
   const post=asRoom?{id:Date.now().toString(36),kind:'room',room,look:ownerAvatar.look(),tag:'お部屋',pet:studio.pet?(player.favorite||'cat:shiro'):'',at:Date.now()}
-    :{id:Date.now().toString(36),look:ownerAvatar.look(),bg:studio.bg,tag:studio.tag,pet:studio.pet?(player.favorite||'cat:shiro'):'',at:Date.now()};
+    :{id:Date.now().toString(36),look:ownerAvatar.look(),bg:studio.bg,tag:studio.tag==='__odai'?'お題':studio.tag,...(studio.tag==='__odai'?{odai:odaiOf().k,odaiT:odaiOf().t}:{}),pet:studio.pet?(player.favorite||'cat:shiro'):'',at:Date.now()};
   const list=[post,...myCoords()].slice(0,6);saveCoords(list);social.lastProfile='';
   await publishProfile();
-  st.textContent=asRoom?'写真館の「ルームの写真」に飾ったよ！':'みんなのコーデに飾ったよ！';window.nyanMission?.('coord');
-  studio.busy=false;setTimeout(()=>{studio.sort='new';studioTab(asRoom?'room':true);},700);
+  st.textContent=asRoom?'写真館の「ルームの写真」に飾ったよ！':post.odai?'今週のお題に参加したよ！':'みんなのコーデに飾ったよ！';window.nyanMission?.('coord');
+  studio.busy=false;setTimeout(()=>{studio.sort=post.odai?'odai':'new';studioTab(asRoom?'room':true);},700);
 };
 const likeKey=(owner,id)=>owner+'~'+id;
 // ♡ をおくると5コイン（1日50コインまで）。同じコーデへの♡は1日1回だけ数える（取り消して押し直しても増えない）
@@ -5672,9 +5705,12 @@ function renderBoard(){
   let list=allCoords();
   list=list.filter(c=>(c.kind==='room')===(studio.kind==='room'));
   if(studio.sort==='mine') list=list.filter(c=>c.owner===social.me);
-  list.sort((a,b)=>(a.sample?1:0)-(b.sample?1:0)||(studio.sort==='love'?b.love-a.love||(b.at||0)-(a.at||0):(b.at||0)-(a.at||0)));
+  const od=odaiOf();if(studio.sort==='odai') list=list.filter(c=>c.odai===od.k&&!c.sample);
+  list.sort((a,b)=>(a.sample?1:0)-(b.sample?1:0)||(studio.sort==='love'||studio.sort==='odai'?b.love-a.love||(b.at||0)-(a.at||0):(b.at||0)-(a.at||0)));
   list=list.slice(0,60);
   get('board-note').textContent=!social.db?'オンラインのときに見られるよ。':list.length?(studio.sort==='mine'?'じぶんが飾ったコーデやお部屋だよ（あわせて6こまで）。':(studio.kind==='room'?'すてきなお部屋に♡を送ろう！':'すてきなコーデに♡を送ろう！')):(studio.sort==='mine'?'まだ飾っていないよ。コーデは「写真を撮る」から、お部屋は模様替えのカメラから飾ってね。':'まだだれも飾っていないよ。一番乗りしよう！');
+  if(studio.sort==='odai'&&social.db) get('board-note').innerHTML=`<b class="odai-title">今週のお題「${od.t}」</b>あと${odaiDaysLeft()}日。♡の多い1〜3位にごほうび！`+(list.length?'':'<br>写真館の「みんなのコーデに飾る」で「今週のお題に参加」を選んでね。');
+  const odRank=studio.sort==='odai'?odaiRanking(od.k):[];
   const myLikes=social.likes.get(social.me)||{};
   grid.replaceChildren(...list.map(c=>{
     const card=document.createElement('div');card.className='board-card';
@@ -5688,7 +5724,7 @@ function renderBoard(){
     pic.append(bgc,av);
     if(c.pet){const pc=document.createElement('canvas');pc.className='board-petpic';drawRibbonPet(pc,petOf(c.pet));pic.append(pc);}
     pic.onclick=()=>openAvatarZoom(c.look,social.owners.get(c.owner)?.room||player.room,c.pet||'');}
-    const tag=document.createElement('span');tag.className='board-tag';tag.textContent=isRoom?'お部屋':(c.sample?'お手本・':'')+(COORD_TAGS.includes(c.tag)?c.tag:'コーデ');if(c.sample) tag.classList.add('is-sample');
+    const tag=document.createElement('span');tag.className='board-tag';tag.textContent=isRoom?'お部屋':c.odai?'お題・'+String(c.odaiT||'').slice(0,12):(c.sample?'お手本・':'')+(COORD_TAGS.includes(c.tag)?c.tag:'コーデ');if(c.odai) tag.classList.add('is-odai');if(c.sample) tag.classList.add('is-sample');
     const who=document.createElement('button');who.type='button';who.className='board-who';who.textContent=String(c.name).slice(0,20);
     if(c.sample){who.disabled=true;who.textContent='にゃわパズのお手本';} else who.onclick=()=>openPubCard(c.owner===social.me?'__me':c.owner);
     const row=document.createElement('div');row.className='board-row';
@@ -5697,6 +5733,7 @@ function renderBoard(){
     love.textContent=(liked?'♥ ':'♡ ')+c.love;love.setAttribute('aria-label','♡を送る');
     if(c.owner===social.me){love.disabled=true;const del=document.createElement('button');del.type='button';del.className='board-del';del.textContent='はずす';del.onclick=()=>window.nyanAsk?window.nyanAsk(()=>removeCoord(c.id),isRoom?'このお部屋の写真をはずす？':'このコーデをはずす？'):removeCoord(c.id);row.append(love,del);}
     else{love.onclick=()=>c.sample?toggleSampleLike(c.id):toggleLike(c.owner,c.id);row.append(love);}
+    {const r=odRank.findIndex(x=>x.owner===c.owner&&x.id===c.id);if(r>=0&&r<3&&c.love>0){const m=document.createElement('i');m.className='odai-medal m'+(r+1);m.textContent=(r+1)+'位';card.append(m);}}
     card.append(pic,tag,who,row);return card;
   }));
 }
@@ -7682,6 +7719,7 @@ function openRanking(){
   get('rank-pop').showModal();get('rank-pop').scrollTop=0;
 }
 const NEWS=[
+{d:'2026-12-20',t:'今週のコーデお題がはじまったよ',b:'毎週月曜日に新しいコーデのお題が出るよ。写真館で「今週のお題に参加」を選んで飾ってね。♡が多かった1〜3位と参加した人に、次の月曜日にごほうびが届くよ。'},
 {d:'2026-12-19',t:'わんパズ リニューアルオープン！',b:'わんパズが新しくなったよ！ わんこのブロックでできた立体のキューブを指でくるくる回して、矢印の方へわんこを出してあげよう。全部出せたらクリア！ 遊び方は「遊び方・できること」のわんパズを見てね。'},
 {d:'2026-12-19',t:'前髪にも「なし」ができたよ',b:'着せ替えの「前髪」に「なし」が増えたよ。後ろ髪も「なし」にすると、坊主頭にできるよ。'},
   {d:'2026-12-18',t:'眉と口の高さを選べるよ',b:'着せ替えの「眉毛」と「口」で、高さを上・中・下から選べるようになったよ。'},
