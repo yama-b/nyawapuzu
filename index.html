@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="56bff27">
+<meta name="nyawa-build" content="cfe87f1">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -1507,6 +1507,13 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
 .coach{position:fixed;inset:0;z-index:200;background:#24384c8c;animation:coach-in .3s ease both}@keyframes coach-in{from{opacity:0}}.coach-ring{position:fixed;box-sizing:border-box;border:3px dashed #ff9cc4;box-shadow:0 0 0 3px #ffffffcc,0 0 14px #ffd1e4;pointer-events:none;animation:coach-pulse 1.2s ease-in-out infinite}@keyframes coach-pulse{50%{transform:scale(1.08)}}.coach-tag{position:fixed;transform:translateY(-50%);padding:4px 11px;border-radius:999px;background:#fff;color:#d1648f;font-size:13px;font-weight:900;white-space:nowrap;box-shadow:0 2px 8px #0000002e}.coach-tag::after{content:'';position:absolute;top:50%;left:-6px;margin-top:-6px;border:6px solid transparent;border-left:0;border-right-color:#fff}.coach-tag.on-top{transform:translate(-50%,-50%)}.coach-tag.on-top::after{display:none}.coach-tag.to-right::after{left:auto;right:-6px;border-right:0;border-left:6px solid #fff}.coach-note{position:fixed;left:50%;transform:translateX(-50%);margin:0;padding:6px 16px;border-radius:999px;background:#ffffffee;color:#4f8fc0;font-weight:900;font-size:15px;white-space:nowrap}.coach-ok{position:fixed;left:50%;transform:translateX(-50%);min-width:140px}
 .coach-shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 2px}.coach-shot{display:grid;gap:3px;padding:4px;border:0;border-radius:12px;background:#fff;box-shadow:0 0 0 2px #d8eefa;color:#46708f;font-weight:800;font-size:12px;cursor:pointer}.coach-shot span,.coach-big span{display:block;aspect-ratio:300/649;border-radius:8px;background:url(ui/guide-coach.webp?c2) calc(var(--i)*20%) 0/600% 100% no-repeat}.coach-big{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:#24384cb3;cursor:pointer}.coach-big span{height:min(86dvh,calc(92vw * 649 / 300));box-shadow:0 6px 24px #0006}.coach-big small{position:absolute;bottom:max(10px,env(safe-area-inset-bottom));color:#fff;font-weight:800;font-size:13px}.room-option.is-none{justify-content:center;align-items:center}.room-option.is-none .room-option-pic{display:grid;place-items:center;margin:auto}.room-option.is-none .room-option-pic{background:transparent;box-shadow:none}.room-option-pic .none-mark{width:80%;height:auto}#room-tabs .pill{position:relative}.new-dot{position:absolute;top:3px;right:3px;width:9px;height:9px;border-radius:50%;background:#ff4d6d;box-shadow:0 0 0 2px #fff;pointer-events:none}
 /* owner: tickets / coins shown simply at the bottom-left of the picture (icon + number) */
+/* Shop and gacha: keep prices and stars below square pictures. */
+.shop-dialog #shop-items .shop-item .prize-pic{position:relative;width:100%!important;height:auto!important;aspect-ratio:1!important}
+.shop-dialog #shop-items .prize-pic canvas{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:contain}
+.shop-dialog #try-stage{height:37dvh;flex:0 0 37dvh;box-sizing:border-box}
+.shop-dialog #try-canvas{height:100%!important;padding-top:10px!important}
+.shop-dialog #try-room{width:min(100%,51.8dvh);margin:auto!important}
+.shop-dialog[data-kind=furniture] #try-room{width:min(100%,calc(51.8dvh - 62px))}
 #shop-dye{display:none}
 .shop-dialog[data-store="1"] .try-stage .shop-coins.sc-simple{display:grid;grid-template-columns:auto;gap:5px;left:11px}
 .shop-dialog[data-store="1"] #shop-dye{position:static;order:2;pointer-events:none}
