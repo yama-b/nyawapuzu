@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="3105aee">
+<meta name="nyawa-build" content="b68e3e1">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -1744,6 +1744,9 @@ html body #arrow-pz #ac-close svg{display:none}
 html body #arrow-pz #ac-close:active{filter:drop-shadow(1px 1px 2px #6a96bd70);transform:scale(.94)}
 
 /* owner 12/20 「ショップに試し置きした後に、なしボタンもしくは戻るボタン」: ⊘ なし under the profile button puts the room back without the trial piece */
+#shop[data-store=""][data-try="clothes"] #try-canvas{padding:4px 0 42px!important}
+#try-reset{position:absolute;left:12px;top:64px;z-index:3;background:white;border:1px solid #f5b5cc;border-radius:22px;color:#c95181;padding:9px 12px;font:bold 13px sans-serif;box-shadow:0 2px 7px #90315520}
+#try-reset[hidden]{display:none}
 #shop .try-off{top:132px}#shop .try-off[hidden]{display:none}
 /* owner 12/20 「お散歩のボタンの下の影が切れてる」 (iPad Safari clipped the drop shadow at the box bottom): extra room under the button, layout unchanged */
 #owner-card .card-hero,#owner-card .card-hero .card-name{padding-bottom:12px!important;margin-bottom:-12px!important}
@@ -2028,7 +2031,7 @@ html body #arrow-pz #ac-close:active{filter:drop-shadow(1px 1px 2px #6a96bd70);t
     <li><b>期間がすぎると、そのガチャの服や家具はもう手に入らないよ。</b>手に入れたものは、ずっと使えるよ。</li>
     <li>ガチャは<b>期間限定ガチャ</b>と<b>特別なガチャ</b>だけだよ。いつもの服や家具は<b>ショップ</b>で買ってね。</li>
     <li>服ガチャは<b>女の子と男の子の服</b>がどちらも出るよ。</li>
-    <li>ガチャの中身は、最初から<b>全部見える</b>よ（レア度の★つき）。ラインナップには女の子・男の子の服が全部表示されるよ。ガチャを回して出る服も、今のアバターの性別の服だけだよ。服ガチャでは、ラインナップの服を<b>タップするとお試し試着</b>できるよ。家具ガチャでは、タップすると上のお部屋に<b>試し置き</b>して見られるよ。一覧の上のアイコンで、<b>種類ごと</b>（女の子・男の子、ベッド・ソファ・照明など）にしぼって見られるよ。試着中のアバターは<b>2本指で大きく</b>できるよ（ダブルタップで元に戻る）。おまけの帽子は「<i class="ic ic-hat" aria-hidden="true"></i>帽子を動かす」（髪飾りのときは「髪飾りを動かす」）を押すと、<b>指で位置・大きさ・角度</b>を変えられるよ（着せ替えにも覚えておくよ）。名前は出た時にわかるよ。</li>
+    <li>ガチャの中身は、最初から<b>全部見える</b>よ（レア度の★つき）。ラインナップには女の子・男の子の服が全部表示されるよ。ガチャを回して出る服も、今のアバターの性別の服だけだよ。服ガチャでは、ラインナップの服を<b>タップするとお試し試着</b>できるよ。家具ガチャでは、タップすると上のお部屋に<b>試し置き</b>して見られるよ。一覧の上のアイコンで、<b>種類ごと</b>（女の子・男の子、ベッド・ソファ・照明など）にしぼって見られるよ。服ガチャの試着と着せ替えでは、服や靴を選ぶと足元まで見えるよ。<b>2本指で拡大・縮小</b>、拡大中は指で動かせるよ。2回続けてタップすると全身に戻るよ。試着をやめるときは<b>「元の服に戻す」</b>を押してね。おまけの帽子は「<i class="ic ic-hat" aria-hidden="true"></i>帽子を動かす」（髪飾りのときは「髪飾りを動かす」）を押すと、<b>指で位置・大きさ・角度</b>を変えられるよ（着せ替えにも覚えておくよ）。名前は出た時にわかるよ。</li>
     <li>1回<b>300コイン</b>、または<b>ガチャチケット</b>1枚で引けるよ。チケットはどのガチャでも使えるよ。</li>
     <li>カプセルは3種類。<b>ピンク＝★3 超レア</b>、<b>水色＝★2 レア</b>、<b>黄色＝★1 普通</b>だよ。出る確率は、どのガチャも★3 10%・★2 20%・★1 70%。ラインナップで、どれが何★かわかるよ。</li>
     <li>ガチャのお店の左下（コインの隣）の<b>「確率」</b>を押すと、そのガチャのレア度ごとの確率と、<b>1つずつの確率</b>が見られるよ。</li>
@@ -2346,7 +2349,7 @@ html body #arrow-pz #ac-close:active{filter:drop-shadow(1px 1px 2px #6a96bd70);t
   <h2 id="shop-title" data-en="SHOP">服ガチャ</h2>
   <p class="shop-until" id="shop-until" hidden></p>
   <div class="shop-top">
-    <div class="try-stage" id="try-stage"><canvas id="try-canvas" width="840" height="900" role="img" aria-label="お試し試着"></canvas><div class="room try-room" id="try-room"></div><span class="try-tag" id="try-tag" hidden><i class="ic ic-dress" aria-hidden="true"></i>お試し試着中<br>2本指で拡大</span><button type="button" class="try-prof try-off" id="try-off" aria-label="試し置きをやめる" hidden><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6.5 17.5 17.5 6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></i>なし</button><button type="button" class="try-prof" id="try-prof" aria-label="プロフィール" onclick="window.nyanJump('profile')"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.4" y="5" width="19.2" height="14" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="5.4" y="8.2" width="6.4" height="7.6" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8.6" cy="10.9" r="1.35" fill="currentColor"/><path d="M6.4 15.1c.3-1.4 1.1-2.1 2.2-2.1s1.9.7 2.2 2.1z" fill="currentColor"/><path d="M14.2 10.2h4.6M14.2 13.6h4.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></i></button><button type="button" class="try-prof try-shop" id="try-shop" aria-label="ショップ" onclick="window.nyanJump('store')"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.6 9.2h18.8l-.8 9.9a1.6 1.6 0 0 1-1.6 1.5H5a1.6 1.6 0 0 1-1.6-1.5z" fill="currentColor"/><path d="M8.6 11.2V7.6a3.4 3.4 0 0 1 6.8 0v3.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="8.6" cy="11.8" r="1.1" fill="#fff"/><circle cx="15.4" cy="11.8" r="1.1" fill="#fff"/></svg></i></button><button type="button" class="try-hat" id="try-hat" hidden><i class="ic ic-hat" aria-hidden="true"></i>帽子を動かす</button></div>
+    <div class="try-stage" id="try-stage"><canvas id="try-canvas" width="840" height="900" role="img" aria-label="お試し試着"></canvas><div class="room try-room" id="try-room"></div><span class="try-tag" id="try-tag" hidden><i class="ic ic-dress" aria-hidden="true"></i>お試し試着中<br>2本指で拡大</span><button type="button" class="try-prof try-off" id="try-off" aria-label="試し置きをやめる" hidden><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6.5 17.5 17.5 6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></i>なし</button><button type="button" class="try-prof" id="try-prof" aria-label="プロフィール" onclick="window.nyanJump('profile')"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.4" y="5" width="19.2" height="14" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="5.4" y="8.2" width="6.4" height="7.6" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8.6" cy="10.9" r="1.35" fill="currentColor"/><path d="M6.4 15.1c.3-1.4 1.1-2.1 2.2-2.1s1.9.7 2.2 2.1z" fill="currentColor"/><path d="M14.2 10.2h4.6M14.2 13.6h4.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></i></button><button type="button" class="try-prof try-shop" id="try-shop" aria-label="ショップ" onclick="window.nyanJump('store')"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.6 9.2h18.8l-.8 9.9a1.6 1.6 0 0 1-1.6 1.5H5a1.6 1.6 0 0 1-1.6-1.5z" fill="currentColor"/><path d="M8.6 11.2V7.6a3.4 3.4 0 0 1 6.8 0v3.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="8.6" cy="11.8" r="1.1" fill="#fff"/><circle cx="15.4" cy="11.8" r="1.1" fill="#fff"/></svg></i></button><button type="button" id="try-reset" hidden>↶ 元の服に戻す</button><button type="button" class="try-hat" id="try-hat" hidden><i class="ic ic-hat" aria-hidden="true"></i>帽子を動かす</button></div>
     <div class="gacha-machine" id="gacha-machine" aria-hidden="true"><img class="gm-art" id="gm-art" src="gacha-machine-pink.webp" alt="" width="520" height="494"><div class="gm-capsule" id="gm-capsule"></div></div>
     <div class="shop-side">
       <p class="shop-coins sc-simple"><span class="sc-item shop-tickets" aria-label="チケット"><i class="tk-ic" aria-hidden="true"></i><b id="shop-tickets">0</b></span><button type="button" class="sc-item" id="shop-coins-btn" aria-label="コインショップを開く"><i class="coin-ic" aria-hidden="true"></i><b id="shop-coins">0</b></button><button type="button" class="sc-item sc-rates" id="shop-rates-btn" aria-label="ガチャの確率を見る">確率</button></p>
@@ -2569,7 +2572,7 @@ window.nyanAsk=(onYes,text='保存されていませんが大丈夫ですか？'
   if(!d.open) d.showModal();
 };
 </script>
-<script src="owner-avatar.js?v=536"></script>
+<script src="owner-avatar.js?v=537"></script>
 <script>
 const cats = [
   {name:'茶トラ', tile:'#ffaca3', fur:'#ffc894', ink:'#b76741', ear:'#ffe3bd'},
@@ -4685,7 +4688,7 @@ function renderShop(){
   {
     const first=[...pool].sort((p,q)=>q.r-p.r).find(x=>x.folder===tryFolder())||pool[0];
     const keep=pool.find(x=>x.key===tryKey);
-    if(keep||first) tryOn(keep||first);
+    if(tryKey!=='original'&&(keep||first)) tryOn(keep||first);
   }
 }
 let shopFromHub=false, tryKey=null, shopCat='all', shopShoeG=null, tryLooks={};
@@ -4702,7 +4705,7 @@ function shopCats(pool){
   if(shopCat!=='all'&&!cats.includes(shopCat)) shopCat='all';
   const mk=(k,label,ic)=>{const b=document.createElement('button');b.type='button';b.className='shop-cat';b.title=label;b.setAttribute('aria-label',label);b.setAttribute('aria-pressed',String(k===shopCat));
     if(ic){const i=document.createElement('i');i.className='tab-ic';i.style.setProperty('--ic',window.NyanIC(`ic-${ic}.${['set','spot','chair','xmas','girl','boy','shoes'].includes(ic)?'svg':'png'}`));b.append(i);} else b.textContent=label;
-    b.onclick=()=>{shopCat=k;renderShop();};return b;};
+    b.onclick=()=>{if(shopKind!=='store'&&get('try-canvas').zoom) resetTryView();shopCat=k;renderShop();if(tryKey==='original') paintSoon(get('try-canvas'),ownerAvatar.look(),'stage');};return b;};
   // owner 12/20: ALL, then アバター (女の子・男の子・靴 icons) and インテリア (家具) as two groups split by a line
   const AV=['girl','boy','shoes'], av=AV.filter(k=>cats.includes(k)), inn=cats.filter(k=>!AV.includes(k));
   const grp=(cls,label,items)=>{const g=document.createElement('div');g.className='shop-grp '+cls;const t=document.createElement('small');t.textContent=label;g.append(t,...items);return g;};
@@ -4714,7 +4717,22 @@ function shopCats(pool){
 }
 // お試し試着: the player's own look (of that item's gender) wearing the item, plus its bonus hat
 function tryFolder(){return ownerAvatar.look().gender===1?'boy':'girl';}
+function resetTryView(){
+  get('try-canvas').zoom={z:1,px:0,py:0};
+}
+get('try-reset').onclick=()=>{
+  tryLooks={};tryKey='original';
+  for(const card of get('shop-items').children) card.classList.remove('trying');
+  const hb=get('try-hat');
+  hb.hidden=true;hb.setAttribute('aria-pressed','false');hb.dataset.what='';
+  get('try-reset').hidden=true;
+  get('try-tag').textContent='元の服';
+  resetTryView();
+  paintSoon(get('try-canvas'),ownerAvatar.look(),'stage');
+};
 function tryOn(item){
+  get('try-reset').hidden=!!item.slot||shopKind==='store';
+  if(shopKind!=='store'&&!item.slot&&tryKey!==item.key&&get('try-canvas').zoom) resetTryView();
   tryKey=item.key;if(shopKind==='store') storeButton(item);shop.dataset.try=item.slot?'furniture':'clothes';
   for(const c of get('shop-items').children) c.classList.toggle('trying',c.dataset.key===item.key);
   {const off=get('try-off');off.hidden=!item.slot;if(!off.dataset.wired){off.dataset.wired=1;off.onclick=tryOff;}}
@@ -7785,6 +7803,7 @@ function openRanking(){
   get('rank-pop').showModal();get('rank-pop').scrollTop=0;
 }
 const NEWS=[
+  {d:'2026-12-21',t:'服ガチャの試着が便利になったよ',b:'服や靴を足元まで確認できるよ。2本指で拡大・縮小して、試着が終わったら「元の服に戻す」を押してね。'},
   {d:'2026-12-20',t:'ガチャで出る服は自分のアバターの性別だけ',b:'男の子アバターで回すと男の子の服、女の子アバターで回すと女の子の服だけが出るよ。'},
   {d:'2026-12-20',t:'新しいピアス',b:'女の子のピアス5種類がショップに（700コイン）。男の子は晴れ着のお正月ガチャで片耳ピアス（★2）が出るよ。着せ替えのピアスで、つける耳を右・左・両方から選べるよ。ショップの★1は500コインになったよ。'},
   {d:'2026-12-20',t:'晴れ着のお正月ガチャに草履とかんざし',b:'草履（★1）とかんざし（★2）が、晴れ着・羽織袴（★3）とは別に、お正月ガチャで出るようになったよ。'},

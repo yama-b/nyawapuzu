@@ -906,11 +906,13 @@
     c.clearRect(0,0,canvas.width,canvas.height);
     if(!art) return false;
     let [x,y,w,h,margin]=crops[view]??crops.full;
+    const fitting=canvas.id==='owner-preview'&&view==='full'||canvas.id==='try-canvas'&&canvas.closest('[data-store=""]');
+    if(fitting) [x,y,w,h,margin]=[0,-70,800,1110,.98];
     // Widen or heighten the crop to the canvas shape so nothing is cut square.
     const aspect=canvas.width/canvas.height;
     if(w/h<aspect){const nw=h*aspect;x-=(nw-w)/2;w=nw;}else{const nh=w/aspect;y-=(nh-h)/2;h=nh;}
     // close-ups: a hat (or hair accessory) that sticks out of the picture makes the picture bigger, so it is never cut
-    if(view==='face'||view==='hair'){
+    if(view==='face'||view==='hair'||fitting){
       let L=x,T=y,R=x+w;
       for(const kind of ['hairacc','hat']){
         const im=art[kind];if(!im) continue;
@@ -1064,7 +1066,7 @@
       e.preventDefault();try{canvas.setPointerCapture(e.pointerId);}catch{}
       const now=Date.now();
       if(pts.size===0&&now-lastTap<300){canvas.zoom={z:1,px:0,py:0};redraw();lastTap=0;return;}
-      lastTap=now;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});snap();
+      lastTap=pts.size?0:now;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});snap();
     });
     canvas.addEventListener('pointermove',e=>{
       if(!pts.has(e.pointerId)||!start) return;
@@ -1073,6 +1075,21 @@
       let z=start.z;
       if(l.length>1&&start.d>10) z=Math.min(3.5,Math.max(1,start.z*Math.hypot(l[0].x-l[1].x,l[0].y-l[1].y)/start.d));
       const k=(canvas.artMap?.k||1)/unit(), m0=mid(start.pts), m1=mid(l);
+      // Keep the point under the fingers in place while zooming, including shoes.
+      if(l.length===2&&canvas.artMap&&['owner-preview','try-canvas'].includes(canvas.id)){
+        const rect=canvas.getBoundingClientRect(), css=getComputedStyle(canvas);
+        const cx=rect.left+rect.width/2,cy=rect.top+(rect.height+parseFloat(css.paddingTop)-parseFloat(css.paddingBottom))/2;
+        const base=k/canvas.zoom.z;
+        start.focus??={x:(m0.x-cx)/(base*start.z),y:(m0.y-cy)/(base*start.z)};
+        canvas.zoom={z,px:start.px+start.focus.x-(m1.x-cx)/(base*z),py:start.py+start.focus.y-(m1.y-cy)/(base*z)};
+        // When pinching near the feet, leave space below the soles.
+        const lim=1-1/z;
+        if(canvas.lastView!=='face'&&m0.y>rect.top+rect.height*.75&&start.z===1)
+          canvas.zoom.py=Math.max(canvas.zoom.py,510*lim);
+        canvas.zoom.px=Math.max(-500*lim,Math.min(500*lim,canvas.zoom.px));
+        canvas.zoom.py=Math.max(-650*lim,Math.min(650*lim,canvas.zoom.py));
+        redraw();return;
+      }
       const lim=500*(1-1/z);
       canvas.zoom={z,px:Math.max(-lim,Math.min(lim,start.px-(m1.x-m0.x)/k)),py:Math.max(-lim*1.3,Math.min(lim*1.3,start.py-(m1.y-m0.y)/k))};
       if(z<=1) canvas.zoom={z:1,px:0,py:0};
@@ -1167,7 +1184,7 @@
       const button=document.createElement('button');button.type='button';
       const mark=document.createElement('i');mark.className='tab-ic';mark.setAttribute('aria-hidden','true');mark.style.setProperty('--ic',window.NyanIC(`ic-${id}.svg`));
       button.append(mark);button.setAttribute('aria-label',label);button.title=label;
-      button.onclick=()=>{active=id==='face'?faceTab:id;showTab();get('owner-scroll').scrollTop=0;};
+      button.onclick=()=>{active=id==='face'?faceTab:id;preview.zoom={z:1,px:0,py:0};showTab();get('owner-scroll').scrollTop=0;};
       tabList.append(button);return {button,id};
     });
 
@@ -1474,7 +1491,7 @@
       },60);
     };
     get('open-owner').onclick=()=>{
-      draft={...state.avatar};markDirty(false);saveStatus.textContent='';
+      draft={...state.avatar};preview.zoom={z:1,px:0,py:0};markDirty(false);saveStatus.textContent='';
       // 男の子 / 女の子 is picked before the dress-up opens
       const g=window.nyanPendingGender;window.nyanPendingGender=undefined;
       if((g===0||g===1)&&g!==draft.gender){
