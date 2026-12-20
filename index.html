@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="a32f953">
+<meta name="nyawa-build" content="ce82750">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -4736,6 +4736,9 @@ function tryOn(item){
      ownerAvatar.hatAdjust(cv,()=>hb.getAttribute('aria-pressed')==='true',(l,kd)=>kd&&ownerAvatar.setHatPos(l.gender,l[kd],l[kd+'Pos'][l[kd]],kd));
      hb.onclick=()=>{const on=hb.getAttribute('aria-pressed')!=='true', what=hb.dataset.what||'帽子';hb.setAttribute('aria-pressed',String(on));hb.innerHTML=on?`✓ ${what}を動かし中`:`${IC(what==='帽子'?'hat':'ribbon')}${what}を動かす`;if(on&&cv.zoom){cv.zoom={z:1,px:0,py:0};}if(cv.lastLook) ownerAvatar.paintLook(cv,cv.lastLook,'stage');};}
    {const what=hat?'帽子':'髪飾り';if(hb.dataset.what!==what||!(hat||ha)){hb.dataset.what=what;hb.setAttribute('aria-pressed','false');hb.innerHTML=`${IC(hat?'hat':'ribbon')}${what}を動かす`;}}hb.hidden=!(hat||ha);
+   // owner 12/20 「アップにした時…枠が切られてる」: the canvas buffer takes the stage box's own shape, so a zoomed picture fills the whole frame
+   const fit=()=>{const r=cv.getBoundingClientRect(),st=getComputedStyle(cv),ch=r.height-parseFloat(st.paddingTop)-parseFloat(st.paddingBottom),cw=r.width-parseFloat(st.paddingLeft)-parseFloat(st.paddingRight);if(cw>20&&ch>20){const w=Math.max(600,Math.min(1600,Math.round(900*cw/ch)));if(cv.width!==w){cv.width=w;return true;}}return false;};
+   fit();if(!cv.dataset.fitw){cv.dataset.fitw=1;addEventListener('resize',()=>{if(fit()&&cv.lastLook) ownerAvatar.paintLook(cv,cv.lastLook,'stage');});}
    paintSoon(cv,look,'stage');}
 }
 function openShop(kind,fromHub=false,theme=null,sub=null){shopKind=kind;tryKey=null;tryLooks={};shopCat='all';shopTheme=typeof theme==='string'?themeById(theme):theme;shopSub=!shopTheme&&kind==='furniture'?(sub||'items'):null;{const t=typeof theme==='string'?themeById(theme):theme;machineUrls(kind,t).forEach(bgLoad);}shopFromHub=fromHub;get('shop-back').textContent=fromHub?'ガチャに戻る':'お散歩に戻る';get('shop-result').hidden=true;walk.close();get('gacha-hub').close();shop.showModal();renderShop();}
