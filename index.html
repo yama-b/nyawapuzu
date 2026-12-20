@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="da747b0">
+<meta name="nyawa-build" content="82aac9f">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -1032,7 +1032,8 @@ body[data-animal] #legend #instructions{text-align:left!important}
 .shop-cat .tab-ic{width:24px;height:24px}
 .shop-cats{align-items:center}.shop-grp{flex:none;display:flex;gap:6px;position:relative;padding:14px 6px 5px;border-radius:14px}.shop-grp>small{position:absolute;left:10px;top:1px;font-size:9.5px;font-weight:900;letter-spacing:.04em;white-space:nowrap}
 .shop-grp.av{background:#fff1f6}.shop-grp.av>small{color:#d77aa0}.shop-grp.in{background:#edf5fc}.shop-grp.in>small{color:#6f9cc4}.shop-grp .shop-cat{background:#ffffffd9}
-.shop-item{position:relative}.shop-item .shoe-mark{position:absolute;right:6px;top:6px;width:20px;height:20px;margin:0;background:var(--c);z-index:2}.shop-item .shoe-mark.girl{--c:#e0789f}.shop-item .shoe-mark.boy{--c:#5f95c8}
+.shop-item{position:relative}.shop-item.in-store{grid-template-rows:auto auto;gap:1px;padding:3px 2px 3px}.shop-item.in-store .shop-price{font-size:12px}
+.shop-item .shoe-mark{position:absolute;right:6px;top:6px;width:20px;height:20px;margin:0;background:var(--c);z-index:2}.shop-item .shoe-mark.girl{--c:#e0789f}.shop-item .shoe-mark.boy{--c:#5f95c8}
 .shop-empty{grid-column:1/-1;margin:18px 0;text-align:center;font-weight:900;font-size:18px;color:#9fb3c6;letter-spacing:.04em}.shop-empty small{display:block;margin-top:4px;font-size:12px;letter-spacing:0}
 .shop-cat.shop-all{width:59px;height:59px;min-width:0;padding:0;border-radius:50%;align-self:center;font-size:14px}  /* round, as tall as the group boxes (owner 12/20) */
 .shop-cat.shop-sub{min-width:34px;height:30px;align-self:center;padding:0 6px}.shop-cat.shop-sub .tab-ic{width:19px;height:19px}
@@ -2566,7 +2567,7 @@ window.nyanAsk=(onYes,text='保存されていませんが大丈夫ですか？'
   if(!d.open) d.showModal();
 };
 </script>
-<script src="owner-avatar.js?v=525"></script>
+<script src="owner-avatar.js?v=526"></script>
 <script>
 const cats = [
   {name:'茶トラ', tile:'#ffaca3', fur:'#ffc894', ink:'#b76741', ear:'#ffe3bd'},
@@ -4652,7 +4653,8 @@ function renderShop(){
     const card=document.createElement('div');card.className='shop-item r'+item.r+(item.owned?' owned':'')+(item.slot?' is-furn':' is-cloth');
     const pic=prizePic(item);
     const st=document.createElement('b');st.className='stars';st.textContent=starsOf(item.r);
-    card.append(pic,st);
+    card.append(pic);if(shopKind!=='store') card.append(st);  // ショップ: no ★, only the coin price (owner 12/20 「星のマークいらない…コイン数だけ」)
+    if(shopKind==='store') card.classList.add('in-store');
     // 靴 for girl / boy: a small mark top-right of each item (owner 12/20)
     if(item.kind==='shoes'){const m=document.createElement('i');m.className='tab-ic shoe-mark '+item.folder;m.title=item.folder==='boy'?'男の子':'女の子';m.style.setProperty('--ic',window.NyanIC(`ic-${item.folder}.svg`));card.append(m);}
     if(shopKind==='store'&&!item.owned){const pr=document.createElement('small');pr.className='shop-price';pr.innerHTML=`<i class="coin-ic" aria-hidden="true"></i>${priceOf(item).toLocaleString('ja-JP')}`;card.append(pr);}
