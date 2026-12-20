@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="e31e798">
+<meta name="nyawa-build" content="3105aee">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -2023,7 +2023,7 @@ html body #arrow-pz #ac-close:active{filter:drop-shadow(1px 1px 2px #6a96bd70);t
     <li>ガチャの中で<b>女の子</b>・<b>男の子</b>を選ぶと、その性別の服の<b>残りの数</b>が出るよ。全部集めると<b>「コンプリート！」</b>のお祝いが出るよ。一番下に<b>1回の値段</b>と<b>確率</b>ものっているよ。</li>
     <li><b>期間限定ガチャ</b>：テーマごとに<b>服ガチャ</b>と<b>家具ガチャ</b>があって、それぞれ<b>8〜10種類</b>くらい入っているよ。<b>毎月15日</b>に新しいテーマが出るよ。季節のテーマは1ヶ月早めに出るよ（クリスマスは11月、お正月は12月）。新しいテーマが<b>一番上</b>で、いつも3テーマ並んでいるよ。期間は出てから<b>2ヶ月後の14日 23:59</b>まで（12月15日に出たら2月14日まで）。バナーに<b>いつまでか</b>と<b>あと何日</b>が出るよ。終わりが近いと「もうすぐ終わり！」になるよ。</li>
     <li>ときどき<b>特別なガチャ</b>が出るよ。一番上に並ぶよ。<b>クリスマス特別ガチャ</b>（12月25日まで）は、<b>服も家具も1つのガチャ</b>から出るよ。サンタのコーデには<b>おそろいの帽子</b>がおまけでついてくるよ（ダブりも出るよ）。家具は、クリスマスの<b>外の景色</b>・<b>ツリー</b>・<b>雪だるま</b>・<b>プレゼントの山</b>だよ。<b>★3はクリスマスの外の景色2つだけ</b>だよ。模様替えの「季節」のところで置けるよ。</li>
-    <li>期間限定ガチャの中には、出た服に<b>おそろいの帽子や髪飾り</b>がおまけでつくものもあるよ（晴れ着のお正月のかんざしは、ガチャで別に出るよ）。<b>ピアス</b>は、着せ替えのピアスで<b>右・左・両方</b>のどの耳につけるか選べるよ（女の子はショップ、男の子は晴れ着のお正月ガチャ）。ヘアアクセから着けられるよ。</li>
+    <li>期間限定ガチャの中には、出た服に<b>おそろいの帽子や髪飾り</b>がおまけでつくものもあるよ（晴れ着のお正月の服ガチャでは、晴れ着・羽織袴は★3、かんざし・片耳ピアスは★2、草履は★1で別々に出るよ）。<b>ピアス</b>は、着せ替えのピアスで<b>右・左・両方</b>のどの耳につけるか選べるよ（女の子はショップ、男の子は晴れ着のお正月ガチャ）。ヘアアクセから着けられるよ。</li>
     <li>初めて手に入れたものには、キラキラ動く<b>「NEW!」</b>マークが出るよ。</li>
     <li><b>期間がすぎると、そのガチャの服や家具はもう手に入らないよ。</b>手に入れたものは、ずっと使えるよ。</li>
     <li>ガチャは<b>期間限定ガチャ</b>と<b>特別なガチャ</b>だけだよ。いつもの服や家具は<b>ショップ</b>で買ってね。</li>
@@ -4420,7 +4420,7 @@ const GACHA_COST=300;
 const DUPES_PER_TICKET=5;
 // レア度: ★3 超レア (pink capsule) / ★2 レア (blue) / ★1 ふつう (yellow). Items not listed are ★1.
 // Keys: clothes `girl-setup-9`, furniture `wall-5` / `bed-3` (the slot name and number).
-const GACHA_RARITY={"boy-ear-1":1,"boy-ear-2":1,"boy-ear-3":1,"boy-ear-4":1,"boy-ear-5":1,"girl-setup-29":3,"girl-setup-30":3,"girl-setup-31":3,"girl-setup-32":3,"girl-setup-33":3,"boy-setup-30":3,"boy-setup-31":3,"boy-setup-32":3,"boy-setup-33":3,"boy-setup-34":3,"girl-shoes-22":2,"girl-shoes-23":2,"girl-shoes-24":2,"girl-shoes-25":2,"girl-shoes-26":2,"view-23":3,"view-22":3,"wall-22":2,"boy-setup-40":3,"boy-setup-41":3,"boy-setup-42":3,"girl-setup-39":3,"girl-setup-40":3,"girl-setup-41":3,"boy-setup-39":3,"boy-setup-35":3,"boy-setup-38":3,"boy-setup-36":3,"boy-setup-37":3,"girl-setup-34":3,"girl-setup-36":3,"girl-setup-38":3,"girl-setup-35":3,"girl-setup-37":3,"set-18":3,"set-19":3,"view-18":2,"ceil-21":1,"lamp-21":1,"view-19":2,"view-20":3,"view-21":3,"girl-setup-3":3,"boy-setup-3":3,"boy-setup-15":2,"girl-setup-14":2,"girl-setup-19":2,"girl-setup-21":2,"girl-setup-10":2,"girl-setup-12":3,"girl-setup-13":2,"girl-setup-20":2,"boy-setup-20":2,"boy-setup-24":2,"boy-setup-25":2,"boy-setup-14":2,"boy-setup-26":3,"boy-setup-27":2,"boy-setup-29":2,"wall-7":3,"wall-13":3,"wall-16":3,"wall-23":3,"wall-29":3,"wall-34":2,"wall-4":2,"wall-6":2,"wall-11":2,"wall-14":2,"wall-15":2,"wall-18":2,"wall-24":2,"wall-30":2,"wall-31":2,"wall-36":2,"wall-39":2,"wall-40":2,"wall-44":2,"floor-7":3,"floor-8":3,"floor-27":3,"floor-31":3,"floor-32":3,"floor-42":1,"floor-45":3,"floor-53":1,"floor-9":2,"floor-12":2,"floor-15":2,"floor-16":2,"floor-21":2,"floor-29":2,"floor-30":2,"floor-37":2,"floor-40":2,"floor-41":2,"floor-44":2,"floor-48":2,"floor-50":2,"floor-51":2,"floor-52":2,"view-12":3,"view-13":3,"view-15":3,"view-7":2,"view-9":2,"view-10":2,"view-11":2,"set-2":3,"set-3":3,"set-4":3,"set-5":3,"set-6":3,"set-7":3,"set-8":2,"set-9":2,"set-10":2,"set-11":2,"set-12":3,"set-13":2,"set-14":2,"set-15":2,"set-16":2,"set-17":3,"wall-47":2,"floor-58":2,"floor-63":2,"window-16":3,"window-19":3,"window-20":3,"window-12":2,"window-13":2,"window-14":2,"window-15":2,"window-17":2,"window-18":2,"window-21":2,"bed-2":3,"bed-3":3,"bed-4":3,"bed-5":3,"bed-8":2,"bed-9":2,"bed-10":2,"bed-11":2,"bed-12":2,"sofa-2":3,"sofa-7":3,"sofa-9":3,"sofa-15":2,"sofa-16":2,"sofa-17":2,"sofa-19":2,"sofa-20":2,"sofa-23":2,"table-2":2,"table-6":2,"lamp-24":2,"sofa-24":2,"table-3":2,"table-7":2,"lamp-25":2,"sofa-25":2,"table-4":2,"table-8":2,"lamp-26":2,"sofa-26":2,"table-5":2,"table-9":2,"lamp-27":2,"sofa-21":2,"sofa-22":2,"table-1":2,"desk-7":3,"shelf-13":3,"shelf-14":3,"shelf-7":2,"shelf-8":2,"shelf-9":2,"shelf-10":2,"shelf-11":2,"shelf-12":2,"rug-2":3,"ceil-4":2,"ceil-5":3,"ceil-7":3,"ceil-9":3,"ceil-2":2,"ceil-6":2,"ceil-8":2,"ceil-10":2,"ceil-19":2,"lamp-3":2,"lamp-5":2,"lamp-8":3,"lamp-2":2,"lamp-4":2,"lamp-6":2,"lamp-7":2,"lamp-9":2,"lamp-10":2,"lamp-18":2,"lamp-20":2,"rug-3":3,"rug-7":2,"rug-9":2,"rug-12":2,"boy-setup-21":2,"tree-2":2,"tree-3":2,"tree-4":2,"boy-setup-16":2,"wall-38":2,"ceil-3":2,"sofa-18":2,"wall-32":2,"wall-25":2,"view-14":3,"bed-6":2,"girl-shoes-27":2,"girl-shoes-28":2,"girl-shoes-29":2,"girl-shoes-30":2,"girl-shoes-31":2,"boy-shoes-2":2,"boy-shoes-3":2,"boy-shoes-4":2,"boy-shoes-5":2,"boy-shoes-6":2,"girl-hairacc-18":1,"girl-hairacc-19":1,"girl-hairacc-20":1,"girl-hairacc-21":1,"girl-hairacc-22":1};
+const GACHA_RARITY={"boy-ear-1":2,"boy-ear-2":2,"boy-ear-3":2,"boy-ear-4":2,"boy-ear-5":2,"girl-setup-29":3,"girl-setup-30":3,"girl-setup-31":3,"girl-setup-32":3,"girl-setup-33":3,"boy-setup-30":3,"boy-setup-31":3,"boy-setup-32":3,"boy-setup-33":3,"boy-setup-34":3,"girl-shoes-22":2,"girl-shoes-23":2,"girl-shoes-24":2,"girl-shoes-25":2,"girl-shoes-26":2,"view-23":3,"view-22":3,"wall-22":2,"boy-setup-40":3,"boy-setup-41":3,"boy-setup-42":3,"girl-setup-39":3,"girl-setup-40":3,"girl-setup-41":3,"boy-setup-39":3,"boy-setup-35":3,"boy-setup-38":3,"boy-setup-36":3,"boy-setup-37":3,"girl-setup-34":3,"girl-setup-36":3,"girl-setup-38":3,"girl-setup-35":3,"girl-setup-37":3,"set-18":3,"set-19":3,"view-18":2,"ceil-21":1,"lamp-21":1,"view-19":2,"view-20":3,"view-21":3,"girl-setup-3":3,"boy-setup-3":3,"boy-setup-15":2,"girl-setup-14":2,"girl-setup-19":2,"girl-setup-21":2,"girl-setup-10":2,"girl-setup-12":3,"girl-setup-13":2,"girl-setup-20":2,"boy-setup-20":2,"boy-setup-24":2,"boy-setup-25":2,"boy-setup-14":2,"boy-setup-26":3,"boy-setup-27":2,"boy-setup-29":2,"wall-7":3,"wall-13":3,"wall-16":3,"wall-23":3,"wall-29":3,"wall-34":2,"wall-4":2,"wall-6":2,"wall-11":2,"wall-14":2,"wall-15":2,"wall-18":2,"wall-24":2,"wall-30":2,"wall-31":2,"wall-36":2,"wall-39":2,"wall-40":2,"wall-44":2,"floor-7":3,"floor-8":3,"floor-27":3,"floor-31":3,"floor-32":3,"floor-42":1,"floor-45":3,"floor-53":1,"floor-9":2,"floor-12":2,"floor-15":2,"floor-16":2,"floor-21":2,"floor-29":2,"floor-30":2,"floor-37":2,"floor-40":2,"floor-41":2,"floor-44":2,"floor-48":2,"floor-50":2,"floor-51":2,"floor-52":2,"view-12":3,"view-13":3,"view-15":3,"view-7":2,"view-9":2,"view-10":2,"view-11":2,"set-2":3,"set-3":3,"set-4":3,"set-5":3,"set-6":3,"set-7":3,"set-8":2,"set-9":2,"set-10":2,"set-11":2,"set-12":3,"set-13":2,"set-14":2,"set-15":2,"set-16":2,"set-17":3,"wall-47":2,"floor-58":2,"floor-63":2,"window-16":3,"window-19":3,"window-20":3,"window-12":2,"window-13":2,"window-14":2,"window-15":2,"window-17":2,"window-18":2,"window-21":2,"bed-2":3,"bed-3":3,"bed-4":3,"bed-5":3,"bed-8":2,"bed-9":2,"bed-10":2,"bed-11":2,"bed-12":2,"sofa-2":3,"sofa-7":3,"sofa-9":3,"sofa-15":2,"sofa-16":2,"sofa-17":2,"sofa-19":2,"sofa-20":2,"sofa-23":2,"table-2":2,"table-6":2,"lamp-24":2,"sofa-24":2,"table-3":2,"table-7":2,"lamp-25":2,"sofa-25":2,"table-4":2,"table-8":2,"lamp-26":2,"sofa-26":2,"table-5":2,"table-9":2,"lamp-27":2,"sofa-21":2,"sofa-22":2,"table-1":2,"desk-7":3,"shelf-13":3,"shelf-14":3,"shelf-7":2,"shelf-8":2,"shelf-9":2,"shelf-10":2,"shelf-11":2,"shelf-12":2,"rug-2":3,"ceil-4":2,"ceil-5":3,"ceil-7":3,"ceil-9":3,"ceil-2":2,"ceil-6":2,"ceil-8":2,"ceil-10":2,"ceil-19":2,"lamp-3":2,"lamp-5":2,"lamp-8":3,"lamp-2":2,"lamp-4":2,"lamp-6":2,"lamp-7":2,"lamp-9":2,"lamp-10":2,"lamp-18":2,"lamp-20":2,"rug-3":3,"rug-7":2,"rug-9":2,"rug-12":2,"boy-setup-21":2,"tree-2":2,"tree-3":2,"tree-4":2,"boy-setup-16":2,"wall-38":2,"ceil-3":2,"sofa-18":2,"wall-32":2,"wall-25":2,"view-14":3,"bed-6":2,"girl-shoes-27":1,"girl-shoes-28":1,"girl-shoes-29":1,"girl-shoes-30":1,"girl-shoes-31":1,"boy-shoes-2":1,"boy-shoes-3":1,"boy-shoes-4":1,"boy-shoes-5":1,"boy-shoes-6":1,"girl-hairacc-18":2,"girl-hairacc-19":2,"girl-hairacc-20":2,"girl-hairacc-21":2,"girl-hairacc-22":2};
 const RARITY_RATES={clothes:{3:2,2:4,1:14},furniture:{3:2,2:4,1:14}};   // ★3 10%・★2 20%・★1 70%
 const rarityRate=()=>RARITY_RATES[shopKind]||RARITY_RATES.clothes;
 const RARITY_NAME={1:'普通',2:'レア',3:'超レア'};
@@ -4497,7 +4497,7 @@ const GACHA_THEMES=[
    clothes:['girl-setup-34','girl-setup-35','girl-setup-36','girl-setup-37','girl-setup-38','boy-setup-35','boy-setup-36','boy-setup-37','boy-setup-38','boy-setup-39',
      'girl-shoes-27','girl-shoes-28','girl-shoes-29','girl-shoes-30','girl-shoes-31','boy-shoes-2','boy-shoes-3','boy-shoes-4','boy-shoes-5','boy-shoes-6',
      'girl-hairacc-18','girl-hairacc-19','girl-hairacc-20','girl-hairacc-21','girl-hairacc-22',
-     'boy-ear-1','boy-ear-2','boy-ear-3','boy-ear-4','boy-ear-5'],  // owner 12/20: boy 片耳ピアス ★1  // owner 12/20: 草履 + かんざし are gacha items now (setup ★3, 草履 ★2, かんざし ★1), no bonus
+     'boy-ear-1','boy-ear-2','boy-ear-3','boy-ear-4','boy-ear-5'],  // owner 12/20: 晴れ着・羽織袴 ★3、かんざし・片耳ピアス ★2、草履 ★1
    furniture:['set-18','set-19','view-18','view-19','ceil-21','kotatsu-1','kotatsu-2','xdeco-4','xdeco-5','lamp-21']},
   {id:'snow',title:'雪のおとぎ話',tile:{clothes:'ui/banner/tile-snow-clothes.webp',furniture:'ui/banner/tile-snow-furniture.webp'},start:'2026-12-01',end:'2027-01-14',again:[],
    pal:{b1:'#a9dcfb',b2:'#e8f6ff',b3:'#c4d9ff',t1:'#7fb8f0',t2:'#3f74c4',rib:'#7fd0c0',star:'#ffffff'},pet:'cat:shiro',
@@ -4610,7 +4610,8 @@ function shopPoolAll(){
 }
 // ガチャのかくりつ (提供割合): the same numbers drawGacha uses — レア度 first, then every item of that レア度 equally
 function openRates(){
-  const all=shopPool(), RR=rarityRate(), ranks=[3,2,1].filter(r=>all.some(x=>x.r===r)), tot=ranks.reduce((t,r)=>t+RR[r],0);
+  const newYearClothes=shopTheme?.id==='shogatsu'&&shopKind==='clothes';
+  const all=newYearClothes?shopPool().filter(x=>x.folder===tryFolder()):shopPool(), RR=rarityRate(), ranks=[3,2,1].filter(r=>all.some(x=>x.r===r)), tot=ranks.reduce((t,r)=>t+RR[r],0);
   const pct=v=>(Math.round(v*1e4)/100).toFixed(2).replace(/\.?0+$/,'')+'%';
   const LB={3:['★3 超レア','#e0568f'],2:['★2 レア','#4d97e0'],1:['★1 普通','#e0a325']};
   get('rates-name').textContent=gachaName();
@@ -4623,7 +4624,7 @@ function openRates(){
       const em=document.createElement('em');em.textContent=it.slot?'家具':it.folder==='boy'?'男の子':'女の子';sp.append(em);
       const b=document.createElement('b');b.textContent=pct(each);li.append(sp,b);rows.push(li);}}
   get('rates-list').replaceChildren(...rows);
-  get('rates-note').textContent='1回引くと、まずレア度がきまって、そのレア度の中からどれか1つが同じ確率で出るよ。もう持っているもの（ダブり）も同じ確率で出るよ。'+(shopTheme?.bonus?' おそろいの帽子・髪飾りは、その服が出たときのおまけだよ。':'');
+  get('rates-note').textContent=(newYearClothes?'選んでいる性別のアイテムだけが出るよ。':'')+'1回引くと、まずレア度がきまって、そのレア度の中からどれか1つが同じ確率で出るよ。もう持っているもの（ダブり）も同じ確率で出るよ。'+(shopTheme?.bonus?' おそろいの帽子・髪飾りは、その服が出たときのおまけだよ。':'');
   get('rates').showModal();
 }
 get('shop-rates-btn').onclick=openRates;
@@ -7785,8 +7786,8 @@ function openRanking(){
 }
 const NEWS=[
   {d:'2026-12-20',t:'ガチャで出る服は自分のアバターの性別だけ',b:'男の子アバターで回すと男の子の服、女の子アバターで回すと女の子の服だけが出るよ。'},
-  {d:'2026-12-20',t:'新しいピアス',b:'女の子のピアス5種類がショップに（500コイン）。男の子は晴れ着のお正月ガチャで片耳ピアス（★1）が出るよ。着せ替えのピアスで、つける耳を右・左・両方から選べるよ。ショップの★1は500コインになったよ。'},
-  {d:'2026-12-20',t:'晴れ着のお正月ガチャに草履とかんざし',b:'草履（★2）とかんざし（★1）が、晴れ着・羽織袴（★3）とは別に、お正月ガチャで出るようになったよ。'},
+  {d:'2026-12-20',t:'新しいピアス',b:'女の子のピアス5種類がショップに（700コイン）。男の子は晴れ着のお正月ガチャで片耳ピアス（★2）が出るよ。着せ替えのピアスで、つける耳を右・左・両方から選べるよ。ショップの★1は500コインになったよ。'},
+  {d:'2026-12-20',t:'晴れ着のお正月ガチャに草履とかんざし',b:'草履（★1）とかんざし（★2）が、晴れ着・羽織袴（★3）とは別に、お正月ガチャで出るようになったよ。'},
   {d:'2026-12-20',t:'クリスマス特別ガチャにサンタの靴が登場',b:'サンタコーデに合う靴5種類が、クリスマス特別ガチャに入ったよ（★2）。'},
   {d:'2026-12-20',t:'男の子の草履ができたよ',b:'羽織袴に合う色の草履を、靴から選べるよ。羽織袴を持っている人には、同じ色の草履がプレゼントで届くよ。'},
 {d:'2026-12-20',t:'靴が選べるようになったよ',b:'女の子の服から靴を切り離して、着せ替えとショップに「靴」ができたよ。持っている服の靴はプレゼントで届いているよ。好きな服と靴を組み合わせてね。'},
