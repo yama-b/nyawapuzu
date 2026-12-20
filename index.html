@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="9cd5b7f">
+<meta name="nyawa-build" content="1c5a8a8">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -1987,7 +1987,7 @@ html body #arrow-pz #ac-close:active{filter:drop-shadow(1px 1px 2px #6a96bd70);t
     <li><b>男の子と女の子</b>は、それぞれのコーデを別々に覚えているよ。切り替えても前に保存したコーデは消えないから、両方で楽しんでね。</li>
     <li>髪・毛先・前髪のグラデーション・肌・目（カラコン）・服の<b>色</b>は、それぞれの項目の中で変えられるよ。</li>
     <li>お気に入りの組み合わせは<b>コーデ</b>に保存して、いつでも呼び出せるよ。</li>
-    <li><b>靴</b>は服とは別に選べるよ（女の子の靴と、男の子の草履）。靴はショップで買えるよ。期間限定ガチャの服の靴は、その服を手に入れるとプレゼントで届くよ。</li>
+    <li><b>靴</b>は服とは別に選べるよ（女の子の靴と、男の子の草履）。靴はショップで買えるよ。期間限定ガチャの服の靴は、その服を手に入れるとプレゼントで届くよ（男の子の草履は全色ショップでも買えるよ）。</li>
     <li>ショップの上の並びは、<b>アバター</b>（女の子・男の子・靴）と<b>インテリア</b>（家具）に分かれているよ。</li>
     <li>変えたら<b>保存する</b>を押してね。<i class="ic ic-lock" aria-hidden="true"></i>の服は服ガチャで手に入るよ。</li>
     <li>間違えたときは、左下の<b>↶（1つ前に戻る）</b>ボタンで、1つ前の姿に戻せるよ。何回でも戻れるよ。</li>
@@ -4531,7 +4531,7 @@ const LIMITED_KEYS=new Set(GACHA_THEMES.flatMap(t=>[...t.clothes,...t.furniture]
 // Shoes of an outfit from an announced (期間限定) gacha are not sold: they arrive as a present with the outfit.
 // The first time, everyone gets the shoes of every outfit they already have.
 const SHOE_OF={girl:{7:1,9:2,10:3,11:4,12:5,13:6,14:7,15:8,16:9,17:10,18:11,19:12,20:13,21:14,22:15,23:16,25:18,26:19,28:21,29:22,30:23,31:24,32:25,33:26,34:27,35:28,36:29,37:30,38:31,41:32},boy:{35:2,36:3,37:4,38:5,39:6}};  // boy 草履 (12/20): 羽織袴 35-39 get the matching colour
-const SHOE_LIMITED=new Set(Object.entries(SHOE_OF).flatMap(([f,m])=>Object.entries(m).filter(([s])=>LIMITED_KEYS.has(`${f}-setup-${s}`)).map(([,n])=>`${f}-shoes-${n}`)));
+const SHOE_LIMITED=new Set(Object.entries(SHOE_OF).filter(([f])=>f!=='boy').flatMap(([f,m])=>Object.entries(m).filter(([s])=>LIMITED_KEYS.has(`${f}-setup-${s}`)).map(([,n])=>`${f}-shoes-${n}`)));
 window.nyanShoeLimited=(f,n)=>SHOE_LIMITED.has(`${f}-shoes-${n}`);
 function giveShoes(){
   const p=prog();p.gifts=p.gifts&&typeof p.gifts==='object'?p.gifts:{};const first=!p.gifts.shoes1, got=[];
@@ -7765,7 +7765,7 @@ function openRanking(){
   get('rank-pop').showModal();get('rank-pop').scrollTop=0;
 }
 const NEWS=[
-  {d:'2026-12-20',t:'男の子の草履ができたよ',b:'羽織袴に合う色の草履を、靴から選べるよ。羽織袴を持っている人には、同じ色の草履がプレゼントで届くよ。'},
+  {d:'2026-12-20',t:'男の子の草履ができたよ',b:'羽織袴に合う色の草履を、靴から選べるよ。羽織袴を持っている人には、同じ色の草履がプレゼントで届くよ。全6色、ショップでも買えるよ。'},
 {d:'2026-12-20',t:'靴が選べるようになったよ',b:'女の子の服から靴を切り離して、着せ替えとショップに「靴」ができたよ。持っている服の靴はプレゼントで届いているよ。好きな服と靴を組み合わせてね。'},
 {d:'2026-12-20',t:'今週のコーデお題がはじまったよ',b:'毎週月曜日に新しいコーデのお題が出るよ。写真館で「今週のお題に参加」を選んで飾ってね。♡が多かった1〜3位と参加した人に、次の月曜日にごほうびが届くよ。'},
 {d:'2026-12-19',t:'わんパズ リニューアルオープン！',b:'わんパズが新しくなったよ！ わんこのブロックでできた立体のキューブを指でくるくる回して、矢印の方へわんこを出してあげよう。全部出せたらクリア！ 遊び方は「遊び方・できること」のわんパズを見てね。'},
