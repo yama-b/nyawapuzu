@@ -929,6 +929,15 @@
         x=mid-nw/2;w=nw;y=b-nh;h=nh;
       }
     }
+    // Keep the pre-zoom framing independent of moving accessory bounds.
+    if(canvas.id==='try-canvas'){
+      const frame=canvas.lockedFrame;
+      if(frame&&frame.aspect===aspect) ({x,y,w,h,margin}=frame);
+      else {
+        canvas.tryFrame={x,y,w,h,margin,aspect};
+        if(frame) canvas.lockedFrame=canvas.tryFrame;
+      }
+    }
     // finger zoom (zoomable canvases): z times closer, moved by (px,py) art pixels
     canvas.lastLook=look;canvas.lastView=view;
     const zm=canvas.zoom;
@@ -1015,6 +1024,7 @@
     canvas.addEventListener('pointerdown',e=>{if(!enabled()||!kindOf()) return;e.preventDefault();try{canvas.setPointerCapture(e.pointerId);}catch{}pts.set(e.pointerId,{x:e.clientX,y:e.clientY});snap();});
     canvas.addEventListener('pointermove',e=>{
       if(!pts.has(e.pointerId)||!start) return;
+      if(!enabled()){pts.clear();start=null;return;}
       pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
       const l=[...pts.values()], mid=a=>({x:a.reduce((s,p)=>s+p.x,0)/a.length,y:a.reduce((s,p)=>s+p.y,0)/a.length});
       const k=(canvas.artMap?.k||1)/unit(), m0=mid(start.pts), m1=mid(l);
@@ -1070,6 +1080,7 @@
     });
     canvas.addEventListener('pointermove',e=>{
       if(!pts.has(e.pointerId)||!start) return;
+      if(!enabled()){pts.clear();start=null;return;}
       pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
       const l=[...pts.values()], mid=a=>({x:a.reduce((s,p)=>s+p.x,0)/a.length,y:a.reduce((s,p)=>s+p.y,0)/a.length});
       let z=start.z;
