@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="0d9131f">
+<meta name="nyawa-build" content="eb49862">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -2026,7 +2026,7 @@ html body #arrow-pz #ac-close:active{filter:drop-shadow(1px 1px 2px #6a96bd70);t
     <li><b>期間がすぎると、そのガチャの服や家具はもう手に入らないよ。</b>手に入れたものは、ずっと使えるよ。</li>
     <li>ガチャは<b>期間限定ガチャ</b>と<b>特別なガチャ</b>だけだよ。いつもの服や家具は<b>ショップ</b>で買ってね。</li>
     <li>服ガチャは<b>女の子と男の子の服</b>がどちらも出るよ。</li>
-    <li>ガチャの中身は、最初から<b>全部見える</b>よ（レア度の★つき）。開いたときは、自分のアバター（女の子・男の子）の服が表示されるよ（ALLで全部）。ガチャを回して出る服も、今のアバターの性別の服だけだよ。服ガチャでは、ラインナップの服を<b>タップするとお試し試着</b>できるよ。家具ガチャでは、タップすると上のお部屋に<b>試し置き</b>して見られるよ。一覧の上のアイコンで、<b>種類ごと</b>（女の子・男の子、ベッド・ソファ・照明など）にしぼって見られるよ。試着中のアバターは<b>2本指で大きく</b>できるよ（ダブルタップで元に戻る）。おまけの帽子は「<i class="ic ic-hat" aria-hidden="true"></i>帽子を動かす」（髪飾りのときは「髪飾りを動かす」）を押すと、<b>指で位置・大きさ・角度</b>を変えられるよ（着せ替えにも覚えておくよ）。名前は出た時にわかるよ。</li>
+    <li>ガチャの中身は、最初から<b>全部見える</b>よ（レア度の★つき）。ラインナップには女の子・男の子の服が全部表示されるよ。ガチャを回して出る服も、今のアバターの性別の服だけだよ。服ガチャでは、ラインナップの服を<b>タップするとお試し試着</b>できるよ。家具ガチャでは、タップすると上のお部屋に<b>試し置き</b>して見られるよ。一覧の上のアイコンで、<b>種類ごと</b>（女の子・男の子、ベッド・ソファ・照明など）にしぼって見られるよ。試着中のアバターは<b>2本指で大きく</b>できるよ（ダブルタップで元に戻る）。おまけの帽子は「<i class="ic ic-hat" aria-hidden="true"></i>帽子を動かす」（髪飾りのときは「髪飾りを動かす」）を押すと、<b>指で位置・大きさ・角度</b>を変えられるよ（着せ替えにも覚えておくよ）。名前は出た時にわかるよ。</li>
     <li>1回<b>300コイン</b>、または<b>ガチャチケット</b>1枚で引けるよ。チケットはどのガチャでも使えるよ。</li>
     <li>カプセルは3種類。<b>ピンク＝★3 超レア</b>、<b>水色＝★2 レア</b>、<b>黄色＝★1 普通</b>だよ。出る確率は、どのガチャも★3 10%・★2 20%・★1 70%。ラインナップで、どれが何★かわかるよ。</li>
     <li>ガチャのお店の左下（コインの隣）の<b>「確率」</b>を押すと、そのガチャのレア度ごとの確率と、<b>1つずつの確率</b>が見られるよ。</li>
@@ -4730,8 +4730,7 @@ function tryOn(item){
    {const what=hat?'帽子':'髪飾り';if(hb.dataset.what!==what||!(hat||ha)){hb.dataset.what=what;hb.setAttribute('aria-pressed','false');hb.innerHTML=`${IC(hat?'hat':'ribbon')}${what}を動かす`;}}hb.hidden=!(hat||ha);
    paintSoon(cv,look,'stage');}
 }
-function openShop(kind,fromHub=false,theme=null,sub=null){shopKind=kind;tryKey=null;tryLooks={};shopCat='all';shopTheme=typeof theme==='string'?themeById(theme):theme;shopSub=!shopTheme&&kind==='furniture'?(sub||'items'):null;{const t=typeof theme==='string'?themeById(theme):theme;machineUrls(kind,t).forEach(bgLoad);}shopFromHub=fromHub;get('shop-back').textContent=fromHub?'ガチャに戻る':'お散歩に戻る';get('shop-result').hidden=true;walk.close();get('gacha-hub').close();{const g=tryFolder();if(kind!=='store'&&shopPool().some(x=>x.folder===g&&!x.slot)) shopCat=g;}  // ガチャ opens on the player's own gender (owner 12/20)
-  shop.showModal();renderShop();}
+function openShop(kind,fromHub=false,theme=null,sub=null){shopKind=kind;tryKey=null;tryLooks={};shopCat='all';shopTheme=typeof theme==='string'?themeById(theme):theme;shopSub=!shopTheme&&kind==='furniture'?(sub||'items'):null;{const t=typeof theme==='string'?themeById(theme):theme;machineUrls(kind,t).forEach(bgLoad);}shopFromHub=fromHub;get('shop-back').textContent=fromHub?'ガチャに戻る':'お散歩に戻る';get('shop-result').hidden=true;walk.close();get('gacha-hub').close();shop.showModal();renderShop();}
 // ガチャ page (owner design 12/12): wallet, filter tabs, 開催中 (special) banners with progress, theme cards with 服/家具 tiles
 let hubFilter='all';
 function hubStats(t,kind){const k=[shopKind,shopTheme,shopSub];shopKind=kind;shopTheme=t;shopSub=null;const pool=shopPool();[shopKind,shopTheme,shopSub]=k;return {total:pool.length,left:pool.filter(x=>!x.owned).length};}
@@ -7769,7 +7768,6 @@ function openRanking(){
 }
 const NEWS=[
   {d:'2026-12-20',t:'ガチャで出る服は自分のアバターの性別だけ',b:'男の子アバターで回すと男の子の服、女の子アバターで回すと女の子の服だけが出るよ。'},
-  {d:'2026-12-20',t:'ガチャは自分のアバターの服から表示',b:'ガチャを開くと、男の子アバターなら男の子の服、女の子アバターなら女の子の服が最初に表示されるよ。ALLを押すと全部見られるよ。'},
   {d:'2026-12-20',t:'クリスマス特別ガチャにサンタの靴が登場',b:'サンタコーデに合う靴5種類が、クリスマス特別ガチャに入ったよ（★2）。'},
   {d:'2026-12-20',t:'男の子の草履ができたよ',b:'羽織袴に合う色の草履を、靴から選べるよ。羽織袴を持っている人には、同じ色の草履がプレゼントで届くよ。全6色、ショップでも買えるよ。'},
 {d:'2026-12-20',t:'靴が選べるようになったよ',b:'女の子の服から靴を切り離して、着せ替えとショップに「靴」ができたよ。持っている服の靴はプレゼントで届いているよ。好きな服と靴を組み合わせてね。'},
