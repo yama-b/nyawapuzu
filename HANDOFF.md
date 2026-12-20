@@ -1,7 +1,7 @@
 # 引き継ぎメモ / Hand-off
 
 ## 2026-12-20 Claude — newest (read this first)
-Done 12/19-12/20 (all published: artifact v1221, owner-avatar.js v=526 → next v=527; site synced):
+Done 12/19-12/20 (all published: artifact v1222, owner-avatar.js v=526 → next v=527; site synced):
 - Home: square にゃんパズ/わんパズ icon buttons (owner logos) + あそぶ, bubble see-through, gear 8px higher, paler bg top, sharper dancer.
 - わんパズ (矢印キューブ): logo on top (blue), yellow background, お題 above the message band with pop/hop/clear.
 - にゃんパズ: board frame removed, 連続クリア/難しい badges in their own strip, top-left = トップ art button (わんパズ too).
@@ -12,7 +12,7 @@ Next: NOTHING open. Wait for the owner's request.
 - Codex: you cannot update the claude.ai artifact; write here 「artifact needs a republish」 when you change the game.
 
 ## 2026-12-19 Claude — stopped by the owner (「一旦作業ストップ」)
-Done today (all published, last v1221, owner-avatar.js v=526, next v=527; 写真館 お部屋 bg → ルームの写真; also birthday gift receivable for 1 week + gift notices in お知らせ): brows 15-19 + order + gap tweaks, 鼻光/チークの濃さ sliders,
+Done today (all published, last v1222, owner-avatar.js v=526, next v=527; 写真館 お部屋 bg → ルームの写真; also birthday gift receivable for 1 week + gift notices in お知らせ): brows 15-19 + order + gap tweaks, 鼻光/チークの濃さ sliders,
 わんパズ (矢印キューブ) simple design + リニューアルオープン for everyone (missions, ranking, tickets, guide, NEWS),
 profile card わんパズ = prog().arrow, わんパズ line icons instead of emoji.
 (old) Next: 男の子のセットアップのズレ修正 — ON HOLD until the owner asks — overview boy-setups.png (all visible boy setups, made by scratchpad setall.js).
