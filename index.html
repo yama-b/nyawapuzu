@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="f5f37f0">
+<meta name="nyawa-build" content="3e49541">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -9109,7 +9109,12 @@ body #gacha-hub#gacha-hub#gacha-hub.settings[open]{background:white!important;pa
 #gacha-hub .show-dot[aria-current=true]:after{background:#525b80}
 #gacha-hub #hub-banners .show-bar .show-pause{color:#525b80}
 #shop[data-store=""][data-try="clothes"] #try-stage.theme-backdrop{background:var(--theme-bg)}
-#shop[data-store=""] .shop-coins :is(#shop-tickets,#shop-coins){color:#60646c!important}
+#shop[data-store=""] .shop-coins :is(.sc-item,#shop-coins,#shop-tickets,#shop-rates-btn){color:#60646c!important}
+#shop[data-store=""][data-try="furniture"] #try-room{width:100%;max-width:none;aspect-ratio:1000/714;box-shadow:none}
+#shop[data-store=""][data-try="furniture"] #try-stage{padding-top:0;display:flex;flex-direction:column;justify-content:flex-start}
+#shop[data-store=""][data-try="furniture"] #try-room{margin:0!important;flex:none}
+#shop[data-store=""][data-try="furniture"] #try-stage{min-height:max-content}
+#shop[data-store=""][data-try="furniture"] #try-stage::after{content:"";position:absolute;inset:0 0 auto;height:38px;pointer-events:none;background:linear-gradient(#fff,#ffffffaa 30%,transparent)}
 </style>
 <dialog id="wan-renewal" aria-labelledby="wan-renewal-title">
  <img src="ui/face-dog.webp" alt="" id="wan-renewal-dog">
