@@ -38,6 +38,9 @@
       shoes: ["草履（くろ）", "草履（しろ）", "草履（みずいろ）", "草履（さくら）", "草履（ふじいろ）", "草履（はいいろ）"]
     }
   };
+  const chokers=['水色リボン','ピンクのバラ','紫のちょう','赤い花結び','赤い飾り玉','水色の花'].map(n=>n+'のチョーカー');
+  const shopChokers={girl:chokers,boy:chokers.slice(3,5)};
+  for(const f of ['girl','boy']) parts[f].acc.push(...shopChokers[f]);
   const dyeItems={};
   for(const [f,k,v,name] of [['girl','setup',42,'ハートリボンのドレス'],['boy','setup',43,'ハートリボンの王子服'],['girl','shoes',33,'ハートリボンの靴'],['boy','shoes',7,'王子のハート靴']]){
     parts[f][k][v-1]=name;
@@ -1266,9 +1269,13 @@
         const dyeable=dyeItems[folder()+'-'+kind+'-'+value];
         if(dyeable) button.append(window.dyeMark());
         const locked=kind&&value&&value!==current&&window.nyanLocked?.(kind,folder(),value);
-        if(locked){button.disabled=true;button.classList.add('locked');const tag=document.createElement('small');tag.className='lock-tag';tag.textContent=dyeable?'🔒 ショップ':kind==='hat'?'🔒 ガチャのおまけ':kind==='shoes'?(window.nyanShoeLimited?.(folder(),value)?'🔒 服のおまけ':'🔒 ショップ'):'🔒 服ガチャ';button.append(tag);}
-        button.onclick=()=>{
+        if(locked){button.disabled=true;button.classList.add('locked');const tag=document.createElement('small');tag.className='lock-tag';tag.textContent=dyeable||kind==='acc'?'🔒 ショップ':kind==='hat'?'🔒 ガチャのおまけ':kind==='shoes'?(window.nyanShoeLimited?.(folder(),value)?'🔒 服のおまけ':'🔒 ショップ'):'🔒 服ガチャ';button.append(tag);}
+        button.onclick=event=>{
           choose(value);
+          if(dyeable){
+            get('owner-scroll').scrollTop=0;
+            if(event.target.classList.contains('dye-mark')) mount.querySelector('.dye-open')?.click();
+          }
           for(const other of grid.children) other.setAttribute('aria-pressed',String(other===button));
         };
         grid.append(button);
@@ -1454,7 +1461,7 @@
         if(!list[active].length){const p=document.createElement('p');p.className='outfit-status';p.textContent='準備中だよ。もうすぐ追加されるよ！';mount.append(p);}
         else mount.append(optionGrid({front:'前髪',back:'後ろ髪',eyes:'目',brow:'眉毛',mouth:'口',setup:'セットアップ',hairacc:'ヘアアクセ',hat:'帽子',acc:'ネックレス',ear:'ピアス',glasses:'メガネ',top:'トップス',bottom:'ボトムス',outer:'アウター',shoes:'靴'}[active],
           [...(active==='eyes'?[{name:'いつもの目',value:0}]:active==='brow'?[{name:'いつもの眉',value:0}]:active==='mouth'?[{name:'いつもの口',value:0}]:[{name:'なし',value:0}]),...list[active].map((name,i)=>({name,value:i+1})).filter(item=>!hidden[folder()][active].includes(item.value)&&!(active==='hairacc'&&folder()==='girl'&&retiredGirlHairAcc.has(item.value))).sort((a,b)=>active==='eyes'?(a.value>=26?a.value-100:a.value)-(b.value>=26?b.value-100:b.value):(CLOTH.includes(active)||active==='shoes')&&window.nyanItemRank?window.nyanItemRank(active,folder(),a.value)-window.nyanItemRank(active,folder(),b.value):HAIR_ORDER[folder()]?.[active]?hairRank(folder(),active,a.value)-hairRank(folder(),active,b.value):0)].map(item=>({...item,sample:{...current,illust:false,...((active==='top'||active==='bottom')&&item.value?{setup:0}:active==='setup'&&item.value?{top:0,bottom:0}:{}),[active]:item.value,hat:0,hairacc:0}})),
-          current[active],{front:'hair',back:'hair',eyes:'eyes',brow:'eyes',mouth:'eyes',glasses:'face',hairacc:'hair',hat:'hair',acc:'face',ear:'face',setup:'full',top:'full',bottom:'full',outer:'full',shoes:'feet'}[active],value=>change({...(active==='setup'&&value?{setup:value,top:0,bottom:0}:(active==='top'||active==='bottom')&&value?{[active]:value,setup:0}:{[active]:value}),...(CLOTH.includes(active)||active==='shoes'?{[active+'Color']:''}:{})},true),CLOTH.includes(active)||active==='shoes'||active==='hat'?active:null));
+          current[active],{front:'hair',back:'hair',eyes:'eyes',brow:'eyes',mouth:'eyes',glasses:'face',hairacc:'hair',hat:'hair',acc:'face',ear:'face',setup:'full',top:'full',bottom:'full',outer:'full',shoes:'feet'}[active],value=>change({...(active==='setup'&&value?{setup:value,top:0,bottom:0}:(active==='top'||active==='bottom')&&value?{[active]:value,setup:0}:{[active]:value}),...(CLOTH.includes(active)||active==='shoes'?{[active+'Color']:''}:{})},true),CLOTH.includes(active)||active==='shoes'||active==='hat'||active==='acc'?active:null));
         // colour settings live in each category
         if(active==='front') mount.append(colorControl('髪の色','hairColor',hairPresets),colorControl('毛先の色','tipColor',hairPresets,slider('前髪のグラデーション','frontTipRange',0,100,'前髪にも毛先の色を入れる長さ（0でなし）')),slider('髪から目を見せる','eyeThrough',0,100,'前髪や横の髪で目がかくれるときに使うよ。数字を大きくするほど、髪の上から目とまつ毛がはっきり見えるよ'),slider('髪から眉を見せる','browThrough',0,100,'ふだんは0%がおすすめ。数字を大きくすると、髪の上から眉がうっすら見えるよ'));
         if(active==='back') mount.append(colorControl('髪の色','hairColor',hairPresets),colorControl('毛先の色','tipColor',hairPresets,slider('毛先の範囲','tipRange',5,100,'毛先の色が入る長さ')));
@@ -1654,5 +1661,5 @@
       }
     };
   }
-  window.NyanOwner={init,dyeItems,setupHasShoes};
+  window.NyanOwner={init,dyeItems,setupHasShoes,shopChokers};
 })();

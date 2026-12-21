@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="f754310">
+<meta name="nyawa-build" content="6433392">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -1507,6 +1507,17 @@ main:has(#play-area:not([hidden]) #wan:not([hidden])) .wan-bar{margin-top:18px!i
 .coach{position:fixed;inset:0;z-index:200;background:#24384c8c;animation:coach-in .3s ease both}@keyframes coach-in{from{opacity:0}}.coach-ring{position:fixed;box-sizing:border-box;border:3px dashed #ff9cc4;box-shadow:0 0 0 3px #ffffffcc,0 0 14px #ffd1e4;pointer-events:none;animation:coach-pulse 1.2s ease-in-out infinite}@keyframes coach-pulse{50%{transform:scale(1.08)}}.coach-tag{position:fixed;transform:translateY(-50%);padding:4px 11px;border-radius:999px;background:#fff;color:#d1648f;font-size:13px;font-weight:900;white-space:nowrap;box-shadow:0 2px 8px #0000002e}.coach-tag::after{content:'';position:absolute;top:50%;left:-6px;margin-top:-6px;border:6px solid transparent;border-left:0;border-right-color:#fff}.coach-tag.on-top{transform:translate(-50%,-50%)}.coach-tag.on-top::after{display:none}.coach-tag.to-right::after{left:auto;right:-6px;border-right:0;border-left:6px solid #fff}.coach-note{position:fixed;left:50%;transform:translateX(-50%);margin:0;padding:6px 16px;border-radius:999px;background:#ffffffee;color:#4f8fc0;font-weight:900;font-size:15px;white-space:nowrap}.coach-ok{position:fixed;left:50%;transform:translateX(-50%);min-width:140px}
 .coach-shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 2px}.coach-shot{display:grid;gap:3px;padding:4px;border:0;border-radius:12px;background:#fff;box-shadow:0 0 0 2px #d8eefa;color:#46708f;font-weight:800;font-size:12px;cursor:pointer}.coach-shot span,.coach-big span{display:block;aspect-ratio:300/649;border-radius:8px;background:url(ui/guide-coach.webp?c2) calc(var(--i)*20%) 0/600% 100% no-repeat}.coach-big{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:#24384cb3;cursor:pointer}.coach-big span{height:min(86dvh,calc(92vw * 649 / 300));box-shadow:0 6px 24px #0006}.coach-big small{position:absolute;bottom:max(10px,env(safe-area-inset-bottom));color:#fff;font-weight:800;font-size:13px}.room-option.is-none{justify-content:center;align-items:center}.room-option.is-none .room-option-pic{display:grid;place-items:center;margin:auto}.room-option.is-none .room-option-pic{background:transparent;box-shadow:none}.room-option-pic .none-mark{width:80%;height:auto}#room-tabs .pill{position:relative}.new-dot{position:absolute;top:3px;right:3px;width:9px;height:9px;border-radius:50%;background:#ff4d6d;box-shadow:0 0 0 2px #fff;pointer-events:none}
 /* owner: tickets / coins shown simply at the bottom-left of the picture (icon + number) */
+.shop-dialog[data-store="1"][data-try="clothes"] #try-stage{background:linear-gradient(#ffffff55,#ffffff55),url("ui/shop-glow.webp") center 32% / cover no-repeat}
+#owner-editor .wardrobe-option:not(.locked)>.dye-mark{pointer-events:auto;cursor:pointer}
+#owner-editor #owner-options>.dye-open{position:sticky;top:0;z-index:7;padding:8px 16px;margin:4px auto 10px}
+ /* White item previews; gacha cards retain their rarity colours. */
+.shop-dialog[data-store="1"] #shop-items .prize-pic,
+.room-option,.room-option-pic,.room-option-pic .bed-pic,
+#owner-editor .wardrobe-option,#owner-editor .wardrobe-option canvas,
+#owner-editor .wardrobe-option .none-pic,.outfit-slots div,
+.profile-option,.profile-option canvas{background-color:#fff!important}
+#owner-editor .wardrobe-option,#owner-editor .wardrobe-option canvas,
+.room-option,.profile-option,.outfit-slots div{background-image:none!important}
 /* Shop and gacha: keep prices and stars below square pictures. */
 .shop-dialog #shop-items .shop-item .prize-pic{position:relative;width:100%!important;height:auto!important;aspect-ratio:1!important}
 .shop-dialog #shop-items .prize-pic canvas{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:contain}
@@ -1935,7 +1946,7 @@ html body #arrow-pz #ac-close:active{filter:drop-shadow(1px 1px 2px #6a96bd70);t
   <div class="gd-card gd-first">
   <img class="guide-first" src="ui/first-steps.webp" width="900" height="442" alt="はじめての方へ　1. パズルで遊んでコインをためよう　2. コインでガチャを回して、服や家具をゲット　3. 着せ替えやお部屋を、好きなように飾ろう">
   <p class="guide-tut">初めて遊ぶときは、ホーム画面に<b>はじめての案内</b>（3ステップ）が出るよ。パズルをクリア → ガチャを回す → 着せ替えで保存、の順にやってみてね。できるとコインがもらえるよ（1回だけ）。</p>
-  <p class="guide-tut"><b>染色チケット</b>　虹色のしずくが付いた服と靴はショップで別々に買えます。残り枚数はショップ左下のコインの下に表示されます。対象商品を選ぶと「買う」の右に「9色を試着」が出ます。購入時は白。9色の試着は無料です。着せ替えで対象品を選び「染色」から決定すると、1点につき1枚使います。元に戻す時も1枚必要です。色は脱いでも残ります。初回と連続ログイン30日ごとに2枚ずつ、最大10枚まで受け取れます。9枚なら1枚、10枚なら受け取れません。ログインが途切れると次は1日目からです。</p>
+  <p class="guide-tut"><b>染色チケット</b>　虹色のしずくが付いた服と靴はショップで別々に買えます。残り枚数はショップ左下のコインの下に表示されます。対象商品を選ぶと「買う」の右に「9色を試着」が出ます。購入時は白。9色の試着は無料です。チョーカーは着せ替えの「ネックレス」で選べます。染色対応の服や靴は着せ替えでチケットマークか「染色する」を押し、色を決定すると、1点につき1枚使います。元に戻す時も1枚必要です。色は脱いでも残ります。初回と連続ログイン30日ごとに2枚ずつ、最大10枚まで受け取れます。9枚なら1枚、10枚なら受け取れません。ログインが途切れると次は1日目からです。</p>
   <button class="gd-replay" id="tut-replay" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17z M10 8.5v7l5.5-3.5z"/></svg>はじめての案内をもう一度見る</button>
   </div>
   <h3 class="gd-sec">にゃわパズでできること</h3><p class="gd-sec-note">気になる項目をタップしてね。</p>
@@ -2635,7 +2646,7 @@ window.nyanAsk=(onYes,text='保存されていませんが大丈夫ですか？'
   if(!d.open) d.showModal();
 };
 </script>
-<script src="owner-avatar.js?v=542"></script>
+<script src="owner-avatar.js?v=543"></script>
 <script>
 const cats = [
   {name:'茶トラ', tile:'#ffaca3', fur:'#ffc894', ink:'#b76741', ear:'#ffe3bd'},
@@ -4699,7 +4710,7 @@ window.dyeMark=()=>{
 };
 window.dyeButton=(key,look,apply)=>{
   const b=document.createElement('button'); b.type='button';b.className='dye-open';
-  b.append(window.dyeMark(),apply?'染色 '+(prog().dye?.count??0)+'枚':'9色を試着');
+  b.append(window.dyeMark(),apply?'染色する（残り'+(prog().dye?.count??0)+'枚）':'9色を試着');
   b.onclick=()=>openDye(key,look,apply);
   return b;
 };
@@ -4749,7 +4760,14 @@ function openDye(key,look,apply){
 }
 function shopPool(){
   const keep=x=>shopTheme?shopTheme.clothes.concat(shopTheme.furniture).includes(x.key):!LIMITED_KEYS.has(x.key)&&!SHOE_LIMITED.has(x.key)&&(!x.slot||SHOP_FURN.has(furnKey(x.key)))&&(!shopSub||!x.slot||ROOM_SLOTS.includes(x.slot)===(shopSub==='room'));
-  return shopPoolAll().filter(x=>!dyeItems[x.key]||shopKind==='store').filter(keep);
+  const pool=shopPoolAll();
+  if(shopKind==='store') for(const [folder,names] of Object.entries(window.NyanOwner.shopChokers)){
+    names.forEach((name,i)=>{
+      const v=i+4;
+      pool.push({key:folder+'-acc-'+v,folder,kind:'acc',v,name,owned:ownsClothes('acc',folder,v),r:1});
+    });
+  }
+  return pool.filter(x=>!dyeItems[x.key]||shopKind==='store').filter(keep);
 }
 function shopPoolAll(){
   if(shopKind==='mixed'||shopKind==='store'){const k=shopKind;try{shopKind='clothes';const a=shopPoolAll();shopKind='furniture';return a.concat(shopPoolAll());}finally{shopKind=k;}}
@@ -5062,7 +5080,7 @@ const SETUP_PRICE={
   girl:{3:3000,12:1000,13:2000,20:3000,15:1000,16:1000,22:1000,23:1000},
   boy:{3:3000,26:3000,15:3000,21:1000,27:2000,29:2000,10:1000,11:1000,22:1000,23:1000,28:2000}
 };
-const priceOf=item=>dyeItems[item.key]?(item.kind==='setup'?3000:1000):item.slot==='set'?3000:item.kind==='ear'?700:(item.kind==='setup'&&SETUP_PRICE[item.folder]?.[item.v])||STORE_PRICE[item.r||1];
+const priceOf=item=>item.kind==='acc'?1000:dyeItems[item.key]?(item.kind==='setup'?3000:1000):item.slot==='set'?3000:item.kind==='ear'?700:(item.kind==='setup'&&SETUP_PRICE[item.folder]?.[item.v])||STORE_PRICE[item.r||1];
 // owner 12/20: なし = stop the ためし置き, show the player's own room as it is
 function tryOff(){
   tryKey=null;for(const c of get('shop-items').children) c.classList.remove('trying');
@@ -8004,6 +8022,7 @@ function openRanking(){
   get('rank-pop').showModal();get('rank-pop').scrollTop=0;
 }
 const NEWS=[
+  {d:'2026-12-21',t:'チョーカーがショップに登場！',b:'女の子用6種類、男の子用2種類が各1,000コイン。着せ替えのネックレスから選んでね。染色対応の服や靴はチケットマークからも染色できるよ。'},
   {d:'2026-12-21',t:'ハートリボンの服と靴が登場！',b:'ショップで服は3,000コイン、靴は1,000コイン。染色チケットで9色から選べるよ！ 初回と連続ログイン30日ごとに2枚、最大10枚まで。'},
   {d:'2026-12-21',t:'音量を調節できるようになったよ',b:'設定の「サウンド」で、BGMと鳴き声・効果音をそれぞれ0〜100％で調節できるよ。'},
   {d:'2026-12-21',t:'服ガチャの試着が便利になったよ',b:'服や靴を足元まで確認できるよ。2本指で拡大・縮小して、試着が終わったら「元の服に戻す」を押してね。'},
