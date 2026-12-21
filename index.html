@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="de1ff3a">
+<meta name="nyawa-build" content="51c60b6">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -3835,11 +3835,18 @@ function preloadRoom(room){for(const u of roomBgUrls(room)) bgLoad(u);}
 addEventListener('load',()=>setTimeout(()=>{try{preloadRoom(player.room);}catch{}},600));
 let SETS_PRELOADED=false;
 function preloadSets(){if(SETS_PRELOADED)return;SETS_PRELOADED=true;let i=1;const n=ROOM.slots.set.items.length;const next=()=>{if(i<n)bgLoad(`room/set/set-${i++}.webp?r3`).then(next);};next();}
-function renderRoom(box,room,look,favorite,guest){
+function renderRoom(box,room,look,favorite,guest,previewView=false){
   room=validRoom(room);
   const [,w1,w2]=ROOM.wall[room.wall], [,f1,f2]=ROOM.floor[room.floor];
   const sky=WALL_SKY.has(room.wall);
-  if(room.set){
+  // ダマスクの宮殿だけは開口部がなく、床もセット画像に含まれる。
+  const openView=previewView&&!room.window&&!room.window2&&!room.window3&&
+    (room.set?room.set===4:!sky);
+  if(openView){
+    const view=`url(room/view-${room.view}.webp)`;
+    if(room.set) bgSwap(box,view,'cover','center 25%');
+    else bgSwap(box,`url(${floorUrl(room.floor)}),${view}`,'100% auto,cover','bottom,center 25%');
+  }else if(room.set){
     // ルームセット: one picture with walls and floor; its windows show the view
     bgSwap(box,`url(${room.set===19?"room/wash.svg":`room/set/set-${room.set}.webp?r3`}),url(room/view-${room.view}.webp)`,'100% 100%,cover','center,center 25%');
   }else{
@@ -3847,6 +3854,11 @@ function renderRoom(box,room,look,favorite,guest){
   bgSwap(box,`url(${floorUrl(room.floor)}),url(${room.wall===34?"room/arch.svg":`room/wall-${room.wall}.webp?g5`})`+(sky?`,url(room/view-${room.view}.webp)`:''),sky?(full?'100% auto,100% 100%,cover':'100% auto,100% 100%,82.2% 67.7%'):'',sky?(full?'bottom,center,center 25%':'bottom,center,50% 12.4%'):'');
   }
   box.replaceChildren();
+  if(openView&&room.set){
+    const floor=document.createElement('div');
+    floor.style.cssText='position:absolute;inset:0;background:url(room/set/set-4.webp?r3) center/100% 100%;clip-path:polygon(0 100%,14% 72%,86% 72%,100% 100%);pointer-events:none';
+    box.append(floor);
+  }
   // 左・真ん中・右 can all be used together (owner 12/12); with the middle one, the side ones move out and all get a bit smaller
   const tri=!!(room.window3&&(room.window||room.window2));
   const winW=key=>{const n=room[key]-1;return n>=1?(WIN_SIZE[n]||(WIN_ASPECT[n-1]>1.2?20:15)):20.5;};
@@ -5001,7 +5013,7 @@ function tryOn(item){
     const r={...validRoom(player.room)};
     if(item.slot==='wall'||item.slot==='floor') r.set=0;
     r[item.slot]=item.v;
-    renderRoom(get('try-room'),r,ownerAvatar.look(),player.favorite);
+    renderRoom(get('try-room'),r,ownerAvatar.look(),player.favorite,undefined,item.slot==='view');
     return;
   }
   const bonus=shopTheme?.bonus?.[item.key], bk=bonus?bonus.split('-')[1]:null, hat=shopKind!=='store'&&item.kind==='hat'?item.v:bk==='hat'?+bonus.split('-').pop():undefined, ha=shopKind!=='store'&&item.kind==='hairacc'?item.v:bk==='hairacc'?+bonus.split('-').pop():undefined;
