@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="3bd8101">
+<meta name="nyawa-build" content="f5f37f0">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -2444,7 +2444,7 @@ body #profile :is(#icon-options,#frame-options) .profile-option[aria-pressed=tru
     <div class="try-stage" id="try-stage"><canvas id="try-canvas" width="840" height="900" role="img" aria-label="お試し試着"></canvas><div class="room try-room" id="try-room"></div><span class="try-tag" id="try-tag" hidden><i class="ic ic-dress" aria-hidden="true"></i>お試し試着中<br>2本指で拡大</span><button type="button" class="try-prof try-off" id="try-off" aria-label="試し置きをやめる" hidden><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6.5 17.5 17.5 6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></i>なし</button><button type="button" class="try-prof" id="try-prof" aria-label="プロフィール" onclick="window.nyanJump('profile')"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.4" y="5" width="19.2" height="14" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="5.4" y="8.2" width="6.4" height="7.6" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8.6" cy="10.9" r="1.35" fill="currentColor"/><path d="M6.4 15.1c.3-1.4 1.1-2.1 2.2-2.1s1.9.7 2.2 2.1z" fill="currentColor"/><path d="M14.2 10.2h4.6M14.2 13.6h4.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></i></button><button type="button" class="try-prof try-shop" id="try-shop" aria-label="ショップ" onclick="window.nyanJump('store')"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.6 9.2h18.8l-.8 9.9a1.6 1.6 0 0 1-1.6 1.5H5a1.6 1.6 0 0 1-1.6-1.5z" fill="currentColor"/><path d="M8.6 11.2V7.6a3.4 3.4 0 0 1 6.8 0v3.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="8.6" cy="11.8" r="1.1" fill="#fff"/><circle cx="15.4" cy="11.8" r="1.1" fill="#fff"/></svg></i></button><button type="button" id="try-reset" hidden>↶ 元の服に戻す</button><button type="button" class="try-hat" id="try-hat" hidden><i class="ic ic-hat" aria-hidden="true"></i>帽子を動かす</button></div>
     <div class="gacha-machine" id="gacha-machine" aria-hidden="true"><img class="gm-art" id="gm-art" src="gacha-machine-pink.webp" alt="" width="520" height="494"><div class="gm-capsule" id="gm-capsule"></div></div>
     <div class="shop-side">
-      <p class="shop-coins sc-simple"><span id="shop-dye"><img class="dye-mark" src="ui/dye.svg" alt="染色チケット"><b id="shop-dye-count">0枚</b></span><span class="sc-item shop-tickets" aria-label="チケット"><i class="tk-ic" aria-hidden="true"></i><b id="shop-tickets">0</b></span><button type="button" class="sc-item" id="shop-coins-btn" aria-label="コインショップを開く"><i class="coin-ic" aria-hidden="true"></i><b id="shop-coins">0</b></button><button type="button" class="sc-item sc-rates" id="shop-rates-btn" aria-label="ガチャの確率を見る">確率</button></p>
+      <p class="shop-coins sc-simple"><span id="shop-dye"><img class="dye-mark" src="ui/dye.svg" alt="染色チケット"><b id="shop-dye-count">0枚</b></span><button type="button" id="shop-ticket-info" class="sc-item shop-tickets" aria-label="ガチャチケットの増やし方と交換" aria-haspopup="dialog"><i class="tk-ic" aria-hidden="true"></i><b id="shop-tickets">0</b></button><button type="button" class="sc-item" id="shop-coins-btn" aria-label="コインショップを開く"><i class="coin-ic" aria-hidden="true"></i><b id="shop-coins">0</b></button><button type="button" class="sc-item sc-rates" id="shop-rates-btn" aria-label="ガチャの確率を見る">確率</button></p>
       <div class="shop-actions"><button class="primary" id="shop-draw" type="button">1回引く<small>300コイン</small></button>
       <button class="pill shop-ticket" id="shop-ticket" type="button" hidden></button></div>
       <p class="shop-left" id="shop-left"></p>
@@ -4847,7 +4847,19 @@ function updateShopDye(){
   if(shopKind==='store'&&shop.open) get('shop-dye-count').textContent=(prog().dye?.count??0)+'枚';
 }
 document.addEventListener('nyan:data-changed',updateShopDye);
+function tryBackground(theme){
+  const preferred={santa:'view-21',snow:'view-14',shogatsu:'set-18'};
+  const keys=theme.furniture.filter(k=>/^(set|view|wall)-/.test(k)&&GACHA_RARITY[k]===3);
+  const key=keys.includes(preferred[theme.id])?preferred[theme.id]:keys[0];
+  if(!key)return '';
+  const url=key.startsWith('set-')?'room/set/'+key+'.webp?r3':'room/'+key+'.webp';
+  return 'linear-gradient(#ffffff42,#ffffff42),url("'+url+'") center center / cover no-repeat';
+}
 function renderShop(){
+  const backdrop=shopKind!=='store'&&shopTheme&&tryBackground(shopTheme);
+  const stage=get('try-stage');
+  stage.classList.toggle('theme-backdrop',!!backdrop);
+  stage.style.setProperty('--theme-bg',backdrop||'');
   updateShopDye();
   get('shop-title').textContent=shopKind==='store'?'ショップ':shopKind==='mixed'?shopTheme.title:shopTheme||shopKind==='clothes'?kindLabel(shopKind):shopSub==='room'?'壁紙・床':'家具ガチャ';
   {const u=get('shop-until'), run=shopTheme&&themeRun(shopTheme);
@@ -4868,8 +4880,7 @@ function renderShop(){
    else{el.hidden=true;el.textContent='';}}
   const over=!!shopTheme&&!themeRun(shopTheme);
   get('shop-draw').disabled=over||!pool.length||coins<GACHA_COST;if(shopKind!=='store') get('shop-draw').innerHTML=`<span class="buy-label">1回引く<span class="buy-price">${GACHA_COST}コイン</span></span>`;
-  const tk=prog().tickets, tb=get('shop-ticket');tb.hidden=!tk;tb.setAttribute('aria-label',`チケットで引く（残り${tk}枚）`);tb.innerHTML=`<i class="tk-ic tk-big" aria-hidden="true"></i>で引く<small>残り${tk}枚</small>`;tb.disabled=over||!pool.length;
-  const du=prog().dupes;get('shop-dupes').textContent=`ダブり ${du} / ${DUPES_PER_TICKET}`;get('shop-trade').disabled=du<DUPES_PER_TICKET;
+  updateGachaTickets(over||!pool.length);
   shopCats(pool);
   for(const old of get('shop-items').querySelectorAll('canvas'))old.width=0;
   get('shop-items').replaceChildren(...pool.map((x,i)=>[x,i]).filter(([x])=>shopCat==='all'||catOf(x)===shopCat).sort((p,q)=>
@@ -5189,6 +5200,11 @@ get('shop-draw').onclick=()=>{if(shopKind==="store") buyStoreItem(); else drawGa
 get('shop-trade').onclick=()=>{const p=prog();if(p.dupes<DUPES_PER_TICKET) return;p.dupes-=DUPES_PER_TICKET;useDupes(p,DUPES_PER_TICKET);p.tickets++;saveProgress();renderShop();get('shop-left').innerHTML='ダブり5こを'+IC('ticket')+'チケット1枚に交換したよ!';};
 
 function useDupes(p,n){const d=p.dupOf||{};for(let i=0;i<n;i++){const k=Object.keys(d).sort((a,b)=>d[b]-d[a])[0];if(!k) break;if(--d[k]<=0) delete d[k];}}
+function updateGachaTickets(disabled){
+  get('shop-tickets').textContent=prog().tickets;
+  const tk=prog().tickets, tb=get('shop-ticket');tb.hidden=!tk;tb.setAttribute('aria-label',`チケットで引く（残り${tk}枚）`);tb.innerHTML=`<i class="tk-ic tk-big" aria-hidden="true"></i>で引く<small>残り${tk}枚</small>`;tb.disabled=disabled;
+  const du=prog().dupes;get('shop-dupes').textContent=`ダブり ${du} / ${DUPES_PER_TICKET}`;get('shop-trade').disabled=du<DUPES_PER_TICKET;
+}
 function openTicketInfo(){
   const d=get('ticket-info'),pr=prog();
   get('ti-left').textContent=pr.tickets;get('ti-dupes').textContent=pr.dupes;
@@ -5198,8 +5214,9 @@ function openTicketInfo(){
   if(!d.open) d.showModal();
 }
 get('hub-tk').onclick=openTicketInfo;
+get('shop-ticket-info').onclick=openTicketInfo;
 get('ti-close').onclick=()=>get('ticket-info').close();
-get('ti-trade').onclick=()=>{const p=prog();if(p.dupes<DUPES_PER_TICKET) return;p.dupes-=DUPES_PER_TICKET;useDupes(p,DUPES_PER_TICKET);p.tickets++;saveProgress();openTicketInfo();get('ti-note').textContent='ダブり5こを、チケット1枚に交換したよ！';get('hub-tickets').textContent=p.tickets;};
+get('ti-trade').onclick=()=>{const p=prog();if(p.dupes<DUPES_PER_TICKET) return;p.dupes-=DUPES_PER_TICKET;useDupes(p,DUPES_PER_TICKET);p.tickets++;saveProgress();openTicketInfo();get('ti-note').textContent='ダブり5こを、チケット1枚に交換したよ！';get('hub-tickets').textContent=p.tickets;if(shop.open)updateGachaTickets(get('shop-ticket').disabled);};
 let lastDrawTicket=false;
 function drawGacha(useTicket){
   if(drawing) return;
@@ -9091,6 +9108,8 @@ body #gacha-hub#gacha-hub#gacha-hub.settings[open]{background:white!important;pa
 #gacha-hub .show-dot:after{background:#67698788}
 #gacha-hub .show-dot[aria-current=true]:after{background:#525b80}
 #gacha-hub #hub-banners .show-bar .show-pause{color:#525b80}
+#shop[data-store=""][data-try="clothes"] #try-stage.theme-backdrop{background:var(--theme-bg)}
+#shop[data-store=""] .shop-coins :is(#shop-tickets,#shop-coins){color:#60646c!important}
 </style>
 <dialog id="wan-renewal" aria-labelledby="wan-renewal-title">
  <img src="ui/face-dog.webp" alt="" id="wan-renewal-dog">
