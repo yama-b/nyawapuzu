@@ -988,6 +988,7 @@
     canvas.lastLook=look;canvas.lastView=view;
     if(canvas.frontPreview&&view==='face') y+=Math.min(h*.105,Math.max(0,15-y));
     const zm=canvas.zoom;
+    if(canvas.id==='try-canvas')canvas.dataset.enlarged=zm?.z>1?'1':'0';
     if(zm&&zm.z>1){const cx=x+w/2+zm.px, cy=y+h/2+zm.py;w/=zm.z;h/=zm.z;x=cx-w/2;y=cy-h/2;}
     const k=Math.min(canvas.width/w,canvas.height/h)*margin;
     // Safari draws nothing when the source rectangle leaves the image, so
