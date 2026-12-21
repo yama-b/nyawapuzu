@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="2994b05">
+<meta name="nyawa-build" content="12c29a4">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -2112,6 +2112,8 @@ body #profile :is(#icon-options,#frame-options) .profile-option[aria-pressed=tru
     <li>期間限定ガチャの中には、出た服に<b>おそろいの帽子や髪飾り</b>がおまけでつくものもあるよ（晴れ着のお正月の服ガチャでは、晴れ着・羽織袴は★3、かんざし・片耳ピアスは★2、草履は★1で別々に出るよ）。<b>ピアス</b>は、着せ替えのピアスで<b>右・左・両方</b>のどの耳につけるか選べるよ（女の子はショップ、男の子は晴れ着のお正月ガチャ）。ヘアアクセから着けられるよ。</li>
     <li>初めて手に入れたものには、キラキラ動く<b>「NEW!」</b>マークが出るよ。</li>
     <li><b>期間がすぎると、そのガチャの服や家具はもう手に入らないよ。</b>手に入れたものは、ずっと使えるよ。</li>
+    <li>ガチャやショップで試着中のアイテムをもう一度タップすると、その試着だけ外せるよ。</li>
+    <li>おすすめは自動で切り替わるよ。左右に動かしても、下の一覧から選んでもいいよ。右下のボタンで止められるよ。</li>
     <li>ガチャは<b>期間限定ガチャ</b>と<b>特別なガチャ</b>だけだよ。いつもの服や家具は<b>ショップ</b>で買ってね。</li>
     <li>服ガチャは<b>女の子と男の子の服</b>がどちらも出るよ。</li>
     <li>ガチャの中身は、最初から<b>全部見える</b>よ（レア度の★つき）。ラインナップには女の子・男の子の服が全部表示されるよ。ガチャを回して出る服も、今のアバターの性別の服だけだよ。服ガチャでは、ラインナップの服を<b>タップするとお試し試着</b>できるよ。家具ガチャでは、タップすると上のお部屋に<b>試し置き</b>して見られるよ。一覧の上のアイコンで、<b>種類ごと</b>（女の子・男の子、ベッド・ソファ・照明など）にしぼって見られるよ。服ガチャの試着と着せ替えでは、服や靴を選ぶと足元まで見えるよ。<b>2本指で拡大・縮小</b>、拡大中は指で動かせるよ。2回続けてタップすると全身に戻るよ。試着をやめるときは<b>「元の服に戻す」</b>を押してね。試着中の帽子は「<i class="ic ic-hat" aria-hidden="true"></i>帽子を動かす」（髪飾りのときは「髪飾りを動かす」）を押すと、全身表示に戻ってアバターが固定されるよ。着せ替えの「帽子」「ヘアアクセ」でも全身が固定されて、帽子や髪飾りだけ<b>指で位置・大きさ・角度</b>を変えられるよ（着せ替えにも覚えておくよ）。ガチャではボタンをもう一度押すと、着せ替えでは服や靴を選ぶと、また拡大できるよ。名前は出た時にわかるよ。</li>
@@ -4764,7 +4766,7 @@ function openDye(key,look,apply){
   }));
   get('dye-close').onclick=()=>box.close();
   ok.onclick=()=>{
-    if(!apply){look[field]=selected;paintSoon(get('try-canvas'),look,'stage');box.close();return;}
+    if(!apply){if(tryItems.has(key))tryItems.get(key).previewDye=selected;look[field]=selected;paintSoon(get('try-canvas'),look,'stage');box.close();return;}
     if(!ownsClothes(k,f,v)||d!==prog().dye||!d.count||selected===(d.colors[key]||1)) return;
     if(!confirming){
       confirming=true;msg.textContent='チケット '+d.count+'枚 → '+(d.count-1)+'枚。元に戻す時も1枚必要です。';
@@ -4868,7 +4870,7 @@ function renderShop(){
     if(item.folder&&!item.slot){const m=document.createElement('i');m.className='tab-ic shoe-mark '+item.folder;m.title=item.folder==='boy'?'男の子':'女の子';m.style.setProperty('--ic',window.NyanIC(`ic-${item.folder}.svg`));card.append(m);}
     if(shopKind==='store'){const pr=document.createElement('small');pr.className='shop-price';pr.innerHTML=`<i class="coin-ic" aria-hidden="true"></i>${priceOf(item).toLocaleString('ja-JP')}`;card.append(pr);}
     if(item.owned){const n=1+((prog().dupOf||{})[item.key]||0), g=document.createElement('i');g.className='got';g.textContent=`×${n}`;g.setAttribute('aria-label',`${n}こ もってる`);card.append(g);}
-    if(item.folder||item.slot){card.classList.add('pickable');card.dataset.key=item.key;card.onclick=()=>tryOn(item);}
+    if(item.folder||item.slot){card.classList.add('pickable');card.dataset.key=item.key;card.onclick=()=>toggleTry(item);}
     return card;
   }));
   // an empty category stays and says Coming soon (owner 12/20)
@@ -4880,6 +4882,7 @@ function renderShop(){
     const first=[...pool].sort((p,q)=>q.r-p.r).find(x=>x.folder===tryFolder())||pool[0];
     const keep=pool.find(x=>x.key===tryKey);
     if(tryKey!=='original'&&(keep||first)) tryOn(keep||first);
+    else if(shopKind==='store')clearStoreChoice();
   }
 }
 let shopFromHub=false, tryKey=null, shopCat='all', shopShoeG=null, tryLooks={};
@@ -4919,7 +4922,7 @@ function resetTryView(){
   get('try-canvas').zoom={z:1,px:0,py:0};
 }
 get('try-reset').onclick=()=>{
-  tryLooks={};tryKey='original';
+  tryItems.clear();tryLooks={};tryKey='original';
   for(const card of get('shop-items').children) card.classList.remove('trying');
   const hb=get('try-hat');
   hb.hidden=true;hb.setAttribute('aria-pressed','false');hb.dataset.what='';
@@ -4928,12 +4931,42 @@ get('try-reset').onclick=()=>{
   resetTryView();
   paintSoon(get('try-canvas'),ownerAvatar.look(),'stage');
 };
+const tryItems=new Map();
+function toggleTry(item){
+  if(item.slot){
+    if(tryKey===item.key)tryOff();else tryOn(item);
+    return;
+  }
+  const removing=tryItems.has(item.key)&&tryItems.get(tryKey)?.folder===item.folder;
+  if(!removing){tryOn(item);return;}
+  tryItems.delete(item.key);
+  const rest=[...tryItems.values()].filter(x=>x.folder===item.folder);
+  delete tryLooks[item.folder];
+  for(const x of rest)tryOn(x);
+  if(!rest.length){
+    shop.querySelector('.shop-actions .dye-open')?.remove();
+    tryKey='original';
+    for(const card of get('shop-items').children)card.classList.remove('trying');
+    resetTryView();
+    get('try-hat').hidden=get('try-reset').hidden=true;
+    get('try-tag').textContent='元の服';
+    paintSoon(get('try-canvas'),ownerAvatar.sampleFor(item.folder==='boy'?1:0),'stage');
+    if(shopKind==='store')clearStoreChoice();
+  }
+}
+function clearStoreChoice(){
+  const b=get('shop-draw');b.textContent='アイテムを選んでね';b.disabled=true;
+}
 function tryOn(item){
   shop.querySelector('.shop-actions .dye-open')?.remove();
   get('try-reset').hidden=!!item.slot||shopKind==='store';
   if(shopKind!=='store'&&!item.slot&&tryKey!==item.key&&get('try-canvas').zoom) resetTryView();
   tryKey=item.key;if(shopKind==='store') storeButton(item);shop.dataset.try=item.slot?'furniture':'clothes';
-  for(const c of get('shop-items').children) c.classList.toggle('trying',c.dataset.key===item.key);
+  if(!item.slot){
+    for(const [key,x] of tryItems)if(x.folder===item.folder&&x.kind===item.kind)tryItems.delete(key);
+    tryItems.set(item.key,item);
+  }
+  for(const c of get('shop-items').children)c.classList.toggle('trying',item.slot?c.dataset.key===item.key:tryItems.get(c.dataset.key)?.folder===item.folder);
   {const off=get('try-off');off.hidden=!item.slot;if(!off.dataset.wired){off.dataset.wired=1;off.onclick=tryOff;}}
   if(item.slot){endTryAdjustment();const hb=get('try-hat');hb.hidden=true;hb.setAttribute('aria-pressed','false');hb.innerHTML=IC('hat')+'帽子を動かす';}
   get('try-tag').innerHTML=item.slot?IC('chair')+'試し置き中':IC('dress')+'お試し試着中<br>2本指で拡大';
@@ -4953,7 +4986,7 @@ function tryOn(item){
     if(item.kind==='shoes'&&window.NyanOwner.setupHasShoes[item.folder].includes(look.setup)){
       Object.assign(look,{setup:g?43:42,setupDye:1,top:0,bottom:0});
     }
-    look[item.kind+'Dye']=window.nyanDyeColor(item.key);
+    look[item.kind+'Dye']=item.previewDye||window.nyanDyeColor(item.key);
     get('shop-draw').after(window.dyeButton(item.key,look));
   }
   {const cv=get('try-canvas'), hb=get('try-hat');
@@ -4971,76 +5004,81 @@ function tryOn(item){
    fit();if(!cv.dataset.fitw){cv.dataset.fitw=1;addEventListener('resize',()=>{if(fit()&&cv.lastLook) ownerAvatar.paintLook(cv,cv.lastLook,'stage');});}
    paintSoon(cv,look,'stage');}
 }
-function openShop(kind,fromHub=false,theme=null,sub=null){shopKind=kind;tryKey=null;tryLooks={};shopCat='all';shopTheme=typeof theme==='string'?themeById(theme):theme;shopSub=!shopTheme&&kind==='furniture'?(sub||'items'):null;{const t=typeof theme==='string'?themeById(theme):theme;machineUrls(kind,t).forEach(bgLoad);}shopFromHub=fromHub;get('shop-back').textContent=fromHub?'ガチャに戻る':'お散歩に戻る';get('shop-result').hidden=true;walk.close();get('gacha-hub').close();shop.showModal();renderShop();}
-// ガチャ page (owner design 12/12): wallet, filter tabs, 開催中 (special) banners with progress, theme cards with 服/家具 tiles
-let hubFilter='all';
-function hubStats(t,kind){const k=[shopKind,shopTheme,shopSub];shopKind=kind;shopTheme=t;shopSub=null;const pool=shopPool();[shopKind,shopTheme,shopSub]=k;return {total:pool.length,left:pool.filter(x=>!x.owned).length};}
-function hubUntil(t){const left=daysLeft(t.run.end);return {text:left<=14?`もうすぐ終わり！ あと${left}日`:`${t.run.end.getMonth()+1}/${t.run.end.getDate()}まで・あと${left}日`,soon:left<=14};}
-function hubTile(t,kind){
-  const st=hubStats(t,kind), b=document.createElement('button');b.type='button';b.className='gh-tile';
-  const pic=document.createElement('span');pic.className='gh-pic';
-  for(const [k,v] of Object.entries(t.pal||{})) pic.style.setProperty('--'+k,v);
-  const tileArt=t.tile&&t.tile[kind];if(tileArt) b.classList.add('has-tile');
-  const art=tileArt||(t.banner&&t.banner[kind]);
-  if(art){const im=document.createElement('img');im.src=art;im.alt='';pic.append(im);}
-  else if(kind==='clothes'){const c=document.createElement('canvas');c.width=600;c.height=765;paintSoon(c,t.look,'full');pic.append(c);}
-  else {const r=document.createElement('span');r.className='gh-room';portraitBg(r,t.room);pic.append(r);}
-  const nm=document.createElement('b');nm.textContent=kindLabel(kind);
-  const sub=document.createElement('small');sub.className=st.left?'':'done';
-  sub.innerHTML=st.left?`残り ${st.left} / ${st.total}`:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.5 2.3 2.3 4.7-5"/></svg>コンプリート！';
-  b.append(pic,nm,sub);b.setAttribute('aria-label',`${t.title} ${kindLabel(kind)}`);b.onclick=()=>openShop(kind,true,t);
-  return {el:b,done:!st.left};
-}
-const THEME_IC={   // little icon before each theme name in the ガチャ page (owner design 12/12)
-  snow:'<svg class="th-ic snow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M12 2.5v19M3.8 7.2l16.4 9.6M3.8 16.8l16.4-9.6M9.3 4.3 12 6.8l2.7-2.5M9.3 19.7 12 17.2l2.7 2.5M3.6 10.5l3.5 1.5-1 3.6M20.4 10.5l-3.5 1.5 1 3.6M5.4 5.6l.7 3.6M18.6 5.6l-.7 3.6"/></svg>',
-  shogatsu:'<svg class="th-ic ume" viewBox="0 0 24 24" aria-hidden="true"><g fill="#f58fae"><circle cx="12" cy="6" r="4.2"/><circle cx="17.7" cy="10.2" r="4.2"/><circle cx="15.5" cy="17" r="4.2"/><circle cx="8.5" cy="17" r="4.2"/><circle cx="6.3" cy="10.2" r="4.2"/></g><circle cx="12" cy="12.2" r="3.2" fill="#ffe08a"/></svg>',
-  def:'<svg class="th-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c.6 4.2 2.8 6.4 7 7-4.2.6-6.4 2.8-7 7-.6-4.2-2.8-6.4-7-7 4.2-.6 6.4-2.8 7-7z"/></svg>'};
+function openShop(kind,fromHub=false,theme=null,sub=null){shopKind=kind;tryKey=null;tryItems.clear();tryLooks={};shopCat='all';shopTheme=typeof theme==='string'?themeById(theme):theme;shopSub=!shopTheme&&kind==='furniture'?(sub||'items'):null;{const t=typeof theme==='string'?themeById(theme):theme;machineUrls(kind,t).forEach(bgLoad);}shopFromHub=fromHub;get('shop-back').textContent=fromHub?'ガチャに戻る':'お散歩に戻る';get('shop-result').hidden=true;walk.close();get('gacha-hub').close();shop.showModal();renderShop();}
+let hubSlide=0,stopHub=()=>{};
 function renderHub(){
-  const keep=[shopKind,shopTheme,shopSub], box=get('hub-banners'), out=[], f=hubFilter;
-  const want=done=>f==='all'||(f==='done')===done;
-  const themes=liveThemes(), feat=themes.filter(t=>t.extra||t.mixed), rest=themes.filter(t=>!(t.extra||t.mixed));
-  const head=(ic,txt)=>{const h=document.createElement('h3');h.className='gh-head';h.innerHTML=ic;h.append(txt);return h;};
-  const featCards=[];
-  for(const t of feat) for(const kind of (t.mixed?['mixed']:['clothes','furniture'].filter(k=>t[k].length))){
-    const st=kind==='mixed'?hubStats(t,'mixed'):hubStats(t,kind), done=!st.left;if(!want(done)) continue;
-    const card=document.createElement('div');card.className='gh-feat';
-    const ban=gachaBanner(t,kind);
-    const u=hubUntil(t), info=document.createElement('button');info.type='button';info.className='gh-feat-info';
-    const got=st.total-st.left;
-    info.innerHTML=`<span class="gh-fi-l"><span>${got} / ${st.total} アイテム獲得済み</span><span class="gh-bar"><i style="width:${st.total?Math.round(got/st.total*100):0}%"></i></span></span><span class="gh-fi-st${done?' done':''}">${done?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="currentColor" stroke="none"/><path d="m8 12.5 2.8 2.8 5.2-5.6" stroke="#fff"/></svg>コンプリート！':`残り ${st.left} / ${st.total}`}</span><i class="gh-ch" aria-hidden="true">›</i>`;
-    info.onclick=()=>openShop(kind,true,t);
-    if(t.card){const w=document.createElement('span');w.className='gh-card-w';const im=document.createElement('img');im.className='gh-card-art';im.src=t.card;im.alt=t.title;w.onclick=()=>openShop(kind,true,t);const un=document.createElement('span');un.className='gh-card-until'+(u.soon?' soon':'');un.textContent=u.text;w.append(im,un);card.append(w,info);featCards.push(card);continue;}
-    card.append(ban,info);featCards.push(card);
-  }
-  // owner 12/12: every gacha is 期間限定, so no separate 期間限定ガチャ heading: special ones go on top of ガチャコレクション
-  const cards=[];
-  for(const t of rest){
-    const tiles=['clothes','furniture'].filter(k=>t[k].length).map(k=>hubTile(t,k)).filter(x=>want(x.done));if(!tiles.length) continue;
-    const c=document.createElement('div');c.className='gh-theme';
-    const u=hubUntil(t), h=document.createElement('div');h.className='gh-theme-h';
-    const tt=document.createElement('b');tt.innerHTML=THEME_IC[t.id]||THEME_IC.def;tt.append(t.title);const uu=document.createElement('small');uu.textContent=(t.run.revival?'復刻・':'')+u.text;if(u.soon) uu.className='soon';h.append(tt,uu);
-    if(t.hero){   // owner art 16:9 with two drawn pills: tap left = 服ガチャ, right = 家具ガチャ (owner 12/12)
-      const hero=document.createElement('div');hero.className='gh-hero';
-      const im=document.createElement('img');im.src=t.hero;im.alt=t.title;hero.append(im);
-      const foot=document.createElement('div');foot.className='gh-hero-foot';
-      for(const k of ['clothes','furniture']){
-        if(!t[k].length) continue;const st=hubStats(t,k);
-        const b=document.createElement('button');b.type='button';b.className='gh-hero-btn '+k;
-        b.innerHTML=`<span>${kindLabel(k)}</span>`;b.setAttribute('aria-label',`${t.title} ${kindLabel(k)}`);b.onclick=()=>openShop(k,true,t);hero.append(b);
-        const n=document.createElement('button');n.type='button';n.className=st.left?'':'done';n.textContent=st.left?`残り ${st.left} / ${st.total}`:'コンプリート！';n.onclick=b.onclick;foot.append(n);
-      }
-      c.classList.add('has-hero');c.append(h,hero,foot);cards.push(c);continue;
+  stopHub();
+  const hub=get('gacha-hub'), box=get('hub-banners');
+  const entries=liveThemes().flatMap(t=>(t.mixed?['mixed']:['clothes','furniture'].filter(k=>t[k].length)).map(kind=>({t,kind})));
+  box.replaceChildren();
+  const make=(parent,tag,cls,txt='')=>{
+    const el=document.createElement(tag);el.className=cls;el.textContent=txt;parent.append(el);return el;
+  };
+  if(!entries.length){make(box,'p','gh-empty','つぎのガチャをお楽しみに！');return;}
+  function banner(parent,{t,kind},hero){
+    const b=make(parent,'button','show-banner');b.type='button';
+    const scene=make(b,'span','show-scene');
+    if(kind==='furniture')portraitBg(scene,{...t.room,view:t.id==='shogatsu'?18:20});
+    else {
+      const bg={santa:21,shogatsu:19,snow:20}[t.id]||t.room.view||14;
+      scene.style.backgroundImage='url(room/view-'+bg+'.webp)';
+      const c=make(scene,'canvas','show-model');c.width=600;c.height=765;
+      paintSoon(c,t.look,'full');
     }
-    const g=document.createElement('div');g.className='gh-tiles';g.append(...tiles.map(x=>x.el));
-    c.append(h,g);cards.push(c);
+    const words=make(b,'span','show-copy');
+    const end=t.run.end;
+    make(words,'span','show-date',(t.run.revival?'復刻・':'')+(end.getMonth()+1)+'月'+end.getDate()+'日まで');
+    make(words,'span','show-name',t.title+(kind==='mixed'?'':' ・ '+kindLabel(kind)));
+    if(hero)make(words,'span','show-go','今すぐチェック  ›');
+    b.onclick=()=>openShop(kind,true,t);
+    return b;
   }
-  cards.unshift(...featCards);
-  if(cards.length) out.push(head('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8h17v4h-17z M5 12v8h14v-8 M12 8v12 M12 8C10.5 4.5 7 4.5 7 6.5S10 8 12 8z M12 8c1.5-3.5 5-3.5 5-1.5S14 8 12 8z"/></svg>','ガチャコレクション'),...cards);
-  if(!out.length){const p=document.createElement('p');p.className='gh-empty';p.textContent=f==='done'?'まだコンプリートしたガチャはないよ':'全部コンプリートしたよ！';out.push(p);}
-  box.replaceChildren(...out);
-  [shopKind,shopTheme,shopSub]=keep;
-  for(const b of document.querySelectorAll('#gacha-hub .gh-tabs button')){b.setAttribute('aria-selected',String(b.dataset.f===f));b.onclick=()=>{hubFilter=b.dataset.f;renderHub();};}
+  const stage=make(box,'div','show-stage'),rail=make(stage,'div','show-rail');
+  const slides=entries.map(x=>banner(rail,x,true)),n=slides.length;
+  make(stage,'span','show-label','おすすめ');
+  const bar=make(stage,'div','show-bar');
+  let paused=matchMedia('(prefers-reduced-motion: reduce)').matches,timer,start;
+  const dots=slides.map((s,i)=>{
+    const d=make(bar,'button','show-dot');d.setAttribute('aria-label',s.querySelector('.show-name').textContent+'を表示');
+    d.onclick=()=>select(i);return d;
+  });
+  const pause=make(bar,'button','show-pause');
+  bar.hidden=n<2;
+  function schedule(){
+    clearTimeout(timer);
+    if(!paused&&n>1)timer=setTimeout(()=>{
+      if(hub.open&&hub.matches(":modal")&&!document.hidden&&stage.getBoundingClientRect().bottom>80&&!start&&!rail.contains(document.activeElement))select(hubSlide+1);
+      else schedule();
+    },4500);
+  }
+  function select(index){
+    // Wrap by sliding the last panel out to the left instead of rewinding the strip.
+    if(index===n && !matchMedia("(prefers-reduced-motion: reduce)").matches){
+      const motion={duration:480,easing:"ease"};
+      rail.animate([{transform:"translateX(100%)"},{transform:"translateX(0)"}],motion);
+      slides[n-1].animate({transform:["translateX(-"+n*100+"%)","translateX(-"+n*100+"%)"]},motion);
+    }
+    hubSlide=(index+n)%n;
+    rail.style.transition=index===n?"none":"";rail.style.transform='translateX(-'+100*hubSlide+'%)';
+    slides.forEach((s,i)=>{s.inert=i!==hubSlide;dots[i].setAttribute('aria-current',String(i===hubSlide));});
+    pause.textContent=paused?'▶':'Ⅱ';pause.setAttribute('aria-label',paused?'自動再生':'一時停止');
+    schedule();
+  }
+  pause.onclick=()=>{paused=!paused;select(hubSlide);};
+  stage.ontouchstart=e=>{start=e.touches[0];};
+  stage.ontouchcancel=()=>{start=null;};
+  stage.ontouchend=e=>{
+    if(!start)return;
+    const pt=e.changedTouches[0],dx=pt.clientX-start.clientX,dy=pt.clientY-start.clientY;
+    if(Math.abs(dx)>38&&Math.abs(dx)>Math.abs(dy))select(hubSlide+(dx<0?1:-1));
+    start=null;
+  };
+  select(hubSlide);
+  stopHub=()=>clearTimeout(timer);
+  make(box,'h3','show-title','ガチャ一覧');
+  entries.forEach(x=>banner(box,x,false));
 }
+get('gacha-hub').addEventListener('close',()=>stopHub());
 function openGachaHub(){
   const hub=get('gacha-hub');
   get('hub-coins').textContent=ownerAvatar.stats().coins.toLocaleString('ja-JP');get('hub-tickets').textContent=prog().tickets;
@@ -8038,6 +8076,7 @@ function openRanking(){
   get('rank-pop').showModal();get('rank-pop').scrollTop=0;
 }
 const NEWS=[
+  {d:'2026-12-21',t:'ガチャが選びやすくなったよ',b:'おすすめは横にスライド。下の一覧からも好きなガチャを選べるよ！'},
   {d:'2026-12-21',t:'チョーカーがショップに登場！',b:'女の子用6種類、男の子用2種類が各1,000コイン。着せ替えのネックレスから選んでね。染色対応の服や靴はチケットマークからも染色できるよ。'},
   {d:'2026-12-21',t:'ハートリボンの服と靴が登場！',b:'ショップで服は3,000コイン、靴は1,000コイン。染色チケットで9色から選べるよ！ 初回と連続ログイン30日ごとに2枚、最大10枚まで。'},
   {d:'2026-12-21',t:'音量を調節できるようになったよ',b:'設定の「サウンド」で、BGMと鳴き声・効果音をそれぞれ0〜100％で調節できるよ。'},
@@ -8967,6 +9006,31 @@ dialog#wan-renewal::backdrop{background:#3b2f5a55}
 #wan-renewal h2{margin:0 0 8px;font-size:20px;color:#e0567f}
 #wan-renewal p{margin:0 0 14px;font-weight:700;line-height:1.6}
 #wan-renewal button{border:0;border-radius:999px;padding:10px 26px;font-weight:900;font-size:15px;background:linear-gradient(#ffb3cd,#f087ad);color:#fff;box-shadow:0 3px 0 #d86a93}
+body #gacha-hub#gacha-hub#gacha-hub.settings[open]{background:white!important;padding:10px 16px 28px!important;overflow-y:auto!important}
+#gacha-hub#gacha-hub #gacha-hub-title,#gacha-hub#gacha-hub .gh-town-b{display:none!important}
+#gacha-hub#gacha-hub .gh-wallet{margin:4px 0 6px!important}
+#gacha-hub #hub-banners{gap:15px!important}
+.show-stage{position:relative;overflow:hidden;border-radius:20px;background:#edf5ff;touch-action:pan-y pinch-zoom}
+.show-rail{display:flex;transition:transform .48s ease}
+@media(prefers-reduced-motion:reduce){.show-rail{transition:none}}
+#hub-banners .show-banner{display:block;position:relative;flex:none;width:100%;aspect-ratio:2;overflow:hidden;border-radius:13px;background:#edf5ff;border:0;padding:0;box-shadow:none;color:white;text-align:left;font:inherit}
+#hub-banners .show-rail .show-banner{aspect-ratio:1/1.13;border-radius:0}
+.show-scene,.show-copy{position:absolute;inset:0;background:center/cover}
+.show-model{position:absolute;height:154%;width:auto;right:-6%;top:-7%}
+.show-rail .show-model{height:96%;top:-3%;right:0;left:0;margin:auto}
+.show-copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:6px;padding:14px;background:linear-gradient(transparent 38%,#171b3bae);text-shadow:0 1px 4px #24234299}
+.show-date,.show-label{border-radius:30px;background:#242944a8;padding:4px 10px;font-size:12px;font-weight:800;line-height:1.3}
+.show-name{font-size:min(4.6vw,20px);font-weight:900;line-height:1.4}
+.show-rail .show-copy{padding:0 6% 39px;background:linear-gradient(transparent 40%,#161941ba)}
+.show-rail .show-name{font-size:min(5.3vw,23px)}
+.show-go{align-self:stretch;text-align:center;background:#fff;color:#46526a;text-shadow:none;border-radius:24px;font-size:16px;font-weight:900;padding:10px;margin-top:5px}
+.show-label{position:absolute;top:13px;left:13px;color:white;background:#d65184;pointer-events:none}
+.show-bar:not([hidden]){position:absolute;bottom:2px;display:flex;align-items:center;justify-content:center;left:0;right:0}
+#hub-banners .show-bar button{height:34px;width:23px;display:grid;place-items:center;padding:0;background:none;box-shadow:none;border:none;color:white}
+.show-dot:after{content:'';background:#ffffff99;width:7px;height:7px;border-radius:9px}
+.show-dot[aria-current=true]:after{background:#fff;width:17px}
+#hub-banners .show-bar .show-pause{position:absolute;right:7px;width:36px;font-size:15px}
+#hub-banners .show-title{font-size:21px;font-weight:900;color:#41485b;text-align:left;margin:8px 0 0}
 </style>
 <dialog id="wan-renewal" aria-labelledby="wan-renewal-title">
  <img src="ui/face-dog.webp" alt="" id="wan-renewal-dog">
