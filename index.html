@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="6433392">
+<meta name="nyawa-build" content="870fb71">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -1939,6 +1939,18 @@ html body #arrow-pz #ac-close:active{filter:drop-shadow(1px 1px 2px #6a96bd70);t
 #dye-grid button:focus-visible{text-decoration:underline}
 #dye-box footer{gap:12px!important;margin-bottom:5px}
 #dye-msg{margin:18px auto}
+/* 商品の枠は選択中の一つだけ */
+body #shop-items .shop-item:not(.trying),
+body #owner-editor #owner-options .wardrobe-option:not([aria-pressed=true]),
+body .room-options .room-option:not([aria-pressed=true]),
+body #profile :is(#icon-options,#frame-options) .profile-option:not([aria-pressed=true]){
+ border-color:transparent!important;box-shadow:none!important;
+}
+body #owner-editor #owner-options .wardrobe-option[aria-pressed=true],
+body .room-options .room-option[aria-pressed=true],
+body #profile :is(#icon-options,#frame-options) .profile-option[aria-pressed=true]{
+ border-color:#3e9be8!important;box-shadow:none!important;
+}
 </style>
 <dialog id="dye-box" aria-label="染色チケット"><strong>染色チケット</strong><div id="dye-view"></div><div id="dye-grid"></div><p id="dye-msg"></p><footer><button id="dye-close">やめる</button><button id="dye-ok"></button></footer></dialog>
 <dialog class="settings owner-card guide-dialog" id="guide" aria-labelledby="guide-title">
