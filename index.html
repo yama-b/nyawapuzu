@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="ab42bc1">
+<meta name="nyawa-build" content="210c630">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -4623,7 +4623,7 @@ const GACHA_THEMES=[
    clothes:[],
    furniture:['view-23']},
   // バレンタイン (owner 12/12): draft until the owner's 服 arrive (★3 setup x1, ★2 帽子系 x2, ★1 小物 x2 per gender); 家具 from とっておき
-  {id:'valentine',title:'バレンタイン',start:'2027-01-15',draft:true,again:[],
+  {id:'valentine',title:'バレンタイン',start:'2027-01-15',promo:'ui/banner/valentine-promo.webp',promoUntil:'2027-02-14',draft:true,again:[],
    pal:{b1:'#f9c4d6',b2:'#fff0f5',b3:'#e9a8c0',t1:'#e2557f',t2:'#8a4a3a',rib:'#c98a5a',star:'#fff2f6'},pet:'cat:shiro',
    look:{gender:0,front:10,back:8,setup:12,eyes:6,brow:12,mouth:13,illust:false},room:{set:17,view:22},
    clothes:[],
@@ -6295,7 +6295,14 @@ get('welcome-guide').onclick=openGuide;
     clearTimeout(timer);
     const themes=liveThemes();
     const monthly=themes.find(t=>!t.extra&&!t.run.revival&&t.start.endsWith('-15')&&t.promo);
-    const promos=themes.filter(t=>t===monthly||(t.extra&&t.promo));
+    const promos=themes.filter(t=>{
+      if(t.promoUntil){
+        const stop=dayOf(t.promoUntil);
+        stop.setDate(stop.getDate()+1);
+        if(new Date()>=stop)return false;
+      }
+      return t===monthly||(t.extra&&t.promo);
+    });
     b.hidden=!promos.length;
     timer=setTimeout(()=>show(!document.hidden&&!b.matches(':active')),promos.length>1?5000:60000);
     if(b.hidden){current=null;return;}
