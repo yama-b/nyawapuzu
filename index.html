@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="56e9601">
+<meta name="nyawa-build" content="0fcbf2b">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -1778,7 +1778,15 @@ html body #arrow-pz #ac-close:active{filter:drop-shadow(1px 1px 2px #6a96bd70);t
 #try-reset,#try-hat{box-sizing:border-box;width:110px;height:30px;padding:4px 3px;white-space:nowrap}
 #try-stage:has(#try-hat:not([hidden])) #try-reset{bottom:47px}
 #try-reset[hidden]{display:none}
-#shop .try-off{top:132px}#shop .try-off[hidden]{display:none}
+.save-gallery{display:grid;grid-column:1/-1;width:100%;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 6px;background:white;padding:6px;box-sizing:border-box}
+.save-gallery>div{text-align:center;min-width:0}
+.save-gallery .save-call{display:block;background:none;border:0;padding:0;width:100%;font:inherit;color:#57748b;font-size:13px;cursor:pointer}
+.save-gallery .save-art{display:grid;place-items:center;overflow:hidden;box-sizing:border-box;aspect-ratio:1;background:#f1f8ff;border:2px solid #dfedf7;border-radius:10px;color:#87afce;font-size:24px;margin-bottom:3px}
+.save-gallery .save-call[aria-pressed=true] .save-art{border-color:#399dea;box-shadow:0 0 0 1px #399dea}
+.save-gallery .save-mini{display:block;width:100%;height:auto;aspect-ratio:1000/714;margin:0;border:0;border-radius:0;min-height:0}
+.save-gallery canvas.save-look{display:block;height:auto;width:76%}
+.save-gallery .pill{font-size:12px;padding:4px 6px;min-height:32px;max-width:100%}
+#shop .try-off{top:172px}#shop[data-store="1"] .try-off{top:124px}#shop .try-off[hidden]{display:none}
 /* owner 12/20 「お散歩のボタンの下の影が切れてる」 (iPad Safari clipped the drop shadow at the box bottom): extra room under the button, layout unchanged */
 #owner-card .card-hero,#owner-card .card-hero .card-name{padding-bottom:12px!important;margin-bottom:-12px!important}
 /* 今週のコーデお題 (owner 12/20) */
@@ -2092,6 +2100,7 @@ body #profile :is(#icon-options,#frame-options) .profile-option[aria-pressed=tru
     <li>模様替えの画面（お部屋の右）と着せ替えの画面（保存ボタンの上）の<b><i class="ic ic-camera" aria-hidden="true"></i>カメラ</b>ボタンで、今の画面を<b>スクショ</b>できるよ。とった画像は保存したり、シェアしたりできるよ。</li>
     <li><b>アイコン・フレーム</b>を選ぶ画面（右下）と、<b>写真館</b>の写真（右上）にも↶ボタンがあるよ。選び直す前のものに戻せるよ。</li>
     <li>模様替えの画面の<b><i class="ic ic-dress" aria-hidden="true"></i></b>アイコン（カメラの上）、着せ替えの画面の<b><i class="ic ic-sofa" aria-hidden="true"></i></b>アイコンで、行ったり来たりできるよ。</li>
+    <li>ルームとコーデは保存した画像をタップして呼び出せるよ。座布団は色ごとに持っている枚数までタップして追加できるよ。外すときは座布団を選んでから⊘をタップしてね。</li>
     <li>模様替えの<b>季節</b>（ツリーのマーク）には、<b>ツリー</b>・<b>飾り</b>（雪だるま・門松など）・<b>こたつ</b>など、季節の家具が入るよ。</li>
     <li>模様替えで<b>新しく増えたカテゴリー</b>には、<b style="color:#ff4d6d">●</b>赤い点がつくよ。1回開くと消えるよ。</li>
     <li>模様替えの画面の右がわには、上から<b>ガチャ</b>・<b><i class="ic ic-person" aria-hidden="true"></i>プロフィール</b>・<b><i class="ic ic-map" aria-hidden="true"></i>マップ</b>・<b><i class="ic ic-dress" aria-hidden="true"></i>着せ替え</b>・<b><i class="ic ic-camera" aria-hidden="true"></i>カメラ</b>のアイコンがあるよ。</li>
@@ -2443,7 +2452,7 @@ body #profile :is(#icon-options,#frame-options) .profile-option[aria-pressed=tru
   <h2 id="shop-title" data-en="SHOP">服ガチャ</h2>
   <p class="shop-until" id="shop-until" hidden></p>
   <div class="shop-top">
-    <div class="try-stage" id="try-stage"><canvas id="try-canvas" width="840" height="900" role="img" aria-label="お試し試着"></canvas><div class="room try-room" id="try-room"></div><span class="try-tag" id="try-tag" hidden><i class="ic ic-dress" aria-hidden="true"></i>お試し試着中<br>2本指で拡大</span><button type="button" class="try-prof try-off" id="try-off" aria-label="試し置きをやめる" hidden><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6.5 17.5 17.5 6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></i>なし</button><button type="button" class="try-prof" id="try-prof" aria-label="プロフィール" onclick="window.nyanJump('profile')"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.4" y="5" width="19.2" height="14" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="5.4" y="8.2" width="6.4" height="7.6" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8.6" cy="10.9" r="1.35" fill="currentColor"/><path d="M6.4 15.1c.3-1.4 1.1-2.1 2.2-2.1s1.9.7 2.2 2.1z" fill="currentColor"/><path d="M14.2 10.2h4.6M14.2 13.6h4.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></i></button><button type="button" class="try-prof try-shop" id="try-shop" aria-label="ショップ" onclick="window.nyanJump('store')"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.6 9.2h18.8l-.8 9.9a1.6 1.6 0 0 1-1.6 1.5H5a1.6 1.6 0 0 1-1.6-1.5z" fill="currentColor"/><path d="M8.6 11.2V7.6a3.4 3.4 0 0 1 6.8 0v3.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="8.6" cy="11.8" r="1.1" fill="#fff"/><circle cx="15.4" cy="11.8" r="1.1" fill="#fff"/></svg></i></button><button type="button" id="try-reset" hidden>↶ 元の服に戻す</button><button type="button" class="try-hat" id="try-hat" hidden><i class="ic ic-hat" aria-hidden="true"></i>帽子を動かす</button></div>
+    <div class="try-stage" id="try-stage"><canvas id="try-canvas" width="840" height="900" role="img" aria-label="お試し試着"></canvas><div class="room try-room" id="try-room"></div><span class="try-tag" id="try-tag" hidden><i class="ic ic-dress" aria-hidden="true"></i>お試し試着中<br>2本指で拡大</span><button type="button" class="try-prof try-off" id="try-off" aria-label="試し置きをやめる" hidden><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6.5 17.5 17.5 6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></i></button><button type="button" class="try-prof" id="try-prof" aria-label="プロフィール" onclick="window.nyanJump('profile')"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.4" y="5" width="19.2" height="14" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="5.4" y="8.2" width="6.4" height="7.6" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8.6" cy="10.9" r="1.35" fill="currentColor"/><path d="M6.4 15.1c.3-1.4 1.1-2.1 2.2-2.1s1.9.7 2.2 2.1z" fill="currentColor"/><path d="M14.2 10.2h4.6M14.2 13.6h4.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></i></button><button type="button" class="try-prof try-shop" id="try-shop" aria-label="ショップ" onclick="window.nyanJump('store')"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.6 9.2h18.8l-.8 9.9a1.6 1.6 0 0 1-1.6 1.5H5a1.6 1.6 0 0 1-1.6-1.5z" fill="currentColor"/><path d="M8.6 11.2V7.6a3.4 3.4 0 0 1 6.8 0v3.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="8.6" cy="11.8" r="1.1" fill="#fff"/><circle cx="15.4" cy="11.8" r="1.1" fill="#fff"/></svg></i></button><button type="button" id="try-reset" hidden>↶ 元の服に戻す</button><button type="button" class="try-hat" id="try-hat" hidden><i class="ic ic-hat" aria-hidden="true"></i>帽子を動かす</button></div>
     <div class="gacha-machine" id="gacha-machine" aria-hidden="true"><img class="gm-art" id="gm-art" src="gacha-machine-pink.webp" alt="" width="520" height="494"><div class="gm-capsule" id="gm-capsule"></div></div>
     <div class="shop-side">
       <p class="shop-coins sc-simple"><span id="shop-dye"><img class="dye-mark" src="ui/dye.svg" alt="染色チケット"><b id="shop-dye-count">0枚</b></span><button type="button" id="shop-ticket-info" class="sc-item shop-tickets" aria-label="ガチャチケットの増やし方と交換" aria-haspopup="dialog"><i class="tk-ic" aria-hidden="true"></i><b id="shop-tickets">0</b></button><button type="button" class="sc-item" id="shop-coins-btn" aria-label="コインショップを開く"><i class="coin-ic" aria-hidden="true"></i><b id="shop-coins">0</b></button><button type="button" class="sc-item sc-rates" id="shop-rates-btn" aria-label="ガチャの確率を見る">確率</button></p>
@@ -2667,7 +2676,7 @@ window.nyanAsk=(onYes,text='保存されていませんが大丈夫ですか？'
   if(!d.open) d.showModal();
 };
 </script>
-<script src="owner-avatar.js?v=549"></script>
+<script src="owner-avatar.js?v=550"></script>
 <script>
 const cats = [
   {name:'茶トラ', tile:'#ffaca3', fur:'#ffc894', ink:'#b76741', ear:'#ffe3bd'},
@@ -3760,7 +3769,7 @@ const LIGHT={ceil:{w:242,h:391},lamp:{w:224,h:391},tree:{w:224,h:381},xdeco:{w:2
 // pictures that share one sheet: file, cells in it, first cell (so new pieces add no files)
 const SHEET={ceil:{f:'ceil',n:26,o:0},tree:{f:'tree',n:11,o:0},xdeco:{f:'tree',n:11,c:[4,5,6,9,10]},kotatsu:{f:'tree',n:11,o:7}};
 const lightSprite=(slot,v)=>{
-  if(slot==='ceil'&&v>=27)return `background:url(room/furn/ceil-${v}.webp) center top/100% 100% no-repeat;aspect-ratio:${v===27?1.6:2.15}`;
+  if(slot==='ceil'&&v>=27)return `background:url(room/furn/ceil-${v}.webp?v=2) center top/100% 100% no-repeat;aspect-ratio:${v===27?500/329:1}`;
   const q=SHEET[slot]||{f:slot,n:ROOM.slots[slot].items.length-1,o:0};return `background:url(room/furn/${q.f}-sheet.webp?l3${q.f==='tree'?'t6':q.f==='lamp'?'a4':q.f==='ceil'?'c2':''}) ${(q.c?q.c[v-1]:q.o+v-1)/(q.n-1)*100}% 0/${q.n*100}% 100% no-repeat;aspect-ratio:${LIGHT[slot].w}/${LIGHT[slot].h}`;}
 // larger drawn windows (出窓, まるまど, よろいど)
 // window masks, inlined so they don't take artifact file slots
@@ -3787,7 +3796,9 @@ const floorF=y=>(y-75)/(714-75);
 const clampSpot=(k,[x,y,s])=>[Math.round(Math.max(0,Math.min(100,x))*10)/10,Math.round(Math.max(k==='rug'?560:470,Math.min(714,y))),Math.round(Math.max(.5,Math.min(1.6,s))*100)/100];
 // width in % of the room (lamp: height in %) at foot line y, before the player's own size
 function furnBase(room,k,y){const f=floorF(y)/floorF(700);if(STAND(k))return (k==='lamp'?50:k==='tree'?52:k==='kotatsu'?92:64)*f;if(k==='rug')return 42*(FURN_SIZE.rug?.[room.rug]||1);return FURN_BASE[k]*(FURN_SIZE[k]?.[room[k]]||1)*f;}
+const seatSlot=k=>k?.startsWith('seat')?'zabuton':k;
 function furnSpot(room,k){
+  if(k.startsWith('seat')){const [x,y,s]=room.seats[+k.slice(4)].p;return {x,y,s};}
   const P=room[k+'P'];if(P) return {x:P[0],y:P[1],s:P[2]};
   const y=FURN_Y[k], X=room[k+'X']??1;
   if(k==='rug') return {x:[15,50,85][X],y,s:1};
@@ -3803,6 +3814,7 @@ function validRoom(r){
   for(const [k,x,z] of [['bed',0,0],['sofa',2,0],['table',2,0],['petbed',0,0],['desk',1,0],['shelf',2,0],['chest',0,0],['rug',1,1],['lamp',0,0],['tree',2,0],['xdeco',0,0],['kotatsu',0,0]]){out[k+'X']=r&&[0,1,2].includes(r[k+'X'])?r[k+'X']:x;out[k+'Z']=0;}
   // a piece moved by finger: [x centre %, foot line 0..714, size]
   for(const k of PLACED){const P=r&&r[k+'P'];if(Array.isArray(P)&&P.length===3&&P.every(Number.isFinite)) out[k+'P']=clampSpot(k,P);}
+  if(out.zabuton&&Array.isArray(r.seats))out.seats=r.seats.filter(a=>a&&Number.isInteger(a.v)&&a.v>0&&ROOM.slots.zabuton.items[a.v]&&Array.isArray(a.p)&&a.p.length===3&&a.p.every(Number.isFinite)).map(a=>({v:a.v,p:clampSpot('zabuton',a.p)}));
   // where the owner and the pet stand: 0=左 1=真ん中 2=右
   for(const k of ['meX','petX']) out[k]=r&&[0,1,2].includes(r[k])?r[k]:1;
   if(r&&r.petX===3) out.petX=3;   // 3 = ペットなし (模様替えでペットを消す)
@@ -3814,6 +3826,7 @@ function validRoom(r){
 // small pieces on a tall sheet cell: drawn bigger in the option / prize pictures
 const THUMB_Z={xdeco:1.5,kotatsu:2};
 function roomItemSvg(slot,v){
+  if(slot==='ceil'&&(v===27||v===28))return `<img class="view-pic" style="width:76%!important;height:76%!important;object-fit:contain!important" alt="" src="room/furn/ceil-${v}.webp?v=2">`;
   if(LIGHT[slot]) return v?`<span class="view-pic light-pic"><i style="${lightSprite(slot,v)}${THUMB_Z[slot]?`;transform:scale(${THUMB_Z[slot]});transform-origin:50% 92%`:''}"></i></span>`:'';
   if(PLACED.includes(slot)){const key=`${slot}-${v}`,a=FURN_AT[key],[url,w,h]=furnitureSheet(key);if(a) return `<svg class="view-pic bed-pic" viewBox="0 0 ${a[2]} ${a[3]}" aria-hidden="true"><svg width="${a[2]}" height="${a[3]}" viewBox="${a.join(' ')}"><image href="${url}" width="${w}" height="${h}"/></svg></svg>`;return v?`<img class="view-pic bed-pic" src="room/furn/${slot}-${v}.webp?b2" alt="">`:'';}
   if((slot==='wall'&&v===34)||(slot==='set'&&v===19))return '<img class="view-pic" src="room/'+(v===34?'arch':'wash')+'.svg" alt="">';
@@ -3870,6 +3883,13 @@ const floorUrl=n=>FLOOR_INLINE[n]||`room/floor-${n}.webp?g12`;
 function roomBgUrls(room){const r=validRoom(room||{});if(!r.set&&r.wall===-1)return [floorUrl(r.floor),`room/view-${r.view}.webp`];return r.set?[`${r.set===19?"room/wash.svg":`room/set/set-${r.set}.webp?r3`}`,`room/view-${r.view}.webp`]:[`${floorUrl(r.floor)}`,`${r.wall===34?"room/arch.svg":`room/wall-${r.wall}.webp?g5`}`,`room/view-${r.view}.webp`];}
 function preloadRoom(room){for(const u of roomBgUrls(room)) bgLoad(u);}
 addEventListener('load',()=>setTimeout(()=>{try{preloadRoom(player.room);}catch{}},600));
+function roomImage(){
+  const img=new Image();img.alt='';
+  img.onerror=()=>{if(!img.isConnected)return;
+    if(img.dataset.retried){img.hidden=true;img.style.display='none';return;}
+    img.dataset.retried='1';const url=new URL(img.src);url.searchParams.set('retry','1');img.src=url.href;};
+  return img;
+}
 function renderRoom(box,room,look,favorite,guest,previewView=false){
   room=validRoom(room);
   // wall -1 is the outdoor option, outside the numbered wallpaper catalog.
@@ -3900,7 +3920,7 @@ function renderRoom(box,room,look,favorite,guest,previewView=false){
   for(const [key,side] of [['window','left'],['window3','center'],['window2','right']]) if(room[key]){
     const w=document.createElement('div');w.className='room-window '+side+(tri?' tri':'');
     const v=document.createElement('div');v.className='room-view';v.style.backgroundImage=`url(room/view-${room.view}.webp)`;
-    const f=document.createElement('img');f.alt='';
+    const f=roomImage();
     const n=room[key]-1;
     if(n>=1){
       // drawn windows: their own shape lets the view show through
@@ -3931,20 +3951,22 @@ function renderRoom(box,room,look,favorite,guest,previewView=false){
   }
   // 照明: the ceiling light hangs from the middle of the ceiling; the stand light
   // stands against the back wall, left / middle / right like the furniture
-  if(room.ceil){const d=document.createElement('div');d.className='room-light';d.style.cssText=lightSprite('ceil',room.ceil)+ `;top:0;left:50%;height:${room.ceil===27?23:room.ceil===28?31:38}%`;box.append(d);}
+  if(room.ceil){const d=document.createElement('div');d.className='room-light';d.style.cssText=lightSprite('ceil',room.ceil)+ `;top:0;left:50%;height:${room.ceil===27?16:room.ceil===28?22:38}%`;box.append(d);}
   // placed pieces go back to front by their foot line; a bed or sofa sits in front of
   // storage pieces that stand about as far back
-  const pieces=PLACED.filter(k=>k!=='rug'&&room[k]).map(k=>({k,...furnSpot(room,k)})).sort((a,b)=>a.y+(['bed','sofa'].includes(a.k)?16:0)-b.y-(['bed','sofa'].includes(b.k)?16:0));
-  for(const {k,x,y,s} of pieces){
+  const pieces=PLACED.filter(k=>k!=='rug'&&room[k]).map(k=>({k,...furnSpot(room,k)})).concat((room.seats||[]).map(({v,p:[x,y,s]},i)=>({k:"seat"+i,x,y,s,v}))).sort((a,b)=>a.y+(['bed','sofa'].includes(a.k)?16:0)-b.y-(['bed','sofa'].includes(b.k)?16:0));
+  for(const {k,x,y,s,v} of pieces){
     let el;
-    if(STAND(k)){el=document.createElement('div');el.className='room-light';el.style.cssText=lightSprite(k,room[k])+`;height:${furnBase(room,k,y)*s}%`+(((x>58)!==(k==='lamp'&&room.lampF===1))?';transform:translateX(-50%) scaleX(-1)':'');}
-    else{const at=FURN_AT[`${k}-${room[k]}`];el=at?atCanvas(`${k}-${room[k]}`):document.createElement('img');el.className=`room-furn f-${k}`;if(!at) el.src=`room/furn/${k}-${room[k]}.webp?b2`;el.alt='';el.style.width=furnBase(room,k,y)*s+'%';}
+    if(v){el=atCanvas('zabuton-'+v);el.className='room-furn f-zabuton';el.style.width=furnBase(room,'zabuton',y)*s+'%';}
+    else if(STAND(k)){el=document.createElement('div');el.className='room-light';el.style.cssText=lightSprite(k,room[k])+`;height:${furnBase(room,k,y)*s}%`+(((x>58)!==(k==='lamp'&&room.lampF===1))?';transform:translateX(-50%) scaleX(-1)':'');}
+    else{const at=FURN_AT[`${k}-${room[k]}`];el=at?atCanvas(`${k}-${room[k]}`):roomImage();el.className=`room-furn f-${k}`;if(!at) el.src=`room/furn/${k}-${room[k]}.webp?b2`;el.alt='';el.style.width=furnBase(room,k,y)*s+'%';}
     el.dataset.k=k;el.style.bottom=(714-y)/714*100+'%';el.style.left=x+'%';el.style.zIndex=y>=684?4:2;box.append(el);
   }
   for(const slot of ['deco','tower','plant']){
     const svg=roomItemSvg(slot,room[slot]);if(!svg) continue;
     const d=document.createElement('div');d.className='room-item room-'+slot+(slot==='deco'&&room.deco===1?' room-deco-wide':'');d.innerHTML=svg;box.append(d);
   }
+  if(box.classList.contains('save-mini'))return;
   const me=document.createElement('canvas');me.className='room-avatar';const big=box.id==='rz-room';me.width=big?800:400;me.height=big?1020:510;
   if(look) paintSoon(me,look,'full');
   // the favourite pet sits just right of the owner
@@ -4367,7 +4389,7 @@ function roomResetHist(){roomHist=[];roomLast=null;}
 get('room-flip').onclick=()=>{if(roomDraft.lampF===1) delete roomDraft.lampF;else roomDraft.lampF=1;syncRoomSave();renderRoomEditor();};
 get('room-clear').onclick=()=>{
   for(const k of [...PLACED,'ceil','deco','tower','plant']){if(k in roomDraft) roomDraft[k]=0;delete roomDraft[k+'P'];}
-  delete roomDraft.lampF;roomMoving=null;syncRoomSave();renderRoomEditor();get('room-save-status').textContent='家具を全部外したよ';
+  delete roomDraft.seats;delete roomDraft.lampF;roomMoving=null;syncRoomSave();renderRoomEditor();get('room-save-status').textContent='家具を全部外したよ';
 };
 get('room-undo').onclick=()=>{if(!roomHist.length) return;roomDraft=JSON.parse(roomHist.pop());roomLast=JSON.stringify(roomDraft);roomMoving=null;get('room-save-status').textContent='';renderRoomEditor();};
 function syncRoomSave(){roomTrack();const d=roomDirty(),b=get('room-save');b.disabled=!d;b.textContent=d?'保存する':'保存済み ✓';if(d) get('room-save-status').textContent='';}
@@ -4377,13 +4399,20 @@ const tabSeen=k=>{try{return !!localStorage.getItem('nyan-tab-'+k);}catch{return
 const markTab=k=>{try{localStorage.setItem('nyan-tab-'+k,'1');}catch{}};
 // ルーム保存 (owner): 10 saved rooms like the saved コーデ; 呼び出す puts that room in the editor to keep editing
 const ROOM_SAVE_IC=`url("data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" stroke="#000" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"><path d="M7 22 24 8l17 14"/><path d="M11 19v20h26V19"/><path d="M24 34s-7-4.2-7-8.6a3.6 3.6 0 0 1 7-1.4 3.6 3.6 0 0 1 7 1.4c0 4.4-7 8.6-7 8.6z" fill="#000" stroke-width="1.5"/></svg>')}")`;
+window.nyanSaveTile=(box,i,saved,match,store,call,preview)=>{
+  const row=document.createElement('div'),art=document.createElement('span'),num=String(i+1).padStart(2,'0');
+  art.className='save-art';call.className='save-call';call.replaceChildren(art,num);
+  call.setAttribute('aria-label',num+' '+(saved?'呼び出す':'保存'));
+  call.setAttribute('aria-pressed',String(!!match&&!box.querySelector('[aria-pressed=true]')));
+  if(saved)preview(art);else{art.textContent='＋';call.disabled=false;call.onclick=()=>store.click();}
+  row.append(call,store);box.append(row);
+};
 function renderRoomSaves(){
   if(!Array.isArray(player.roomSaves)) player.roomSaves=Array(10).fill(null);
-  const box=document.createElement('div');box.className='outfit-slots room-saves';
-  const note=document.createElement('p');note.className='room-saves-note';note.textContent='今のお部屋を10こまで保存できるよ。呼び出すと、その部屋から続けて模様替えできるよ（「保存する」でお部屋に反映）';
+  const box=document.createElement('div');box.className='save-gallery room-saves';
+  const note=document.createElement('p');note.className='room-saves-note';note.textContent='画像をタップして呼び出してね。呼び出すと、その部屋から続けて模様替えできるよ（「保存する」でお部屋に反映）';
   player.roomSaves.forEach((saved,i)=>{
-    const row=document.createElement('div');
-    const name=document.createElement('span');name.textContent=`ルーム${i+1}`+(saved?'':'（空き）');
+
     const store=document.createElement('button'), call=document.createElement('button');
     store.type=call.type='button';store.className=call.className='pill';
     store.textContent=saved?'上書き':'保存';call.textContent='呼び出す';call.disabled=!saved;
@@ -4391,7 +4420,9 @@ function renderRoomSaves(){
       const go=()=>{player.roomSaves[i]=validRoom(roomDraft);saveProfile();renderRoomEditor();};
       if(saved&&window.nyanAsk) window.nyanAsk(go,`ルーム${i+1}に上書きする？`);else go();};
     call.onclick=()=>{roomDraft=validRoom({...saved});roomMoving=null;get('room-save-status').textContent=`ルーム${i+1}を呼び出したよ`;renderRoomEditor();};
-    row.append(name,store,call);box.append(row);
+    window.nyanSaveTile(box,i,saved,saved&&JSON.stringify(validRoom(saved))===JSON.stringify(validRoom(roomDraft)),store,call,art=>{
+      const mini=document.createElement('span');mini.className='room save-mini';art.append(mini);renderRoom(mini,saved,null,null);
+    });
   });
   get('room-options').replaceChildren(note,box);
 }
@@ -4412,12 +4443,35 @@ function spotPanel(){
   wrap.append(card('自分の立ち位置','meX'),card('ペット','petX',true));
   return [wrap];
 }
+const seatStock=v=>ownsFurniture('zabuton',v)?1+(prog().dupOf?.['zabuton-'+v]||0):0;
+const seatCount=(r,v)=>Number(r.zabuton===v)+(r.seats||[]).filter(a=>a.v===v).length;
+const overSeats=r=>ROOM.slots.zabuton.items.some((_,v)=>v&&seatCount(r,v)>seatStock(v));
+function placeSeat(v){
+  const r=roomDraft, seats=r.seats||[],status=get('room-save-status');
+  status.textContent='';
+  if(!v){
+    if(roomMoving==='zabuton'||!seats.length){
+      const a=seats.pop();r.zabuton=a?.v||0;if(a)r.zabutonP=a.p;else delete r.zabutonP;
+    }else seats.splice(roomMoving?.startsWith('seat')?+roomMoving.slice(4):-1,1);
+    if(!seats.length)delete r.seats;
+    roomMoving=null;
+  }else if(seatCount(r,v)>=Math.max(1,seatStock(v))){
+    status.textContent=seatStock(v)?'この色は全部置いたよ':'試し置き中だよ';return;
+  }else if(!r.zabuton){
+    r.zabuton=v;r.zabutonP=[50,665,1];roomMoving='zabuton';
+  }else{
+    const n=seats.length+1;
+    roomMoving='seat'+seats.length;
+    seats.push({v,p:[ [50,25,75,38,63][n%5],665-(Math.floor(n/3)%3)*80,1]});r.seats=seats;
+  }
+  syncRoomSave();renderRoomEditor();
+}
 function renderRoomEditor(){
   renderRoom(get('my-room'),roomDraft,ownerAvatar.look(),player.favorite);
-  if(roomMoving&&!roomDraft[roomMoving]) roomMoving=null;
+  if(roomMoving&&!roomDraft[seatSlot(roomMoving)]) roomMoving=null;
   const mbox=get('my-room');mbox.classList.toggle('room-move',!!roomMoving);
   if(roomMoving){mbox.querySelector(`[data-k="${roomMoving}"]`)?.classList.add('room-sel');
-    const t=document.createElement('b');t.className='room-tap-tag';t.textContent=`${ROOM.slots[roomMoving].label}を動かし中・タップで置く`;mbox.append(t);}
+    const t=document.createElement('b');t.className='room-tap-tag';t.textContent=`${ROOM.slots[seatSlot(roomMoving)].label}を動かし中・タップで置く`;mbox.append(t);}
   // the three windows share one まど tab; 左・真ん中・右 are picked inside it
   const GROUP={window:['まど','変えるまど',[['左','window'],['真ん中','window3'],['右','window2']]],sofa:['ソファ','種類',[['ソファ','sofa'],['テーブル','table'],['ペットベッド','petbed']]],desk:['収納家具','種類',[['ドレッサー','desk'],['キャビネット','shelf'],['チェスト','chest']]],ceil:['照明','種類',[['天井','ceil'],['スタンド','lamp']]],tree:['季節','種類',[['ツリー','tree'],['飾り','xdeco'],['こたつ','kotatsu'],['座布団','zabuton'],['屏風','byobu'],['小物','ornament']]]};
   const groupOf=t=>Object.keys(GROUP).find(g=>GROUP[g][2].some(([,sl])=>sl===t));
@@ -4459,7 +4513,13 @@ function renderRoomEditor(){
     if(art) {const t=document.createElement('span');t.textContent=name;b.append(pic,t);}else{b.classList.add('is-none');b.setAttribute('aria-label','なし');b.append(pic);}
     // not owned yet: it can still be tried in the room, but not saved
     if(!ownsFurniture(roomTab,i)){b.classList.add('locked');const tag=document.createElement('small');tag.className='lock-tag';tag.innerHTML=IC('lock')+(i===roomDraft[roomTab]?'試し置き中':'試し置きできるよ');b.append(tag);}
-    b.onclick=()=>{roomDraft[roomTab]=i;roomMoving=PLACED.includes(roomTab)&&i?roomTab:null;
+    if(roomTab==='zabuton'&&i){
+      const count=seatCount(roomDraft,i),stock=seatStock(i);
+      b.setAttribute('aria-pressed',String(count>0));
+      if(stock)b.append(Object.assign(document.createElement('small'),{textContent:count+' / '+stock+'枚'}));
+      else if(count)b.querySelector('.lock-tag').textContent='試し置き中';
+    }
+    b.onclick=()=>{if(roomTab==='zabuton')return placeSeat(i);roomDraft[roomTab]=i;roomMoving=PLACED.includes(roomTab)&&i?roomTab:null;
       // a piece put out (not yet moved by finger) comes out in FRONT in the middle, not at the back on the left where other furniture hides it (owner 12/12)
       if(roomMoving&&!roomDraft[roomTab+'P']) roomDraft[roomTab+'P']=clampSpot(roomTab,[50,roomTab==='rug'?680:roomTab==='byobu'?498:692,1]);
       // a centre window and side windows don't go together
@@ -4473,7 +4533,7 @@ function renderRoomEditor(){
   syncRoomSave();
 }
 get('card-room').onclick=()=>{roomDraft=validRoom(player.room);roomResetHist();roomTab='wall';roomMoving=null;get('room-save-status').textContent='';ownerCard.close();roomEditor.showModal();renderRoomEditor();};
-const roomTrial=()=>['wall','floor',...Object.keys(ROOM.slots)].filter(sl=>!ownsFurniture(sl,roomDraft[sl]));
+const roomTrial=()=>overSeats(roomDraft)?['zabuton']:['wall','floor',...Object.keys(ROOM.slots)].filter(sl=>!ownsFurniture(sl,roomDraft[sl]));
 get('room-save').onclick=()=>{if(roomTrial().length){get('room-save-status').innerHTML=IC('lock')+'の家具は試し置きだけ。家具ガチャで手に入れると保存できるよ';return;}player.room=validRoom(roomDraft);saveProfile();publishSoon();syncRoomSave();window.nyanMission?.('save');get('room-save-status').textContent='保存したよ！';};
 get('room-dress').onclick=()=>window.nyanJump('dress');
 get('owner-studio').onclick=()=>{const go=()=>{window.nyanEditorGoing=true;get('owner-editor').close();openStudio(false);};if(!get('owner-save').disabled) window.nyanAsk(go); else go();};
@@ -4554,7 +4614,7 @@ get('shot-post').onclick=async()=>{
   const b=get('shot-post'), st=get('shot-status'), room=shotRoomData;
   if(!room||b.disabled) return;
   if(!social.db||!social.me){st.textContent='みんなのコーデは、オンラインのときに飾れるよ。';return;}
-  if(['wall','floor',...Object.keys(ROOM.slots)].some(sl=>!ownsFurniture(sl,room[sl]))){st.innerHTML=IC('lock')+'の家具（試し置き）があると飾れないよ。';return;}
+  if((overSeats(room)||['wall','floor',...Object.keys(ROOM.slots)].some(sl=>!ownsFurniture(sl,room[sl])))){st.innerHTML=IC('lock')+'の家具（試し置き）があると飾れないよ。';return;}
   b.disabled=true;b.textContent='飾っています…';
   const post={id:Date.now().toString(36),kind:'room',room,look:ownerAvatar.look(),tag:'お部屋',pet:player.favorite||'cat:shiro',at:Date.now()};
   saveCoords([post,...myCoords()].slice(0,6));social.lastProfile='';
@@ -4908,7 +4968,7 @@ function prizePic(item,lazy=false){
   const box=document.createElement('div');box.className='prize-pic';
   if(item.slot){box.innerHTML=roomItemSvg(item.slot,item.v);return box;}
   // big canvas (drawn at full detail) so the prize looks sharp; CSS sets its size on screen
-  const c=document.createElement('canvas');c.width=225;c.height=300;
+  const c=document.createElement('canvas'),res=(item.kind==='acc'||item.kind==='ear')&&innerWidth>=700?2:1;c.width=225*res;c.height=300*res;
   const bonus=shopTheme?.bonus?.[item.key], bk=bonus?bonus.split('-')[1]:null, hat=bk==='hat'?+bonus.split('-').pop():undefined, ha=bk==='hairacc'?+bonus.split('-').pop():undefined;
   // owner: show the clothes on their own (with the bonus hat), not worn
   const paint=(n=0)=>{if(n&&!c.isConnected)return;if(!ownerAvatar.paintItem(c,item.folder==='boy'?1:0,item.kind,item.v,ha?`hairacc-${ha}`:hat)&&n<40) setTimeout(()=>paint(n+1),250);};
@@ -5662,7 +5722,7 @@ for(const b of document.querySelectorAll('.zoom-save')) b.onclick=async e=>{
   const end=e=>{
     if(!pts.delete(e.pointerId)) return;
     if(pts.size){begin();return;}
-    if(moved){roomDraft[k+'P']=clampSpot(k,[cur.x,cur.y,cur.s]);box._noZoom=true;setTimeout(()=>box._noZoom=false,80);syncRoomSave();renderRoomEditor();}
+    if(moved){if(k.startsWith('seat'))roomDraft.seats[+k.slice(4)].p=clampSpot('zabuton',[cur.x,cur.y,cur.s]);else roomDraft[k+'P']=clampSpot(k,[cur.x,cur.y,cur.s]);box._noZoom=true;setTimeout(()=>box._noZoom=false,80);syncRoomSave();renderRoomEditor();}
   };
   box.addEventListener('pointerup',end);box.addEventListener('pointercancel',end);
 })();
@@ -5698,11 +5758,11 @@ get('my-room').addEventListener('click',e=>{
   const box=get('my-room');if(box._noZoom) return;
   const k=roomPieceAt(box,e.clientX,e.clientY);
   if(roomMoving){
-    if(k&&k!==roomMoving){roomMoving=k;roomTab=k;}
+    if(k&&k!==roomMoving){roomMoving=k;roomTab=seatSlot(k);}
     else{roomMoving=null;renderRoomEditor();get('room-save-status').textContent='置いたよ！';return;}
     renderRoomEditor();return;
   }
-  if(k){roomMoving=k;roomTab=k;renderRoomEditor();return;}
+  if(k){roomMoving=k;roomTab=seatSlot(k);renderRoomEditor();return;}
   openRoomZoom(roomDraft,ownerAvatar.look(),player.favorite);
 });
 document.querySelector('#owner-card .card-stage').onclick=()=>openAvatarZoom(ownerAvatar.look(),player.room,player.favorite);
@@ -6071,7 +6131,7 @@ get('studio-post').onclick=async()=>{
   studio.busy=true;const st=get('studio-status');
   // owner 12/19 「ルームの写真に反映されない」: with the お部屋 background the photo goes to ルームの写真 (with the room itself)
   const asRoom=studio.bg==='room', room=asRoom?validRoom(player.room):null;
-  if(asRoom&&['wall','floor',...Object.keys(ROOM.slots)].some(sl=>!ownsFurniture(sl,room[sl]))){st.innerHTML=IC('lock')+'の家具（試し置き）があると飾れないよ。';studio.busy=false;return;}
+  if(asRoom&&(overSeats(room)||['wall','floor',...Object.keys(ROOM.slots)].some(sl=>!ownsFurniture(sl,room[sl])))){st.innerHTML=IC('lock')+'の家具（試し置き）があると飾れないよ。';studio.busy=false;return;}
   const post=asRoom?{id:Date.now().toString(36),kind:'room',room,look:ownerAvatar.look(),tag:'お部屋',pet:studio.pet?(player.favorite||'cat:shiro'):'',at:Date.now()}
     :{id:Date.now().toString(36),look:ownerAvatar.look(),bg:studio.bg,tag:studio.tag==='__odai'?'お題':studio.tag,...(studio.tag==='__odai'?{odai:odaiOf().k,odaiT:odaiOf().t}:{}),pet:studio.pet?(player.favorite||'cat:shiro'):'',at:Date.now()};
   const list=[post,...myCoords()].slice(0,6);saveCoords(list);social.lastProfile='';
@@ -8243,6 +8303,7 @@ function openRanking(){
   get('rank-pop').showModal();get('rank-pop').scrollTop=0;
 }
 const NEWS=[
+  {d:'2026-12-22',t:'お部屋とコーデを画像で選べるよ！',b:'保存した画像をタップして呼び出そう。座布団は色ごとに持っている枚数まで置けるよ。'},
   {d:'2026-12-21',t:'新しいアイテムにピンクの印！',b:'着せ替えで新しいアイテムをタップすると印が消えるよ。プロフィールからショップにも行けるよ！'},
   {d:'2026-12-21',t:'ガチャが選びやすくなったよ',b:'おすすめは横にスライド。下の一覧からも好きなガチャを選べるよ！'},
   {d:'2026-12-21',t:'チョーカーがショップに登場！',b:'女の子用6種類、男の子用2種類が各1,000コイン。着せ替えのネックレスから選んでね。染色対応の服や靴はチケットマークからも染色できるよ。'},
@@ -8301,7 +8362,15 @@ const NEWS=[
     for(const t of GACHA_THEMES){if(t.draft) continue;const run=themeRun(t,now);if(!run) continue;
       const kind=t.mixed?'服も家具も出るよ！':'服ガチャと家具ガチャがあるよ。';
       out.push({d:iso(run.start),t:run.revival?`「${t.title}」が復刻中！`:`期間限定ガチャ「${t.title}」が始まったよ！`,b:`${kind}${md(run.end)}までだよ。`,gacha:1});}
-    for(const n of NEWS){const a=dayOf(n.d);if(!n.hide&&a<=now&&now-a<60*864e5) out.push(n);}
+    const held=[];
+    for(const n of NEWS){
+      if(n.hide) continue;
+      if(n.d==='2026-12-23'){held.push(n);continue;}
+      const a=dayOf(n.d);if(a<=now&&now-a<60*864e5) out.push(n);
+    }
+    const release=Date.parse('2026-12-24T00:00:00+09:00');
+    if(held.length&&now>=release&&now-release<60*864e5)
+      out.push({d:'2026-12-24',t:'12月23日のアップデートまとめ',b:held.map(n=>n.t+'　'+n.b).join('　／　')});
     for(const g of (Array.isArray(prog().giftLog)?prog().giftLog:[])) if(g&&g.d&&now-dayOf(g.d)<30*864e5) out.push({d:g.d,t:g.t,b:g.b,gift:1});
     const fans=fanStore.get();
     for(const [id,d] of Object.entries(fans)){const a=dayOf(d);if(social.owners.has(id)&&!isHiddenOwner(id)&&now-a<30*864e5) out.push({d,t:`${fanName(id)} さんがフレンドに追加しました`,b:'会いに行ってみましょう。',fan:id});}

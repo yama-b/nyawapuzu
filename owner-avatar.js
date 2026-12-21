@@ -1028,7 +1028,17 @@
       t.width=0;
     }
   }
+  function hdAccessory(canvas,gender,kind,v){
+    let key;
+    if(kind==='acc'&&v>=4&&v<=(gender?5:9))key='acc-'+(gender?+v+3:v);
+    else if(kind==='ear'&&(gender?v>=1&&v<=5:v>=4&&v<=8))key=(gender?'boy':'girl')+'-ear-'+v;
+    else return null;
+    const im=image('ui/accessories/'+key+'.webp');if(!im)return false;
+    const {width:w,height:h}=canvas,ctx=canvas.getContext('2d'),scale=.89*Math.min(w/im.width,h/im.height);
+    ctx.clearRect(0,0,w,h);ctx.imageSmoothingQuality='high';ctx.drawImage(im,(w-im.width*scale)/2,(h-im.height*scale)/2,im.width*scale,im.height*scale);return true;
+  }
   function paintItem(canvas,gender,kind,v,hat){
+    const hd=hdAccessory(canvas,gender,kind,v);if(hd!==null)return hd;
     const folder=gender?'boy':'girl', dir=`parts/${folder}/`;
     // hat: a hat number, or 'hairacc-N' for a bonus hair ornament (drawn above the clothes the same way)
     const hk=typeof hat==='string'?hat.split('-')[0]:'hat', hn=typeof hat==='string'?+hat.split('-')[1]:hat;
@@ -1100,6 +1110,7 @@
   const PLAIN_KINDS=['hat','hairacc','acc','ear','glasses','setup','shoes','eyes','brow','mouth'];
   const partCache=new Map();
   function paintPart(canvas,gender,kind,v){
+    const hd=hdAccessory(canvas,gender,kind,v);if(hd!==null)return hd;
     const folder=gender?'boy':'girl', key=folder+kind+v;
     let art=partCache.get(key);
     if(!art&&kind==='mouth'&&v===LIPM[folder]){  // うるつや唇: the lip art, not a mouth file
@@ -1568,16 +1579,18 @@
           colorControl('目の色（カラコン）','eyeColor',eyePresets),
           slider('髪から目を見せる','eyeThrough',0,100,'前髪や横の髪で目がかくれるときに使うよ。数字を大きくするほど、髪の上から目とまつ毛がはっきり見えるよ'),slider('髪から眉を見せる','browThrough',0,100,'ふだんは0%がおすすめ。数字を大きくすると、髪の上から眉がうっすら見えるよ'));
       }else{
-        const box=document.createElement('div');box.className='outfit-slots';
+        const box=document.createElement('div');box.className='save-gallery';
         state.avatarOutfits.forEach((saved,i)=>{
-          const row=document.createElement('div');
-          const name=document.createElement('span');name.textContent=`コーデ${i+1}`+(saved?'':'（空き）');
+
           const store=document.createElement('button'), call=document.createElement('button');
           store.type=call.type='button';store.className=call.className='pill';
           store.textContent=saved?'上書き':'保存';call.textContent='呼び出す';call.disabled=!saved;
-          store.onclick=()=>{state.avatarOutfits[i]={...look()};save();showTab();};
+          const write=()=>{state.avatarOutfits[i]={...look()};save();showTab();};store.onclick=()=>saved&&window.nyanAsk?window.nyanAsk(write,`コーデ${i+1}に上書きする？`):write();
           call.onclick=()=>{draft=validLook(saved);markDirty(true);showTab();};
-          row.append(name,store,call);box.append(row);
+          window.nyanSaveTile(box,i,saved,saved&&JSON.stringify(validLook(saved))===JSON.stringify(validLook(look())),store,call,art=>{
+            const c=document.createElement('canvas');c.width=240;c.height=306;c.className='save-look';art.append(c);
+            const draw=(n=0)=>{if(n&&!c.isConnected)return;if(!render(c,saved,'full')&&n<10)setTimeout(()=>draw(n+1),200);};draw();
+          });
         });
         mount.append(box);
       }
