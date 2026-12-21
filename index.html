@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="f0606e5">
+<meta name="nyawa-build" content="3bd8101">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -2112,6 +2112,7 @@ body #profile :is(#icon-options,#frame-options) .profile-option[aria-pressed=tru
     <li>期間限定ガチャの中には、出た服に<b>おそろいの帽子や髪飾り</b>がおまけでつくものもあるよ（晴れ着のお正月の服ガチャでは、晴れ着・羽織袴は★3、かんざし・片耳ピアスは★2、草履は★1で別々に出るよ）。<b>ピアス</b>は、着せ替えのピアスで<b>右・左・両方</b>のどの耳につけるか選べるよ（女の子はショップ、男の子は晴れ着のお正月ガチャ）。ヘアアクセから着けられるよ。</li>
     <li>初めて手に入れたものには、キラキラ動く<b>「NEW!」</b>マークが出るよ。</li>
     <li><b>期間がすぎると、そのガチャの服や家具はもう手に入らないよ。</b>手に入れたものは、ずっと使えるよ。</li>
+    <li>着せ替えでは新しく手に入れたアイテムと種類にピンクの丸がつくよ。タップして確認してね。</li>
     <li>ガチャやショップで試着中のアイテムをもう一度タップすると、その試着だけ外せるよ。</li>
     <li>おすすめは自動で切り替わるよ。左右に動かしても、下の一覧から選んでもいいよ。右下のボタンで止められるよ。</li>
     <li>ガチャは<b>期間限定ガチャ</b>と<b>特別なガチャ</b>だけだよ。いつもの服や家具は<b>ショップ</b>で買ってね。</li>
@@ -2366,7 +2367,7 @@ body #profile :is(#icon-options,#frame-options) .profile-option[aria-pressed=tru
       <div class="card-town" aria-hidden="true"></div><button class="primary visit-open" id="open-walk" type="button">お散歩</button>
     </div>
   </div>
-  <div class="card-tools"><button class="tool-simple" id="card-dress" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3l3 2 3-2 2 4-2 2 4 10H5l4-10-2-2z"/></svg><span>着せ替え</span></button><button class="tool-simple" id="card-room" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11V8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v3"/><path d="M3 12a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v5H3z"/><path d="M6 17v2M18 17v2"/></svg><span>お部屋</span></button><button class="tool-simple" id="card-settings" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><rect x="8" y="8" width="8" height="8" rx="1.5"/></svg><span>フレーム</span></button><button class="tool-simple" id="card-zukan" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6c3-1.5 6-1.5 9 0v13c-3-1.5-6-1.5-9 0z"/><path d="M21 6c-3-1.5-6-1.5-9 0v13c3-1.5 6-1.5 9 0z"/></svg><span>図鑑</span></button><button class="tool-simple" id="card-guide" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8h10a4 4 0 0 1 4 4v1a4 4 0 0 1-7 2.6h-4A4 4 0 0 1 3 13v-1a4 4 0 0 1 4-4z"/><path d="M8 10.5v3M6.5 12h3"/><circle cx="15.5" cy="11.5" r=".6"/><circle cx="17" cy="13" r=".6"/></svg><span>遊び方</span></button><button class="tool-simple" id="card-share" type="button" aria-label="SNSでシェア"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4M8.2 13.2l7.6 4"/></svg><span>SNS</span></button></div>
+  <div class="card-tools"><button class="tool-simple" id="card-dress" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3l3 2 3-2 2 4-2 2 4 10H5l4-10-2-2z"/></svg><span>着せ替え</span></button><button class="tool-simple" id="card-room" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11V8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v3"/><path d="M3 12a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v5H3z"/><path d="M6 17v2M18 17v2"/></svg><span>お部屋</span></button><button class="tool-simple" id="card-settings" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><rect x="8" y="8" width="8" height="8" rx="1.5"/></svg><span>フレーム</span></button><button class="tool-simple" id="card-zukan" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6c3-1.5 6-1.5 9 0v13c-3-1.5-6-1.5-9 0z"/><path d="M21 6c-3-1.5-6-1.5-9 0v13c3-1.5 6-1.5 9 0z"/></svg><span>図鑑</span></button><button class="tool-simple" id="card-store" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l2 13H3z"/><path d="M8 10V6a4 4 0 0 1 8 0v4"/></svg><span>ショップ</span></button><button class="tool-simple" id="card-share" type="button" aria-label="SNSでシェア"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4M8.2 13.2l7.6 4"/></svg><span>SNS</span></button></div>
   <button class="card-pubopen" id="card-pubopen" type="button"><span class="cpo-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.4" y="5" width="19.2" height="14" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="5.4" y="8.2" width="6.4" height="7.6" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8.6" cy="10.9" r="1.35" fill="currentColor"/><path d="M6.4 15.1c.3-1.4 1.1-2.1 2.2-2.1s1.9.7 2.2 2.1z" fill="currentColor"/><path d="M14.2 10.2h4.6M14.2 13.6h4.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><span class="cpo-txt"><b>みんなに見えるカード</b><small>フレンドIDもここで見られるよ</small></span><span class="cpo-go" aria-hidden="true">›</span></button>
   <label class="card-comment-label" hidden>ひとこと<input id="card-comment" type="text" maxlength="30" placeholder="ひとことを書いてね"></label>
   <div class="card-save-row" hidden><span class="card-save-status" id="card-save-status" role="status"></span><button class="pill card-save" id="card-save" type="button" disabled>保存済み ✓</button></div>
@@ -2664,7 +2665,7 @@ window.nyanAsk=(onYes,text='保存されていませんが大丈夫ですか？'
   if(!d.open) d.showModal();
 };
 </script>
-<script src="owner-avatar.js?v=545"></script>
+<script src="owner-avatar.js?v=546"></script>
 <script>
 const cats = [
   {name:'茶トラ', tile:'#ffaca3', fur:'#ffc894', ink:'#b76741', ear:'#ffe3bd'},
@@ -3307,6 +3308,7 @@ function loadProfile(){
     if(Array.isArray(saved.roomSaves)) result.roomSaves=Array.from({length:10},(_,i)=>saved.roomSaves[i]&&typeof saved.roomSaves[i]==='object'?saved.roomSaves[i]:null);
     if(saved.pub&&typeof saved.pub==='object') result.pub=validPub(saved.pub);
     if(Array.isArray(saved.friends)) result.friends=saved.friends.filter(x=>typeof x==='string').slice(0,200);
+    if(Array.isArray(saved.newClothes))result.newClothes=saved.newClothes.filter(k=>typeof k==='string');
     if(saved.owned&&typeof saved.owned==='object') result.owned={clothes:Array.isArray(saved.owned.clothes)?saved.owned.clothes.filter(x=>typeof x==='string'):[],furniture:Array.isArray(saved.owned.furniture)?saved.owned.furniture.filter(x=>typeof x==='string'):[]};
     for(const reward of rewards){
       const score=Number(localStorage.getItem(`nyan-puzzle-best-${reward.stage}`));
@@ -4539,6 +4541,17 @@ const rarityOf=key=>{const w=/^window[23]-/.test(key)?key.replace(/^window[23]/,
 const starsOf=r=>'★'.repeat(r);
 const FREE_CLOTHES={girl:{setup:[7,25],top:[1],bottom:[1],outer:[],shoes:[1,18]},boy:{setup:[7,12],top:[],bottom:[],outer:[],shoes:[]}};
 if(!player.owned) player.owned={clothes:[],furniture:[]};
+function receiveClothes(key){
+  if(player.owned.clothes.includes(key))return;
+  player.owned.clothes.push(key);
+  (player.newClothes??=[]).push(key);
+}
+window.nyanNewClothes=()=>player.newClothes||[];
+window.nyanSeenClothes=key=>{
+  if(!player.newClothes?.includes(key))return;
+  player.newClothes=player.newClothes.filter(k=>k!==key);
+  saveProfile();
+};
 function ownsClothes(kind,folder,v){return !v||(FREE_CLOTHES[folder][kind]||[]).includes(v)||player.owned.clothes.includes(`${folder}-${kind}-${v}`);}
 // a window won once can go on the left, right or centre
 const WINDOW_SLOTS=['window','window2','window3'];
@@ -4650,7 +4663,7 @@ function giveShoes(){
   for(const f of ['girl','boy']) for(const [s,n] of Object.entries(SHOE_OF[f])){
     if(!ownsClothes('setup',f,+s)||ownsClothes('shoes',f,n)) continue;
     if(!first&&LIMITED_KEYS.has(`${f}-shoes-${n}`)) continue;  // shoes that are a gacha item themselves (santa 12/20) are won, not given
-    if(first||LIMITED_KEYS.has(`${f}-setup-${s}`)){player.owned.clothes.push(`${f}-shoes-${n}`);got.push(CLOTHES_NAMES[f].shoes[n-1]);}
+    if(first||LIMITED_KEYS.has(`${f}-setup-${s}`)){receiveClothes(`${f}-shoes-${n}`);got.push(CLOTHES_NAMES[f].shoes[n-1]);}
   }
   if(first){p.gifts.shoes1=1;saveProgress(false);}
   if(got.length){saveProfile();giftNote('靴のプレゼントが届いたよ',`${got.join('、')}をプレゼント！着せ替えの「靴」からえらべるよ。`);}
@@ -4823,10 +4836,10 @@ function prizePic(item){
   const box=document.createElement('div');box.className='prize-pic';
   if(item.slot){box.innerHTML=roomItemSvg(item.slot,item.v);return box;}
   // big canvas (drawn at full detail) so the prize looks sharp; CSS sets its size on screen
-  const c=document.createElement('canvas');c.width=450;c.height=600;
+  const c=document.createElement('canvas');c.width=225;c.height=300;
   const bonus=shopTheme?.bonus?.[item.key], bk=bonus?bonus.split('-')[1]:null, hat=bk==='hat'?+bonus.split('-').pop():undefined, ha=bk==='hairacc'?+bonus.split('-').pop():undefined;
   // owner: show the clothes on their own (with the bonus hat), not worn
-  const paint=(n=0)=>{if(!ownerAvatar.paintItem(c,item.folder==='boy'?1:0,item.kind,item.v,ha?`hairacc-${ha}`:hat)&&n<40) setTimeout(()=>paint(n+1),250);};
+  const paint=(n=0)=>{if(n&&!c.isConnected)return;if(!ownerAvatar.paintItem(c,item.folder==='boy'?1:0,item.kind,item.v,ha?`hairacc-${ha}`:hat)&&n<40) setTimeout(()=>paint(n+1),250);};
   paint();
   box.append(c);return box;
 }
@@ -4858,6 +4871,7 @@ function renderShop(){
   const tk=prog().tickets, tb=get('shop-ticket');tb.hidden=!tk;tb.setAttribute('aria-label',`チケットで引く（残り${tk}枚）`);tb.innerHTML=`<i class="tk-ic tk-big" aria-hidden="true"></i>で引く<small>残り${tk}枚</small>`;tb.disabled=over||!pool.length;
   const du=prog().dupes;get('shop-dupes').textContent=`ダブり ${du} / ${DUPES_PER_TICKET}`;get('shop-trade').disabled=du<DUPES_PER_TICKET;
   shopCats(pool);
+  for(const old of get('shop-items').querySelectorAll('canvas'))old.width=0;
   get('shop-items').replaceChildren(...pool.map((x,i)=>[x,i]).filter(([x])=>shopCat==='all'||catOf(x)===shopCat).sort((p,q)=>
     (shopKind==='store'?priceOf(q[0])-priceOf(p[0]):0)||q[0].r-p[0].r||p[1]-q[1]).map(([item])=>{
     // owner: every prize is shown from the start, with its rarity only (the name shows when it is won)
@@ -5166,7 +5180,7 @@ function buyStoreItem(){
   const p=priceOf(item);
   window.nyanAsk(()=>{
     if(!ownerAvatar.spendCoins(p,'ショップ '+item.name)) return;
-    (item.slot?player.owned.furniture:player.owned.clothes).push(item.key);saveProfile();
+    if(item.slot)player.owned.furniture.push(item.key);else receiveClothes(item.key);saveProfile();
     renderShop();get('shop-left').textContent=`「${item.name}」を買ったよ！`;
   },`「${item.name}」を ${p.toLocaleString('ja-JP')}コインで買う？`);
 }
@@ -5207,10 +5221,10 @@ function drawGacha(useTicket){
   // the last one missing from this gacha → コンプリート show after the prize
   const complete=!dup&&all.every(x=>x.owned||x.key===pick.key), compName=gachaName();
   if(dup){const p=prog();p.dupes++;p.dupOf=p.dupOf||{};p.dupOf[item.key]=(p.dupOf[item.key]||0)+1;saveProgress();}
-  else{(item.slot?player.owned.furniture:player.owned.clothes).push(item.key);saveProfile();giveShoes();}
+  else{if(item.slot)player.owned.furniture.push(item.key);else receiveClothes(item.key);saveProfile();giveShoes();}
   // おまけ: the matching hat (サンタコーデ)
   const bonusKey=shopTheme?.bonus?.[item.key], bonusNew=!!bonusKey&&!player.owned.clothes.includes(bonusKey);
-  if(bonusNew){player.owned.clothes.push(bonusKey);saveProfile();}
+  if(bonusNew){receiveClothes(bonusKey);saveProfile();}
   get('shop-result').hidden=true;
   // a room prize: start loading how the room will look while the show plays
   if(item.slot) try{preloadRoom({...validRoom(player.room),[item.slot]:item.v});}catch{}
@@ -5409,12 +5423,13 @@ function showCardRoom(){
 // avatars (ガチャ, みんなのコーデ…) opens and animates first instead of freezing while they are all drawn at once.
 // A newer request for the same canvas replaces the waiting one.
 const paintQ=new Map();let paintT=0;
+const paintRetries=new WeakMap();
 function paintPump(){paintT=0;const it=paintQ.entries().next();if(it.done) return;const [c,[look,view,n]]=it.value;paintQ.delete(c);
   // a canvas that never made it onto the page (e.g. a ガチャ tile replaced by the owner's art) is not painted: one late check, then dropped
   if(!c.isConnected){if(!c.__late){c.__late=1;setTimeout(()=>{if(c.isConnected) paintSoon(c,look,view,n);},500);}if(paintQ.size) paintT=setTimeout(paintPump,0);return;}
-  try{if(!ownerAvatar.paintLook(c,look,view)&&n<40) setTimeout(()=>paintSoon(c,look,view,n+1),250);}catch(e){console.warn(e);}
+  try{if(!ownerAvatar.paintLook(c,look,view)&&n<40) paintRetries.set(c,setTimeout(()=>paintSoon(c,look,view,n+1),250));}catch(e){console.warn(e);}
   if(paintQ.size) paintT=setTimeout(paintPump,16);}
-function paintSoon(c,look,view,n=0){paintQ.delete(c);paintQ.set(c,[look,view,n]);if(!paintT) paintT=setTimeout(paintPump,0);}
+function paintSoon(c,look,view,n=0){clearTimeout(paintRetries.get(c));paintQ.delete(c);paintQ.set(c,[look,view,n]);if(!paintT) paintT=setTimeout(paintPump,0);}
 const avatarZoom=get('avatar-zoom');
 // ---- flatten a zoomed picture into one image (long-press to save) ----
 const loadImg=src=>new Promise(res=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>res(null);im.src=src;});
@@ -5774,7 +5789,7 @@ get('open-walk').classList.add('img-btn');get('open-walk').setAttribute('aria-la
 get('card-zukan').onclick=()=>{ownerCard.close();openZukan();};
 const guide=get('guide');
 const openGuide=()=>{for(const d of document.querySelectorAll('dialog[open]')) d.close();for(const d of guide.querySelectorAll('details')) d.open=false;guide.scrollTop=0;guide.showModal();};
-get('card-guide').onclick=openGuide;get('card-pubopen').onclick=()=>{ownerCard.close();openPubCard(social.me||'__me');};
+get('card-store').onclick=()=>{ownerCard.close();openShop('store');};get('card-pubopen').onclick=()=>{ownerCard.close();openPubCard(social.me||'__me');};
 // SNSシェア: the phone's own share menu (LINE, X, Instagram…); if the page can't open it, a small picker with links
 const shareInfo=()=>{
   const stage=(get('card-stage')?.textContent||'').replace(/\s+/g,' ').trim();
@@ -8090,6 +8105,7 @@ function openRanking(){
   get('rank-pop').showModal();get('rank-pop').scrollTop=0;
 }
 const NEWS=[
+  {d:'2026-12-21',t:'新しいアイテムにピンクの印！',b:'着せ替えで新しいアイテムをタップすると印が消えるよ。プロフィールからショップにも行けるよ！'},
   {d:'2026-12-21',t:'ガチャが選びやすくなったよ',b:'おすすめは横にスライド。下の一覧からも好きなガチャを選べるよ！'},
   {d:'2026-12-21',t:'チョーカーがショップに登場！',b:'女の子用6種類、男の子用2種類が各1,000コイン。着せ替えのネックレスから選んでね。染色対応の服や靴はチケットマークからも染色できるよ。'},
   {d:'2026-12-21',t:'ハートリボンの服と靴が登場！',b:'ショップで服は3,000コイン、靴は1,000コイン。染色チケットで9色から選べるよ！ 初回と連続ログイン30日ごとに2枚、最大10枚まで。'},
@@ -9064,6 +9080,17 @@ body #gacha-hub#gacha-hub#gacha-hub.settings[open]{background:white!important;pa
 #gacha-hub#gacha-hub #hub-banners{overflow:visible!important;mask:none!important;-webkit-mask:none!important}
 #gacha-hub#gacha-hub .dlg-nav{background:none!important}
 #gacha-hub#gacha-hub .dlg-nav:before,#gacha-hub#gacha-hub .dlg-nav:after{background:none!important}
+#owner-editor button.fresh-clothes{position:relative}
+#owner-editor .fresh-dot{position:absolute;top:4px;right:4px;width:10px;height:10px;background:#ff548e;border-radius:50%;box-shadow:0 0 0 2px white;pointer-events:none;z-index:4}
+#owner-tabs .fresh-dot{top:3px;right:3px;width:8px;height:8px}
+#owner-editor .wardrobe-option .fresh-dot{left:7px;right:auto;top:7px}
+#gacha-hub .show-window:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,#bde0f3,transparent 66px),linear-gradient(to top,#fff,transparent 58px)}
+#gacha-hub .show-stage .show-label{top:-13px}
+#gacha-hub .show-stage .gh-wallet{top:-16px}
+#gacha-hub .show-stage .show-bar{bottom:5px}
+#gacha-hub .show-dot:after{background:#67698788}
+#gacha-hub .show-dot[aria-current=true]:after{background:#525b80}
+#gacha-hub #hub-banners .show-bar .show-pause{color:#525b80}
 </style>
 <dialog id="wan-renewal" aria-labelledby="wan-renewal-title">
  <img src="ui/face-dog.webp" alt="" id="wan-renewal-dog">

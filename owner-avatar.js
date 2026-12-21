@@ -939,9 +939,9 @@
   function render(canvas,look,view='full'){
     const scale=canvas.width<=160?.25:canvas.width>=560?1:.5;
     const art=compose(look,scale);
+    if(!art) return false;
     const c=canvas.getContext('2d');
     c.clearRect(0,0,canvas.width,canvas.height);
-    if(!art) return false;
     let [x,y,w,h,margin]=crops[view]??crops.full;
     const fitting=canvas.id==='owner-preview'&&view==='full'||canvas.id==='try-canvas'&&canvas.closest('[data-store=""]');
     if(fitting) [x,y,w,h,margin]=[0,-70,800,1110,.98];
@@ -1029,7 +1029,7 @@
        if(s0!==null) segs.push([s0,last+1]);
        if(segs.length>1){const H2=segs.reduce((n,[a,b])=>n+b-a,0)+14*(segs.length-1), c2=document.createElement('canvas');c2.width=800;c2.height=H2;
          let y2=0;for(const [a,b] of segs){c2.getContext('2d').drawImage(cl,0,a,800,b-a,0,y2,800,b-a);y2+=b-a+14;}
-         cl=c2;cb=[cb[0],0,cb[2],H2];}}
+         cl.width=0;cl=c2;cb=[cb[0],0,cb[2],H2];}}
       let hl=null,hb=null;if(hm){const [HW,HH]=hk==='hat'?[960,1140]:[800,1020];hl=lay(hm,HW,HH);hb=bbox(hl,HW,HH);}
       // the hat sits just above the clothes (like a flat-lay picture), centred on them
       const gap=14, hs=hb?Math.min(hk==='hat'?1:1.6,(cb[2]-cb[0])*(hk==='hat'?1.05:.45)/(hb[2]-hb[0])):1, hh=hb?(hb[3]-hb[1])*hs:0, hw=hb?(hb[2]-hb[0])*hs:0;
@@ -1037,6 +1037,7 @@
       const t=document.createElement('canvas');t.width=W;t.height=H;const g=t.getContext('2d');
       if(hb) g.drawImage(hl,hb[0],hb[1],hb[2]-hb[0],hb[3]-hb[1],(W-hw)/2,0,hw,hh);
       g.drawImage(cl,cb[0],cb[1],cb[2]-cb[0],cb[3]-cb[1],(W-(cb[2]-cb[0]))/2,hb?hh+gap:0,cb[2]-cb[0],cb[3]-cb[1]);
+      cl.width=0;if(hl)hl.width=0;
       const x0=0,y0=0,x1=W-3,y1=H-3;
       art={t,box:[x0,y0,x1-x0+3,y1-y0+3]};itemCache.set(key,art);
     }
@@ -1237,6 +1238,19 @@
     const FACE=['eyes','brow','mouth'];let faceTab='eyes';
     let active='body', colorFocus='hair';
     const tabList=get('owner-tabs'), mount=get('owner-options');tabList.classList.add('icon-bar');
+    function showFresh(button,on){
+      button.classList.toggle('fresh-clothes',on);
+      const old=button.querySelector('.fresh-dot');
+      if(!on){old?.remove();button.removeAttribute('aria-description');}
+      else if(!old){
+        const dot=document.createElement('i');dot.className='fresh-dot';
+        button.append(dot);button.setAttribute('aria-description','新しいアイテム');
+      }
+    }
+    function refreshFresh(){
+      const keys=window.nyanNewClothes?.()||[];
+      for(const {button,id} of tabButtons)showFresh(button,keys.some(k=>k.startsWith(folder()+'-'+id+'-')));
+    }
     const tabButtons=tabs.map(([icon,label,id])=>{
       const button=document.createElement('button');button.type='button';
       const mark=document.createElement('i');mark.className='tab-ic';mark.setAttribute('aria-hidden','true');mark.style.setProperty('--ic',window.NyanIC(`ic-${id}.svg`));
@@ -1296,7 +1310,11 @@
         if(dyeable) button.append(window.dyeMark());
         const locked=kind&&value&&value!==current&&window.nyanLocked?.(kind,folder(),value);
         if(locked){button.disabled=true;button.classList.add('locked');const tag=document.createElement('small');tag.className='lock-tag';tag.textContent=dyeable||kind==='acc'?'🔒 ショップ':kind==='hat'?'🔒 ガチャのおまけ':kind==='shoes'?(window.nyanShoeLimited?.(folder(),value)?'🔒 服のおまけ':'🔒 ショップ'):'🔒 服ガチャ';button.append(tag);}
+        const freshKey=folder()+'-'+active+'-'+value;
+        const fresh=!locked&&value&&window.nyanNewClothes?.().includes(freshKey);
+        if(fresh)showFresh(button,true);
         button.onclick=event=>{
+          if(fresh){window.nyanSeenClothes(freshKey);showFresh(button,false);refreshFresh();}
           choose(value);
           if(dyeable){
             get('owner-scroll').scrollTop=0;
@@ -1458,6 +1476,7 @@
     // Closet only: keep saved outfits intact.
     const retiredGirlHairAcc=new Set([6,8,9,11]);
     function showTab(){
+      refreshFresh();
       syncDyes(draft);
       const accessoryTab=active==='hat'||active==='hairacc';
       const key=accessoryTab?active+'-'+look().gender+'-'+look()[active]:null;
