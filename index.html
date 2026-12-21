@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="ca2c2f1">
+<meta name="nyawa-build" content="b0bd58f">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -4358,8 +4358,6 @@ function renderRoomSaves(){
     call.onclick=()=>{roomDraft=validRoom({...saved});roomMoving=null;get('room-save-status').textContent=`ルーム${i+1}を呼び出したよ`;renderRoomEditor();};
     row.append(name,store,call);box.append(row);
   });
-  const choices=opts.map((name,i)=>[name,i]).sort((a,b)=>furnitureRank(roomTab,a[1])-furnitureRank(roomTab,b[1]));
-  if(roomTab==='wall') choices.unshift(['',-1]);
   get('room-options').replaceChildren(note,box);
 }
 // 立ち位置: big buttons in the options area (owner 12/12: use the empty space below)
