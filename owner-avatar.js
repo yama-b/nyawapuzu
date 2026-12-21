@@ -889,7 +889,7 @@
   }
   const crops={
     full:[0,-70,800,1090,.98], stage:[40,-60,720,1075,1], eyesz:[235,295,330,150,1], browz:[235,250,330,100,1], mouthz:[350,405,100,60,1], face:[100,-24,600,604,1], eyes:[230,270,340,200,1], hair:[90,0,620,700,1], feet:[250,780,300,240,1],
-    'icon-portrait':[230,220,340,340,1], 'icon-bust':[110,150,580,580,.94], 'icon-full':[0,0,800,1020,.84]
+    'icon-portrait':[230,200,340,340,1], 'icon-bust':[110,150,580,580,.94], 'icon-full':[0,0,800,1020,.84]
   };
   // ---- 瞬き (owner 12/18): every big avatar on screen closes its eyes for a moment now and then ----
   const blinkAt=new WeakMap();
