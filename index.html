@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="59ec67f">
+<meta name="nyawa-build" content="7e2ccca">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -353,6 +353,8 @@ body[data-animal] h1:has(.mode-logo){width:100%;justify-content:center;align-sel
 .settings legend{background:#fff;border-radius:999px;padding:2px 10px;box-shadow:0 0 0 2px #d8eefa;color:#46708f}
 .settings input[type=text],.settings select{border:2px solid #d3edfa;border-radius:14px;background:#fff}
 .profile-summary,.gacha-summary{background:#ffffffd0;border-radius:20px;padding:8px 10px;box-shadow:0 0 0 2px #d8eefa}
+#profile .profile-summary.complete{background:none;box-shadow:none;padding-right:0;gap:30px}
+#profile .profile-summary.complete p{text-align:right;text-wrap:balance}
 /* dress-up stage: lace board with ribbons and a pale sky */
 .owner-stage{position:relative;overflow:visible;border:4px dotted #fff;border-radius:26px;
   background:radial-gradient(ellipse 22% 9% at 22% 20%,#ffffffa8 60%,#fff0 72%),radial-gradient(ellipse 18% 8% at 78% 32%,#ffffffa8 60%,#fff0 72%),
@@ -3425,6 +3427,7 @@ function renderProfile(){
     }
   }
   const reward=rewards.find(item=>item.stage>player.highest);
+  get('profile-progress').parentElement.classList.toggle('complete',!reward);
   get('profile-progress').textContent=reward?`次のごほうびは「${reward.name}」。ステージ${reward.stage}クリアで獲得。`:'すべてのごほうびを獲得したよ！';
   for(const {button,item,kind,requirement} of profileChoices){
     const locked=item.stage>player.highest;
