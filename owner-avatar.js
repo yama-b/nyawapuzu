@@ -716,6 +716,15 @@
       10:[-7,-3],11:[-7,-3],22:[-7,-5],23:[-1,-4]
     })[look.setup];
     let setupArt=setup&&recolor(setup,dyeFile(folder,'setup',look.setup)?'':look.setupColor,bodyLayer.width,bodyLayer.height);
+    // 女子の晴れ着だけを下げ、帯より下の丈を各色の草履に合わせる。
+    if(setup&&folder==='girl'&&look.setup>=34&&look.setup<=38){
+      const hem=[903,927,904,927,899][look.setup-34];
+      const fitted=surface(bodyLayer.width,bodyLayer.height),ctx=fitted.getContext('2d');
+      const y=n=>Math.round(n*scale),w=fitted.width,split=y(790),drop=y(8);
+      ctx.drawImage(setupArt,0,0,w,split,0,drop,w,split);
+      ctx.drawImage(setupArt,0,split,w,y(hem+2)-split,0,split+drop,w,y(952)-split-drop);
+      setupArt=fitted;
+    }
     if(collar){
       const [dx,dy]=collar, fitted=surface(bodyLayer.width,bodyLayer.height), ctx=fitted.getContext('2d');
       const waist=Math.round(660*scale);
