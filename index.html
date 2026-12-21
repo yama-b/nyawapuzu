@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="13bd11d">
+<meta name="nyawa-build" content="8a8a6da">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -4696,7 +4696,7 @@ function stockSweep(){
   if(changed){player.room=r;saveProfile();}
 }
 stockSweep();
-const daysLeft=end=>Math.max(0,Math.ceil((end-new Date())/864e5));
+const daysLeft=end=>{const day=d=>Date.UTC(d.getFullYear(),d.getMonth(),d.getDate());return Math.max(0,(day(end)-day(new Date()))/864e5);};
 const untilText=end=>`${end.getMonth()+1}月${end.getDate()}日まで`;
 const gachaName=()=>shopKind==='mixed'?shopTheme.title:(shopTheme?`${shopTheme.title}`:'定番')+' '+kindLabel(shopKind,shopTheme?null:shopSub);
 const CLOTHES_NAMES={girl:{ear:[null,null,null,'さくらリボンピアス','月と星のピアス','藤とちょうのピアス','紅白てまりピアス','雪の結晶リボンピアス'],hairacc:[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,'あかのかんざし','みずいろかんざし','さくらかんざし','レモンかんざし','ふじいろかんざし'],hat:[],setup:[null,null,'さくら振袖',null,null,null,'ゴシックニット',null,'みずいろフリル','モノトーンジャケット','ブラックタイ','モノクロメイド','モノクロ和ゴシック','ゴシックウィング','ブラックリボン','しろくろフリル','ブラックセーラー','ゴシックケープ','ブルーロリィタ','ピンクフリル','ラベンダーケープ','ミントフリル','レモンフリル',null,null,null,null,null,'レッドサンタ','スノーサンタ','ブルーサンタ','ピンクサンタ','クリームサンタ','あか晴れ着','みずいろ晴れ着','さくら晴れ着','レモン晴れ着','ふじいろ晴れ着','星月夜のドレス','月夜のファーケープ','星降るゴシックドレス'],top:[],bottom:[],outer:[],shoes:['ゴシックニットの靴', 'みずいろフリルの靴', 'モノトーンジャケットの靴', 'ブラックタイの靴', 'モノクロメイドの靴', 'モノクロ和ゴシックの靴', 'ゴシックウィングの靴', 'ブラックリボンの靴', 'しろくろフリルの靴', 'ブラックセーラーの靴', 'ゴシックケープの靴', 'ブルーロリィタの靴', 'ピンクフリルの靴', 'ラベンダーケープの靴', 'ミントフリルの靴', 'レモンフリルの靴', null, 'うさぎのもこもこの靴', 'みずいろセーラーフリルの靴', null, 'ゆめいろファーリボンの靴', 'レッドサンタの靴', 'スノーサンタの靴', 'ブルーサンタの靴', 'ピンクサンタの靴', 'クリームサンタの靴', 'あか晴れ着の草履', 'みずいろ晴れ着の草履', 'さくら晴れ着の草履', 'レモン晴れ着の草履', 'ふじいろ晴れ着の草履', '星降るゴシックドレスの靴']},boy:{ear:['さくら房ピアス しろ','さくら房ピアス みずいろ','さくら房ピアス ピンク','さくら房ピアス むらさき','さくら房ピアス あか'],hat:[null,null,null,null,null,null,'星月夜の白シルクハット','星月夜の紫シルクハット','月夜のファーぼうし'],setup:[null,null,'むらさきの袴',null,null,null,'テックジャケット',null,null,'ストリートパーカー','ハーネスシャツ','カーディガン制服',null,'ゴシックコート','黒い袴','白いロングコート','ブラックパーカー','ライダース','白いケープ','ホーリーケープ','ラベンダーパーカー','ミントカーディガン','ピンクストライプ','ブルーロングコート','ホワイトファーコート','ラベンダーフリル','みずいろリボンコート','クリームロングコート','セーラーマリン','レッドサンタ','スノーサンタ','ブルーサンタ','ピンクサンタ','クリームサンタ','しろ羽織袴','みずいろ羽織袴','さくら羽織袴','ふじいろ羽織袴','くろ羽織袴','星月夜の白コート','星月夜の紫コート','月夜のファーコート'],top:[],bottom:[],outer:[],shoes:['草履（くろ）','草履（しろ）','草履（みずいろ）','草履（さくら）','草履（ふじいろ）','草履（はいいろ）']}};
@@ -4838,7 +4838,7 @@ function renderShop(){
   updateShopDye();
   get('shop-title').textContent=shopKind==='store'?'ショップ':shopKind==='mixed'?shopTheme.title:shopTheme||shopKind==='clothes'?kindLabel(shopKind):shopSub==='room'?'壁紙・床':'家具ガチャ';
   {const u=get('shop-until'), run=shopTheme&&themeRun(shopTheme);
-   u.className='shop-until'+(shopTheme?' limited':'')+(run&&daysLeft(run.end)<=14?' soon':'');
+   u.className='shop-until'+(shopTheme?' limited':'')+(run&&daysLeft(run.end)<=10?' soon':'');
    u.innerHTML='';const n=document.createElement('b');n.textContent=shopKind==='store'?'ショップ':shopTheme?`${run&&run.revival?'復刻':'期間限定'}「${shopTheme.title}」`:'定番ガチャ';
    const d=document.createElement('span');d.textContent=shopKind==='store'?'ほしい服や家具をコインで買えるよ':shopTheme?(run?`${untilText(run.end)}！ すぎると、もう手に入らないよ（あと${daysLeft(run.end)}日）`:'このガチャは終わったよ'):'期限なし・いつでも回せるよ';
    const sh=document.createElement('i');sh.className='short';sh.style.fontStyle='normal';sh.textContent=shopKind==='store'?'コインで買えるよ':shopTheme?(run?`${untilText(run.end)}（あと${daysLeft(run.end)}日）`:'終わったよ'):'いつでも回せるよ';
@@ -5031,6 +5031,11 @@ function renderHub(){
     const end=t.run.end;
     make(words,'span','show-date',(t.run.revival?'復刻・':'')+(end.getMonth()+1)+'月'+end.getDate()+'日まで');
     make(words,'span','show-name',t.title+(kind==='mixed'?'':' ・ '+kindLabel(kind)));
+    const left=daysLeft(end);
+    if(!hero&&left<=10){
+      words.classList.add('ending');
+      make(words,'span','show-left',left===0?'本日まで':'残り'+left+'日');
+    }
     if(hero)make(words,'span','show-go','今すぐチェック  ›');
     b.onclick=()=>openShop(kind,true,t);
     return b;
@@ -5119,7 +5124,7 @@ function gachaBanner(t,kind,sub=null){
   const kindEl=document.createElement('span');kindEl.className='gb-kind';kindEl.textContent=kind==='mixed'?'服も家具も出るよ':t?kindLabel(kind):kindLabel(kind,sub);
   const txt=document.createElement('span');txt.className='gb-text';txt.append(rib,title,kindEl);if(!art) b.append(txt);
   const until=document.createElement('span');until.className='gb-until';
-  if(t){const left=daysLeft(run.end);until.textContent=left<=14?`もうすぐ終わり！ あと${left}日`:`${run.end.getMonth()+1}/${run.end.getDate()}まで・あと${left}日`;if(left<=14) until.classList.add('soon');}
+  if(t){const left=daysLeft(run.end);until.textContent=left===0?"本日まで":left<=10?`もうすぐ終わり！ あと${left}日`:`${run.end.getMonth()+1}/${run.end.getDate()}まで・あと${left}日`;if(left<=10) until.classList.add('soon');}
   else until.textContent='期限なし';
   b.append(until);
   shopKind=kind;shopTheme=t;shopSub=t?null:sub;const pool=shopPool(),left=pool.filter(x=>!x.owned).length;
@@ -9042,6 +9047,8 @@ body #gacha-hub#gacha-hub#gacha-hub.settings[open]{background:white!important;pa
 #gacha-hub .show-stage .gh-tk-ic{width:19px;height:13px}
 #gacha-hub .show-stage #hub-tk:after{content:"";position:absolute;inset:-7px 0}
 #gacha-hub .show-stage #hub-tk{position:relative}
+.show-copy.ending .show-name{max-width:calc(100% - 76px);font-size:min(4.1vw,18px)}
+.show-left{position:absolute;right:12px;bottom:13px;background:#c83b68;color:white;font-weight:900;border-radius:20px;padding:4px 9px;font-size:12px;line-height:1.35;text-shadow:none}
 </style>
 <dialog id="wan-renewal" aria-labelledby="wan-renewal-title">
  <img src="ui/face-dog.webp" alt="" id="wan-renewal-dog">
