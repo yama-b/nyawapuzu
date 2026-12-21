@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="5038da5">
+<meta name="nyawa-build" content="406ee81">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -5730,6 +5730,7 @@ document.addEventListener('nyan:owner-saved',publishSoon);
   if(!db||!me){grantTestCoins();social.failed=true;if(visitList.open) renderVisitList();return;}
   social.db=db;social.me=me;
   await restoreCloudSave(db,me);
+  setTimeout(checkSeasonGifts,0);
   stockSweep();
   window.nyanCheckFirstSteps?.();
   get('open-walk').hidden=false;
@@ -8191,10 +8192,14 @@ function checkSeasonGifts(){
     p.gifts.welcome=1;ownerAvatar.addCoins(1000,'ウェルカムコイン');saveProgress(false);giftNote('ウェルカムコインが届いたよ','1,000コインをプレゼント！ガチャやショップで使ってね。');window.nyanShowNavCoins?.();
     rankMsg({title:IC('gift')+'ようこそ！',text:'にゃわパズに来てくれてありがとう！\nウェルカムコインとして1,000コインをプレゼント！ガチャやショップで使ってね。',go:'ありがとう',act:()=>{}});
   }
-  // 動作確認用 (owner 12/18): フレンド TTK36T に 1回だけ 100,000コイン
-  if(!p.gifts.testTTK36T&&typeof social!=='undefined'&&social.me&&friendCode(social.me)==='TTK36T'){
-    p.gifts.testTTK36T=1;ownerAvatar.addCoins(100000,'運営からのプレゼント');saveProgress(false);giftNote('運営からのプレゼントが届いたよ','動作確認用に100,000コイン。');window.nyanShowNavCoins?.();
-    rankMsg({title:IC('gift')+'運営からのプレゼント',text:'動作確認用に、100,000コインをプレゼント！',go:'ありがとう',act:()=>{}});
+  // 12/21 iPad 動作確認用。前回の10万とは別の受取記録。復元が終わってから判定する。
+  if(cloud.ready&&social.me&&!p.gifts.ipadTest1221&&friendCode(social.me)==='TTK36T'){
+    p.gifts.ipadTest1221=1;
+    ownerAvatar.addCoins(1000000,'運営からのプレゼント（動作確認用）');
+    saveProgress(false);
+    saveToCloudSoon();
+    giftNote('運営からのプレゼントが届いたよ','動作確認用に1,000,000コイン。');
+    rankMsg({title:IC('gift')+'運営からのプレゼント',text:'動作確認用に、1,000,000コインをプレゼント！',go:'ありがとう',act:()=>{}});
   }
   for(const g of SEASON_GIFTS){
     const gy=g.year?g.year():(g.on(m,d)?y:0);const key=`${g.id}-${gy}`;if(!gy||p.gifts[key]) continue;
