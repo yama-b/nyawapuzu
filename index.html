@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="8a8a6da">
+<meta name="nyawa-build" content="f0606e5">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -5040,7 +5040,7 @@ function renderHub(){
     b.onclick=()=>openShop(kind,true,t);
     return b;
   }
-  const stage=make(box,'div','show-stage'),rail=make(stage,'div','show-rail');
+  const stage=make(box,'div','show-stage'),rail=make(make(stage,'div','show-window'),'div','show-rail');
   const slides=entries.map(x=>banner(rail,x,true)),n=slides.length;
   make(stage,'span','show-label','おすすめ');
   stage.append(wallet);
@@ -5082,7 +5082,13 @@ function renderHub(){
     start=null;
   };
   select(hubSlide);
-  stopHub=()=>clearTimeout(timer);
+  // Extend only the artwork behind the navigation, leaving controls in place.
+  const fit=()=>stage.style.setProperty('--show-top',stage.offsetTop+'px');
+  const observer=new ResizeObserver(fit);
+  observer.observe(hub);
+  observer.observe(hub.querySelector('.dlg-nav')||stage);
+  requestAnimationFrame(fit);
+  stopHub=()=>{clearTimeout(timer);observer.disconnect();};
   make(box,'h3','show-title','ガチャ一覧');
   entries.forEach(x=>banner(box,x,false));
 }
@@ -9049,6 +9055,15 @@ body #gacha-hub#gacha-hub#gacha-hub.settings[open]{background:white!important;pa
 #gacha-hub .show-stage #hub-tk{position:relative}
 .show-copy.ending .show-name{max-width:calc(100% - 76px);font-size:min(4.1vw,18px)}
 .show-left{position:absolute;right:12px;bottom:13px;background:#c83b68;color:white;font-weight:900;border-radius:20px;padding:4px 9px;font-size:12px;line-height:1.35;text-shadow:none}
+#gacha-hub #hub-banners .show-stage{aspect-ratio:1/1.13;overflow:visible;background:none;border-radius:0;flex:none}
+.show-window{position:absolute;inset:calc(-1 * var(--show-top,88px)) -16px 0;overflow:hidden;background:#edf5ff}
+.show-window .show-rail,.show-window .show-rail .show-banner{height:100%}
+.show-window .show-rail .show-model{height:80%;top:calc(var(--show-top,88px) - 12px)}
+.show-window .show-rail .show-copy{padding-inline:calc(6% + 14.08px)}
+#gacha-hub .show-stage .gh-wallet{z-index:1}
+#gacha-hub#gacha-hub #hub-banners{overflow:visible!important;mask:none!important;-webkit-mask:none!important}
+#gacha-hub#gacha-hub .dlg-nav{background:none!important}
+#gacha-hub#gacha-hub .dlg-nav:before,#gacha-hub#gacha-hub .dlg-nav:after{background:none!important}
 </style>
 <dialog id="wan-renewal" aria-labelledby="wan-renewal-title">
  <img src="ui/face-dog.webp" alt="" id="wan-renewal-dog">
