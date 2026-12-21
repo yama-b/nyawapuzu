@@ -1006,7 +1006,19 @@
   }
 
   // the clothes alone (no body), cropped to the garment: for the gacha lineup / prizes
+  // Limit retained thumbnail pixels, not the resolution of individual pictures.
   const itemCache=new Map();
+  function rememberThumb(map,key,art){
+    map.set(key,art);
+    let pixels=0;
+    for(const {t} of map.values())pixels+=t.width*t.height;
+    while(pixels>4000000&&map.size>1){
+      const oldest=map.keys().next().value, {t}=map.get(oldest);
+      pixels-=t.width*t.height;
+      map.delete(oldest);
+      t.width=0;
+    }
+  }
   function paintItem(canvas,gender,kind,v,hat){
     const folder=gender?'boy':'girl', dir=`parts/${folder}/`;
     // hat: a hat number, or 'hairacc-N' for a bonus hair ornament (drawn above the clothes the same way)
@@ -1039,7 +1051,7 @@
       g.drawImage(cl,cb[0],cb[1],cb[2]-cb[0],cb[3]-cb[1],(W-(cb[2]-cb[0]))/2,hb?hh+gap:0,cb[2]-cb[0],cb[3]-cb[1]);
       cl.width=0;if(hl)hl.width=0;
       const x0=0,y0=0,x1=W-3,y1=H-3;
-      art={t,box:[x0,y0,x1-x0+3,y1-y0+3]};itemCache.set(key,art);
+      art={t,box:[x0,y0,x1-x0+3,y1-y0+3]};rememberThumb(itemCache,key,art);
     }
     const c=canvas.getContext('2d'), [x,y,w,h]=art.box, pad2=.03;
     const k=Math.min(canvas.width*(1-2*pad2)/w,canvas.height*(1-2*pad2)/h);
@@ -1084,7 +1096,7 @@
     if(!art&&kind==='mouth'&&v===LIPM[folder]){  // うるつや唇: the lip art, not a mouth file
       const im=image(LIP_ART[0]);if(!im) return false;
       const t=document.createElement('canvas');t.width=800;t.height=1020;const [cx,cy,lw]=LIP_AT[folder],lh=lw*im.naturalHeight/im.naturalWidth*LIP_SY;
-      t.getContext('2d').drawImage(im,cx-lw/2,cy-lh/2,lw,lh);art={t,box:[cx-lw/2,cy-lh/2,lw,lh]};partCache.set(key,art);
+      t.getContext('2d').drawImage(im,cx-lw/2,cy-lh/2,lw,lh);art={t,box:[cx-lw/2,cy-lh/2,lw,lh]};rememberThumb(partCache,key,art);
     }
     if(!art){
       const im=image(`parts/${folder}/${kind}-${pad(v)}.webp${kind==='hat'?'?h117':kind==='hairacc'?'?a4':'?a2'}`);
@@ -1094,7 +1106,10 @@
       const d=g.getImageData(0,0,W,H).data;let x0=W,y0=H,x1=0,y1=0;
       for(let y=0;y<H;y+=2) for(let x=0;x<W;x+=2) if(d[(y*W+x)*4+3]>20){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;}
       if(x1<=x0) return false;
-      art={t,box:[x0,y0,x1-x0+2,y1-y0+2]};partCache.set(key,art);
+      const w=x1-x0+2,h=y1-y0+2,cut=document.createElement('canvas');
+      cut.width=w;cut.height=h;cut.getContext('2d').drawImage(t,-x0,-y0);
+      t.width=0;
+      art={t:cut,box:[0,0,w,h]};rememberThumb(partCache,key,art);
     }
     const c=canvas.getContext('2d'),[x,y,w,h]=art.box,frame={eyes:330,brow:330,mouth:100}[kind],k=Math.min(canvas.width*.86/w,canvas.height*.86/h,frame?canvas.width*.9/frame:9);
     c.clearRect(0,0,canvas.width,canvas.height);
@@ -1303,7 +1318,7 @@
           if(plain){const n=document.createElement('span');n.className='none-mark';n.textContent='⊘';button.append(n);}
           else{const cat=document.createElement('span');cat.className='none-pic none-sym';cat.textContent='⊘';button.append(cat,label);}  // owner 12/19: ⊘ instead of the category name
         }
-        else if(plain){button.append(canvas);const g=look().gender,k=active,paint=(n=0)=>{if(!(k==='setup'||k==='shoes'?paintItem(canvas,g,k,value):paintPart(canvas,g,k,value))&&n<40) setTimeout(()=>paint(n+1),250);};paint();}
+        else if(plain){button.append(canvas);const g=look().gender,k=active,paint=(n=0)=>{if(n&&!canvas.isConnected)return;if(!(k==='setup'||k==='shoes'?paintItem(canvas,g,k,value):paintPart(canvas,g,k,value))&&n<40) setTimeout(()=>paint(n+1),250);};paint();}
         else{button.append(canvas,label);render(canvas,sample,view);}
         // clothes not won yet are locked (window.nyanLocked comes from the shops)
         const dyeable=dyeItems[folder()+'-'+kind+'-'+value];

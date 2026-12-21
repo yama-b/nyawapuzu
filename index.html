@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="7e2ccca">
+<meta name="nyawa-build" content="ab42bc1">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -2667,7 +2667,7 @@ window.nyanAsk=(onYes,text='保存されていませんが大丈夫ですか？'
   if(!d.open) d.showModal();
 };
 </script>
-<script src="owner-avatar.js?v=547"></script>
+<script src="owner-avatar.js?v=548"></script>
 <script>
 const cats = [
   {name:'茶トラ', tile:'#ffaca3', fur:'#ffc894', ink:'#b76741', ear:'#ffe3bd'},
@@ -3836,8 +3836,6 @@ const floorUrl=n=>FLOOR_INLINE[n]||`room/floor-${n}.webp?g12`;
 function roomBgUrls(room){const r=validRoom(room||{});if(!r.set&&r.wall===-1)return [floorUrl(r.floor),`room/view-${r.view}.webp`];return r.set?[`${r.set===19?"room/wash.svg":`room/set/set-${r.set}.webp?r3`}`,`room/view-${r.view}.webp`]:[`${floorUrl(r.floor)}`,`${r.wall===34?"room/arch.svg":`room/wall-${r.wall}.webp?g5`}`,`room/view-${r.view}.webp`];}
 function preloadRoom(room){for(const u of roomBgUrls(room)) bgLoad(u);}
 addEventListener('load',()=>setTimeout(()=>{try{preloadRoom(player.room);}catch{}},600));
-let SETS_PRELOADED=false;
-function preloadSets(){if(SETS_PRELOADED)return;SETS_PRELOADED=true;let i=1;const n=ROOM.slots.set.items.length;const next=()=>{if(i<n)bgLoad(`room/set/set-${i++}.webp?r3`).then(next);};next();}
 function renderRoom(box,room,look,favorite,guest,previewView=false){
   room=validRoom(room);
   // wall -1 is the outdoor option, outside the numbered wallpaper catalog.
@@ -4440,7 +4438,7 @@ function renderRoomEditor(){
   }));
   syncRoomSave();
 }
-get('card-room').onclick=()=>{roomDraft=validRoom(player.room);roomResetHist();roomTab='wall';roomMoving=null;get('room-save-status').textContent='';ownerCard.close();roomEditor.showModal();renderRoomEditor();preloadSets();};
+get('card-room').onclick=()=>{roomDraft=validRoom(player.room);roomResetHist();roomTab='wall';roomMoving=null;get('room-save-status').textContent='';ownerCard.close();roomEditor.showModal();renderRoomEditor();};
 const roomTrial=()=>['wall','floor',...Object.keys(ROOM.slots)].filter(sl=>!ownsFurniture(sl,roomDraft[sl]));
 get('room-save').onclick=()=>{if(roomTrial().length){get('room-save-status').innerHTML=IC('lock')+'の家具は試し置きだけ。家具ガチャで手に入れると保存できるよ';return;}player.room=validRoom(roomDraft);saveProfile();publishSoon();syncRoomSave();window.nyanMission?.('save');get('room-save-status').textContent='保存したよ！';};
 get('room-dress').onclick=()=>window.nyanJump('dress');
@@ -4850,7 +4848,16 @@ function openRates(){
   get('rates').showModal();
 }
 get('shop-rates-btn').onclick=openRates;
-function prizePic(item){
+// Only the scrolling catalog waits for visibility. Draw rewards immediately.
+const prizeObserver=window.IntersectionObserver?new IntersectionObserver(entries=>{
+  for(const {target,isIntersecting} of entries){
+    if(!isIntersecting||!target.isConnected)continue;
+    prizeObserver.unobserve(target);
+    target.paintPrize?.();
+    delete target.paintPrize;
+  }
+},{root:get('shop-lineup'),rootMargin:'240px 0px'}):null;
+function prizePic(item,lazy=false){
   const box=document.createElement('div');box.className='prize-pic';
   if(item.slot){box.innerHTML=roomItemSvg(item.slot,item.v);return box;}
   // big canvas (drawn at full detail) so the prize looks sharp; CSS sets its size on screen
@@ -4858,7 +4865,10 @@ function prizePic(item){
   const bonus=shopTheme?.bonus?.[item.key], bk=bonus?bonus.split('-')[1]:null, hat=bk==='hat'?+bonus.split('-').pop():undefined, ha=bk==='hairacc'?+bonus.split('-').pop():undefined;
   // owner: show the clothes on their own (with the bonus hat), not worn
   const paint=(n=0)=>{if(n&&!c.isConnected)return;if(!ownerAvatar.paintItem(c,item.folder==='boy'?1:0,item.kind,item.v,ha?`hairacc-${ha}`:hat)&&n<40) setTimeout(()=>paint(n+1),250);};
-  paint();
+  if(lazy&&prizeObserver){
+    c.paintPrize=()=>paint();
+    prizeObserver.observe(c);
+  }else paint();
   box.append(c);return box;
 }
 function updateShopDye(){
@@ -4900,12 +4910,13 @@ function renderShop(){
   get('shop-draw').disabled=over||!pool.length||coins<GACHA_COST;if(shopKind!=='store') get('shop-draw').innerHTML=`<span class="buy-label">1回引く<span class="buy-price">${GACHA_COST}コイン</span></span>`;
   updateGachaTickets(over||!pool.length);
   shopCats(pool);
+  prizeObserver?.disconnect();
   for(const old of get('shop-items').querySelectorAll('canvas'))old.width=0;
   get('shop-items').replaceChildren(...pool.map((x,i)=>[x,i]).filter(([x])=>shopCat==='all'||catOf(x)===shopCat).sort((p,q)=>
     (shopKind==='store'?priceOf(q[0])-priceOf(p[0]):0)||q[0].r-p[0].r||p[1]-q[1]).map(([item])=>{
     // owner: every prize is shown from the start, with its rarity only (the name shows when it is won)
     const card=document.createElement('div');card.className='shop-item r'+item.r+(item.owned?' owned':'')+(item.slot?' is-furn':' is-cloth');
-    const pic=prizePic(item);
+    const pic=prizePic(item,true);
     const st=document.createElement('b');st.className='stars';st.textContent=starsOf(item.r);
     card.append(pic);if(dyeItems[item.key]) card.append(window.dyeMark());if(shopKind!=='store') card.append(st);  // ショップ: no ★, only the coin price (owner 12/20 「星のマークいらない…コイン数だけ」)
     if(shopKind==='store') card.classList.add('in-store');
@@ -8306,7 +8317,7 @@ dialog .bk-hide{display:none!important}
 .launch .launch-ribbon strong{text-shadow:0 0 6px #fff,0 0 3px #fff,0 1px 0 #fff}
 .launch .launch-track{box-shadow:0 0 0 2px #ffffffcc,0 2px 8px #6fa7d033}
 /* ホーム: 上のボタンから下を少し下げる (owner 12/12) */
-body[data-screen=home] #game-main{padding-top:calc(15px + 18px)!important}
+body[data-screen=home] #game-main{padding-top:calc(15px + 18px + 36px)!important}
 body[data-screen=home] #welcome{row-gap:16px!important}body[data-screen=home] #welcome .first-steps{margin-top:8px!important}
 body[data-screen=home] .animal-option{filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 2px 4px #6fa9d855)}
 #gacha-hub.settings{background:repeating-linear-gradient(90deg,#b9e0f43a 0 22px,transparent 22px 44px),repeating-linear-gradient(0deg,#b9e0f43a 0 22px,transparent 22px 44px),#eaf7ff!important}
