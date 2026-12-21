@@ -708,10 +708,32 @@
         ha.drawImage(one,dx*scale,dy*scale);
       }
     }
+    // Shop outfits: move the collar centre by [x,y] at y=500.
+    // Taper to zero at the waist so cuffs, legs and shoes stay registered.
+    const collar=folder==='boy'&&setup&&({
+      3:[3,15],26:[-7,-4],15:[-6,-6],43:[0,3],
+      27:[-7,-6],29:[-7,-6],28:[-10,-7],21:[-7,-7],
+      10:[-7,-3],11:[-7,-3],22:[-7,-5],23:[-1,-4]
+    })[look.setup];
+    let setupArt=setup&&recolor(setup,dyeFile(folder,'setup',look.setup)?'':look.setupColor,bodyLayer.width,bodyLayer.height);
+    if(collar){
+      const [dx,dy]=collar, fitted=surface(bodyLayer.width,bodyLayer.height), ctx=fitted.getContext('2d');
+      const waist=Math.round(660*scale);
+      ctx.save();ctx.beginPath();ctx.rect(0,0,fitted.width,waist);ctx.clip();
+      ctx.translate(0,waist);ctx.transform(1,0,-dx/160,1-dy/160,0,0);
+      ctx.drawImage(setupArt,0,-waist);ctx.restore();
+      ctx.drawImage(setupArt,0,waist,fitted.width,fitted.height-waist,0,waist,fitted.width,fitted.height-waist);
+      setupArt=fitted;
+    }
     if(setup&&(shoulderCut[folder]||[]).includes(look.setup)){
-      const w=bodyLayer.width,h=bodyLayer.height, m=surface(w,h), mc=m.getContext('2d'), art=recolor(setup,'',w,h);
+      const w=bodyLayer.width,h=bodyLayer.height, m=surface(w,h), mc=m.getContext('2d'), art=collar?setupArt:recolor(setup,'',w,h);
       for(const [ox,oy] of [[0,0],[2,0],[-2,0],[0,2],[0,-2]]) mc.drawImage(art,ox*scale,oy*scale);
-      mc.fillRect(0,0,w,(folder==="girl"?508:503)*scale);
+      if(collar){
+        // Keep the original shoulder outline inside the fitted fabric.
+        mc.clearRect(0,0,w,562*scale);
+        mc.drawImage(art,0,0);
+      }
+      mc.fillRect(0,0,w,(folder==="girl"?508:collar?496:503)*scale);
       // keep the neck that shows inside the collar opening
       mc.fillRect(362*scale,0,76*scale,548*scale);
       // 羽織袴 35-39: the sneakers were taken off (owner 12/20), so the bare feet under the hem show
@@ -725,7 +747,6 @@
     c.drawImage(bodyLayer,0,0);
     // Clothes sit over the body, under the front hair.
     const shoesArt=shoes&&recolor(shoes,dyeFile(folder,'shoes',look.shoes)?'':look.shoesColor,out.width,out.height);
-    const setupArt=setup&&recolor(setup,dyeFile(folder,'setup',look.setup)?'':look.setupColor,out.width,out.height);
     if(shoes){
       c.drawImage(shoesArt,0,0);
       // the leg goes into the shoe: redraw the body over the shoe opening
@@ -737,7 +758,7 @@
     }
     // Collars sit behind the neck: the part of a piece over the head and neck
     // is drawn behind the body, the rest in front.
-    const neckY=(folder==='girl'?508:498)*scale, neckX0=362, neckX1=438;
+    const neckY=(folder==='girl'?508:collar?493:498)*scale, neckX0=362, neckX1=438;
     function wear(art,handsOnTop){
       const back=surface(out.width,out.height), b=back.getContext('2d');
       b.drawImage(art,0,0);
@@ -746,7 +767,7 @@
       f.drawImage(art,0,0);
       f.globalCompositeOperation='destination-out';
       const head=surface(out.width,out.height), h=head.getContext('2d');
-      h.drawImage(bodyLayer,0,0);h.globalCompositeOperation='destination-in';h.fillRect(0,0,out.width,neckY-26*scale);h.fillRect(neckX0*scale,0,(neckX1-neckX0)*scale,neckY);
+      h.drawImage(bodyLayer,0,0);h.globalCompositeOperation='destination-in';h.fillRect(0,0,out.width,collar?neckY:neckY-26*scale);h.fillRect(neckX0*scale,0,(neckX1-neckX0)*scale,neckY);
       f.drawImage(head,0,0);
       const under=surface(out.width,out.height), u=under.getContext('2d');
       u.drawImage(back,0,0);u.drawImage(out,0,0);

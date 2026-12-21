@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="12c29a4">
+<meta name="nyawa-build" content="f582921">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -2664,7 +2664,7 @@ window.nyanAsk=(onYes,text='保存されていませんが大丈夫ですか？'
   if(!d.open) d.showModal();
 };
 </script>
-<script src="owner-avatar.js?v=544"></script>
+<script src="owner-avatar.js?v=545"></script>
 <script>
 const cats = [
   {name:'茶トラ', tile:'#ffaca3', fur:'#ffc894', ink:'#b76741', ear:'#ffe3bd'},
@@ -5010,6 +5010,8 @@ function renderHub(){
   stopHub();
   const hub=get('gacha-hub'), box=get('hub-banners');
   const entries=liveThemes().flatMap(t=>(t.mixed?['mixed']:['clothes','furniture'].filter(k=>t[k].length)).map(kind=>({t,kind})));
+  const wallet=hub.querySelector(".gh-wallet");
+  box.before(wallet);
   box.replaceChildren();
   const make=(parent,tag,cls,txt='')=>{
     const el=document.createElement(tag);el.className=cls;el.textContent=txt;parent.append(el);return el;
@@ -5036,6 +5038,7 @@ function renderHub(){
   const stage=make(box,'div','show-stage'),rail=make(stage,'div','show-rail');
   const slides=entries.map(x=>banner(rail,x,true)),n=slides.length;
   make(stage,'span','show-label','おすすめ');
+  stage.append(wallet);
   const bar=make(stage,'div','show-bar');
   let paused=matchMedia('(prefers-reduced-motion: reduce)').matches,timer,start;
   const dots=slides.map((s,i)=>{
@@ -9031,6 +9034,14 @@ body #gacha-hub#gacha-hub#gacha-hub.settings[open]{background:white!important;pa
 .show-dot[aria-current=true]:after{background:#fff;width:17px}
 #hub-banners .show-bar .show-pause{position:absolute;right:7px;width:36px;font-size:15px}
 #hub-banners .show-title{font-size:21px;font-weight:900;color:#41485b;text-align:left;margin:8px 0 0}
+#gacha-hub .show-stage .gh-wallet{position:absolute;right:10px;top:10px;display:flex!important;gap:6px;margin:0!important}
+#gacha-hub .show-stage .gh-wallet>*{padding:3px 8px!important;gap:5px;box-shadow:0 1px 4px #39406933!important;border-width:1px!important}
+#gacha-hub .show-stage .gh-wallet small{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#gacha-hub .show-stage .gh-wallet b{font-size:clamp(12px,3.6vw,15px)!important;line-height:20px!important}
+#gacha-hub .show-stage .gh-coin-ic{width:16px;height:16px}
+#gacha-hub .show-stage .gh-tk-ic{width:19px;height:13px}
+#gacha-hub .show-stage #hub-tk:after{content:"";position:absolute;inset:-7px 0}
+#gacha-hub .show-stage #hub-tk{position:relative}
 </style>
 <dialog id="wan-renewal" aria-labelledby="wan-renewal-title">
  <img src="ui/face-dog.webp" alt="" id="wan-renewal-dog">
