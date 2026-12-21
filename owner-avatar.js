@@ -766,7 +766,12 @@
     if(setup) wear(setupArt,handsOver[folder].includes(look.setup));
     for(const [k,im] of pieces) wear(recolor(im,look[k+'Color'],out.width,out.height),k!=='bottom');
     // チョーカー sits on the neck, under the hair
-    for(const [k,im] of extras) if(k==='acc') c.drawImage(im,0,0,out.width,out.height);
+    for(const [k,im] of extras) if(k==='acc'){
+      // Match the neck width while keeping full-size shop artwork.
+      const s=look.acc >= 4 ? 0.54 : 1;
+      const y=look.gender?496:487;
+      c.drawImage(im,400*(1-s)*scale,(y*(1-s)-(s<1?3:0))*scale,out.width*s,out.height*s);
+    }
     // A hair-coloured cap over the skull (down to the hairline) so the bald
     // head never shows between or around the hair pieces.
     const capSource=hairLayers[1]||hairLayers[0];
