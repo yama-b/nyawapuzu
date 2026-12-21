@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="210c630">
+<meta name="nyawa-build" content="ad9125e">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -717,7 +717,7 @@ body:has(#play-area:not([hidden])) .top{margin-bottom:4px}#play-area .puzzle-nav
 .f-desk,.f-shelf,.f-chest{z-index:2}.room-avatar{z-index:3!important}
 .f-bed.bx1.bz1~.room-avatar,.f-sofa.bx1.bz1~.room-avatar{z-index:5!important}
 .room-option-pic .bed-pic{object-fit:contain!important;background:#f4faff}
-.room-place{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px}.room-place[hidden]{display:none}.room-place>span{font-weight:800;color:#46708f;font-size:13px}.room-place>div{display:flex;gap:5px}
+.room-place{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px}.room-place[hidden]{display:none}.room-place>span{font-weight:800;color:#46708f;font-size:13px}.room-place>div{display:flex;gap:5px;max-width:100%;overflow-x:auto}.room-place>div>button{flex:none}
 .room-bed2.bx1.bz1~.room-avatar{z-index:5}
 #my-room.room-move{touch-action:none;cursor:grab}#my-room .room-tap-tag{position:absolute;top:6px;left:50%;transform:translateX(-50%);z-index:8;white-space:nowrap;padding:3px 11px;border-radius:999px;background:#fffffff0;color:#3f7fae;font-size:12px;font-weight:900;box-shadow:0 0 0 2px #9fd2f3;pointer-events:none;animation:tap-tag 1.4s ease-in-out infinite}@keyframes tap-tag{50%{transform:translateX(-50%) scale(1.06)}}
 #my-room .room-sel:not(canvas){z-index:6!important}
@@ -3707,7 +3707,9 @@ const ROOM={
     lamp:{label:'スタンドライト',items:['なし','クリスタルのアーチライト','すずらんのスタンド','リボンのシェードランプ','ふたつ玉のライト','月と星のスタンド','シャンデリアのアーチライト','ダイヤのランタンスタンド','すずらんの花ライト','プリーツのスタンド','きらきらシェードのスタンド','アーチのフロアライト','三脚のフロアライト','アームのフロアライト','まるいグローブライト','3つ玉のツリーライト','クリスタルボールのスタンド','シルバーのアッパーライト','らせんのLEDライト','キューブのタワーライト','フレームのLEDライト','さくらのあんどん','ふじのあんどん','もみじのあんどん','すみれの鳥かごランプ','ピンクの鳥かごランプ','ホワイトの鳥かごランプ','みずいろの鳥かごランプ']},
     tree:{label:'ツリー',items:['なし','グリーンのツリー','ホワイトのツリー','みずいろのツリー','ピンクのツリー']},
     xdeco:{label:'季節のかざり',items:['なし','みずいろの雪だるま','ピンクの雪だるま','プレゼントの山','門松','さくらの門松']},
-    kotatsu:{label:'こたつ',items:['なし','さくらのこたつ','和柄のこたつ']}
+    kotatsu:{label:'こたつ',items:['なし','さくらのこたつ','和柄のこたつ']},
+    zabuton:{label:'座布団',items:['なし','赤の座布団','白の座布団','ピンクの座布団','紫の座布団','水色の座布団']},
+    byobu:{label:'屏風',items:['なし','金屏風']}
     // furniture is off for now (comes back with drawn art):
     // deco:{label:'かべ',items:['なし','ほしのガーランド','とけい','がくぶち']},
     // tower:{label:'ペット',items:['なし','ねこタワー','いぬ小屋','ペットベッド']},
@@ -3720,11 +3722,19 @@ const WALL_SKY=new Set([4,7,13,23,34,44]);
 const WALL_FULL=new Set([7,13,23,34,44]);
 // newer furniture pictures share one sheet (room/furn/atlas-1.webp, tools/princess_set.py): key -> [x,y,w,h]
 const FURN_AT={"sofa-23":[0,618,400,240],"table-2":[0,0,230,339],"table-6":[912,1080,300,199],"rug-14":[648,862,320,213],"petbed-1":[762,1290,250,148],"sofa-24":[0,343,400,271],"table-3":[234,0,230,286],"table-7":[608,1080,300,201],"rug-15":[972,862,320,213],"petbed-2":[508,1290,250,151],"sofa-25":[404,343,400,270],"table-4":[702,0,230,282],"table-8":[304,1080,300,204],"rug-16":[0,862,320,214],"petbed-3":[254,1290,250,153],"sofa-26":[936,0,400,276],"table-5":[468,0,230,286],"table-9":[0,1080,300,206],"rug-17":[324,862,320,214],"petbed-4":[0,1290,250,156],"sofa-21":[404,618,380,235],"sofa-22":[808,343,380,267],"table-1":[788,618,300,226]};
-let atlasP=null;const atlasImg=()=>atlasP||(atlasP=new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src='room/furn/atlas-1.webp?a2';}));
+const NY_SEATS={'byobu-1':[271,6,1014,443],'zabuton-1':[30,451,503,279],'zabuton-2':[537,451,480,276],'zabuton-3':[1037,451,473,276],'zabuton-4':[266,728,507,281],'zabuton-5':[793,728,491,286]};
+Object.assign(FURN_AT,NY_SEATS);
+const nySheet='room/furn/ny-seat.webp';
+const atlasSheets=new Map();
+function atlasImg(key){
+  const url=NY_SEATS[key]?nySheet:'room/furn/atlas-1.webp?a2';
+  if(!atlasSheets.has(url))atlasSheets.set(url,new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=url;}));
+  return atlasSheets.get(url);
+}
 // a canvas holding one atlas piece (drawn when the sheet has loaded)
-function atCanvas(key){const cv=document.createElement('canvas'),[x,y,w,h]=FURN_AT[key];cv.width=w;cv.height=h;cv.ready=atlasImg().then(im=>{if(im)cv.getContext('2d').drawImage(im,x,y,w,h,0,0,w,h);return cv;});return cv;}
+function atCanvas(key){const cv=document.createElement('canvas'),[x,y,w,h]=FURN_AT[key];cv.width=w;cv.height=h;cv.ready=atlasImg(key).then(im=>{if(im)cv.getContext('2d').drawImage(im,x,y,w,h,0,0,w,h);return cv;});return cv;}
 // furniture that can be placed 左/真ん中/右 (always against the back wall)
-const PLACED=['rug','bed','sofa','table','petbed','desk','shelf','chest','lamp','tree','xdeco','kotatsu'];
+const PLACED=['rug','bed','sofa','table','petbed','desk','shelf','chest','lamp','tree','xdeco','kotatsu','zabuton','byobu'];
 const STAND=k=>k==='lamp'||k==='tree'||k==='xdeco'||k==='kotatsu';   // standing pictures from a sheet (size = height)
 // lights: one picture per sheet (cells side by side) so they take only two files
 const LIGHT={ceil:{w:242,h:391},lamp:{w:224,h:391},tree:{w:224,h:381},xdeco:{w:224,h:381},kotatsu:{w:224,h:381}};
@@ -3749,8 +3759,8 @@ const WIN_ASPECT=[0.817,0.567,0.778,0.987,0.594,0.811,0.803,0.756,0.636,0.983,0.
 // smaller pieces (chairs, stools) are drawn smaller
 const FURN_SIZE={sofa:{12:0.5,13:0.42,20:0.52,22:0.86},table:{2:0.78,3:0.78,4:0.78,5:0.78},desk:{7:0.91},bed:{13:0.9,14:0.9,15:0.9,16:0.9,17:0.9,18:0.9}};  // one-seat chair and stool are smaller than the long sofas
 // free placement: where each placed piece stands by default, and how big it is there
-const FURN_Y={bed:600,sofa:568,table:632,petbed:655,desk:574,shelf:545,chest:558,lamp:560,tree:575,xdeco:590,kotatsu:630,rug:665};
-const FURN_BASE={bed:40,sofa:44,table:20,petbed:17,desk:36,shelf:30,chest:32};
+const FURN_Y={zabuton:664,byobu:498,bed:600,sofa:568,table:632,petbed:655,desk:574,shelf:545,chest:558,lamp:560,tree:575,xdeco:590,kotatsu:630,rug:665};
+const FURN_BASE={zabuton:24,byobu:98,bed:40,sofa:44,table:20,petbed:17,desk:36,shelf:30,chest:32};
 const floorF=y=>(y-75)/(714-75);
 const clampSpot=(k,[x,y,s])=>[Math.round(Math.max(0,Math.min(100,x))*10)/10,Math.round(Math.max(k==='rug'?560:470,Math.min(714,y))),Math.round(Math.max(.5,Math.min(1.6,s))*100)/100];
 // width in % of the room (lamp: height in %) at foot line y, before the player's own size
@@ -3783,7 +3793,7 @@ function validRoom(r){
 const THUMB_Z={xdeco:1.5,kotatsu:2};
 function roomItemSvg(slot,v){
   if(LIGHT[slot]) return v?`<span class="view-pic light-pic"><i style="${lightSprite(slot,v)}${THUMB_Z[slot]?`;transform:scale(${THUMB_Z[slot]});transform-origin:50% 92%`:''}"></i></span>`:'';
-  if(PLACED.includes(slot)){const a=FURN_AT[`${slot}-${v}`];if(a) return `<svg class="view-pic bed-pic" viewBox="0 0 ${a[2]} ${a[3]}" aria-hidden="true"><svg width="${a[2]}" height="${a[3]}" viewBox="${a.join(' ')}"><image href="room/furn/atlas-1.webp?a2" width="1400" height="1446"/></svg></svg>`;return v?`<img class="view-pic bed-pic" src="room/furn/${slot}-${v}.webp?b2" alt="">`:'';}
+  if(PLACED.includes(slot)){const key=`${slot}-${v}`,a=FURN_AT[key],ny=NY_SEATS[key];if(a) return `<svg class="view-pic bed-pic" viewBox="0 0 ${a[2]} ${a[3]}" aria-hidden="true"><svg width="${a[2]}" height="${a[3]}" viewBox="${a.join(' ')}"><image href="${ny?nySheet:'room/furn/atlas-1.webp?a2'}" width="${ny?1536:1400}" height="${ny?1024:1446}"/></svg></svg>`;return v?`<img class="view-pic bed-pic" src="room/furn/${slot}-${v}.webp?b2" alt="">`:'';}
   if((slot==='wall'&&v===34)||(slot==='set'&&v===19))return '<img class="view-pic" src="room/'+(v===34?'arch':'wash')+'.svg" alt="">';
   if(slot==='wall'||slot==='floor'){const n=ROOM[slot].length;return ROOM[slot][v]?`<span class="view-pic sheet-pic" style="background-image:url(room/${slot==='wall'?'wt':'ft'}-sheet.webp?f67);background-size:${n*100}% 100%;background-position:${v/(n-1)*100}% 0"></span>`:'';}
   if(slot==='view') return ROOM.slots.view.items[v]?`<img class="view-pic" src="room/view-${v}.webp" alt="">`:'';
@@ -4385,10 +4395,10 @@ function renderRoomEditor(){
   if(roomMoving){mbox.querySelector(`[data-k="${roomMoving}"]`)?.classList.add('room-sel');
     const t=document.createElement('b');t.className='room-tap-tag';t.textContent=`${ROOM.slots[roomMoving].label}を動かし中・タップで置く`;mbox.append(t);}
   // the three windows share one まど tab; 左・真ん中・右 are picked inside it
-  const GROUP={window:['まど','変えるまど',[['左','window'],['真ん中','window3'],['右','window2']]],sofa:['ソファ','種類',[['ソファ','sofa'],['テーブル','table'],['ペットベッド','petbed']]],desk:['収納家具','種類',[['ドレッサー','desk'],['キャビネット','shelf'],['チェスト','chest']]],ceil:['照明','種類',[['天井','ceil'],['スタンド','lamp']]],tree:['季節','種類',[['ツリー','tree'],['飾り','xdeco'],['こたつ','kotatsu']]]};
+  const GROUP={window:['まど','変えるまど',[['左','window'],['真ん中','window3'],['右','window2']]],sofa:['ソファ','種類',[['ソファ','sofa'],['テーブル','table'],['ペットベッド','petbed']]],desk:['収納家具','種類',[['ドレッサー','desk'],['キャビネット','shelf'],['チェスト','chest']]],ceil:['照明','種類',[['天井','ceil'],['スタンド','lamp']]],tree:['季節','種類',[['ツリー','tree'],['飾り','xdeco'],['こたつ','kotatsu'],['座布団','zabuton'],['屏風','byobu']]]};
   const groupOf=t=>Object.keys(GROUP).find(g=>GROUP[g][2].some(([,sl])=>sl===t));
   const tabs=[['wall','壁紙'],['floor','ゆか'],...Object.entries(ROOM.slots).filter(([k])=>!groupOf(k)||GROUP[k]).map(([k,v])=>GROUP[k]?[k,GROUP[k][0]]:[k,v.label]),['spot','立ち位置'],['saves','ルーム保存']];
-  const TAB_IC={ceil:'lamp',lamp:'lamp',tree:'xmas',xdeco:'xmas',kotatsu:'xmas',set:'set',spot:'spot',wall:'wall',floor:'floor',view:'view',window:'window',window2:'window',window3:'window',bed:'bed',sofa:'chair',table:'chair',petbed:'chair',desk:'storage',shelf:'storage',chest:'storage',rug:'rug'};
+  const TAB_IC={ceil:'lamp',lamp:'lamp',tree:'xmas',xdeco:'xmas',kotatsu:'xmas',zabuton:'xmas',byobu:'xmas',set:'set',spot:'spot',wall:'wall',floor:'floor',view:'view',window:'window',window2:'window',window3:'window',bed:'bed',sofa:'chair',table:'chair',petbed:'chair',desk:'storage',shelf:'storage',chest:'storage',rug:'rug'};
   get('room-tabs').replaceChildren(...tabs.map(([k,l])=>{const b=document.createElement('button');b.type='button';b.className='pill';b.setAttribute('aria-label',l);b.title=l;if(TAB_IC[k]){const ic=document.createElement('i');ic.className='tab-ic';ic.style.setProperty('--ic',window.NyanIC(`ic-${TAB_IC[k]}.${['set','spot','chair','xmas'].includes(TAB_IC[k])?'svg':'png'}`));b.prepend(ic);}if(k==='saves'){const ic=document.createElement('i');ic.className='tab-ic';ic.style.setProperty('--ic',ROOM_SAVE_IC);b.prepend(ic);}const on=k===roomTab||GROUP[k]&&groupOf(roomTab)===k;b.setAttribute('aria-pressed',String(on));if(NEW_TABS.includes(k)&&!tabSeen(k)){if(on) markTab(k);else{const d=document.createElement('i');d.className='new-dot';d.setAttribute('aria-hidden','true');b.append(d);}}b.onclick=()=>{markTab(k);if(!(GROUP[k]&&on)){roomTab=k;roomMoving=null;}renderRoomEditor();};return b;}));
   get('room-tabs').querySelector('[aria-pressed=true]')?.scrollIntoView({block:'nearest',inline:'nearest'});
   if(roomTab==='saves'){get('room-place').hidden=true;renderRoomSaves();return;}
@@ -4427,7 +4437,7 @@ function renderRoomEditor(){
     if(!ownsFurniture(roomTab,i)){b.classList.add('locked');const tag=document.createElement('small');tag.className='lock-tag';tag.innerHTML=IC('lock')+(i===roomDraft[roomTab]?'試し置き中':'試し置きできるよ');b.append(tag);}
     b.onclick=()=>{roomDraft[roomTab]=i;roomMoving=PLACED.includes(roomTab)&&i?roomTab:null;
       // a piece put out (not yet moved by finger) comes out in FRONT in the middle, not at the back on the left where other furniture hides it (owner 12/12)
-      if(roomMoving&&!roomDraft[roomTab+'P']) roomDraft[roomTab+'P']=clampSpot(roomTab,[50,roomTab==='rug'?680:692,1]);
+      if(roomMoving&&!roomDraft[roomTab+'P']) roomDraft[roomTab+'P']=clampSpot(roomTab,[50,roomTab==='rug'?680:roomTab==='byobu'?498:692,1]);
       // a centre window and side windows don't go together
       // picking a wall or floor leaves the room set; the other parts come back as they were
       // (windows can go on a room set too)
@@ -4546,7 +4556,7 @@ const GACHA_COST=300;
 const DUPES_PER_TICKET=5;
 // レア度: ★3 超レア (pink capsule) / ★2 レア (blue) / ★1 ふつう (yellow). Items not listed are ★1.
 // Keys: clothes `girl-setup-9`, furniture `wall-5` / `bed-3` (the slot name and number).
-const GACHA_RARITY={"boy-ear-1":2,"boy-ear-2":2,"boy-ear-3":2,"boy-ear-4":2,"boy-ear-5":2,"girl-setup-29":3,"girl-setup-30":3,"girl-setup-31":3,"girl-setup-32":3,"girl-setup-33":3,"boy-setup-30":3,"boy-setup-31":3,"boy-setup-32":3,"boy-setup-33":3,"boy-setup-34":3,"girl-shoes-22":2,"girl-shoes-23":2,"girl-shoes-24":2,"girl-shoes-25":2,"girl-shoes-26":2,"view-23":3,"view-22":3,"wall-22":2,"boy-setup-40":3,"boy-setup-41":3,"boy-setup-42":3,"girl-setup-39":3,"girl-setup-40":3,"girl-setup-41":3,"boy-setup-39":3,"boy-setup-35":3,"boy-setup-38":3,"boy-setup-36":3,"boy-setup-37":3,"girl-setup-34":3,"girl-setup-36":3,"girl-setup-38":3,"girl-setup-35":3,"girl-setup-37":3,"set-18":3,"set-19":3,"view-18":2,"ceil-21":1,"lamp-21":1,"view-19":2,"view-20":3,"view-21":3,"girl-setup-3":3,"boy-setup-3":3,"boy-setup-15":2,"girl-setup-14":2,"girl-setup-19":2,"girl-setup-21":2,"girl-setup-10":2,"girl-setup-12":3,"girl-setup-13":2,"girl-setup-20":2,"boy-setup-20":2,"boy-setup-24":2,"boy-setup-25":2,"boy-setup-14":2,"boy-setup-26":3,"boy-setup-27":2,"boy-setup-29":2,"wall-7":3,"wall-13":3,"wall-16":3,"wall-23":3,"wall-29":3,"wall-34":2,"wall-4":2,"wall-6":2,"wall-11":2,"wall-14":2,"wall-15":2,"wall-18":2,"wall-24":2,"wall-30":2,"wall-31":2,"wall-36":2,"wall-39":2,"wall-40":2,"wall-44":2,"floor-7":3,"floor-8":3,"floor-27":3,"floor-31":3,"floor-32":3,"floor-42":1,"floor-45":3,"floor-53":1,"floor-9":2,"floor-12":2,"floor-15":2,"floor-16":2,"floor-21":2,"floor-29":2,"floor-30":2,"floor-37":2,"floor-40":2,"floor-41":2,"floor-44":2,"floor-48":2,"floor-50":2,"floor-51":2,"floor-52":2,"view-12":3,"view-13":3,"view-15":3,"view-7":2,"view-9":2,"view-10":2,"view-11":2,"set-2":3,"set-3":3,"set-4":3,"set-5":3,"set-6":3,"set-7":3,"set-8":2,"set-9":2,"set-10":2,"set-11":2,"set-12":3,"set-13":2,"set-14":2,"set-15":2,"set-16":2,"set-17":3,"wall-47":2,"floor-58":2,"floor-63":2,"window-16":3,"window-19":3,"window-20":3,"window-12":2,"window-13":2,"window-14":2,"window-15":2,"window-17":2,"window-18":2,"window-21":2,"bed-2":3,"bed-3":3,"bed-4":3,"bed-5":3,"bed-8":2,"bed-9":2,"bed-10":2,"bed-11":2,"bed-12":2,"sofa-2":3,"sofa-7":3,"sofa-9":3,"sofa-15":2,"sofa-16":2,"sofa-17":2,"sofa-19":2,"sofa-20":2,"sofa-23":2,"table-2":2,"table-6":2,"lamp-24":2,"sofa-24":2,"table-3":2,"table-7":2,"lamp-25":2,"sofa-25":2,"table-4":2,"table-8":2,"lamp-26":2,"sofa-26":2,"table-5":2,"table-9":2,"lamp-27":2,"sofa-21":2,"sofa-22":2,"table-1":2,"desk-7":3,"shelf-13":3,"shelf-14":3,"shelf-7":2,"shelf-8":2,"shelf-9":2,"shelf-10":2,"shelf-11":2,"shelf-12":2,"rug-2":3,"ceil-4":2,"ceil-5":3,"ceil-7":3,"ceil-9":3,"ceil-2":2,"ceil-6":2,"ceil-8":2,"ceil-10":2,"ceil-19":2,"lamp-3":2,"lamp-5":2,"lamp-8":3,"lamp-2":2,"lamp-4":2,"lamp-6":2,"lamp-7":2,"lamp-9":2,"lamp-10":2,"lamp-18":2,"lamp-20":2,"rug-3":3,"rug-7":2,"rug-9":2,"rug-12":2,"boy-setup-21":2,"tree-2":2,"tree-3":2,"tree-4":2,"boy-setup-16":2,"wall-38":2,"ceil-3":2,"sofa-18":2,"wall-32":2,"wall-25":2,"view-14":3,"bed-6":2,"girl-shoes-27":1,"girl-shoes-28":1,"girl-shoes-29":1,"girl-shoes-30":1,"girl-shoes-31":1,"boy-shoes-2":1,"boy-shoes-3":1,"boy-shoes-4":1,"boy-shoes-5":1,"boy-shoes-6":1,"girl-hairacc-18":2,"girl-hairacc-19":2,"girl-hairacc-20":2,"girl-hairacc-21":2,"girl-hairacc-22":2};
+const GACHA_RARITY={"byobu-1":2,"zabuton-1":1,"zabuton-2":1,"zabuton-3":1,"zabuton-4":1,"zabuton-5":1,"boy-ear-1":2,"boy-ear-2":2,"boy-ear-3":2,"boy-ear-4":2,"boy-ear-5":2,"girl-setup-29":3,"girl-setup-30":3,"girl-setup-31":3,"girl-setup-32":3,"girl-setup-33":3,"boy-setup-30":3,"boy-setup-31":3,"boy-setup-32":3,"boy-setup-33":3,"boy-setup-34":3,"girl-shoes-22":2,"girl-shoes-23":2,"girl-shoes-24":2,"girl-shoes-25":2,"girl-shoes-26":2,"view-23":3,"view-22":3,"wall-22":2,"boy-setup-40":3,"boy-setup-41":3,"boy-setup-42":3,"girl-setup-39":3,"girl-setup-40":3,"girl-setup-41":3,"boy-setup-39":3,"boy-setup-35":3,"boy-setup-38":3,"boy-setup-36":3,"boy-setup-37":3,"girl-setup-34":3,"girl-setup-36":3,"girl-setup-38":3,"girl-setup-35":3,"girl-setup-37":3,"set-18":3,"set-19":3,"view-18":2,"ceil-21":1,"lamp-21":1,"view-19":2,"view-20":3,"view-21":3,"girl-setup-3":3,"boy-setup-3":3,"boy-setup-15":2,"girl-setup-14":2,"girl-setup-19":2,"girl-setup-21":2,"girl-setup-10":2,"girl-setup-12":3,"girl-setup-13":2,"girl-setup-20":2,"boy-setup-20":2,"boy-setup-24":2,"boy-setup-25":2,"boy-setup-14":2,"boy-setup-26":3,"boy-setup-27":2,"boy-setup-29":2,"wall-7":3,"wall-13":3,"wall-16":3,"wall-23":3,"wall-29":3,"wall-34":2,"wall-4":2,"wall-6":2,"wall-11":2,"wall-14":2,"wall-15":2,"wall-18":2,"wall-24":2,"wall-30":2,"wall-31":2,"wall-36":2,"wall-39":2,"wall-40":2,"wall-44":2,"floor-7":3,"floor-8":3,"floor-27":3,"floor-31":3,"floor-32":3,"floor-42":1,"floor-45":3,"floor-53":1,"floor-9":2,"floor-12":2,"floor-15":2,"floor-16":2,"floor-21":2,"floor-29":2,"floor-30":2,"floor-37":2,"floor-40":2,"floor-41":2,"floor-44":2,"floor-48":2,"floor-50":2,"floor-51":2,"floor-52":2,"view-12":3,"view-13":3,"view-15":3,"view-7":2,"view-9":2,"view-10":2,"view-11":2,"set-2":3,"set-3":3,"set-4":3,"set-5":3,"set-6":3,"set-7":3,"set-8":2,"set-9":2,"set-10":2,"set-11":2,"set-12":3,"set-13":2,"set-14":2,"set-15":2,"set-16":2,"set-17":3,"wall-47":2,"floor-58":2,"floor-63":2,"window-16":3,"window-19":3,"window-20":3,"window-12":2,"window-13":2,"window-14":2,"window-15":2,"window-17":2,"window-18":2,"window-21":2,"bed-2":3,"bed-3":3,"bed-4":3,"bed-5":3,"bed-8":2,"bed-9":2,"bed-10":2,"bed-11":2,"bed-12":2,"sofa-2":3,"sofa-7":3,"sofa-9":3,"sofa-15":2,"sofa-16":2,"sofa-17":2,"sofa-19":2,"sofa-20":2,"sofa-23":2,"table-2":2,"table-6":2,"lamp-24":2,"sofa-24":2,"table-3":2,"table-7":2,"lamp-25":2,"sofa-25":2,"table-4":2,"table-8":2,"lamp-26":2,"sofa-26":2,"table-5":2,"table-9":2,"lamp-27":2,"sofa-21":2,"sofa-22":2,"table-1":2,"desk-7":3,"shelf-13":3,"shelf-14":3,"shelf-7":2,"shelf-8":2,"shelf-9":2,"shelf-10":2,"shelf-11":2,"shelf-12":2,"rug-2":3,"ceil-4":2,"ceil-5":3,"ceil-7":3,"ceil-9":3,"ceil-2":2,"ceil-6":2,"ceil-8":2,"ceil-10":2,"ceil-19":2,"lamp-3":2,"lamp-5":2,"lamp-8":3,"lamp-2":2,"lamp-4":2,"lamp-6":2,"lamp-7":2,"lamp-9":2,"lamp-10":2,"lamp-18":2,"lamp-20":2,"rug-3":3,"rug-7":2,"rug-9":2,"rug-12":2,"boy-setup-21":2,"tree-2":2,"tree-3":2,"tree-4":2,"boy-setup-16":2,"wall-38":2,"ceil-3":2,"sofa-18":2,"wall-32":2,"wall-25":2,"view-14":3,"bed-6":2,"girl-shoes-27":1,"girl-shoes-28":1,"girl-shoes-29":1,"girl-shoes-30":1,"girl-shoes-31":1,"boy-shoes-2":1,"boy-shoes-3":1,"boy-shoes-4":1,"boy-shoes-5":1,"boy-shoes-6":1,"girl-hairacc-18":2,"girl-hairacc-19":2,"girl-hairacc-20":2,"girl-hairacc-21":2,"girl-hairacc-22":2};
 const RARITY_RATES={clothes:{3:2,2:4,1:14},furniture:{3:2,2:4,1:14}};   // ★3 10%・★2 20%・★1 70%
 const rarityRate=()=>RARITY_RATES[shopKind]||RARITY_RATES.clothes;
 const RARITY_NAME={1:'普通',2:'レア',3:'超レア'};
@@ -4572,7 +4582,7 @@ function ownsClothes(kind,folder,v){return !v||(FREE_CLOTHES[folder][kind]||[]).
 // a window won once can go on the left, right or centre
 const WINDOW_SLOTS=['window','window2','window3'];
 function ownsFurniture(slot,i){
-  if(i<=(slot==='wall'||slot==='floor'?3:slot==='tree'||slot==='xdeco'||slot==='kotatsu'||slot==='table'||slot==='petbed'?0:1)) return true;
+  if(i<=(slot==='wall'||slot==='floor'?3:slot==='tree'||slot==='xdeco'||slot==='kotatsu'||slot==='zabuton'||slot==='byobu'||slot==='table'||slot==='petbed'?0:1)) return true;
   const slots=WINDOW_SLOTS.includes(slot)?WINDOW_SLOTS:[slot];
   return slots.some(sl=>player.owned.furniture.includes(`${sl}-${i}`));
 }
@@ -4585,7 +4595,7 @@ function itemRank(free,ownedList,key,v){
   return k>=0?1000+k:100000+v;
 }
 window.nyanItemRank=(kind,folder,v)=>itemRank(!v||FREE_CLOTHES[folder][kind].includes(v),player.owned.clothes,`${folder}-${kind}-${v}`,v);
-const furnitureRank=(slot,i)=>itemRank(i<=(slot==='wall'||slot==='floor'?3:slot==='tree'||slot==='xdeco'||slot==='kotatsu'||slot==='table'||slot==='petbed'?0:1),player.owned.furniture,(WINDOW_SLOTS.includes(slot)?WINDOW_SLOTS.map(sl=>`${sl}-${i}`).find(k=>player.owned.furniture.includes(k)):null)||`${slot}-${i}`,i);
+const furnitureRank=(slot,i)=>itemRank(i<=(slot==='wall'||slot==='floor'?3:slot==='tree'||slot==='xdeco'||slot==='kotatsu'||slot==='zabuton'||slot==='byobu'||slot==='table'||slot==='petbed'?0:1),player.owned.furniture,(WINDOW_SLOTS.includes(slot)?WINDOW_SLOTS.map(sl=>`${sl}-${i}`).find(k=>player.owned.furniture.includes(k)):null)||`${slot}-${i}`,i);
 // keep whatever is already worn or placed
 (()=>{const look=ownerAvatar.look(), f=look.gender?'boy':'girl';
   for(const k of ['setup','top','bottom','outer','shoes']) if(look[k]&&!ownsClothes(k,f,look[k])) player.owned.clothes.push(`${f}-${k}-${look[k]}`);
@@ -4635,7 +4645,7 @@ const GACHA_THEMES=[
      'girl-shoes-27','girl-shoes-28','girl-shoes-29','girl-shoes-30','girl-shoes-31','boy-shoes-2','boy-shoes-3','boy-shoes-4','boy-shoes-5','boy-shoes-6',
      'girl-hairacc-18','girl-hairacc-19','girl-hairacc-20','girl-hairacc-21','girl-hairacc-22',
      'boy-ear-1','boy-ear-2','boy-ear-3','boy-ear-4','boy-ear-5'],  // owner 12/20: 晴れ着・羽織袴 ★3、かんざし・片耳ピアス ★2、草履 ★1
-   furniture:['set-18','set-19','view-18','view-19','ceil-21','kotatsu-1','kotatsu-2','xdeco-4','xdeco-5','lamp-21']},
+   furniture:['set-18','set-19','view-18','view-19','ceil-21','kotatsu-1','kotatsu-2','xdeco-4','xdeco-5','lamp-21','byobu-1','zabuton-1','zabuton-2','zabuton-3','zabuton-4','zabuton-5']},
   {id:'snow',title:'雪のおとぎ話',tile:{clothes:'ui/banner/tile-snow-clothes.webp',furniture:'ui/banner/tile-snow-furniture.webp'},start:'2026-12-01',end:'2027-01-14',again:[],
    pal:{b1:'#a9dcfb',b2:'#e8f6ff',b3:'#c4d9ff',t1:'#7fb8f0',t2:'#3f74c4',rib:'#7fd0c0',star:'#ffffff'},pet:'cat:shiro',
    look:{gender:0,front:19,back:15,setup:19,eyes:3,brow:14,mouth:2,hairacc:7,illust:false},room:{wall:39,floor:42},
@@ -4706,7 +4716,7 @@ const furnKey=key=>key.replace(/^window[23]-/,'window-');
 function isStocked(key){
   const m=/^([a-z]+\d?)-(\d+)$/.exec(key);if(!m) return false;
   const k=furnKey(key), slot=k.split('-')[0], i=+m[2];
-  if(i<=(slot==='wall'||slot==='floor'?3:slot==='tree'||slot==='xdeco'||slot==='kotatsu'||slot==='table'||slot==='petbed'?0:1)) return false;
+  if(i<=(slot==='wall'||slot==='floor'?3:slot==='tree'||slot==='xdeco'||slot==='kotatsu'||slot==='zabuton'||slot==='byobu'||slot==='table'||slot==='petbed'?0:1)) return false;
   return false;  // no とっておき any more (owner 12/20): everything not in a theme is in the shop
 }
 // take とっておき pieces back and put the room back to defaults where one was placed; own what else is placed
@@ -4825,7 +4835,7 @@ function shopPoolAll(){
   }
   const out=[];
   for(const sl of ['wall','floor']) ROOM[sl].forEach(([name],i)=>{if(i>3) out.push({key:`${sl}-${i}`,name,slot:sl,v:i,owned:ownsFurniture(sl,i),r:rarityOf(`${sl}-${i}`)});});
-  for(const [sl,d] of Object.entries(ROOM.slots)) if(sl!=='window2'&&sl!=='window3') d.items.forEach((name,i)=>{if(i>(sl==='tree'||sl==='xdeco'||sl==='kotatsu'||sl==='table'||sl==='petbed'?0:1)) out.push({key:`${sl}-${i}`,name,slot:sl,v:i,owned:ownsFurniture(sl,i),r:rarityOf(`${sl}-${i}`)});});
+  for(const [sl,d] of Object.entries(ROOM.slots)) if(sl!=='window2'&&sl!=='window3') d.items.forEach((name,i)=>{if(i>(sl==='tree'||sl==='xdeco'||sl==='kotatsu'||sl==='zabuton'||sl==='byobu'||sl==='table'||sl==='petbed'?0:1)) out.push({key:`${sl}-${i}`,name,slot:sl,v:i,owned:ownsFurniture(sl,i),r:rarityOf(`${sl}-${i}`)});});
   return out;
 }
 // ガチャのかくりつ (提供割合): the same numbers drawGacha uses — レア度 first, then every item of that レア度 equally
@@ -4941,7 +4951,7 @@ function renderShop(){
 }
 let shopFromHub=false, tryKey=null, shopCat='all', shopShoeG=null, tryLooks={};
 // category row over the lineup (like the owner's sample): ALL + 女の子/男の子, or ALL + furniture kinds
-const SHOP_IC={ceil:'lamp',lamp:'lamp',tree:'xmas',xdeco:'xmas',kotatsu:'xmas',set:'set',wall:'wall',floor:'floor',view:'view',window:'window',bed:'bed',sofa:'chair',table:'chair',petbed:'chair',desk:'storage',shelf:'storage',chest:'storage',rug:'rug'};
+const SHOP_IC={ceil:'lamp',lamp:'lamp',tree:'xmas',xdeco:'xmas',kotatsu:'xmas',zabuton:'xmas',byobu:'xmas',set:'set',wall:'wall',floor:'floor',view:'view',window:'window',bed:'bed',sofa:'chair',table:'chair',petbed:'chair',desk:'storage',shelf:'storage',chest:'storage',rug:'rug'};
 const SHOP_CAT_NAME={lamp:'照明',xmas:'季節',storage:'収納家具',chair:'ソファ'};
 const catOf=x=>x.kind==='shoes'?'shoes':x.folder?x.folder:(SHOP_IC[x.slot]||x.slot);
 function shopCats(pool){
