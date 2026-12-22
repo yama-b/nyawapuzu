@@ -42,12 +42,18 @@
   const shopChokers={girl:chokers,boy:chokers.slice(3,5)};
   for(const f of ['girl','boy']) parts[f].acc.push(...shopChokers[f]);
   const dyeItems={};
-  for(const [f,k,v,name] of [['girl','setup',42,'ハートリボンのドレス'],['boy','setup',43,'ハートリボンの王子服'],['girl','shoes',33,'ハートリボンの靴'],['boy','shoes',7,'王子のハート靴']]){
+  for(const [f,k,v,name,palette] of [['girl','setup',43,'いちごショコラドレス',[['赤×茶','#b63b48'],['ピンク','#f5acc4'],['緑','#88d9bd']]],['boy','setup',44,'ショコラの王子服',[['赤×茶','#a83240'],['紫','#c8aeef'],['緑','#9edccd']]],['girl','setup',42,'ハートリボンのドレス'],['boy','setup',43,'ハートリボンの王子服'],['girl','shoes',33,'ハートリボンの靴'],['boy','shoes',7,'王子のハート靴']]){
     parts[f][k][v-1]=name;
-    dyeItems[f+'-'+k+'-'+v]={f,k,v,name};
+    dyeItems[f+'-'+k+'-'+v]={f,k,v,name,palette};
   }
   const dyeIndex=n=>Number.isInteger(n)&&n>=1&&n<=9?n:1;
-  const dyeFile=(f,k,v,n)=>dyeItems[f+'-'+k+'-'+v]?'dye-'+k+'-'+dyeIndex(n)+'.webp':'';
+  const dyeFile=(f,k,v,n)=>{
+    const item=dyeItems[f+'-'+k+'-'+v];
+    if(!item)return '';
+    const i=dyeIndex(n);
+    if(item.palette)return 'valentine-'+(i<=item.palette.length?i:1)+'.webp';
+    return 'dye-'+k+'-'+i+'.webp';
+  };
   // Styles hidden from a list (kept by number so saved looks stay stable).
   // owner 12/20 「チョーカー 一旦全部消して」: acc 1-3 hidden for girl + boy (saved looks fall back to なし), ネックレス tab kept, empty (owner 「中身を全部消して…カテゴリーは残して」)
   const hidden = {boy:{front:[8,17,18],back:[17,18],setup:[1,2,4,5,6,8,9,13],top:[],bottom:[],outer:[],eyes:[1,2,3,4,5,6,7,8,9,10],brow:[],mouth:[],shoes:[],hairacc:[],hat:[],acc:[1,2,3],ear:[],glasses:[]}, girl:{front:[21,27],back:[25,27],setup:[1,2,4,5,6,8],top:[],bottom:[],outer:[],eyes:[1,2,3,4,5,6,7,8,9,10],brow:[],mouth:[],shoes:[17,20],hairacc:[],hat:[],acc:[1,2,3],ear:[1,2,3],glasses:[]}};
@@ -1345,7 +1351,7 @@
         const dyeable=dyeItems[folder()+'-'+kind+'-'+value];
         if(dyeable) button.append(window.dyeMark());
         const locked=kind&&value&&value!==current&&window.nyanLocked?.(kind,folder(),value);
-        if(locked){button.disabled=true;button.classList.add('locked');const tag=document.createElement('small');tag.className='lock-tag';tag.textContent=dyeable||kind==='acc'?'🔒 ショップ':kind==='hat'?'🔒 ガチャのおまけ':kind==='shoes'?(window.nyanShoeLimited?.(folder(),value)?'🔒 服のおまけ':'🔒 ショップ'):'🔒 服ガチャ';button.append(tag);}
+        if(locked){button.disabled=true;button.classList.add('locked');const tag=document.createElement('small');tag.className='lock-tag';tag.textContent=dyeable?.palette?'🔒 服ガチャ':dyeable||kind==='acc'?'🔒 ショップ':kind==='hat'?'🔒 ガチャのおまけ':kind==='shoes'?(window.nyanShoeLimited?.(folder(),value)?'🔒 服のおまけ':'🔒 ショップ'):'🔒 服ガチャ';button.append(tag);}
         const freshKey=folder()+'-'+active+'-'+value;
         const fresh=!locked&&value&&window.nyanNewClothes?.().includes(freshKey);
         if(fresh)showFresh(button,true);
