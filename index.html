@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="02bfe88">
+<meta name="nyawa-build" content="b52eba1">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -2681,7 +2681,7 @@ window.nyanAsk=(onYes,text='保存されていませんが大丈夫ですか？'
   if(!d.open) d.showModal();
 };
 </script>
-<script src="owner-avatar.js?v=552"></script>
+<script src="owner-avatar.js?v=553"></script>
 <script>
 const cats = [
   {name:'茶トラ', tile:'#ffaca3', fur:'#ffc894', ink:'#b76741', ear:'#ffe3bd'},
@@ -4899,7 +4899,7 @@ function openDye(key,look,apply){
     if(!view.firstChild) view.append(cv);
     draw(0);
     [...grid.children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i+1===n)));
-    msg.textContent=apply?'所持 '+d.count+' / 10枚 ・ 連続ログイン '+d.streak+'日':palette?'試着は無料です。ガチャで手に入る色は赤×茶です。':'試着は無料です。購入時の色は白です。';
+    msg.textContent=apply?'所持 '+d.count+' / 10枚 ・ 連続ログイン '+d.streak+'日':palette?'試着は無料です。ガチャで手に入る色は'+names[0]+'です。':'試着は無料です。購入時の色は白です。';
     if(covered) msg.textContent+=' 靴付きの服のため、見本の服で表示中です。';
     ok.textContent=!apply?'この色を試着':n===current?'今の色です':!d.count?'チケットが足りません':'染色する（1枚）';
   }

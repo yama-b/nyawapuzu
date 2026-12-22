@@ -42,7 +42,7 @@
   const shopChokers={girl:chokers,boy:chokers.slice(3,5)};
   for(const f of ['girl','boy']) parts[f].acc.push(...shopChokers[f]);
   const dyeItems={};
-  for(const [f,k,v,name,palette] of [['girl','setup',43,'いちごショコラドレス',[['赤×茶','#b63b48'],['ピンク','#f5acc4'],['緑','#88d9bd']]],['boy','setup',44,'ショコラの王子服',[['赤×茶','#a83240'],['紫','#c8aeef'],['緑','#9edccd']]],['girl','setup',42,'ハートリボンのドレス'],['boy','setup',43,'ハートリボンの王子服'],['girl','shoes',33,'ハートリボンの靴'],['boy','shoes',7,'王子のハート靴']]){
+  for(const [f,k,v,name,palette] of [['girl','setup',43,'いちごショコラドレス',[['赤×茶','#b63b48'],['ピンク','#f39aba'],['緑','#8cd8bf'],['水色','#9ecff5'],['紫','#bf95e3'],['黄色','#efdb83'],['白','#f8f1fa']]],['boy','setup',44,'ショコラの王子服',[['赤×茶','#a83240'],['紫','#b59bdd'],['緑','#9ad4bd'],['ピンク','#e8a6be'],['水色','#98bede'],['黄色','#e6d490'],['白','#f6f0f6']]],['girl','setup',42,'ハートリボンのドレス'],['boy','setup',43,'ハートリボンの王子服'],['girl','shoes',33,'ハートリボンの靴'],['boy','shoes',7,'王子のハート靴']]){
     parts[f][k][v-1]=name;
     dyeItems[f+'-'+k+'-'+v]={f,k,v,name,palette};
   }
@@ -51,7 +51,7 @@
     const item=dyeItems[f+'-'+k+'-'+v];
     if(!item)return '';
     const i=dyeIndex(n);
-    if(item.palette)return 'valentine-'+(i<=item.palette.length?i:1)+'.webp';
+    if(item.palette)return 'valentine-'+(i<=item.palette.length?i:1)+'.webp?v=3';
     return 'dye-'+k+'-'+i+'.webp';
   };
   // Styles hidden from a list (kept by number so saved looks stay stable).
