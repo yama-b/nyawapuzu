@@ -42,7 +42,8 @@
   const shopChokers={girl:chokers,boy:chokers.slice(3,5)};
   for(const f of ['girl','boy']) parts[f].acc.push(...shopChokers[f]);
   const dyeItems={};
-  for(const [f,k,v,name,palette] of [['girl','setup',43,'いちごショコラドレス',[['赤×茶','#b63b48'],['ピンク','#f39aba'],['緑','#8cd8bf'],['水色','#9ecff5'],['紫','#bf95e3'],['黄色','#efdb83'],['白','#f8f1fa']]],['boy','setup',44,'ショコラの王子服',[['赤×茶','#a83240'],['紫','#b59bdd'],['緑','#9ad4bd'],['ピンク','#e8a6be'],['水色','#98bede'],['黄色','#e6d490'],['白','#f6f0f6']]],['girl','setup',42,'ハートリボンのドレス'],['boy','setup',43,'ハートリボンの王子服'],['girl','shoes',33,'ハートリボンの靴'],['boy','shoes',7,'王子のハート靴']]){
+  const valentineGirl=[['赤×茶','#b63b48'],['ピンク','#f39aba'],['緑','#8cd8bf'],['水色','#9ecff5'],['紫','#bf95e3'],['黄色','#efdb83'],['白','#f8f1fa']];
+  for(const [f,k,v,name,palette] of [['girl','setup',43,'いちごショコラドレス',valentineGirl],['girl','hairacc',24,'いちごハートリボン',valentineGirl],['girl','shoes',34,'いちごリボンシューズ',valentineGirl],['boy','setup',44,'ショコラの王子服',[['赤×茶','#a83240'],['紫','#b59bdd'],['緑','#9ad4bd'],['ピンク','#e8a6be'],['水色','#98bede'],['黄色','#e6d490'],['白','#f6f0f6']]],['girl','setup',42,'ハートリボンのドレス'],['boy','setup',43,'ハートリボンの王子服'],['girl','shoes',33,'ハートリボンの靴'],['boy','shoes',7,'王子のハート靴']]){
     parts[f][k][v-1]=name;
     dyeItems[f+'-'+k+'-'+v]={f,k,v,name,palette};
   }
@@ -51,7 +52,7 @@
     const item=dyeItems[f+'-'+k+'-'+v];
     if(!item)return '';
     const i=dyeIndex(n);
-    if(item.palette)return 'valentine-'+(i<=item.palette.length?i:1)+'.webp?v=3';
+    if(item.palette)return 'valentine-'+(k==='setup'?'':k+'-')+(i<=item.palette.length?i:1)+'.webp?v=3';
     return 'dye-'+k+'-'+i+'.webp';
   };
   // Styles hidden from a list (kept by number so saved looks stay stable).
@@ -156,7 +157,7 @@
       tipRange:Number.isFinite(look?.tipRange)?clamp(look.tipRange,5,100):blankColors.tipRange,
       frontTipRange:Number.isFinite(look?.frontTipRange)?clamp(look.frontTipRange,0,100):0,
       skinColor:hex(look?.skinColor??''),
-      setupDye:dyeIndex(look?.setupDye),shoesDye:dyeIndex(look?.shoesDye),
+      hairaccDye:dyeIndex(look?.hairaccDye),setupDye:dyeIndex(look?.setupDye),shoesDye:dyeIndex(look?.shoesDye),
       setupColor:hex(look?.setupColor??''), shoesColor:hex(look?.shoesColor??''),
       eyeThrough:Number.isFinite(look?.eyeThrough)?clamp(look.eyeThrough,0,100):blankColors.eyeThrough,
       browThrough:Number.isFinite(look?.browThrough)?clamp(look.browThrough,0,100):0,
@@ -610,7 +611,7 @@
     const swimHair=swim?image(dir+'swim-hair.webp'):null;
     const glassArt=look.glasses?image(dir+`glasses-${pad(look.glasses)}.webp?g2`):null;
     const makeArts=[['shadow',1],['cheek',1],['nose',0]].filter(([k])=>look[k]).map(([k,m])=>k==='shadow'&&!blink&&closedEyes?[[...CLOSED_TINT[look[k]-1],false],3,eyeArt]:k==='shadow'&&!blink?[image(dir+`shadow-${pad(look[k])}.webp?m1`),4,eyeArt]:k==='shadow'&&closedEyes?[image(dir+`cshadow-${pad(look[k])}.webp?m1`),2,blink?blinkOff:CLOSED_SH[folder][look.eyes]]:[image(dir+(k==='cheek'&&look[k]===5?'nose-02':`${k}-${pad(look[k])}`)+'.webp?m1'),m,null,k==='nose'?look.noseA/100:k==='cheek'?look.cheekA/100:1]);  // ほっぺ照 (チーク 5) uses the old 鼻光2 art
-    const extras=['acc','ear','hairacc','hat'].filter(k=>look[k]).map(k=>[k,image(dir+`${k}-${pad(look[k])}.webp${k==='hat'?'?h117':k==='hairacc'?'?a4':'?a2'}`)]);
+    const extras=['acc','ear','hairacc','hat'].filter(k=>look[k]).map(k=>[k,image(dir+(dyeFile(folder,k,look[k],look[k+'Dye'])||`${k}-${pad(look[k])}.webp${k==='hat'?'?h117':k==='hairacc'?'?a4':'?a2'}`))]);
     const front=look.front?image(dir+`hair-${pad(naturalHair[folder].front[look.front]||look.front)}.webp${folder==="boy"?"?h117":"?gf14"}`):null;
     const back=look.back&&!swim?image(dir+`back-${pad(naturalHair[folder].back[look.back]||look.back)}.webp${folder==="boy"?"?h117":"?b43"}`):null;
     let setup=look.setup?image(dir+(dyeFile(folder,'setup',look.setup,look.setupDye)||`setup-${pad(look.setup)}.webp${folder==="boy"?"?s21":"?s6"}`)):null;
@@ -1126,7 +1127,7 @@
       t.getContext('2d').drawImage(im,cx-lw/2,cy-lh/2,lw,lh);art={t,box:[cx-lw/2,cy-lh/2,lw,lh]};rememberThumb(partCache,key,art);
     }
     if(!art){
-      const im=image(`parts/${folder}/${kind}-${pad(v)}.webp${kind==='hat'?'?h117':kind==='hairacc'?'?a4':'?a2'}`);
+      const im=image('parts/'+folder+'/'+(dyeFile(folder,kind,v,1)||`${kind}-${pad(v)}.webp${kind==='hat'?'?h117':kind==='hairacc'?'?a4':'?a2'}`));
       if(!im) return false;
       const [W,H]=kind==='hat'?[960,1140]:[800,1020];
       const t=document.createElement('canvas');t.width=W;t.height=H;const g=t.getContext('2d');g.drawImage(im,0,0,W,H);
@@ -1259,7 +1260,7 @@
     }
     function syncDyes(l){
       if(!l) return;
-      for(const k of ['setup','shoes']){
+      for(const k of ['setup','shoes','hairacc']){
         const id=(l.gender?'boy':'girl')+'-'+k+'-'+l[k];
         if(dyeItems[id]) l[k+'Dye']=window.nyanDyeColor(id);
       }
