@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="2198b9b">
+<meta name="nyawa-build" content="b1c70ee">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -1826,6 +1826,10 @@ html body #arrow-pz #ac-close:active{filter:drop-shadow(1px 1px 2px #6a96bd70);t
 #room-options .room-option.is-none svg{transform:scale(.6)}
 #owner-editor .none-mark{font-size:26px!important}
 #owner-editor .wardrobe-option .none-pic.none-sym{font-size:28px!important}
+/* item names under the tiles removed (owner 12/23 「クッションの出窓とかアーチ窓とか、この文字も消して…四角に近づく」, 「アバターの方も同じように」); names stay in title/aria-label and the 所持品一覧 */
+#room-options .room-option>span{display:none!important}
+#room-options .room-option{padding:4px!important;gap:0!important}
+#owner-editor .wardrobe-option:not(.plain)>span:not(.none-mark):not(.none-pic){display:none!important}
 </style>
 </head>
 <body data-screen="home">
@@ -2730,7 +2734,7 @@ window.nyanAsk=(onYes,text='保存されていませんが大丈夫ですか？'
   if(!d.open) d.showModal();
 };
 </script>
-<script src="owner-avatar.js?v=559"></script>
+<script src="owner-avatar.js?v=560"></script>
 <script>
 const cats = [
   {name:'茶トラ', tile:'#ffaca3', fur:'#ffc894', ink:'#b76741', ear:'#ffe3bd'},
@@ -4571,10 +4575,10 @@ function renderRoomEditor(){
   get('room-options').replaceChildren(...(roomTab==='spot'?spotPanel():[]),...choices.map(([name,i])=>{
     const b=document.createElement('button');b.type='button';b.className='room-option';b.setAttribute('aria-pressed',String(roomDraft[roomTab]===i&&!(roomTab==='wall'&&roomDraft.set)));
     const pic=document.createElement('div');pic.className='room-option-pic';
-    const art=roomItemSvg(roomTab,i);
+    const art=roomTab==='wall'&&i===-1?'':roomItemSvg(roomTab,i);  // wall なし (-1) has no thumb: showed as a broken 「?」 picture (owner 12/23)
     // なし: just a ⊘ mark, no words
     pic.innerHTML=art||'<svg class="none-mark" viewBox="0 0 48 48" fill="none" stroke="#9aa6b2" stroke-width="3.6" stroke-linecap="round"><circle cx="24" cy="24" r="17"/><path d="M12 36 36 12"/></svg>';
-    if(art) {const t=document.createElement('span');t.textContent=name;b.append(pic,t);}else{b.classList.add('is-none');b.setAttribute('aria-label','なし');b.append(pic);}
+    if(art) {const t=document.createElement('span');t.textContent=name;b.title=name;b.setAttribute('aria-label',name);b.append(pic,t);}else{b.classList.add('is-none');b.setAttribute('aria-label','なし');b.append(pic);}
     // not owned yet: it can still be tried in the room, but not saved
     if(!ownsFurniture(roomTab,i)){b.classList.add('locked');const tag=document.createElement('small');tag.className='lock-tag';tag.innerHTML=IC('lock')+(i===roomDraft[roomTab]?'試し置き中':'試し置きできるよ');b.append(tag);}
     if(roomTab==='zabuton'&&i){

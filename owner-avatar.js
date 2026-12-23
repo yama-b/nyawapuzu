@@ -1371,7 +1371,7 @@
         button.type='button';button.className='wardrobe-option';
         button.setAttribute('aria-pressed',String(value===current&&(!dyeItems[folder()+'-'+kind+'-'+value]||look()[kind+'Dye']===dye)));
         canvas.width=240;canvas.height=active==='setup'?320:240;canvas.setAttribute('aria-hidden','true');
-        label.textContent=name;
+        label.textContent=name;button.title=name;button.setAttribute('aria-label',name);
         // the なし tile shows the category name instead of a picture
         // accessories (owner's sample): the item alone, no name; なし is a ⊘ mark
         const plain=PLAIN_KINDS.includes(active);
