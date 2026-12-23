@@ -53,7 +53,7 @@
     const item=dyeItems[f+'-'+k+'-'+v];
     if(!item)return '';
     const i=dyeIndex(n);
-    if(f==='girl'&&k==='hat'&&v===12)return 'valentine-hat-'+(i<=7?i:1)+'.webp?v=5';
+    if(f==='girl'&&k==='hat'&&v===12)return 'hd-valentine-hat-'+(i<=7?i:1)+'.webp';
     if(item.palette)return 'valentine-'+(k==='setup'?'':k+'-')+(i<=item.palette.length?i:1)+'.webp?v=4';
     return 'dye-'+k+'-'+i+'.webp';
   };
@@ -195,9 +195,21 @@
   }
   function image(src){
     const key=src.split('?')[0];
-    if(ATLAS[key]) return fromAtlas(key,ATLAS[key]);
+    // Cropped HD sprites retain the old coordinates, including the rotation pivot.
+    let region;
+    if(/^parts\/girl\/hairacc-(01|02|03|05|07|09|10|14|15|16|17)\.webp$/.test(key)){
+      const a=ATLAS[key];
+      region=[a[5],a[6],a[3],a[4]];
+      src=key.replace('hairacc-','hd-hairacc-');
+    }else if(key.startsWith('parts/girl/hd-valentine-hat-'))region=[200,98,560,298];
+    else if(ATLAS[key]) return fromAtlas(key,ATLAS[key]);
+    if(/^parts\/(girl|boy)\/setup-/.test(key))src=key+'?detail1';
     if(!images.has(src)){
       const img=new Image();
+      if(region){
+        img.region=region;
+        if(ATLAS[key])img.box=region;
+      }
       img.onload=()=>onImage();
       img.src=src;images.set(src,img);
     }
@@ -1012,11 +1024,12 @@
       const [ox,oy,fw,fh]=kind==='hat'?[-80,-120,960,1140]:[0,0,800,1020];
       const b=im.box||[0,0,fw,fh], cx=ox+b[0]+b[2]/2, cy=oy+b[1]+b[3]/2;
       const [tx,ty,s,rot=0]=(look[kind+'Pos']||{})[look[kind]]||[0,0,1,0];
-      const lx=cx+(ox-cx)*s+tx, ly=cy+(oy-cy)*s+ty;
-      if(!rot){c.drawImage(im,dx+(lx-x)*k,dy+(ly-y)*k,fw*s*k,fh*s*k);continue;}
+      const [rx,ry,rw,rh]=im.region||[0,0,fw,fh];
+      const lx=cx+(ox+rx-cx)*s+tx, ly=cy+(oy+ry-cy)*s+ty;
+      if(!rot){c.drawImage(im,dx+(lx-x)*k,dy+(ly-y)*k,rw*s*k,rh*s*k);continue;}
       // turned around the item's own centre
       c.save();c.translate(dx+(cx+tx-x)*k,dy+(cy+ty-y)*k);c.rotate(rot*Math.PI/180);
-      c.drawImage(im,(lx-cx-tx)*k,(ly-cy-ty)*k,fw*s*k,fh*s*k);c.restore();
+      c.drawImage(im,(lx-cx-tx)*k,(ly-cy-ty)*k,rw*s*k,rh*s*k);c.restore();
     }
     // 髪から目を見せる also shows the eyes through hats / hair accessories (owner 12/12, the headdress side locks)
     if(art.eyeTop&&(art.hat||art.hairacc)) c.drawImage(art.eyeTop,sx0*scale,sy0*scale,(sx1-sx0)*scale,(sy1-sy0)*scale,dx+(sx0-x)*k,dy+(sy0-y)*k,(sx1-sx0)*k,(sy1-sy0)*k);
@@ -1051,6 +1064,7 @@
     const hd=hdAccessory(canvas,gender,kind,v);if(hd!==null)return hd;
     const folder=gender?'boy':'girl', dir=`parts/${folder}/`;
     // hat: a hat number, or 'hairacc-N' for a bonus hair ornament (drawn above the clothes the same way)
+    if(!gender&&!hat&&kind==='hat'&&v===12)return paintPart(canvas,gender,kind,v,dye);
     const hk=typeof hat==='string'?hat.split('-')[0]:'hat', hn=typeof hat==='string'?+hat.split('-')[1]:hat;
     const key=[folder,kind,v,hat||0,dye].join('-');
     let art=itemCache.get(key);
@@ -1131,6 +1145,13 @@
     if(!art){
       const im=image('parts/'+folder+'/'+(dyeFile(folder,kind,v,dye)||`${kind}-${pad(v)}.webp${kind==='hat'?'?h117':kind==='hairacc'?'?a4':'?a2'}`));
       if(!im) return false;
+      if(im.region){
+        const ctx=canvas.getContext('2d'),r=.86*Math.min(canvas.width/im.width,canvas.height/im.height);
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+        ctx.imageSmoothingQuality='high';
+        ctx.drawImage(im,(canvas.width-im.width*r)/2,(canvas.height-im.height*r)/2,im.width*r,im.height*r);
+        return true;
+      }
       const [W,H]=kind==='hat'?[960,1140]:[800,1020];
       const t=document.createElement('canvas');t.width=W;t.height=H;const g=t.getContext('2d');g.drawImage(im,0,0,W,H);
       const d=g.getImageData(0,0,W,H).data;let x0=W,y0=H,x1=0,y1=0;
@@ -1337,7 +1358,7 @@
       const groups=new Map();
       for(const item of items){
         const id=folder()+'-'+(kind||active)+'-'+item.value;
-        const theme=(kind||active==='ear')&&window.nyanClothTheme(item.name);
+        const theme=item.value&&window.nyanClothTheme(item.name,active);
         const group=theme||id;
         const key=(kind&&item.value&&window.nyanLocked(kind,folder(),item.value)?'locked:':'')+group;
         if(!groups.has(key))groups.set(key,[]);
@@ -1345,7 +1366,7 @@
         const colors=dyer&&!window.nyanLocked(kind,folder(),item.value)?window.nyanDyeColors(id):[1];
         for(const dye of colors)groups.get(key).push({...item,dye,name:item.name+(dyer?' '+(dyer.palette?.[dye-1]?.[0]||window.nyanDyeName(dye)):'')});
       }
-      for(const {name,value,sample,dye} of [...groups.values()].flat()){
+      for(const {name,value,sample,dye} of [...groups.entries()].sort(([a],[b])=>Number(a.startsWith('locked:'))-Number(b.startsWith('locked:'))).flatMap(([,rows])=>rows)){
         const button=document.createElement('button'), canvas=document.createElement('canvas'), label=document.createElement('span');
         button.type='button';button.className='wardrobe-option';
         button.setAttribute('aria-pressed',String(value===current&&(!dyeItems[folder()+'-'+kind+'-'+value]||look()[kind+'Dye']===dye)));
