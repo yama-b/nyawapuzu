@@ -199,6 +199,9 @@
 - Chromium で店頭24点を確認。購入確認・残高不足・支払額もテスト用残高で確認。
 - 男子の正月髪飾りは追加なし。バレンタイン衣装と靴は保留。artifact needs a republish.
 
+## 2026-12-23 Claude — finished the Codex requests that hit Codex's limit
+- Smaller shop buttons, category icons without circles, see-through smaller なし, no names under 模様替え/着せ替え tiles, wall なし 「?」 fix, 所持品一覧 (ウェア/家具). All on main (site auto-published). Details at the bottom of CLAUDE.md. owner-avatar.js?v=560. The claude.ai artifact was NOT republished (Codex work since v1240 isn't in it either).
+
 ## 2026-12-20 (late) Claude — handing over to Codex
 - Done + on main (site auto-published): ピアス 右/左/両方 (look.earSide), boy さくら房ピアス ear-01..05 in 晴れ着のお正月 ★1, girl ear-04..08 in the shop (500), old girl ear 1-3 hidden, shop ★1 = 500, girl 晴れ着 V collar (tools/girl_kimono_vneck.py), try-on zoom fills the frame. Details: bottom of CLAUDE.md.
 - Open / next: Valentine clothes (when the owner sends them) → cut shoes off + back cut (rule in CLAUDE.md). Boy 和小物 hair art may still come from ChatGPT (would be お正月 ★1).
