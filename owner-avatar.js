@@ -53,6 +53,7 @@
     const item=dyeItems[f+'-'+k+'-'+v];
     if(!item)return '';
     const i=dyeIndex(n);
+    if(f==='girl'&&k==='hat'&&v===12)return 'valentine-hat-'+(i<=7?i:1)+'.webp?v=5';
     if(item.palette)return 'valentine-'+(k==='setup'?'':k+'-')+(i<=item.palette.length?i:1)+'.webp?v=4';
     return 'dye-'+k+'-'+i+'.webp';
   };
