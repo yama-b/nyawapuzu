@@ -1600,6 +1600,17 @@
             const c=document.createElement('canvas');c.width=240;c.height=306;c.className='save-look';art.append(c);
             const draw=(n=0)=>{if(n&&!c.isConnected)return;if(!render(c,saved,'full')&&n<10)setTimeout(()=>draw(n+1),200);};draw();
           });
+          if(saved){
+            const remove=document.createElement('button');
+            remove.type='button';remove.className='pill delete-outfit';
+            remove.textContent='削除';
+            remove.setAttribute('aria-label','コーデ'+(i+1)+'を削除');
+            remove.onclick=()=>window.nyanAsk(()=>{
+              state.avatarOutfits[i]=null;
+              save();showTab();
+            },`コーデ${i+1}の保存を削除する？ 着ている服は変わらないよ。`);
+            store.after(remove);
+          }
         });
         mount.append(box);
       }
