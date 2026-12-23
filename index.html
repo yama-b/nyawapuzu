@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="b1c70ee">
+<meta name="nyawa-build" content="9a1dc75">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -1830,6 +1830,12 @@ html body #arrow-pz #ac-close:active{filter:drop-shadow(1px 1px 2px #6a96bd70);t
 #room-options .room-option>span{display:none!important}
 #room-options .room-option{padding:4px!important;gap:0!important}
 #owner-editor .wardrobe-option:not(.plain)>span:not(.none-mark):not(.none-pic){display:none!important}
+/* 所持品一覧 (owner 12/23): one small text line under the item list; tap → names of everything owned, ウェア and 家具 apart */
+.owned-link{margin:6px 0 2px;text-align:center}.owned-link button{border:0;background:none;padding:4px 8px;font-size:11.5px;font-weight:800;color:#7f9ab3;text-decoration:underline;text-underline-offset:3px}
+#owned-list{max-width:420px}#owned-list .owned-tabs{justify-content:center;margin:4px 0 8px}
+.owned-body{max-height:min(60dvh,520px);overflow:auto;text-align:left;font-size:13px;line-height:1.55;padding:0 4px}
+.owned-body h3{font-size:12.5px;color:#d1648f;margin:10px 0 2px}.owned-body ul{margin:0;padding-left:1.2em}.owned-body .none{color:#9aa3ad;text-align:center;margin:18px 0}
+.owned-close{display:block;margin:10px auto 0}
 </style>
 </head>
 <body data-screen="home">
@@ -2028,6 +2034,7 @@ body #profile :is(#icon-options,#frame-options) .profile-option[aria-pressed=tru
   <div class="gd-card gd-first">
   <img class="guide-first" src="ui/first-steps.webp" width="900" height="442" alt="はじめての方へ　1. パズルで遊んでコインをためよう　2. コインでガチャを回して、服や家具をゲット　3. 着せ替えやお部屋を、好きなように飾ろう">
   <p class="guide-tut">初めて遊ぶときは、ホーム画面に<b>はじめての案内</b>（3ステップ）が出るよ。パズルをクリア → ガチャを回す → 着せ替えで保存、の順にやってみてね。できるとコインがもらえるよ（1回だけ）。</p>
+  <p class="guide-tut"><b>所持品一覧</b>　着せ替え・模様替えの一覧の一番下の「所持品一覧」で、持っているウェアと家具の名前を確認できるよ。</p>
   <p class="guide-tut"><b>ショップ</b>　商品を選んで「カートに入れる」をタップ。カートで商品を削除したり、合計を確認してまとめて買えるよ。一覧左上の⊘で試着や試し置きをやめられます。</p>
   <p class="guide-tut"><b>染色チケット</b>　虹色のしずくが付いた服や靴は染色できます。服ガチャの対象衣装も無料で色を試せます。入手後は着せ替えで染色できます。残り枚数はショップ左下のコインの下に表示されます。ショップで対象商品を選ぶと「買う」の右に「9色を試着」が出ます。購入時は白。9色の試着は無料です。チョーカーは着せ替えの「ネックレス」で選べます。染色対応の服や靴は着せ替えでチケットマークか「染色する」を押し、色を決定すると、1点につき1枚使います。元の色と染色した色は両方残り、所持色は何度でも無料で着替えられます。初回と連続ログイン30日ごとに2枚ずつ、最大10枚まで受け取れます。9枚なら1枚、10枚なら受け取れません。ログインが途切れると次は1日目からです。</p>
   <button class="gd-replay" id="tut-replay" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17z M10 8.5v7l5.5-3.5z"/></svg>はじめての案内をもう一度見る</button>
@@ -2470,6 +2477,9 @@ body #profile :is(#icon-options,#frame-options) .profile-option[aria-pressed=tru
   <div class="card-pets pet-grid" id="card-pets" role="group" aria-label="子を選ぶ"></div>
   <div class="owner-footer card-footer"><form method="dialog"><button class="primary">閉じる</button></form></div>
 </dialog>
+<dialog class="settings" id="owned-list" aria-labelledby="owned-title"><h2 id="owned-title">所持品一覧</h2>
+<div class="body-actions owned-tabs"><button type="button" class="pill" data-ot="wear">ウェア</button><button type="button" class="pill" data-ot="furn">家具</button></div>
+<div id="owned-body" class="owned-body"></div><button type="button" class="pill owned-close" id="owned-close">閉じる</button></dialog>
 <dialog class="settings owner-card room-dialog" id="room-editor" aria-labelledby="room-title">
   <h2 id="room-title" data-en="MY ROOM">お部屋の模様替え</h2>
   <div class="room-head">
@@ -2479,7 +2489,7 @@ body #profile :is(#icon-options,#frame-options) .profile-option[aria-pressed=tru
   <div class="room-place owner-subtabs" id="room-place" hidden></div>
   </div>
   <div class="room-clear-row"><button class="pill room-clear flip-btn" id="room-flip" type="button" hidden>⇆ 左右反転</button><small class="room-move-hint" id="room-hint" hidden></small><button class="pill room-clear" id="room-clear" type="button">家具を全部外す</button></div>
-  <div class="room-options" id="room-options"></div>
+  <div class="room-options" id="room-options"></div><p class="owned-link"><button type="button" data-owned="furn">所持品一覧</button></p>
   <div class="owner-footer"><form method="dialog"><button class="primary" id="room-back">プロフィールに戻る</button></form></div>
 </dialog>
 <dialog class="settings owner-card walk-dialog" id="walk" aria-labelledby="walk-title">
@@ -2649,7 +2659,7 @@ body #profile :is(#icon-options,#frame-options) .profile-option[aria-pressed=tru
   <nav class="owner-tabs" id="owner-tabs" aria-label="着せ替えカテゴリ"></nav>
   </div>
   <div id="owner-scroll" class="owner-scroll" tabindex="0" aria-label="パーツと色の選択">
-    <div class="owner-options" id="owner-options"></div>
+    <div class="owner-options" id="owner-options"></div><p class="owned-link"><button type="button" data-owned="wear">所持品一覧</button></p>
   </div>
 </dialog>
 <dialog class="settings profile bonus-dialog mission-dialog" id="mission" aria-labelledby="mission-title">
@@ -8487,6 +8497,7 @@ function openRanking(){
   get('rank-pop').showModal();get('rank-pop').scrollTop=0;
 }
 const NEWS=[
+  {d:'2026-12-23',t:'所持品一覧',b:'着せ替えと模様替えの一覧の一番下にある「所持品一覧」を押すと、持っているウェアと家具の名前が見られるよ。'},
   {d:'2026-12-23',t:'ショップでまとめ買い！',b:'商品を選んで「カートに入れる」を押してね。カートで削除や合計の確認ができるよ。'},
   {d:'2026-12-23',t:'染色した色を集めよう！',b:'元の色も染めた色も着せ替えに残るよ。持っている色への着替えは無料！ 前に染めた服にも元の色を追加したよ。保存したコーデは番号を確認して削除できるよ。'},
   {d:'2026-12-22',t:'お部屋とコーデを画像で選べるよ！',b:'保存した画像をタップして呼び出そう。座布団は色ごとに持っている枚数まで置けるよ。'},
@@ -9505,5 +9516,25 @@ body #gacha-hub#gacha-hub#gacha-hub.settings[open]{background:white!important;pa
 </script>
 <style>
 #shop#shop .shop-coins :is(#shop-coins,#shop-tickets,#shop-dye-count,#shop-rates-btn),#shop#shop .shop-item :is(.shop-price,.got),#gacha-hub#gacha-hub .gh-wallet :is(#hub-coins,#hub-tickets,em){color:#758191!important;text-shadow:none!important}
-</style></body>
+</style><script>
+// 所持品一覧 (owner 12/23 「所持品、今持ってるものの一覧…文字だけ…ウェアと家具は分けよう…一番下、欄外に一行」)
+(function(){
+  const KIND={setup:'セットアップ',top:'トップス',bottom:'ボトムス',outer:'アウター',shoes:'靴',hat:'帽子',hairacc:'ヘアアクセ',acc:'ネックレス',ear:'ピアス'};
+  const dlg=document.getElementById('owned-list'), body=document.getElementById('owned-body');
+  function items(){const k=shopKind;let a=[];try{shopKind='store';a=shopPoolAll();}catch(e){}finally{shopKind=k;}return a.filter(x=>x.owned);}
+  function show(which){
+    for(const b of dlg.querySelectorAll('[data-ot]')) b.setAttribute('aria-pressed',String(b.dataset.ot===which));
+    const all=items(), groups=new Map();
+    for(const x of all){if((which==='wear')!==!!x.folder) continue;
+      const g=which==='wear'?(x.folder==='boy'?'男の子':'女の子')+'・'+(KIND[x.kind]||x.kind):({wall:'壁紙',floor:'床'})[x.slot]||ROOM.slots[x.slot]?.label||'家具';
+      if(!groups.has(g)) groups.set(g,[]);groups.get(g).push(x.name);}
+    body.replaceChildren();
+    if(!groups.size){const p=document.createElement('p');p.className='none';p.textContent=which==='wear'?'まだ持っているウェアはないよ':'まだ持っている家具はないよ';body.append(p);return;}
+    for(const [g,names] of groups){const h=document.createElement('h3');h.textContent=`${g}（${names.length}）`;const ul=document.createElement('ul');for(const n of names){const li=document.createElement('li');li.textContent=n;ul.append(li);}body.append(h,ul);}
+  }
+  dlg.addEventListener('click',e=>{const b=e.target.closest('[data-ot]');if(b) show(b.dataset.ot);if(e.target.id==='owned-close') dlg.close();});
+  document.addEventListener('click',e=>{const b=e.target.closest('.owned-link [data-owned]');if(!b) return;show(b.dataset.owned);if(!dlg.open){dlg.showModal();document.activeElement?.blur?.();}});
+})();
+</script>
+</body>
 </html>
