@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="f87e886">
+<meta name="nyawa-build" content="2198b9b">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -1805,6 +1805,28 @@ html body #arrow-pz #ac-close:active{filter:drop-shadow(1px 1px 2px #6a96bd70);t
 </style>
 <style id="hub-no-count">/* owner 12/20: no 残り / コンプリート on the ガチャ page (tiles, hero pills, banners, card status) */
 #gacha-hub .gh-tile>small,#gacha-hub .gh-hero-foot,.gb-got,#gacha-hub .gh-feat button.gh-feat-info{display:none!important}</style>
+<style id="owner-1223-small">
+/* owner 12/23 (Codex chat, done by Claude 12/23): smaller buy/cart buttons */
+#shop .shop-actions #shop-draw,#shop .shop-actions #cart-add{font-size:12.5px!important;padding:5px 14px!important;min-height:0!important;height:auto!important;line-height:1.25}
+#shop .shop-actions #shop-draw small{font-size:10px!important}
+#shop[data-store="1"]:not(#z) .shop-side .shop-actions :is(#shop-draw,#cart-add,.dye-open):not(#z){height:38px!important;white-space:nowrap!important;max-width:138px!important;font-size:12px!important}
+#shop:not(#z) .shop-side #shop-draw .buy-label:not(#z){font-size:14px!important}
+#shop:not(#z) .shop-side #shop-draw .buy-price:not(#z){font-size:10px!important}
+/* category icons: no white circles, just the icon, smaller row */
+#shop-cats{padding-block:4px!important}
+#shop-cats .shop-cat:not(.shop-all){background:transparent!important;box-shadow:none!important;min-width:30px!important;height:30px!important;padding:0 3px!important}
+#shop-cats .shop-cat:not(.shop-all) .tab-ic{width:22px!important;height:22px!important}
+#shop-cats .shop-cat[aria-pressed=true]:not(.shop-all) .tab-ic{transform:scale(1.15)}
+#shop-cats .shop-cat[aria-pressed=true]:not(.shop-all){color:#d1648f}
+#shop-cats .shop-grp{padding:2px 4px!important;gap:2px!important}
+#shop-cats>.shop-cat.shop-all{width:36px!important;height:36px!important;min-width:36px!important;font-size:10.5px!important}
+/* なし buttons: see-through, about two sizes smaller mark */
+#shop .shop-item.shop-clear,#room-options .room-option.is-none,#room-options .room-option.is-none .room-option-pic,#owner-editor :is(.wardrobe-option,.makeup-option):has(>.none-mark){background:transparent!important;box-shadow:none!important;border-color:transparent!important}
+#shop .shop-clear>svg{width:30%!important;height:auto!important}
+#room-options .room-option.is-none svg{transform:scale(.6)}
+#owner-editor .none-mark{font-size:26px!important}
+#owner-editor .wardrobe-option .none-pic.none-sym{font-size:28px!important}
+</style>
 </head>
 <body data-screen="home">
 <div class="team-splash" id="team-splash" role="img" aria-label="ちょむGAMES"><div class="ts-box"><div class="ts-halo"></div><span class="ts-spark">✦</span><span class="ts-spark">✦</span><span class="ts-spark">✧</span><span class="ts-spark">✦</span><img src="ui/chomu-logo.webp" width="527" height="608" alt="ちょむゲ"><p>PRESENTS</p></div></div>
