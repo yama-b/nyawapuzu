@@ -44,7 +44,7 @@
   const dyeItems={};
   const valentineBoy=[['赤×茶','#a83240'],['紫','#b59bdd'],['緑','#9ad4bd'],['ピンク','#e8a6be'],['水色','#98bede'],['黄色','#e6d490'],['白','#f6f0f6']];
   const valentineGirl=[['赤×茶','#b63b48'],['ピンク','#f39aba'],['緑','#8cd8bf'],['水色','#9ecff5'],['紫','#bf95e3'],['黄色','#efdb83'],['白','#f8f1fa']];
-  for(const [f,k,v,name,palette] of [['girl','setup',43,'いちごショコラドレス',valentineGirl],['girl','hairacc',24,'いちごハートリボン',valentineGirl],['girl','shoes',34,'いちごリボンシューズ',valentineGirl],['boy','setup',44,'ショコラの王子服',valentineBoy],['boy','hat',10,'いちごショコラキャップ',valentineBoy],['boy','shoes',8,'ショコラのリボン靴',valentineBoy],['girl','setup',42,'ハートリボンのドレス'],['boy','setup',43,'ハートリボンの王子服'],['girl','shoes',33,'ハートリボンの靴'],['boy','shoes',7,'王子のハート靴']]){
+  for(const [f,k,v,name,palette] of [['girl','hat',12,'いちごショコラカチューシャ',valentineGirl],['girl','setup',43,'いちごショコラドレス',valentineGirl],['girl','hairacc',24,'いちごハートリボン',valentineGirl],['girl','shoes',34,'いちごリボンシューズ',valentineGirl],['boy','setup',44,'ショコラの王子服',valentineBoy],['boy','hat',10,'いちごショコラキャップ',valentineBoy],['boy','shoes',8,'ショコラのリボン靴',valentineBoy],['girl','setup',42,'ハートリボンのドレス'],['boy','setup',43,'ハートリボンの王子服'],['girl','shoes',33,'ハートリボンの靴'],['boy','shoes',7,'王子のハート靴']]){
     parts[f][k][v-1]=name;
     dyeItems[f+'-'+k+'-'+v]={f,k,v,name,palette};
   }
@@ -1046,16 +1046,16 @@
     const {width:w,height:h}=canvas,ctx=canvas.getContext('2d'),scale=.89*Math.min(w/im.width,h/im.height);
     ctx.clearRect(0,0,w,h);ctx.imageSmoothingQuality='high';ctx.drawImage(im,(w-im.width*scale)/2,(h-im.height*scale)/2,im.width*scale,im.height*scale);return true;
   }
-  function paintItem(canvas,gender,kind,v,hat){
+  function paintItem(canvas,gender,kind,v,hat,dye=1){
     const hd=hdAccessory(canvas,gender,kind,v);if(hd!==null)return hd;
     const folder=gender?'boy':'girl', dir=`parts/${folder}/`;
     // hat: a hat number, or 'hairacc-N' for a bonus hair ornament (drawn above the clothes the same way)
     const hk=typeof hat==='string'?hat.split('-')[0]:'hat', hn=typeof hat==='string'?+hat.split('-')[1]:hat;
-    const key=[folder,kind,v,hat||0].join('-');
+    const key=[folder,kind,v,hat||0,dye].join('-');
     let art=itemCache.get(key);
     if(!art){
       const src=kind==='setup'?`setup-${pad(v)}.webp${folder==='boy'?'?s21':'?s6'}`:kind==='shoes'?`shoes-${pad(v)}.webp`:`${kind}-${pad(v)}.webp?a2`;
-      const im=image(dir+(dyeFile(folder,kind,v,1)||src)), hm=hat?image(dir+(hk==='hat'?`hat-${pad(hn)}.webp?h117`:`${hk}-${pad(hn)}.webp?a2`)):null;
+      const im=image(dir+(dyeFile(folder,kind,v,dye)||src)), hm=hat?image(dir+(hk==='hat'?`hat-${pad(hn)}.webp?h117`:`${hk}-${pad(hn)}.webp?a2`)):null;
       if(!im||(hat&&!hm)) return false;
       const bbox=(cv,W,H)=>{const d=cv.getContext('2d').getImageData(0,0,W,H).data;let x0=W,y0=H,x1=0,y1=0;
         for(let y=0;y<H;y+=3) for(let x=0;x<W;x+=3) if(d[(y*W+x)*4+3]>20){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;}
@@ -1118,9 +1118,9 @@
   // one accessory part alone, cropped to what is drawn (dress-up lists)
   const PLAIN_KINDS=['hat','hairacc','acc','ear','glasses','setup','shoes','eyes','brow','mouth'];
   const partCache=new Map();
-  function paintPart(canvas,gender,kind,v){
+  function paintPart(canvas,gender,kind,v,dye=1){
     const hd=hdAccessory(canvas,gender,kind,v);if(hd!==null)return hd;
-    const folder=gender?'boy':'girl', key=folder+kind+v;
+    const folder=gender?'boy':'girl', key=folder+kind+v+'-'+dye;
     let art=partCache.get(key);
     if(!art&&kind==='mouth'&&v===LIPM[folder]){  // うるつや唇: the lip art, not a mouth file
       const im=image(LIP_ART[0]);if(!im) return false;
@@ -1128,7 +1128,7 @@
       t.getContext('2d').drawImage(im,cx-lw/2,cy-lh/2,lw,lh);art={t,box:[cx-lw/2,cy-lh/2,lw,lh]};rememberThumb(partCache,key,art);
     }
     if(!art){
-      const im=image('parts/'+folder+'/'+(dyeFile(folder,kind,v,1)||`${kind}-${pad(v)}.webp${kind==='hat'?'?h117':kind==='hairacc'?'?a4':'?a2'}`));
+      const im=image('parts/'+folder+'/'+(dyeFile(folder,kind,v,dye)||`${kind}-${pad(v)}.webp${kind==='hat'?'?h117':kind==='hairacc'?'?a4':'?a2'}`));
       if(!im) return false;
       const [W,H]=kind==='hat'?[960,1140]:[800,1020];
       const t=document.createElement('canvas');t.width=W;t.height=H;const g=t.getContext('2d');g.drawImage(im,0,0,W,H);
@@ -1263,7 +1263,7 @@
       if(!l) return;
       for(const k of ['setup','shoes','hairacc','hat']){
         const id=(l.gender?'boy':'girl')+'-'+k+'-'+l[k];
-        if(dyeItems[id]) l[k+'Dye']=window.nyanDyeColor(id);
+        if(dyeItems[id]&&!window.nyanDyeColors(id).includes(l[k+'Dye'])) l[k+'Dye']=window.nyanDyeColor(id);
       }
     }
     function commit(){
@@ -1332,10 +1332,22 @@
       const group=document.createElement('fieldset'), legend=document.createElement('legend');
       legend.textContent=title;group.append(legend);
       const grid=document.createElement('div');grid.className='wardrobe-grid';group.append(grid);
-      for(const {name,value,sample} of items){
+      // Group themed pieces even when received on separate days, keeping locked items last.
+      const groups=new Map();
+      for(const item of items){
+        const id=folder()+'-'+(kind||active)+'-'+item.value;
+        const theme=(kind||active==='ear')&&window.nyanClothTheme(item.name);
+        const group=theme||id;
+        const key=(kind&&item.value&&window.nyanLocked(kind,folder(),item.value)?'locked:':'')+group;
+        if(!groups.has(key))groups.set(key,[]);
+        const dyer=dyeItems[id];
+        const colors=dyer&&!window.nyanLocked(kind,folder(),item.value)?window.nyanDyeColors(id):[1];
+        for(const dye of colors)groups.get(key).push({...item,dye,name:item.name+(dyer?' '+(dyer.palette?.[dye-1]?.[0]||window.nyanDyeName(dye)):'')});
+      }
+      for(const {name,value,sample,dye} of [...groups.values()].flat()){
         const button=document.createElement('button'), canvas=document.createElement('canvas'), label=document.createElement('span');
         button.type='button';button.className='wardrobe-option';
-        button.setAttribute('aria-pressed',String(value===current));
+        button.setAttribute('aria-pressed',String(value===current&&(!dyeItems[folder()+'-'+kind+'-'+value]||look()[kind+'Dye']===dye)));
         canvas.width=240;canvas.height=active==='setup'?320:240;canvas.setAttribute('aria-hidden','true');
         label.textContent=name;
         // the なし tile shows the category name instead of a picture
@@ -1347,7 +1359,7 @@
           if(plain){const n=document.createElement('span');n.className='none-mark';n.textContent='⊘';button.append(n);}
           else{const cat=document.createElement('span');cat.className='none-pic none-sym';cat.textContent='⊘';button.append(cat,label);}  // owner 12/19: ⊘ instead of the category name
         }
-        else if(plain){button.append(canvas);const g=look().gender,k=active,paint=(n=0)=>{if(n&&!canvas.isConnected)return;if(!(k==='setup'||k==='shoes'?paintItem(canvas,g,k,value):paintPart(canvas,g,k,value))&&n<40) setTimeout(()=>paint(n+1),250);};paint();}
+        else if(plain){button.append(canvas);const g=look().gender,k=active,paint=(n=0)=>{if(n&&!canvas.isConnected)return;if(!(k==='setup'||k==='shoes'?paintItem(canvas,g,k,value,null,dye):paintPart(canvas,g,k,value,dye))&&n<40) setTimeout(()=>paint(n+1),250);};paint();}
         else{button.append(canvas,label);render(canvas,sample,view);}
         // clothes not won yet are locked (window.nyanLocked comes from the shops)
         const dyeable=dyeItems[folder()+'-'+kind+'-'+value];
@@ -1359,7 +1371,7 @@
         if(fresh)showFresh(button,true);
         button.onclick=event=>{
           if(fresh){window.nyanSeenClothes(freshKey);showFresh(button,false);refreshFresh();}
-          choose(value);
+          choose(value,dye);
           if(dyeable){
             get('owner-scroll').scrollTop=0;
             if(event.target.classList.contains('dye-mark')) mount.querySelector('.dye-open')?.click();
@@ -1534,8 +1546,11 @@
       const current=look(), list=parts[folder()];
       const dyeKey=folder()+'-'+active+'-'+current[active];
       if(dyeItems[dyeKey]&&!window.nyanLocked(active,folder(),current[active])){
-        mount.append(window.dyeButton(dyeKey,current,()=>{
-          [state.avatar,state.avatarIcon,...state.looks,...state.avatarOutfits,draft].forEach(syncDyes);
+        mount.append(window.dyeButton(dyeKey,current,color=>{
+          draft[active+'Dye']=color;
+          for(const l of [state.avatar,state.looks[current.gender]]){
+            if(l&&l.gender===current.gender&&l[active]===current[active])l[active+'Dye']=color;
+          }
           save();showTab();refresh();onChange();
         }));
       }
@@ -1550,7 +1565,7 @@
         if(!list[active].length){const p=document.createElement('p');p.className='outfit-status';p.textContent='準備中だよ。もうすぐ追加されるよ！';mount.append(p);}
         else mount.append(optionGrid({front:'前髪',back:'後ろ髪',eyes:'目',brow:'眉毛',mouth:'口',setup:'セットアップ',hairacc:'ヘアアクセ',hat:'帽子',acc:'ネックレス',ear:'ピアス',glasses:'メガネ',top:'トップス',bottom:'ボトムス',outer:'アウター',shoes:'靴'}[active],
           [...(active==='eyes'?[{name:'いつもの目',value:0}]:active==='brow'?[{name:'いつもの眉',value:0}]:active==='mouth'?[{name:'いつもの口',value:0}]:[{name:'なし',value:0}]),...list[active].map((name,i)=>({name,value:i+1})).filter(item=>!hidden[folder()][active].includes(item.value)&&!(active==='hairacc'&&folder()==='girl'&&retiredGirlHairAcc.has(item.value))).sort((a,b)=>active==='eyes'?(a.value>=26?a.value-100:a.value)-(b.value>=26?b.value-100:b.value):(CLOTH.includes(active)||active==='shoes')&&window.nyanItemRank?window.nyanItemRank(active,folder(),a.value)-window.nyanItemRank(active,folder(),b.value):HAIR_ORDER[folder()]?.[active]?hairRank(folder(),active,a.value)-hairRank(folder(),active,b.value):0)].map(item=>({...item,sample:{...current,illust:false,...((active==='top'||active==='bottom')&&item.value?{setup:0}:active==='setup'&&item.value?{top:0,bottom:0}:{}),[active]:item.value,hat:0,hairacc:0}})),
-          current[active],{front:'hair',back:'hair',eyes:'eyes',brow:'eyes',mouth:'eyes',glasses:'face',hairacc:'hair',hat:'hair',acc:'face',ear:'face',setup:'full',top:'full',bottom:'full',outer:'full',shoes:'feet'}[active],value=>change({...(active==='setup'&&value?{setup:value,top:0,bottom:0}:(active==='top'||active==='bottom')&&value?{[active]:value,setup:0}:{[active]:value}),...(CLOTH.includes(active)||active==='shoes'?{[active+'Color']:''}:{})},true),CLOTH.includes(active)||active==='shoes'||active==='hat'||active==='acc'?active:null));
+          current[active],{front:'hair',back:'hair',eyes:'eyes',brow:'eyes',mouth:'eyes',glasses:'face',hairacc:'hair',hat:'hair',acc:'face',ear:'face',setup:'full',top:'full',bottom:'full',outer:'full',shoes:'feet'}[active],(value,dye)=>change({...(dyeItems[folder()+'-'+active+'-'+value]?{[active+'Dye']:dye}:{}),...(active==='setup'&&value?{setup:value,top:0,bottom:0}:(active==='top'||active==='bottom')&&value?{[active]:value,setup:0}:{[active]:value}),...(CLOTH.includes(active)||active==='shoes'?{[active+'Color']:''}:{})},true),CLOTH.includes(active)||active==='shoes'||active==='hat'||active==='hairacc'||active==='acc'?active:null));
         // colour settings live in each category
         if(active==='front') mount.append(colorControl('髪の色','hairColor',hairPresets),colorControl('毛先の色','tipColor',hairPresets,slider('前髪のグラデーション','frontTipRange',0,100,'前髪にも毛先の色を入れる長さ（0でなし）')),slider('髪から目を見せる','eyeThrough',0,100,'前髪や横の髪で目がかくれるときに使うよ。数字を大きくするほど、髪の上から目とまつ毛がはっきり見えるよ'),slider('髪から眉を見せる','browThrough',0,100,'ふだんは0%がおすすめ。数字を大きくすると、髪の上から眉がうっすら見えるよ'));
         if(active==='back') mount.append(colorControl('髪の色','hairColor',hairPresets),colorControl('毛先の色','tipColor',hairPresets,slider('毛先の範囲','tipRange',5,100,'毛先の色が入る長さ')));

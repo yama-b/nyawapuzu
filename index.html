@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="0ebaed1">
+<meta name="nyawa-build" content="a9c13bc">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -1977,7 +1977,7 @@ body #profile :is(#icon-options,#frame-options) .profile-option[aria-pressed=tru
   <div class="gd-card gd-first">
   <img class="guide-first" src="ui/first-steps.webp" width="900" height="442" alt="はじめての方へ　1. パズルで遊んでコインをためよう　2. コインでガチャを回して、服や家具をゲット　3. 着せ替えやお部屋を、好きなように飾ろう">
   <p class="guide-tut">初めて遊ぶときは、ホーム画面に<b>はじめての案内</b>（3ステップ）が出るよ。パズルをクリア → ガチャを回す → 着せ替えで保存、の順にやってみてね。できるとコインがもらえるよ（1回だけ）。</p>
-  <p class="guide-tut"><b>染色チケット</b>　虹色のしずくが付いた服や靴は染色できます。服ガチャの対象衣装も無料で色を試せます。入手後は着せ替えで染色できます。残り枚数はショップ左下のコインの下に表示されます。ショップで対象商品を選ぶと「買う」の右に「9色を試着」が出ます。購入時は白。9色の試着は無料です。チョーカーは着せ替えの「ネックレス」で選べます。染色対応の服や靴は着せ替えでチケットマークか「染色する」を押し、色を決定すると、1点につき1枚使います。元に戻す時も1枚必要です。色は脱いでも残ります。初回と連続ログイン30日ごとに2枚ずつ、最大10枚まで受け取れます。9枚なら1枚、10枚なら受け取れません。ログインが途切れると次は1日目からです。</p>
+  <p class="guide-tut"><b>染色チケット</b>　虹色のしずくが付いた服や靴は染色できます。服ガチャの対象衣装も無料で色を試せます。入手後は着せ替えで染色できます。残り枚数はショップ左下のコインの下に表示されます。ショップで対象商品を選ぶと「買う」の右に「9色を試着」が出ます。購入時は白。9色の試着は無料です。チョーカーは着せ替えの「ネックレス」で選べます。染色対応の服や靴は着せ替えでチケットマークか「染色する」を押し、色を決定すると、1点につき1枚使います。元の色と染色した色は両方残り、所持色は何度でも無料で着替えられます。初回と連続ログイン30日ごとに2枚ずつ、最大10枚まで受け取れます。9枚なら1枚、10枚なら受け取れません。ログインが途切れると次は1日目からです。</p>
   <button class="gd-replay" id="tut-replay" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17z M10 8.5v7l5.5-3.5z"/></svg>はじめての案内をもう一度見る</button>
   </div>
   <h3 class="gd-sec">にゃわパズでできること</h3><p class="gd-sec-note">気になる項目をタップしてね。</p>
@@ -2682,7 +2682,7 @@ window.nyanAsk=(onYes,text='保存されていませんが大丈夫ですか？'
   if(!d.open) d.showModal();
 };
 </script>
-<script src="owner-avatar.js?v=556"></script>
+<script src="owner-avatar.js?v=557"></script>
 <script>
 const cats = [
   {name:'茶トラ', tile:'#ffaca3', fur:'#ffc894', ink:'#b76741', ear:'#ffe3bd'},
@@ -4646,7 +4646,7 @@ const GACHA_COST=300;
 const DUPES_PER_TICKET=5;
 // レア度: ★3 超レア (pink capsule) / ★2 レア (blue) / ★1 ふつう (yellow). Items not listed are ★1.
 // Keys: clothes `girl-setup-9`, furniture `wall-5` / `bed-3` (the slot name and number).
-const GACHA_RARITY={"boy-hat-10":2,"boy-shoes-8":1,"girl-hairacc-24":2,"girl-shoes-34":1,"girl-setup-43":3,"boy-setup-44":3,"byobu-1":2,"zabuton-1":1,"zabuton-2":1,"zabuton-3":1,"zabuton-4":1,"zabuton-5":1,"boy-ear-1":2,"boy-ear-2":2,"boy-ear-3":2,"boy-ear-4":2,"boy-ear-5":2,"girl-setup-29":3,"girl-setup-30":3,"girl-setup-31":3,"girl-setup-32":3,"girl-setup-33":3,"boy-setup-30":3,"boy-setup-31":3,"boy-setup-32":3,"boy-setup-33":3,"boy-setup-34":3,"girl-shoes-22":2,"girl-shoes-23":2,"girl-shoes-24":2,"girl-shoes-25":2,"girl-shoes-26":2,"view-23":3,"view-22":3,"wall-22":2,"boy-setup-40":3,"boy-setup-41":3,"boy-setup-42":3,"girl-setup-39":3,"girl-setup-40":3,"girl-setup-41":3,"boy-setup-39":3,"boy-setup-35":3,"boy-setup-38":3,"boy-setup-36":3,"boy-setup-37":3,"girl-setup-34":3,"girl-setup-36":3,"girl-setup-38":3,"girl-setup-35":3,"girl-setup-37":3,"set-18":3,"set-19":3,"view-18":2,"ceil-21":1,"lamp-21":1,"view-19":2,"view-20":3,"view-21":3,"girl-setup-3":3,"boy-setup-3":3,"boy-setup-15":2,"girl-setup-14":2,"girl-setup-19":2,"girl-setup-21":2,"girl-setup-10":2,"girl-setup-12":3,"girl-setup-13":2,"girl-setup-20":2,"boy-setup-20":2,"boy-setup-24":2,"boy-setup-25":2,"boy-setup-14":2,"boy-setup-26":3,"boy-setup-27":2,"boy-setup-29":2,"wall-7":3,"wall-13":3,"wall-16":3,"wall-23":3,"wall-29":3,"wall-34":2,"wall-4":2,"wall-6":2,"wall-11":2,"wall-14":2,"wall-15":2,"wall-18":2,"wall-24":2,"wall-30":2,"wall-31":2,"wall-36":2,"wall-39":2,"wall-40":2,"wall-44":2,"floor-7":3,"floor-8":3,"floor-27":3,"floor-31":3,"floor-32":3,"floor-42":1,"floor-45":3,"floor-53":1,"floor-9":2,"floor-12":2,"floor-15":2,"floor-16":2,"floor-21":2,"floor-29":2,"floor-30":2,"floor-37":2,"floor-40":2,"floor-41":2,"floor-44":2,"floor-48":2,"floor-50":2,"floor-51":2,"floor-52":2,"view-12":3,"view-13":3,"view-15":3,"view-7":2,"view-9":2,"view-10":2,"view-11":2,"set-2":3,"set-3":3,"set-4":3,"set-5":3,"set-6":3,"set-7":3,"set-8":2,"set-9":2,"set-10":2,"set-11":2,"set-12":3,"set-13":2,"set-14":2,"set-15":2,"set-16":2,"set-17":3,"wall-47":2,"floor-58":2,"floor-63":2,"window-16":3,"window-19":3,"window-20":3,"window-12":2,"window-13":2,"window-14":2,"window-15":2,"window-17":2,"window-18":2,"window-21":2,"bed-2":3,"bed-3":3,"bed-4":3,"bed-5":3,"bed-8":2,"bed-9":2,"bed-10":2,"bed-11":2,"bed-12":2,"sofa-2":3,"sofa-7":3,"sofa-9":3,"sofa-15":2,"sofa-16":2,"sofa-17":2,"sofa-19":2,"sofa-20":2,"sofa-23":2,"table-2":2,"table-6":2,"lamp-24":2,"sofa-24":2,"table-3":2,"table-7":2,"lamp-25":2,"sofa-25":2,"table-4":2,"table-8":2,"lamp-26":2,"sofa-26":2,"table-5":2,"table-9":2,"lamp-27":2,"sofa-21":2,"sofa-22":2,"table-1":2,"desk-7":3,"shelf-13":3,"shelf-14":3,"shelf-7":2,"shelf-8":2,"shelf-9":2,"shelf-10":2,"shelf-11":2,"shelf-12":2,"rug-2":3,"ceil-4":2,"ceil-5":3,"ceil-7":3,"ceil-9":3,"ceil-2":2,"ceil-6":2,"ceil-8":2,"ceil-10":2,"ceil-19":2,"lamp-3":2,"lamp-5":2,"lamp-8":3,"lamp-2":2,"lamp-4":2,"lamp-6":2,"lamp-7":2,"lamp-9":2,"lamp-10":2,"lamp-18":2,"lamp-20":2,"rug-3":3,"rug-7":2,"rug-9":2,"rug-12":2,"boy-setup-21":2,"tree-2":2,"tree-3":2,"tree-4":2,"boy-setup-16":2,"wall-38":2,"ceil-3":2,"sofa-18":2,"wall-32":2,"wall-25":2,"view-14":3,"bed-6":2,"girl-shoes-27":1,"girl-shoes-28":1,"girl-shoes-29":1,"girl-shoes-30":1,"girl-shoes-31":1,"boy-shoes-2":1,"boy-shoes-3":1,"boy-shoes-4":1,"boy-shoes-5":1,"boy-shoes-6":1,"girl-hairacc-18":2,"girl-hairacc-19":2,"girl-hairacc-20":2,"girl-hairacc-21":2,"girl-hairacc-22":2};
+const GACHA_RARITY={"girl-hat-12":2,"boy-hat-10":2,"boy-shoes-8":1,"girl-hairacc-24":2,"girl-shoes-34":1,"girl-setup-43":3,"boy-setup-44":3,"byobu-1":2,"zabuton-1":1,"zabuton-2":1,"zabuton-3":1,"zabuton-4":1,"zabuton-5":1,"boy-ear-1":2,"boy-ear-2":2,"boy-ear-3":2,"boy-ear-4":2,"boy-ear-5":2,"girl-setup-29":3,"girl-setup-30":3,"girl-setup-31":3,"girl-setup-32":3,"girl-setup-33":3,"boy-setup-30":3,"boy-setup-31":3,"boy-setup-32":3,"boy-setup-33":3,"boy-setup-34":3,"girl-shoes-22":2,"girl-shoes-23":2,"girl-shoes-24":2,"girl-shoes-25":2,"girl-shoes-26":2,"view-23":3,"view-22":3,"wall-22":2,"boy-setup-40":3,"boy-setup-41":3,"boy-setup-42":3,"girl-setup-39":3,"girl-setup-40":3,"girl-setup-41":3,"boy-setup-39":3,"boy-setup-35":3,"boy-setup-38":3,"boy-setup-36":3,"boy-setup-37":3,"girl-setup-34":3,"girl-setup-36":3,"girl-setup-38":3,"girl-setup-35":3,"girl-setup-37":3,"set-18":3,"set-19":3,"view-18":2,"ceil-21":1,"lamp-21":1,"view-19":2,"view-20":3,"view-21":3,"girl-setup-3":3,"boy-setup-3":3,"boy-setup-15":2,"girl-setup-14":2,"girl-setup-19":2,"girl-setup-21":2,"girl-setup-10":2,"girl-setup-12":3,"girl-setup-13":2,"girl-setup-20":2,"boy-setup-20":2,"boy-setup-24":2,"boy-setup-25":2,"boy-setup-14":2,"boy-setup-26":3,"boy-setup-27":2,"boy-setup-29":2,"wall-7":3,"wall-13":3,"wall-16":3,"wall-23":3,"wall-29":3,"wall-34":2,"wall-4":2,"wall-6":2,"wall-11":2,"wall-14":2,"wall-15":2,"wall-18":2,"wall-24":2,"wall-30":2,"wall-31":2,"wall-36":2,"wall-39":2,"wall-40":2,"wall-44":2,"floor-7":3,"floor-8":3,"floor-27":3,"floor-31":3,"floor-32":3,"floor-42":1,"floor-45":3,"floor-53":1,"floor-9":2,"floor-12":2,"floor-15":2,"floor-16":2,"floor-21":2,"floor-29":2,"floor-30":2,"floor-37":2,"floor-40":2,"floor-41":2,"floor-44":2,"floor-48":2,"floor-50":2,"floor-51":2,"floor-52":2,"view-12":3,"view-13":3,"view-15":3,"view-7":2,"view-9":2,"view-10":2,"view-11":2,"set-2":3,"set-3":3,"set-4":3,"set-5":3,"set-6":3,"set-7":3,"set-8":2,"set-9":2,"set-10":2,"set-11":2,"set-12":3,"set-13":2,"set-14":2,"set-15":2,"set-16":2,"set-17":3,"wall-47":2,"floor-58":2,"floor-63":2,"window-16":3,"window-19":3,"window-20":3,"window-12":2,"window-13":2,"window-14":2,"window-15":2,"window-17":2,"window-18":2,"window-21":2,"bed-2":3,"bed-3":3,"bed-4":3,"bed-5":3,"bed-8":2,"bed-9":2,"bed-10":2,"bed-11":2,"bed-12":2,"sofa-2":3,"sofa-7":3,"sofa-9":3,"sofa-15":2,"sofa-16":2,"sofa-17":2,"sofa-19":2,"sofa-20":2,"sofa-23":2,"table-2":2,"table-6":2,"lamp-24":2,"sofa-24":2,"table-3":2,"table-7":2,"lamp-25":2,"sofa-25":2,"table-4":2,"table-8":2,"lamp-26":2,"sofa-26":2,"table-5":2,"table-9":2,"lamp-27":2,"sofa-21":2,"sofa-22":2,"table-1":2,"desk-7":3,"shelf-13":3,"shelf-14":3,"shelf-7":2,"shelf-8":2,"shelf-9":2,"shelf-10":2,"shelf-11":2,"shelf-12":2,"rug-2":3,"ceil-4":2,"ceil-5":3,"ceil-7":3,"ceil-9":3,"ceil-2":2,"ceil-6":2,"ceil-8":2,"ceil-10":2,"ceil-19":2,"lamp-3":2,"lamp-5":2,"lamp-8":3,"lamp-2":2,"lamp-4":2,"lamp-6":2,"lamp-7":2,"lamp-9":2,"lamp-10":2,"lamp-18":2,"lamp-20":2,"rug-3":3,"rug-7":2,"rug-9":2,"rug-12":2,"boy-setup-21":2,"tree-2":2,"tree-3":2,"tree-4":2,"boy-setup-16":2,"wall-38":2,"ceil-3":2,"sofa-18":2,"wall-32":2,"wall-25":2,"view-14":3,"bed-6":2,"girl-shoes-27":1,"girl-shoes-28":1,"girl-shoes-29":1,"girl-shoes-30":1,"girl-shoes-31":1,"boy-shoes-2":1,"boy-shoes-3":1,"boy-shoes-4":1,"boy-shoes-5":1,"boy-shoes-6":1,"girl-hairacc-18":2,"girl-hairacc-19":2,"girl-hairacc-20":2,"girl-hairacc-21":2,"girl-hairacc-22":2};
 const RARITY_RATES={clothes:{3:2,2:4,1:14},furniture:{3:2,2:4,1:14}};   // ★3 10%・★2 20%・★1 70%
 const rarityRate=()=>RARITY_RATES[shopKind]||RARITY_RATES.clothes;
 const RARITY_NAME={1:'普通',2:'レア',3:'超レア'};
@@ -4688,6 +4688,13 @@ function itemRank(free,ownedList,key,v){
   const k=ownedList.indexOf(key);
   return k>=0?1000+k:100000+v;
 }
+window.nyanClothTheme=name=>{
+  if(/サンタ/.test(name))return 'santa';
+  if(/晴れ着|和装|羽織袴|振袖|袴|草履|かんざし|和ゴシック|着物/.test(name))return 'wa';
+  if(/月夜/.test(name))return 'moon';
+  if(/いちご|ショコラ|ハートリボン/.test(name))return 'valentine';
+  return '';
+};
 window.nyanItemRank=(kind,folder,v)=>itemRank(!v||FREE_CLOTHES[folder][kind].includes(v),player.owned.clothes,`${folder}-${kind}-${v}`,v);
 const furnitureRank=(slot,i)=>itemRank(i<=(freeFurnitureMax(slot)),player.owned.furniture,(WINDOW_SLOTS.includes(slot)?WINDOW_SLOTS.map(sl=>`${sl}-${i}`).find(k=>player.owned.furniture.includes(k)):null)||`${slot}-${i}`,i);
 // keep whatever is already worn or placed
@@ -4730,7 +4737,7 @@ const GACHA_THEMES=[
   {id:'valentine',title:'バレンタイン',start:'2027-01-15',promo:'ui/banner/valentine-promo.webp',promoUntil:'2027-02-14',draft:true,again:[],
    pal:{b1:'#f9c4d6',b2:'#fff0f5',b3:'#e9a8c0',t1:'#e2557f',t2:'#8a4a3a',rib:'#c98a5a',star:'#fff2f6'},pet:'cat:shiro',
    look:{gender:0,front:10,back:8,setup:12,eyes:6,brow:12,mouth:13,illust:false},room:{set:17,view:22},
-   clothes:['girl-setup-43','boy-setup-44','girl-hairacc-24','girl-shoes-34','boy-hat-10','boy-shoes-8'],
+   clothes:['girl-setup-43','boy-setup-44','girl-hairacc-24','girl-shoes-34','boy-hat-10','boy-shoes-8','girl-hat-12'],
    furniture:['set-17','view-22','wall-48','bed-25','sofa-27','table-10','rug-18','ornament-1','ornament-2','ornament-3']},
   {id:'shogatsu',title:'晴れ着のお正月',start:'2026-12-15',hero:'ui/banner/hero-shogatsu.webp?h1',promo:'ui/banner/shogatsu-promo.webp?p1',again:[],
    pal:{b1:'#f7c6c9',b2:'#fff6ea',b3:'#f2d48a',t1:'#e0525f',t2:'#a8323e',rib:'#d9b35a',star:'#fff3c4'},pet:'dog:shiba',
@@ -4845,6 +4852,7 @@ const CLOTHES_NAMES={girl:{ear:[null,null,null,'さくらリボンピアス','�
 const dyeItems=window.NyanOwner.dyeItems;
 for(const {f,k,v,name} of Object.values(dyeItems)) CLOTHES_NAMES[f][k][v-1]=name;
 const dyeNames=['白','水色','ピンク','黄色','緑','紫','赤','黒','ネイビー'];
+window.nyanDyeName=n=>dyeNames[n-1];
 const dyeSwatches=['#f8f7f4','#cbdef7','#f5c9dd','#fae9b4','#cde6c9','#dfc9f0','#b74f64','#37343d','#414a71'];
 function dyeLogin(now=new Date()){
   const p=prog(), day=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/86400000;
@@ -4868,6 +4876,11 @@ window.nyanDyeColor=key=>prog().dye?.colors?.[key]||1;
 window.dyeMark=()=>{
   const m=new Image();m.src='ui/dye.svg';m.alt='染色対応';m.className='dye-mark';return m;
 };
+// Older saves only recorded the last color. Include it and the original without charging.
+window.nyanDyeColors=key=>{
+  const d=prog().dye;
+  return [...new Set([1,...(d?.unlocked?.[key]||[]),d?.colors?.[key]||1])];
+};
 window.dyeButton=(key,look,apply)=>{
   const b=document.createElement('button'); b.type='button';b.className='dye-open';
   b.append(window.dyeMark(),apply?'染色する（残り'+(prog().dye?.count??0)+'枚）':(dyeItems[key].palette?.length||dyeNames.length)+'色を試着');
@@ -4879,7 +4892,8 @@ function openDye(key,look,apply){
   const covered=k==='shoes'&&window.NyanOwner.setupHasShoes[f].includes(look.setup);
   const sample=covered?{...look,setup:f==='boy'?43:42,setupDye:1,top:0,bottom:0}:look;
   const names=palette?palette.map(c=>c[0]):dyeNames;
-  const current=d.colors[key]||1, field=k+'Dye';
+  const field=k+'Dye', owned=window.nyanDyeColors(key);
+  const current=owned.includes(look[field])?look[field]:d.colors[key]||1;
   let selected=current,confirming=false,retry;
   const view=get('dye-view');
   view.replaceChildren();
@@ -4890,7 +4904,7 @@ function openDye(key,look,apply){
     // Keep the visible preview intact until the selected art is ready.
     clearTimeout(retry);
     const next={...sample,[field]:n};
-    const blocked=!!apply&&(n===current||!d.count);
+    const blocked=!!apply&&(n===current||(!owned.includes(n)&&!d.count));
     ok.disabled=true;
     function draw(attempt){
       if(ownerAvatar.paintLook(cv,next,'full')){view.replaceChildren(cv);ok.disabled=blocked;}
@@ -4902,19 +4916,24 @@ function openDye(key,look,apply){
     [...grid.children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i+1===n)));
     msg.textContent=apply?'所持 '+d.count+' / 10枚 ・ 連続ログイン '+d.streak+'日':palette?'試着は無料です。ガチャで手に入る色は'+names[0]+'です。':'試着は無料です。購入時の色は白です。';
     if(covered) msg.textContent+=' 靴付きの服のため、見本の服で表示中です。';
-    ok.textContent=!apply?'この色を試着':n===current?'今の色です':!d.count?'チケットが足りません':'染色する（1枚）';
+    ok.textContent=!apply?'この色を試着':n===current?'今の色です':owned.includes(n)?'この色に着替える（無料）':!d.count?'チケットが足りません':'染色する（1枚）';
   }
   grid.replaceChildren(...names.map((name,i)=>{
-    const b=document.createElement('button');b.textContent=name;b.style.setProperty('--d',palette?palette[i][1]:dyeSwatches[i]);b.onclick=()=>choose(i+1);return b;
+    const b=document.createElement('button');b.textContent=(apply&&owned.includes(i+1)?'✓':'')+name;b.style.setProperty('--d',palette?palette[i][1]:dyeSwatches[i]);b.onclick=()=>choose(i+1);return b;
   }));
   get('dye-close').onclick=()=>box.close();
   ok.onclick=()=>{
     if(!apply){if(tryItems.has(key))tryItems.get(key).previewDye=selected;look[field]=selected;paintSoon(get('try-canvas'),look,'stage');box.close();return;}
-    if(!ownsClothes(k,f,v)||d!==prog().dye||!d.count||selected===(d.colors[key]||1)) return;
+    if(!ownsClothes(k,f,v)||d!==prog().dye||selected===current) return;
+    const colors=window.nyanDyeColors(key);
+    if(colors.includes(selected)){box.close();apply(selected);return;}
+    if(!d.count)return;
     if(!confirming){
-      confirming=true;msg.textContent='チケット '+d.count+'枚 → '+(d.count-1)+'枚。元に戻す時も1枚必要です。';
+      confirming=true;msg.textContent='チケット '+d.count+'枚 → '+(d.count-1)+'枚。今の色も残ります。';
       ok.textContent=names[selected-1]+'に決定する';return;
     }
+    d.unlocked??={};
+    d.unlocked[key]=[...colors,selected];
     d.count--;d.colors[key]=selected;saveProgress();box.close();apply(selected);
   };
   choose(apply?current:look[field]||current);box.showModal();
@@ -5026,8 +5045,17 @@ function renderShop(){
   shopCats(pool);
   prizeObserver?.disconnect();
   for(const old of get('shop-items').querySelectorAll('canvas'))old.width=0;
-  get('shop-items').replaceChildren(...pool.map((x,i)=>[x,i]).filter(([x])=>shopCat==='all'||catOf(x)===shopCat).sort((p,q)=>
-    (shopKind==='store'?priceOf(q[0])-priceOf(p[0]):0)||q[0].r-p[0].r||p[1]-q[1]).map(([item])=>{
+  const cards=pool.map((x,i)=>[x,i]).filter(([x])=>shopCat==='all'||catOf(x)===shopCat).sort((p,q)=>
+    (shopKind==='store'?priceOf(q[0])-priceOf(p[0]):0)||q[0].r-p[0].r||p[1]-q[1]);
+  const sections=new Map();
+  for(const pair of cards){
+    const [item,i]=pair;
+    const theme=shopCat==='all'&&item.folder&&window.nyanClothTheme(item.name);
+    const group=theme||i;
+    if(!sections.has(group))sections.set(group,[]);
+    sections.get(group).push(pair);
+  }
+  get('shop-items').replaceChildren(...[...sections.values()].flat().map(([item])=>{
     // owner: every prize is shown from the start, with its rarity only (the name shows when it is won)
     const card=document.createElement('div');card.className='shop-item r'+item.r+(item.owned?' owned':'')+(item.slot?' is-furn':' is-cloth');
     const pic=prizePic(item,true);
@@ -5156,7 +5184,7 @@ function tryOn(item){
   const bonus=shopTheme?.bonus?.[item.key], bk=bonus?bonus.split('-')[1]:null, hat=shopKind!=='store'&&item.kind==='hat'?item.v:bk==='hat'?+bonus.split('-').pop():undefined, ha=shopKind!=='store'&&item.kind==='hairacc'?item.v:bk==='hairacc'?+bonus.split('-').pop():undefined;
   // お試し試着 keeps what was tried before (owner 12/20: 服を選んで靴を選んでも服はそのまま), per gender; reset when the shop opens
   const g=item.folder==='boy'?1:0, base=tryLooks[item.folder]||ownerAvatar.sampleFor(g);
-  const look=tryLooks[item.folder]={...base,illust:false,[item.kind]:item.v,[item.kind+'Color']:'',...(item.kind==='setup'?{top:0,bottom:0,hat:shopTheme?.id==='valentine'&&g&&tryItems.has('boy-hat-10')?10:ownerAvatar.sampleFor(g).hat||0,hairacc:shopTheme?.id==='valentine'&&tryItems.has('girl-hairacc-24')&&!g?24:ownerAvatar.sampleFor(g).hairacc||0}:{}),...(hat?{hat}:{}),...(ha?{hairacc:ha,hat:0}:{})};
+  const look=tryLooks[item.folder]={...base,illust:false,[item.kind]:item.v,[item.kind+'Color']:'',...(item.kind==='setup'?{top:0,bottom:0,hat:shopTheme?.id==='valentine'&&base.hat===(g?10:12)?(g?10:12):ownerAvatar.sampleFor(g).hat||0,hairacc:shopTheme?.id==='valentine'&&base.hairacc===24&&!g?24:ownerAvatar.sampleFor(g).hairacc||0}:{}),...(hat?{hat,...(item.kind==='hat'?{hairacc:0}:{})}:{}),...(ha?{hairacc:ha,hat:0}:{})};
   if(dyeItems[item.key]){
     if(item.kind==='shoes'&&window.NyanOwner.setupHasShoes[item.folder].includes(look.setup)){
       Object.assign(look,{setup:g?43:42,setupDye:1,top:0,bottom:0});
@@ -8319,6 +8347,7 @@ function openRanking(){
   get('rank-pop').showModal();get('rank-pop').scrollTop=0;
 }
 const NEWS=[
+  {d:'2026-12-23',t:'染色した色を集めよう！',b:'元の色も染めた色も着せ替えに残るよ。持っている色への着替えは無料！ 前に染めた服にも元の色を追加したよ。保存したコーデは番号を確認して削除できるよ。'},
   {d:'2026-12-22',t:'お部屋とコーデを画像で選べるよ！',b:'保存した画像をタップして呼び出そう。座布団は色ごとに持っている枚数まで置けるよ。'},
   {d:'2026-12-21',t:'新しいアイテムにピンクの印！',b:'着せ替えで新しいアイテムをタップすると印が消えるよ。プロフィールからショップにも行けるよ！'},
   {d:'2026-12-21',t:'ガチャが選びやすくなったよ',b:'おすすめは横にスライド。下の一覧からも好きなガチャを選べるよ！'},
