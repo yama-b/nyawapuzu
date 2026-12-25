@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="0d3e38a">
+<meta name="nyawa-build" content="73cffc7">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -718,6 +718,8 @@ body:has(#play-area:not([hidden])) .top{margin-bottom:4px}#play-area .puzzle-nav
 .room-light{z-index:3!important}  /* owner 12/25: シャンデリア over the furniture (z2), behind the avatar (z3, comes later in the box) */
 .f-bed.bx1.bz1~.room-avatar,.f-sofa.bx1.bz1~.room-avatar{z-index:5!important}
 .room-option-pic .bed-pic{object-fit:contain!important;background:#f4faff}
+/* owner 12/25 「極端にアップされて切れてる」: furniture pictures always whole (contain) with a margin, in the shop / gacha (.prize-pic) and 模様替え */
+.prize-pic .bed-pic,.room-option-pic .bed-pic,.prize-pic .light-pic,.room-option-pic .light-pic{object-fit:contain!important;padding:10%!important;box-sizing:border-box!important;width:100%!important;height:100%!important}
 .room-place{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px}.room-place[hidden]{display:none}.room-place>span{font-weight:800;color:#46708f;font-size:13px}.room-place>div{display:flex;gap:5px;max-width:100%;overflow-x:auto}.room-place>div>button{flex:none}
 .room-bed2.bx1.bz1~.room-avatar{z-index:5}
 #my-room.room-move{touch-action:none;cursor:grab}#my-room .room-tap-tag{position:absolute;top:6px;left:50%;transform:translateX(-50%);z-index:8;white-space:nowrap;padding:3px 11px;border-radius:999px;background:#fffffff0;color:#3f7fae;font-size:12px;font-weight:900;box-shadow:0 0 0 2px #9fd2f3;pointer-events:none;animation:tap-tag 1.4s ease-in-out infinite}@keyframes tap-tag{50%{transform:translateX(-50%) scale(1.06)}}
