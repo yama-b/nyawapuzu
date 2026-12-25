@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="6d2d3fe">
+<meta name="nyawa-build" content="a90bad3">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -1849,6 +1849,10 @@ html body #arrow-pz #ac-close:active{filter:drop-shadow(1px 1px 2px #6a96bd70);t
   color:#5d6f86;font-size:10px;line-height:1.25;font-weight:800;text-align:center;letter-spacing:0;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;line-break:strict}
 .shop-item,.wardrobe-option,.room-option{position:relative}
 </style>
+<style id="owner-1225-ich">/* owner 12/25: every category icon the same height, centred (tight-cropped ich-* icons, width from its aspect) */
+.tab-ic.ich{height:var(--ich-h,23px)!important;width:calc(var(--ich-h,23px) * var(--ar,1))!important;-webkit-mask-size:100% 100%!important;mask-size:100% 100%!important;-webkit-mask-position:center!important;mask-position:center!important;flex:none}
+#shop-cats .tab-ic.ich{--ich-h:17px}
+</style>
 </head>
 <body data-screen="home">
 <div class="team-splash" id="team-splash" role="img" aria-label="ちょむGAMES"><div class="ts-box"><div class="ts-halo"></div><span class="ts-spark">✦</span><span class="ts-spark">✦</span><span class="ts-spark">✧</span><span class="ts-spark">✦</span><img src="ui/chomu-logo.webp" width="527" height="608" alt="ちょむゲ"><p>PRESENTS</p></div></div>
@@ -2756,7 +2760,7 @@ window.nyanAsk=(onYes,text='保存されていませんが大丈夫ですか？'
   if(!d.open) d.showModal();
 };
 </script>
-<script src="owner-avatar.js?v=567"></script>
+<script src="owner-avatar.js?v=570"></script>
 <script>
 const cats = [
   {name:'茶トラ', tile:'#ffaca3', fur:'#ffc894', ink:'#b76741', ear:'#ffe3bd'},
@@ -4570,7 +4574,7 @@ function renderRoomEditor(){
   const groupOf=t=>Object.keys(GROUP).find(g=>GROUP[g][2].some(([,sl])=>sl===t));
   const tabs=[['wall','壁紙'],['floor','ゆか'],...Object.entries(ROOM.slots).filter(([k])=>!groupOf(k)||GROUP[k]).map(([k,v])=>GROUP[k]?[k,GROUP[k][0]]:[k,v.label]),['spot','立ち位置'],['saves','ルーム保存']];
   const TAB_IC={ceil:'lamp',lamp:'lamp',tree:'plant',xdeco:'plant',kotatsu:'table',zabuton:'chair',byobu:'plant',ornament:'bear',set:'set',spot:'spot',wall:'wall',floor:'floor',view:'view',window:'window',window2:'window',window3:'window',bed:'bed',sofa:'chair',table:'table',petbed:'bear',desk:'storage',shelf:'storage',chest:'storage',rug:'rug'};
-  get('room-tabs').replaceChildren(...tabs.map(([k,l])=>{const b=document.createElement('button');b.type='button';b.className='pill';b.setAttribute('aria-label',l);b.title=l;if(TAB_IC[k]){const ic=document.createElement('i');ic.className='tab-ic';ic.style.setProperty('--ic',window.NyanIC(`ic-${TAB_IC[k]}.${['set','spot','chair','xmas','plant','bear','table'].includes(TAB_IC[k])?'svg':'png'}`));b.prepend(ic);}if(k==='saves'){const ic=document.createElement('i');ic.className='tab-ic';ic.style.setProperty('--ic',ROOM_SAVE_IC);b.prepend(ic);}const on=k===roomTab||GROUP[k]&&groupOf(roomTab)===k;b.setAttribute('aria-pressed',String(on));if(NEW_TABS.includes(k)&&!tabSeen(k)){if(on) markTab(k);else{const d=document.createElement('i');d.className='new-dot';d.setAttribute('aria-hidden','true');b.append(d);}}b.onclick=()=>{markTab(k);if(!(GROUP[k]&&on)){roomTab=k;roomMoving=null;}renderRoomEditor();};return b;}));
+  get('room-tabs').replaceChildren(...tabs.map(([k,l])=>{const b=document.createElement('button');b.type='button';b.className='pill';b.setAttribute('aria-label',l);b.title=l;if(TAB_IC[k]){const ic=document.createElement('i');ic.className='tab-ic';window.NyanICH(ic,TAB_IC[k]);b.prepend(ic);}if(k==='saves'){const ic=document.createElement('i');ic.className='tab-ic';window.NyanICH(ic,'saves');b.prepend(ic);}const on=k===roomTab||GROUP[k]&&groupOf(roomTab)===k;b.setAttribute('aria-pressed',String(on));if(NEW_TABS.includes(k)&&!tabSeen(k)){if(on) markTab(k);else{const d=document.createElement('i');d.className='new-dot';d.setAttribute('aria-hidden','true');b.append(d);}}b.onclick=()=>{markTab(k);if(!(GROUP[k]&&on)){roomTab=k;roomMoving=null;}renderRoomEditor();};return b;}));
   get('room-tabs').querySelector('[aria-pressed=true]')?.scrollIntoView({block:'nearest',inline:'nearest'});
   if(roomTab==='saves'){get('room-place').hidden=true;renderRoomSaves();return;}
   const opts=roomTab==='spot'?[]:roomTab==='wall'||roomTab==='floor'?ROOM[roomTab].map(([n])=>n):ROOM.slots[roomTab].items;
@@ -5220,7 +5224,7 @@ function shopCats(pool){
   const cats=[...(hasC?['girl','boy','shoes']:[]),...(hasF?[...INT,...have.filter(k=>!INT.includes(k)&&!['girl','boy','shoes'].includes(k))]:[])];
   if(shopCat!=='all'&&!cats.includes(shopCat)) shopCat='all';
   const mk=(k,label,ic)=>{const b=document.createElement('button');b.type='button';b.className='shop-cat';b.title=label;b.setAttribute('aria-label',label);b.setAttribute('aria-pressed',String(k===shopCat));
-    if(ic){const i=document.createElement('i');i.className='tab-ic';i.style.setProperty('--ic',window.NyanIC(`ic-${ic}.${['set','spot','chair','xmas','plant','bear','table','girl','boy','shoes'].includes(ic)?'svg':'png'}`));b.append(i);} else b.textContent=label;
+    if(ic){const i=document.createElement('i');i.className='tab-ic';window.NyanICH(i,ic);b.append(i);} else b.textContent=label;
     b.onclick=()=>{if(shopKind!=='store'&&get('try-canvas').zoom) resetTryView();shopCat=k;renderShop();if(tryKey==='original') paintSoon(get('try-canvas'),ownerAvatar.look(),'stage');};return b;};
   // owner 12/20: ALL, then アバター (女の子・男の子・靴 icons) and インテリア (家具) as two groups split by a line
   const AV=['girl','boy','shoes'], av=AV.filter(k=>cats.includes(k)), inn=cats.filter(k=>!AV.includes(k));
