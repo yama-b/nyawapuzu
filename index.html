@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="735cb00">
+<meta name="nyawa-build" content="ba43010">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -1852,6 +1852,7 @@ html body #arrow-pz #ac-close:active{filter:drop-shadow(1px 1px 2px #6a96bd70);t
 <style id="owner-1225-ich">/* owner 12/25: every category icon the same height, centred (tight-cropped ich-* icons, width from its aspect) */
 .tab-ic.ich{height:var(--ich-h,23px)!important;width:calc(var(--ich-h,23px) * var(--ar,1))!important;-webkit-mask-size:100% 100%!important;mask-size:100% 100%!important;-webkit-mask-position:center!important;mask-position:center!important;flex:none}
 #shop-cats .tab-ic.ich{--ich-h:17px}
+#owner-tabs .tab-ic.ich{--ich-h:19px}
 </style>
 </head>
 <body data-screen="home">
@@ -2760,7 +2761,7 @@ window.nyanAsk=(onYes,text='保存されていませんが大丈夫ですか？'
   if(!d.open) d.showModal();
 };
 </script>
-<script src="owner-avatar.js?v=571"></script>
+<script src="owner-avatar.js?v=572"></script>
 <script>
 const cats = [
   {name:'茶トラ', tile:'#ffaca3', fur:'#ffc894', ink:'#b76741', ear:'#ffe3bd'},
@@ -4573,6 +4574,7 @@ function renderRoomEditor(){
   const GROUP={window:['まど','変えるまど',[['左','window'],['真ん中','window3'],['右','window2']]],sofa:['ソファ','種類',[['ソファ','sofa'],['座布団','zabuton']]],table:['テーブル','種類',[['テーブル','table'],['こたつ','kotatsu']]],desk:['収納家具','種類',[['ドレッサー','desk'],['キャビネット','shelf'],['チェスト','chest']]],ceil:['照明','種類',[['天井','ceil'],['スタンド','lamp']]],tree:['植物・かざり','種類',[['ツリー','tree'],['飾り','xdeco'],['屏風','byobu']]],ornament:['インテリア小物','種類',[['小物','ornament'],['ペットベッド','petbed']]]};
   const groupOf=t=>Object.keys(GROUP).find(g=>GROUP[g][2].some(([,sl])=>sl===t));
   const tabs=[['wall','壁紙'],['floor','ゆか'],...Object.entries(ROOM.slots).filter(([k])=>!groupOf(k)||GROUP[k]).map(([k,v])=>GROUP[k]?[k,GROUP[k][0]]:[k,v.label]),['spot','立ち位置'],['saves','ルーム保存']];
+  {const si=tabs.findIndex(([k])=>k==='set');if(si>0) tabs.unshift(...tabs.splice(si,1));}  // owner 12/25: ルームセット (house) leftmost
   const TAB_IC={ceil:'lamp',lamp:'lamp',tree:'plant',xdeco:'plant',kotatsu:'table',zabuton:'chair',byobu:'plant',ornament:'bear',set:'set',spot:'spot',wall:'wall',floor:'floor',view:'view',window:'window',window2:'window',window3:'window',bed:'bed',sofa:'chair',table:'table',petbed:'bear',desk:'storage',shelf:'storage',chest:'storage',rug:'rug'};
   get('room-tabs').replaceChildren(...tabs.map(([k,l])=>{const b=document.createElement('button');b.type='button';b.className='pill';b.setAttribute('aria-label',l);b.title=l;if(TAB_IC[k]){const ic=document.createElement('i');ic.className='tab-ic';window.NyanICH(ic,TAB_IC[k]);b.prepend(ic);}if(k==='saves'){const ic=document.createElement('i');ic.className='tab-ic';window.NyanICH(ic,'saves');b.prepend(ic);}const on=k===roomTab||GROUP[k]&&groupOf(roomTab)===k;b.setAttribute('aria-pressed',String(on));if(NEW_TABS.includes(k)&&!tabSeen(k)){if(on) markTab(k);else{const d=document.createElement('i');d.className='new-dot';d.setAttribute('aria-hidden','true');b.append(d);}}b.onclick=()=>{markTab(k);if(!(GROUP[k]&&on)){roomTab=k;roomMoving=null;}renderRoomEditor();};return b;}));
   get('room-tabs').querySelector('[aria-pressed=true]')?.scrollIntoView({block:'nearest',inline:'nearest'});
