@@ -233,6 +233,8 @@
         if(ATLAS[key])img.box=region;
       }
       img.onload=()=>onImage();
+      // owner 12/25: a half-size hair (s/) that is not made yet falls back to the full-size art
+      if(/\/s\/(hair|back)-/.test(src)) img.onerror=()=>{if(img.dataset.fb) return;img.dataset.fb=1;img.src=src.replace('/s/','/');};
       img.src=src;images.set(src,img);
     }
     const img=images.get(src);
@@ -364,7 +366,8 @@
     // 鼻光の濃さ (owner 12/19): al 0.1-2 (over 1 = drawn again on top)
     for(const [art,masked,,al=1] of arts) if(!masked){for(let a=al;a>0.001;a-=1){lc.globalAlpha=Math.min(1,a);lc.drawImage(art,0,0,w,h);}lc.globalAlpha=1;}
   }
-  function surface(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;if(tmpCanvases) tmpCanvases.push(c);return c;}
+  // owner 12/25 軽く: work canvases are read back pixel by pixel (hair colour etc.), so they live in plain memory (willReadFrequently) instead of the GPU
+  function surface(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d',{willReadFrequently:true});if(tmpCanvases) tmpCanvases.push(c);return c;}
   const pad=n=>String(n).padStart(2,'0');
   function scaled(img,scale,grow){
     const c=surface(Math.round(W*scale),Math.round(H*scale)), x=c.getContext('2d');
@@ -648,8 +651,10 @@
     const glassArt=look.glasses?image(dir+`glasses-${pad(look.glasses)}.webp?g2`):null;
     const makeArts=[['shadow',1],['cheek',1],['nose',0]].filter(([k])=>look[k]).map(([k,m])=>k==='shadow'&&!blink&&closedEyes?[[...CLOSED_TINT[look[k]-1],false],3,eyeArt]:k==='shadow'&&!blink?[image(dir+`shadow-${pad(look[k])}.webp?m1`),4,eyeArt]:k==='shadow'&&closedEyes?[image(dir+`cshadow-${pad(look[k])}.webp?m1`),2,blink?blinkOff:CLOSED_SH[folder][look.eyes]]:[image(dir+(k==='cheek'&&look[k]===5?'nose-02':`${k}-${pad(look[k])}`)+'.webp?m1'),m,null,k==='nose'?look.noseA/100:k==='cheek'?look.cheekA/100:1]);  // ほっぺ照 (チーク 5) uses the old 鼻光2 art
     const extras=['acc','ear','hairacc','hat'].filter(k=>look[k]).map(k=>[k,image(dir+(dyeFile(folder,k,look[k],look[k+'Dye'])||`${k}-${pad(look[k])}.webp${k==='hat'?'?h117':k==='hairacc'?'?a4':'?a2'}`))]);
-    const front=look.front?image(dir+`hair-${pad(naturalHair[folder].front[look.front]||look.front)}.webp${folder==="boy"?"?h117":"?gf14"}`):null;
-    const back=look.back&&!swim?image(dir+`back-${pad(naturalHair[folder].back[look.back]||look.back)}.webp${folder==="boy"?"?h117":"?b43"}`):null;
+    // owner 12/25 軽く: small pictures (lists, icons) use the half-size hair art in s/ (a quarter of the data)
+    const hdir=scale<=.5?dir+'s/':dir;
+    const front=look.front?image(hdir+`hair-${pad(naturalHair[folder].front[look.front]||look.front)}.webp${folder==="boy"?"?h117":"?gf14"}`):null;
+    const back=look.back&&!swim?image(hdir+`back-${pad(naturalHair[folder].back[look.back]||look.back)}.webp${folder==="boy"?"?h117":"?b43"}`):null;
     let setup=look.setup?image(dir+(dyeFile(folder,'setup',look.setup,look.setupDye)||`setup-${pad(look.setup)}.webp${folder==="boy"?"?s22":"?s6"}`)):null;
     // outfits can no longer be moved by finger (owner 12/18: やりにくい); old setupPos is ignored. 前髪 still can (frontPos)
     {const sp=null;if(setup&&sp&&(sp[0]||sp[1]||sp[2]!==1)) setup=posedSetup(setup,sp);}
@@ -1584,7 +1589,26 @@
     }
     // Closet only: keep saved outfits intact.
     const retiredGirlHairAcc=new Set([6,8,9,11]);
+    // the list for the current tab (also used to make the 前髪/後ろ髪 pictures ahead of time)
+    function gridFor(){const current=look(), list=parts[folder()];return optionGrid({front:'前髪',back:'後ろ髪',eyes:'目',brow:'眉毛',mouth:'口',setup:'セットアップ',hairacc:'ヘアアクセ',hat:'帽子',acc:'ネックレス',ear:'ピアス',glasses:'メガネ',top:'トップス',bottom:'ボトムス',outer:'アウター',shoes:'靴'}[active],
+          [...(active==='eyes'?[{name:'いつもの目',value:0}]:active==='brow'?[{name:'いつもの眉',value:0}]:active==='mouth'?[{name:'いつもの口',value:0}]:[{name:'なし',value:0}]),...list[active].map((name,i)=>({name,value:i+1})).filter(item=>!hidden[folder()][active].includes(item.value)&&!(active==='hairacc'&&folder()==='girl'&&retiredGirlHairAcc.has(item.value))).sort((a,b)=>active==='eyes'?(a.value>=26?a.value-100:a.value)-(b.value>=26?b.value-100:b.value):(CLOTH.includes(active)||active==='shoes')&&window.nyanItemRank?window.nyanItemRank(active,folder(),a.value)-window.nyanItemRank(active,folder(),b.value):HAIR_ORDER[folder()]?.[active]?hairRank(folder(),active,a.value)-hairRank(folder(),active,b.value):0)].map(item=>({...item,sample:{...current,illust:false,...((active==='top'||active==='bottom')&&item.value?{setup:0}:active==='setup'&&item.value?{top:0,bottom:0}:{}),[active]:item.value,hat:0,hairacc:0}})),
+          current[active],{front:'hair',back:'hair',eyes:'eyes',brow:'eyes',mouth:'eyes',glasses:'face',hairacc:'hair',hat:'hair',acc:'face',ear:'face',setup:'full',top:'full',bottom:'full',outer:'full',shoes:'feet'}[active],(value,dye)=>{const was=look()[active],dyeTab=!PLAIN_KINDS.includes(active)||!!(dyeItems[folder()+'-'+active+'-'+value]||dyeItems[folder()+'-'+active+'-'+was]);change({...(dyeItems[folder()+'-'+active+'-'+value]?{[active+'Dye']:dye}:{}),...(active==='setup'&&value?{setup:value,top:0,bottom:0}:(active==='top'||active==='bottom')&&value?{[active]:value,setup:0}:{[active]:value}),...(CLOTH.includes(active)||active==='shoes'?{[active+'Color']:''}:{})},dyeTab);},CLOTH.includes(active)||active==='shoes'||active==='hat'||active==='hairacc'||active==='acc'?active:null);}
+    // owner 12/25 「前髪と後ろ髪表示されるまで長い」: soon after the dress-up page opens, the 前髪/後ろ髪 lists are built once
+    // out of sight so every picture is made and kept (tilePaint) before she taps the tab
+    let warmed='';
+    function prewarmHair(){
+      const g=folder()+'|'+JSON.stringify({...look(),hat:0,hairacc:0,front:0,back:0});if(warmed===g) return;warmed=g;
+      const box=document.createElement('div');box.setAttribute('aria-hidden','true');
+      box.style.cssText='position:fixed;left:-20000px;top:0;width:360px;pointer-events:none;visibility:hidden';
+      document.body.append(box);
+      const keep=active;
+      for(const t of ['front','back']){active=t;try{box.append(gridFor());}catch(e){}finally{active=keep;}}
+      setTimeout(()=>box.remove(),20000);
+    }
+    // also once on the home screen a little after the app starts, so even the first tap on 前髪 is quick (kept pictures make later starts cheap)
+    {let n=0;const t=setInterval(()=>{if(++n>40||warmed) return clearInterval(t);if(!document.hidden&&document.body.dataset.screen!=='play'&&!document.querySelector('dialog[open]')){clearInterval(t);prewarmHair();}},5000);}
     function showTab(){
+      clearTimeout(showTab.warm);showTab.warm=setTimeout(()=>{if(editor.open||editor.closest("dialog[open]")) prewarmHair();},1500);
       refreshFresh();
       syncDyes(draft);
       const accessoryTab=active==='hat'||active==='hairacc';
@@ -1616,9 +1640,7 @@
         mount.append(row,colorControl('肌の色','skinColor',skinPresets));
       }else if(['front','back','eyes','brow','mouth','setup','shoes','hairacc','hat','acc','ear','glasses'].includes(active)){
         if(!list[active].length){const p=document.createElement('p');p.className='outfit-status';p.textContent='準備中だよ。もうすぐ追加されるよ！';mount.append(p);}
-        else mount.append(optionGrid({front:'前髪',back:'後ろ髪',eyes:'目',brow:'眉毛',mouth:'口',setup:'セットアップ',hairacc:'ヘアアクセ',hat:'帽子',acc:'ネックレス',ear:'ピアス',glasses:'メガネ',top:'トップス',bottom:'ボトムス',outer:'アウター',shoes:'靴'}[active],
-          [...(active==='eyes'?[{name:'いつもの目',value:0}]:active==='brow'?[{name:'いつもの眉',value:0}]:active==='mouth'?[{name:'いつもの口',value:0}]:[{name:'なし',value:0}]),...list[active].map((name,i)=>({name,value:i+1})).filter(item=>!hidden[folder()][active].includes(item.value)&&!(active==='hairacc'&&folder()==='girl'&&retiredGirlHairAcc.has(item.value))).sort((a,b)=>active==='eyes'?(a.value>=26?a.value-100:a.value)-(b.value>=26?b.value-100:b.value):(CLOTH.includes(active)||active==='shoes')&&window.nyanItemRank?window.nyanItemRank(active,folder(),a.value)-window.nyanItemRank(active,folder(),b.value):HAIR_ORDER[folder()]?.[active]?hairRank(folder(),active,a.value)-hairRank(folder(),active,b.value):0)].map(item=>({...item,sample:{...current,illust:false,...((active==='top'||active==='bottom')&&item.value?{setup:0}:active==='setup'&&item.value?{top:0,bottom:0}:{}),[active]:item.value,hat:0,hairacc:0}})),
-          current[active],{front:'hair',back:'hair',eyes:'eyes',brow:'eyes',mouth:'eyes',glasses:'face',hairacc:'hair',hat:'hair',acc:'face',ear:'face',setup:'full',top:'full',bottom:'full',outer:'full',shoes:'feet'}[active],(value,dye)=>{const was=look()[active],dyeTab=!PLAIN_KINDS.includes(active)||!!(dyeItems[folder()+'-'+active+'-'+value]||dyeItems[folder()+'-'+active+'-'+was]);change({...(dyeItems[folder()+'-'+active+'-'+value]?{[active+'Dye']:dye}:{}),...(active==='setup'&&value?{setup:value,top:0,bottom:0}:(active==='top'||active==='bottom')&&value?{[active]:value,setup:0}:{[active]:value}),...(CLOTH.includes(active)||active==='shoes'?{[active+'Color']:''}:{})},dyeTab);},CLOTH.includes(active)||active==='shoes'||active==='hat'||active==='hairacc'||active==='acc'?active:null));
+        else mount.append(gridFor());
         // colour settings live in each category
         if(active==='front') mount.append(colorControl('髪の色','hairColor',hairPresets),colorControl('毛先の色','tipColor',hairPresets,slider('前髪のグラデーション','frontTipRange',0,100,'前髪にも毛先の色を入れる長さ（0でなし）')),slider('髪から目を見せる','eyeThrough',0,100,'前髪や横の髪で目がかくれるときに使うよ。数字を大きくするほど、髪の上から目とまつ毛がはっきり見えるよ'),slider('髪から眉を見せる','browThrough',0,100,'ふだんは0%がおすすめ。数字を大きくすると、髪の上から眉がうっすら見えるよ'));
         if(active==='back') mount.append(colorControl('髪の色','hairColor',hairPresets),colorControl('毛先の色','tipColor',hairPresets,slider('毛先の範囲','tipRange',5,100,'毛先の色が入る長さ')));
