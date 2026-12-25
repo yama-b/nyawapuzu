@@ -1096,8 +1096,12 @@
       const x0=0,y0=0,x1=W-3,y1=H-3;
       art={t,box:[x0,y0,x1-x0+3,y1-y0+3]};rememberThumb(itemCache,key,art);
     }
-    const c=canvas.getContext('2d'), [x,y,w,h]=art.box, pad2=.03;
-    const k=Math.min(canvas.width*(1-2*pad2)/w,canvas.height*(1-2*pad2)/h);
+    const c=canvas.getContext('2d'), [x,y,w,h]=art.box, pad2=.07;
+    // owner 12/25 「四角い中をはみ出るぐらいの絵柄…他のサイズ感と合わせて」: one common scale per kind (REF = art px that fill the card),
+    // so small outfits / shoes are not blown up to the card edge; only bigger ones shrink to fit
+    const REF={setup:[430,560],shoes:[215,215]}[kind];
+    let k=Math.min(canvas.width*(1-2*pad2)/w,canvas.height*(1-2*pad2)/h);
+    if(REF) k=Math.min(k,canvas.width*(1-2*pad2)/REF[0],canvas.height*(1-2*pad2)/REF[1]);
     c.clearRect(0,0,canvas.width,canvas.height);
     c.drawImage(art.t,x,y,w,h,(canvas.width-w*k)/2,(canvas.height-h*k)/2,w*k,h*k);
     return true;

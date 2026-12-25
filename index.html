@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="20f2bfb">
+<meta name="nyawa-build" content="0d3e38a">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -715,6 +715,7 @@ body:has(#play-area:not([hidden])) .top{margin-bottom:4px}#play-area .puzzle-nav
 .f-sofa.bz0{width:calc(28% * var(--k,1));bottom:22%;z-index:2}.f-sofa.bz1{width:calc(36% * var(--k,1));bottom:4%;z-index:4}
 .f-rug.bz0{width:calc(34% * var(--k,1));bottom:16%;z-index:0}.f-rug.bz1{width:calc(46% * var(--k,1));bottom:2%;z-index:0}
 .f-desk,.f-shelf,.f-chest{z-index:2}.room-avatar{z-index:3!important}
+.room-light{z-index:3!important}  /* owner 12/25: シャンデリア over the furniture (z2), behind the avatar (z3, comes later in the box) */
 .f-bed.bx1.bz1~.room-avatar,.f-sofa.bx1.bz1~.room-avatar{z-index:5!important}
 .room-option-pic .bed-pic{object-fit:contain!important;background:#f4faff}
 .room-place{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px}.room-place[hidden]{display:none}.room-place>span{font-weight:800;color:#46708f;font-size:13px}.room-place>div{display:flex;gap:5px;max-width:100%;overflow-x:auto}.room-place>div>button{flex:none}
@@ -2744,7 +2745,7 @@ window.nyanAsk=(onYes,text='保存されていませんが大丈夫ですか？'
   if(!d.open) d.showModal();
 };
 </script>
-<script src="owner-avatar.js?v=561"></script>
+<script src="owner-avatar.js?v=562"></script>
 <script>
 const cats = [
   {name:'茶トラ', tile:'#ffaca3', fur:'#ffc894', ink:'#b76741', ear:'#ffe3bd'},
