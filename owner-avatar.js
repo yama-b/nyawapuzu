@@ -1335,7 +1335,9 @@
     saveButton.onclick=commit;
     const folder=()=>look().gender?'boy':'girl';
 
-    const tabs=[['🙂','体','body'],['✂','前髪','front'],['♡','後ろ髪','back'],['👁','目','eyes'],['〰','眉毛','brow'],['👄','口','mouth'],['💄','メイク','makeup'],['👗','セットアップ','setup'],['👢','靴','shoes'],['🎀','ヘアアクセ','hairacc'],['👒','帽子','hat'],['💎','ネックレス','acc'],['✧','ピアス','ear'],['👓','メガネ','glasses'],['✦','コーデ','outfits']];
+    // owner 12/25 「顔パーツ・頭部・服コーデは分かりやすく分けたい」: three groups (顔 | 頭 | 服), each on its own soft colour with a line between
+    const tabs=[['🙂','体','body'],['👁','目','eyes'],['〰','眉毛','brow'],['👄','口','mouth'],['💄','メイク','makeup'],['✂','前髪','front'],['♡','後ろ髪','back'],['🎀','ヘアアクセ','hairacc'],['👒','帽子','hat'],['👗','セットアップ','setup'],['👢','靴','shoes'],['💎','ネックレス','acc'],['✧','ピアス','ear'],['👓','メガネ','glasses'],['✦','コーデ','outfits']];
+    const TAB_GROUP={body:'face',eyes:'face',brow:'face',mouth:'face',makeup:'face',front:'head',back:'head',hairacc:'head',hat:'head'}, tabGroups={};
     // 顔 holds 目・眉毛・口; the last one opened is remembered
     const FACE=['eyes','brow','mouth'];let faceTab='eyes';
     let active='body', colorFocus='hair';
@@ -1358,9 +1360,11 @@
       const mark=document.createElement('i');mark.className='tab-ic';mark.setAttribute('aria-hidden','true');mark.style.setProperty('--ic',window.NyanIC(`ic-${id}.svg`));
       button.append(mark);button.setAttribute('aria-label',label);button.title=label;
       button.onclick=()=>{active=id==='face'?faceTab:id;preview.zoom={z:1,px:0,py:0};tabButtons.forEach(t=>t.button.setAttribute('aria-pressed',String(t.button===button)));requestAnimationFrame(()=>setTimeout(()=>{showTab();get('owner-scroll').scrollTop=0;},0));};  // owner 12/23 「押して少し遅れて反応」: the tab lights up at once, the list is built after that paint
-      // owner 12/25: a dividing line before セットアップ (face/hair | clothes), like the shop's
-      if(id==='setup'){const d=document.createElement('span');d.className='tab-sep';d.setAttribute('aria-hidden','true');tabList.append(d);}
-      tabList.append(button);return {button,id};
+      const gk=TAB_GROUP[id]||'wear';
+      if(!tabGroups[gk]){
+        if(Object.keys(tabGroups).length){const d=document.createElement('span');d.className='tab-sep';d.setAttribute('aria-hidden','true');tabList.append(d);}
+        const g=document.createElement('div');g.className='tab-grp '+gk;g.setAttribute('role','group');g.setAttribute('aria-label',{face:'顔',head:'髪・頭',wear:'服・コーデ'}[gk]);tabList.append(g);tabGroups[gk]=g;}
+      tabGroups[gk].append(button);return {button,id};
     });
 
     let frame=0;
