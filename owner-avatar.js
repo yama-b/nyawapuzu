@@ -1101,7 +1101,8 @@
     const c=canvas.getContext('2d'), [x,y,w,h]=art.box, pad2=.07;
     // owner 12/25 「四角い中をはみ出るぐらいの絵柄…他のサイズ感と合わせて」: one common scale per kind (REF = art px that fill the card),
     // so small outfits / shoes are not blown up to the card edge; only bigger ones shrink to fit
-    const REF={setup:[430,560],shoes:[215,215]}[kind];
+    // owner 12/25 「セットアップのサイズがみんなバラバラ…小さすぎず揃えて」: setups each fill the card (same size); shoes keep the common scale
+    const REF={shoes:[215,215]}[kind];
     let k=Math.min(canvas.width*(1-2*pad2)/w,canvas.height*(1-2*pad2)/h);
     if(REF) k=Math.min(k,canvas.width*(1-2*pad2)/REF[0],canvas.height*(1-2*pad2)/REF[1]);
     c.clearRect(0,0,canvas.width,canvas.height);
