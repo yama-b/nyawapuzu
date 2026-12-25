@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="2331848">
+<meta name="nyawa-build" content="06b605c">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -2761,7 +2761,7 @@ window.nyanAsk=(onYes,text='保存されていませんが大丈夫ですか？'
   if(!d.open) d.showModal();
 };
 </script>
-<script src="owner-avatar.js?v=597"></script>
+<script src="owner-avatar.js?v=599"></script>
 <script>
 const cats = [
   {name:'茶トラ', tile:'#ffaca3', fur:'#ffc894', ink:'#b76741', ear:'#ffe3bd'},
@@ -3922,17 +3922,17 @@ function validRoom(r){
 // small pieces on a tall sheet cell: drawn bigger in the option / prize pictures
 const THUMB_Z={xdeco:1.5,kotatsu:2};
 function roomItemSvg(slot,v){
-  if(slot==='ceil'&&(v===27||v===28))return `<img class="view-pic" style="width:76%!important;height:76%!important;object-fit:contain!important" alt="" src="room/furn/ceil-${v}.webp?v=2">`;
+  if(slot==='ceil'&&(v===27||v===28))return `<img loading="lazy" decoding="async" class="view-pic" style="width:76%!important;height:76%!important;object-fit:contain!important" alt="" src="room/furn/ceil-${v}.webp?v=2">`;
   if(LIGHT[slot]) return v?`<span class="view-pic light-pic"><i style="${lightSprite(slot,v)}${THUMB_Z[slot]?`;transform:scale(${THUMB_Z[slot]});transform-origin:50% 92%`:''}"></i></span>`:'';
-  if(PLACED.includes(slot)){const key=`${slot}-${v}`,a=FURN_AT[key],[url,w,h]=furnitureSheet(key);if(a) return `<svg class="view-pic bed-pic" viewBox="0 0 ${a[2]} ${a[3]}" aria-hidden="true"><svg width="${a[2]}" height="${a[3]}" viewBox="${a.join(' ')}"><image href="${url}" width="${w}" height="${h}"/></svg></svg>`;return v?`<img class="view-pic bed-pic" src="room/furn/${slot}-${v}.webp?b3" alt="">`:'';}
-  if((slot==='wall'&&v===34)||(slot==='set'&&v===19))return '<img class="view-pic" src="room/'+(v===34?'arch':'wash')+'.svg" alt="">';
+  if(PLACED.includes(slot)){const key=`${slot}-${v}`,a=FURN_AT[key],[url,w,h]=furnitureSheet(key);if(a) return `<svg class="view-pic bed-pic" viewBox="0 0 ${a[2]} ${a[3]}" aria-hidden="true"><svg width="${a[2]}" height="${a[3]}" viewBox="${a.join(' ')}"><image href="${url}" width="${w}" height="${h}"/></svg></svg>`;return v?`<img loading="lazy" decoding="async" class="view-pic bed-pic" src="room/furn/${slot}-${v}.webp?b3" alt="">`:'';}
+  if((slot==='wall'&&v===34)||(slot==='set'&&v===19))return '<img loading="lazy" decoding="async" class="view-pic" src="room/'+(v===34?'arch':'wash')+'.svg" alt="">';
   if(slot==='wall'||slot==='floor'||slot==='set'){
     if(slot==='set'&&!v)return '';
     const full=slot==='wall'?v>=wallSheetCount:slot==='floor'&&v>=floorSheetCount;
     return `<img loading="lazy" decoding="async" class="view-pic" style="object-fit:fill" src="room/${full?'':'thumb/'}${slot}-${v}.webp${slot==='wall'&&v===13?'?c':slot==='wall'&&v===48?'?n':slot==='wall'&&v===49?'?m':slot==='set'?'?t2':''}" alt="">`;
   }
-  if(slot==='view') return ROOM.slots.view.items[v]?`<img class="view-pic" src="room/view-${v}.webp" alt="">`:'';
-  if(slot==='window'||slot==='window2'||slot==='window3') return v?`<img class="window-pic" src="${v>1?`room/win/win-${v-1}.webp`:'room/window.webp'}" alt="">`:'';
+  if(slot==='view') return ROOM.slots.view.items[v]?`<img loading="lazy" decoding="async" class="view-pic" src="room/view-${v}.webp" alt="">`:'';
+  if(slot==='window'||slot==='window2'||slot==='window3') return v?`<img loading="lazy" decoding="async" class="window-pic" src="${v>1?`room/win/win-${v-1}.webp`:'room/window.webp'}" alt="">`:'';
   const P='<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">', E='</svg>';
   const A={
     deco:[null,
@@ -5113,7 +5113,7 @@ function prizePic(item,lazy=false){
   const c=document.createElement('canvas'),res=innerWidth>=700?Math.min(2,Math.max(1,innerWidth/540)):1;c.width=225*res;c.height=300*res;
   const bonus=shopTheme?.bonus?.[item.key], bk=bonus?bonus.split('-')[1]:null, hat=bk==='hat'?+bonus.split('-').pop():undefined, ha=bk==='hairacc'?+bonus.split('-').pop():undefined;
   // owner: show the clothes on their own (with the bonus hat), not worn
-  const paint=(n=0)=>{if(n&&!c.isConnected)return;if(!ownerAvatar.paintItem(c,item.folder==='boy'?1:0,item.kind,item.v,ha?`hairacc-${ha}`:hat)&&n<40) setTimeout(()=>paint(n+1),250);};
+  const paint=()=>ownerAvatar.tilePaint(c,['shop',item.folder,item.kind,item.v,ha?`hairacc-${ha}`:hat||0].join('|'),()=>ownerAvatar.paintItem(c,item.folder==='boy'?1:0,item.kind,item.v,ha?`hairacc-${ha}`:hat));  // owner 12/25 軽く: kept pictures
   if(lazy&&prizeObserver){
     c.paintPrize=()=>paint();
     prizeObserver.observe(c);
@@ -9045,9 +9045,10 @@ dialog#gender-pick>.gp-shadow{filter:drop-shadow(3px 4px 3px #6a96bd70)!importan
     5:[5.0,p=>{const q=(p/(2*Math.PI))%1;return {sx:q<.82?1:Math.cos((q-.82)/.18*2*Math.PI),up:q<.82?5*S(p*5/.82*0+q/.82*4*Math.PI):0,ty:q<.82?2*A(S(q/.82*4*Math.PI)):4};}], // くるりん: sways, then one quick little turn
   };
   function frame(){
-    requestAnimationFrame(frame);
     // owner 12/19 smooth: while a page/popup is open over the home screen the dancer holds still (the blurred backdrop had to be redrawn every frame)
     const show=cfg.on&&document.body.dataset.screen==='home'&&!document.hidden&&!document.querySelector('dialog[open]');
+    // owner 12/25 「アプリ全体的に軽く」: when the dancer is not shown, check again in 0.4s instead of every frame (an rAF loop keeps the whole page redrawing 60 times a second)
+    if(show&&ready) requestAnimationFrame(frame);else setTimeout(()=>requestAnimationFrame(frame),400);
     box.hidden=!cfg.on;if(document.body.classList.contains('hd-on')!==!!cfg.on){document.body.classList.toggle('hd-on',!!cfg.on);requestAnimationFrame(()=>fit());}if(!show||!ready) return;
     const now=Date.now();
     if(now>nextBlink){blinkUntil=now+140;nextBlink=now+1800+Math.random()*2400;split(shut);}

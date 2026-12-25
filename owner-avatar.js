@@ -935,8 +935,10 @@
     out.hairacc=extras.find(([k])=>k==='hairacc')?.[1]||null;
     // glasses sit over the bangs
     if(glassArt) c.drawImage(glassArt,0,0,out.width,out.height);
-    if(cache.size>=16) cache.delete(cache.keys().next().value);
+    // owner 12/25 軽く: keep by pixel budget (was 16 entries) — small avatars + their blink frames no longer push each other out and get rebuilt every blink
     cache.set(stamp,out);
+    {let px=0;for(const v of cache.values()) px+=v?v.width*v.height:0;
+     while((px>14e6||cache.size>64)&&cache.size>2){const k=cache.keys().next().value,v=cache.get(k);px-=v?v.width*v.height:0;cache.delete(k);}}
     return out;
   }
   const crops={
@@ -1094,20 +1096,22 @@
       const src=kind==='setup'?`setup-${pad(v)}.webp${folder==='boy'?'?s22':'?s6'}`:kind==='shoes'?`shoes-${pad(v)}.webp`:`${kind}-${pad(v)}.webp?a2`;
       const im=image(dir+(dyeFile(folder,kind,v,dye)||src)), hm=hat?image(dir+(hk==='hat'?`hat-${pad(hn)}.webp?h117`:`${hk}-${pad(hn)}.webp?a2`)):null;
       if(!im||(hat&&!hm)) return false;
-      const bbox=(cv,W,H)=>{const d=cv.getContext('2d').getImageData(0,0,W,H).data;let x0=W,y0=H,x1=0,y1=0;
-        for(let y=0;y<H;y+=3) for(let x=0;x<W;x+=3) if(d[(y*W+x)*4+3]>20){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;}
-        return x1>x0?[x0,y0,x1+3,y1+3]:null;};
+      // owner 12/25 「アプリ全体的に軽く」: the outline is found on a 1/4 copy (16x fewer pixels to read)
+      const small=(cv,W,H)=>{const w=Math.ceil(W/4),h=Math.ceil(H/4),c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(cv,0,0,w,h);const d=g.getImageData(0,0,w,h).data;c.width=0;return {d,w,h};};
+      const bbox=(cv,W,H)=>{const {d,w,h}=small(cv,W,H);let x0=w,y0=h,x1=0,y1=0;
+        for(let y=0;y<h;y++) for(let x=0;x<w;x++) if(d[(y*w+x)*4+3]>8){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;}
+        return x1>=x0&&y1>=y0?[Math.max(0,x0*4-2),Math.max(0,y0*4-2),Math.min(W,x1*4+6),Math.min(H,y1*4+6)]:null;};
       const lay=(src,W,H)=>{const c=document.createElement('canvas');c.width=W;c.height=H;c.getContext('2d').drawImage(src,0,0,W,H);return c;};
-      let cl=lay(im,800,1020), cb=bbox(cl,800,1020);if(!cb) return false;
+      let cl=lay(im,800,1020), cb=bbox(im,800,1020);if(!cb) return false;
       // close empty bands (where the legs would be) so boots sit just under the dress, like a flat-lay
-      {const d=cl.getContext('2d').getImageData(0,0,800,1020).data, row=y=>{for(let x=0;x<800;x+=2) if(d[(y*800+x)*4+3]>20) return true;return false;};
+      {const sm=small(im,800,1020), row=y=>{const yy=Math.min(sm.h-1,y>>2),d=sm.d;for(let x=0;x<sm.w;x++) if(d[(yy*sm.w+x)*4+3]>8) return true;return false;};
        const segs=[];let s0=null,last=null;
        for(let y=cb[1];y<Math.min(1020,cb[3]);y++){if(row(y)){if(s0===null) s0=y;last=y;}else if(s0!==null&&y-last>18){segs.push([s0,last+1]);s0=null;}}
        if(s0!==null) segs.push([s0,last+1]);
        if(segs.length>1){const H2=segs.reduce((n,[a,b])=>n+b-a,0)+14*(segs.length-1), c2=document.createElement('canvas');c2.width=800;c2.height=H2;
          let y2=0;for(const [a,b] of segs){c2.getContext('2d').drawImage(cl,0,a,800,b-a,0,y2,800,b-a);y2+=b-a+14;}
          cl.width=0;cl=c2;cb=[cb[0],0,cb[2],H2];}}
-      let hl=null,hb=null;if(hm){const [HW,HH]=hk==='hat'?[960,1140]:[800,1020];hl=lay(hm,HW,HH);hb=bbox(hl,HW,HH);}
+      let hl=null,hb=null;if(hm){const [HW,HH]=hk==='hat'?[960,1140]:[800,1020];hl=lay(hm,HW,HH);hb=bbox(hm,HW,HH);}
       // the hat sits just above the clothes (like a flat-lay picture), centred on them
       const gap=14, hs=hb?Math.min(hk==='hat'?1:1.6,(cb[2]-cb[0])*(hk==='hat'?1.05:.45)/(hb[2]-hb[0])):1, hh=hb?(hb[3]-hb[1])*hs:0, hw=hb?(hb[2]-hb[0])*hs:0;
       const W=Math.max(cb[2]-cb[0],hw), H=(cb[3]-cb[1])+(hb?hh+gap:0);
@@ -1801,7 +1805,7 @@
         const fix=l=>l&&l.gender===g?{...l,[kind+'Pos']:{...(l[kind+'Pos']||{}),[hat]:p}}:l;
         state.avatar=fix(state.avatar);state.looks=state.looks.map(fix);save();
       },
-      paintItem,
+      paintItem,tilePaint,
       paintLook(canvas,look,view,blink){const l=validLook(look);return render(canvas,blink?{...l,blink:true}:l,view||'full');},
       stats(){return {coins:state.coins+state.paidCoins,freeCoins:state.coins,paidCoins:state.paidCoins,streak:state.day?state.bonusStep||1:0};},
       addCoins(n,why='もらった'){state.coins+=n;logCoins(n,why);save();},
