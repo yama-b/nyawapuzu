@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="5694557">
+<meta name="nyawa-build" content="1fb058f">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -3798,6 +3798,8 @@ const ROOM={
 };
 const wallSheetCount=ROOM.wall.length,floorSheetCount=ROOM.floor.length;
 ROOM.wall.push(['リボンの窓の壁紙'],['ハートのストライプの壁紙']);
+// owner 12/25 「そのアーチのやつ…削除しよう」: balcony-arch wallpaper 13 is gone from the shop, gacha and 模様替え; a room that used it shows the plain wall
+const RETIRED_WALLS=new Set([13]);
 ROOM.floor.push(['ピンクのダイヤの床'],['チョコのハートの床']);
 for(const k of ['window','window2','window3']) ROOM.slots[k].items.push('バラのカーテン窓','チョコリボンの窓');
 ROOM.slots.bed.items.push('チョコリボンのベッド','ハートのレースベッド');
@@ -3878,7 +3880,7 @@ function furnSpot(room,k){
 }
 function validRoom(r){
   const out={wall:0,floor:0};
-  if(r&&Number.isInteger(r.wall)&&(r.wall===-1||ROOM.wall[r.wall])) out.wall=r.wall;
+  if(r&&Number.isInteger(r.wall)&&(r.wall===-1||ROOM.wall[r.wall])&&!RETIRED_WALLS.has(r.wall)) out.wall=r.wall;
   if(r&&Number.isInteger(r.floor)&&ROOM.floor[r.floor]) out.floor=r.floor;
   for(const [k,sl] of Object.entries(ROOM.slots)) out[k]=r&&Number.isInteger(r[k])&&r[k]>=0&&r[k]<sl.items.length?r[k]:({plant:1,deco:1,window:1,window2:1}[k]||0);
   // where the bed stands: x 0=左 1=真ん中 2=右, z 0=奥 1=手前
@@ -4576,7 +4578,7 @@ function renderRoomEditor(){
   // スタンドライト: 左右反転, left of 家具を全部外す (owner 12/12)
   {const f=get('room-flip');f.hidden=!(roomTab==='lamp'&&roomDraft.lamp);f.setAttribute('aria-pressed',String(roomDraft.lampF===1));}
   const byType=new Map();
-  for(const pair of opts.map((name,i)=>[name,i]).sort((a,b)=>furnitureRank(roomTab,a[1])-furnitureRank(roomTab,b[1]))){
+  for(const pair of opts.map((name,i)=>[name,i]).filter(([,i])=>!(roomTab==='wall'&&RETIRED_WALLS.has(i))).sort((a,b)=>furnitureRank(roomTab,a[1])-furnitureRank(roomTab,b[1]))){
     const [name,i]=pair;
     const style=furnitureStyle(name);
     const key=(furnitureRank(roomTab,i)>=100000?'locked:':'')+(i?style:'none');
@@ -5047,7 +5049,7 @@ function shopPoolAll(){
     return out;
   }
   const out=[];
-  for(const sl of ['wall','floor']) ROOM[sl].forEach(([name],i)=>{if(i>3) out.push({key:`${sl}-${i}`,name,slot:sl,v:i,owned:ownsFurniture(sl,i),r:rarityOf(`${sl}-${i}`)});});
+  for(const sl of ['wall','floor']) ROOM[sl].forEach(([name],i)=>{if(i>3&&!(sl==='wall'&&RETIRED_WALLS.has(i))) out.push({key:`${sl}-${i}`,name,slot:sl,v:i,owned:ownsFurniture(sl,i),r:rarityOf(`${sl}-${i}`)});});
   for(const [sl,d] of Object.entries(ROOM.slots)) if(sl!=='window2'&&sl!=='window3') d.items.forEach((name,i)=>{if(i>(freeFurnitureMax(sl))) out.push({key:`${sl}-${i}`,name,slot:sl,v:i,owned:ownsFurniture(sl,i),r:rarityOf(`${sl}-${i}`)});});
   return out;
 }
