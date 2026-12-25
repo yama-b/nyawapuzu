@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="35e2e2a">
+<meta name="nyawa-build" content="d86db8c">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -7694,7 +7694,8 @@ function finishLaunch(){
     const d=get('ny-splash');let done=false,tm,songT,played=false;
     d.classList.toggle('xm',xm);
     if(xm){const im=d.querySelector('.ny-wrap img');im.src=XMAS_LOGO;im.alt='Merry Christmas';d.setAttribute('aria-label','メリークリスマス');
-      d.querySelector('.ny-hint').textContent='♪ タップするとクリスマスの音楽が流れるよ';}
+      }
+    d.querySelector('.ny-hint').textContent=''; // owner 12/25: no 「タップすると音楽」 hint — the music starts with the effect
     const soundOn=()=>audio&&audio.state==='running';
     // music only during the splash (owner 12/12): 「てぃん…てぃろりろりろりん」, then the お正月 tune, back to the usual BGM after
     const music=()=>{if(played) return;played=true;d.classList.remove('mute');try{setSong('rest');if(xm) xmJingle();else nyJingle();songT=setTimeout(()=>{if(!done) setSong(xm?'xmas':'shogatsu');},xm?1100:1300);}catch{}
@@ -7707,7 +7708,12 @@ function finishLaunch(){
       e.style.left=(3+Math.random()*94)+'%';if(!fall) e.style.top=(6+Math.random()*86)+'%';e.style.fontSize=(10+Math.random()*16)+'px';
       e.style.setProperty('--c',col[i%4]);e.style.animationDelay=(Math.random()*(fall?2.4:1.4))+'s';e.style.setProperty('--t',((xm&&fall?3.6:2.6)+Math.random()*1.8)+'s');e.style.setProperty('--sw',(Math.random()*60-30)+'px');sp.append(e);}}
     d.showModal();requestAnimationFrame(()=>d.classList.add('go'));
-    if(soundOn()&&!(muted&&!musicEnabled)) music(); else {if(!(muted&&!musicEnabled)) d.classList.add('mute');tm=setTimeout(end,3600);}
+    // owner 12/25: the season music starts together with the effect, no tap needed. Try the sound right away; where the
+    // browser still holds it (iPhone/iPad before the very first touch), it starts the moment the sound is allowed.
+    if(!(muted&&!musicEnabled)&&!soundOn()){try{unlock();}catch{}
+      const go=()=>{if(!done&&!played&&soundOn()) music();};
+      try{audio?.addEventListener('statechange',go);}catch{}setTimeout(go,60);setTimeout(go,300);}
+    if(soundOn()&&!(muted&&!musicEnabled)) music(); else tm=setTimeout(end,3600);
     return;
   }
   document.dispatchEvent(new Event('nyan:home-ready'));
