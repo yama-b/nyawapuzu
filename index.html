@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="3094180">
+<meta name="nyawa-build" content="c0129ff">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -3806,7 +3806,7 @@ const ROOM={
 const wallSheetCount=ROOM.wall.length,floorSheetCount=ROOM.floor.length;
 ROOM.wall.push(['リボンの窓の壁紙'],['ハートのストライプの壁紙']);
 // owner 12/25 「そのアーチのやつ…削除しよう」: balcony-arch wallpaper 13 is gone from the shop, gacha and 模様替え; a room that used it shows the plain wall
-const RETIRED_WALLS=new Set([13]);
+const RETIRED_WALLS=new Set([13,34]); // 34 = 雪のおとぎ話 arch balcony, owner 12/25 「ガタガタだから消そう」
 ROOM.floor.push(['ピンクのダイヤの床'],['チョコのハートの床']);
 for(const k of ['window','window2','window3']) ROOM.slots[k].items.push('バラのカーテン窓','チョコリボンの窓');
 ROOM.slots.bed.items.push('チョコリボンのベッド','ハートのレースベッド');
@@ -4851,12 +4851,12 @@ const GACHA_THEMES=[
    look:{gender:0,front:19,back:15,setup:19,eyes:3,brow:14,mouth:2,hairacc:7,illust:false},room:{wall:39,floor:42},
    clothes:['boy-setup-40','boy-setup-41','boy-setup-42','boy-hat-7','boy-hat-8','boy-hat-9','girl-setup-39','girl-setup-40','girl-setup-41','girl-setup-9','girl-setup-18','girl-setup-19','girl-setup-21','boy-setup-16','boy-setup-19','boy-setup-24','boy-setup-25','girl-setup-10','girl-setup-11','girl-setup-14','girl-setup-17','boy-setup-14','boy-setup-17','boy-setup-18','boy-setup-20'],
    bonus:{'girl-setup-41':'girl-hairacc-23'},
-   furniture:['wall-39','wall-38','floor-39','floor-42','set-7','bed-11','ceil-3','sofa-18','wall-34','wall-32','wall-25','floor-53','view-14','bed-6','ceil-4','lamp-5','sofa-23','table-2','table-6','lamp-24','petbed-1','rug-14','sofa-24','table-3','table-7','lamp-25','petbed-2','rug-15','sofa-25','table-4','table-8','lamp-26','petbed-3','rug-16','sofa-26','table-5','table-9','lamp-27','petbed-4','rug-17']},
+   furniture:['wall-39','wall-38','floor-39','floor-42','set-7','bed-11','ceil-3','sofa-18','wall-32','wall-25','floor-53','view-14','bed-6','ceil-4','lamp-5','sofa-23','table-2','table-6','lamp-24','petbed-1','rug-14','sofa-24','table-3','table-7','lamp-25','petbed-2','rug-15','sofa-25','table-4','table-8','lamp-26','petbed-3','rug-16','sofa-26','table-5','table-9','lamp-27','petbed-4','rug-17']},
   {id:'moon',title:'月夜のおさんぽ',draft:true,tile:{clothes:'ui/banner/tile-moon-clothes.webp',furniture:'ui/banner/tile-moon-furniture.webp'},start:'2026-12-01',end:'2026-12-14',again:[],
    pal:{b1:'#25306f',b2:'#4456b5',b3:'#2a3a8c',t1:'#ffe07a',t2:'#f39a3a',rib:'#9fd9a8',star:'#ffe58a',moon:1},pet:'cat:yume',
-   look:{gender:0,front:17,back:14,setup:14,eyes:6,brow:13,mouth:6,hairacc:3,hairColor:'#f6e3a8',illust:false},room:{wall:34,floor:53,view:14},
+   look:{gender:0,front:17,back:14,setup:14,eyes:6,brow:13,mouth:6,hairacc:3,hairColor:'#f6e3a8',illust:false},room:{wall:32,floor:53,view:14},
    clothes:['girl-setup-10','girl-setup-11','girl-setup-14','girl-setup-17','boy-setup-14','boy-setup-17','boy-setup-18','boy-setup-20'],
-   furniture:['wall-34','wall-32','wall-25','floor-53','view-14','bed-6','ceil-4','lamp-5']},
+   furniture:['wall-32','wall-25','floor-53','view-14','bed-6','ceil-4','lamp-5']},
   // 春のパステルお茶会: kept for spring (draft: hidden; its items stay out of 定番). Give it a start date then.
   {id:'tea',title:'春のパステルお茶会',start:'2027-03-15',draft:true,again:[],
    pal:{b1:'#ffd3e6',b2:'#fff4dc',b3:'#e6dcff',t1:'#ff9cc2',t2:'#e0568f',rib:'#a8e6cc',star:'#ffffff'},pet:'cat:momo',
