@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="cfdf925">
+<meta name="nyawa-build" content="062b967">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -1850,7 +1850,8 @@ html body #arrow-pz #ac-close:active{filter:drop-shadow(1px 1px 2px #6a96bd70);t
 .shop-item,.wardrobe-option,.room-option{position:relative}
 </style>
 <style id="owner-1225-tabsep">#owner-tabs .tab-sep{flex:none;align-self:center;width:2px;height:28px;border-radius:2px;background:#d9e3ec;margin:0 4px;padding:0}
-#owner-tabs .tab-grp{flex:none;display:flex;align-items:center;gap:inherit;padding:2px 6px;border-radius:16px}#owner-tabs .tab-grp.face{background:#fff1f6}#owner-tabs .tab-grp.head{background:#f3effc}#owner-tabs .tab-grp.wear{background:#edf5fc}</style>
+#owner-tabs .tab-grp{flex:none;display:flex;align-items:center;gap:inherit;padding:2px 6px;border-radius:16px}#owner-tabs .tab-grp.face{background:#fff1f6}#owner-tabs .tab-grp.head{background:#f3effc}#owner-tabs .tab-grp.wear{background:#edf5fc}
+#room-tabs .tab-sep{flex:none;align-self:center;width:2px;height:28px;border-radius:2px;background:#d9e3ec;margin:0 4px;padding:0}#room-tabs .tab-grp{flex:none;display:flex;align-items:center;gap:inherit;padding:2px 6px;border-radius:16px}#room-tabs .tab-grp.shell{background:#fff1f6}#room-tabs .tab-grp.furn{background:#edf5fc}#room-tabs .tab-grp.misc{background:#f3effc}</style>
 <style id="owner-1225-ich">/* owner 12/25: every category icon the same height, centred (tight-cropped ich-* icons, width from its aspect) */
 .tab-ic.ich,#shop-cats .shop-cat:not(.shop-all) .tab-ic.ich{height:calc(var(--ich-h,23px) * var(--sc,1))!important;width:calc(var(--ich-h,23px) * var(--sc,1) * var(--ar,1))!important;-webkit-mask-size:100% 100%!important;mask-size:100% 100%!important;-webkit-mask-position:center!important;mask-position:center!important;flex:none}
 #shop-cats .tab-ic.ich{--ich-h:17px}
@@ -2763,7 +2764,7 @@ window.nyanAsk=(onYes,text='保存されていませんが大丈夫ですか？'
   if(!d.open) d.showModal();
 };
 </script>
-<script src="owner-avatar.js?v=609"></script>
+<script src="owner-avatar.js?v=610"></script>
 <script>
 const cats = [
   {name:'茶トラ', tile:'#ffaca3', fur:'#ffc894', ink:'#b76741', ear:'#ffe3bd'},
@@ -4578,7 +4579,11 @@ function renderRoomEditor(){
   const tabs=[['wall','壁紙'],['floor','ゆか'],...Object.entries(ROOM.slots).filter(([k])=>!groupOf(k)||GROUP[k]).map(([k,v])=>GROUP[k]?[k,GROUP[k][0]]:[k,v.label]),['spot','立ち位置'],['saves','ルーム保存']];
   {const si=tabs.findIndex(([k])=>k==='set');if(si>0) tabs.unshift(...tabs.splice(si,1));}  // owner 12/25: ルームセット (house) leftmost
   const TAB_IC={ceil:'lamp',lamp:'lamp',tree:'plant',xdeco:'plant',kotatsu:'table',zabuton:'chair',byobu:'plant',ornament:'bear',set:'set',spot:'spot',wall:'wall',floor:'floor',view:'view',window:'window',window2:'window',window3:'window',bed:'bed',sofa:'chair',table:'table',petbed:'bear',desk:'storage',shelf:'storage',chest:'storage',rug:'rug'};
-  get('room-tabs').replaceChildren(...tabs.map(([k,l])=>{const b=document.createElement('button');b.type='button';b.className='pill';b.setAttribute('aria-label',l);b.title=l;if(TAB_IC[k]){const ic=document.createElement('i');ic.className='tab-ic';window.NyanICH(ic,TAB_IC[k]);b.prepend(ic);}if(k==='saves'){const ic=document.createElement('i');ic.className='tab-ic';window.NyanICH(ic,'saves');b.prepend(ic);}const on=k===roomTab||GROUP[k]&&groupOf(roomTab)===k;b.setAttribute('aria-pressed',String(on));if(NEW_TABS.includes(k)&&!tabSeen(k)){if(on) markTab(k);else{const d=document.createElement('i');d.className='new-dot';d.setAttribute('aria-hidden','true');b.append(d);}}b.onclick=()=>{markTab(k);if(!(GROUP[k]&&on)){roomTab=k;roomMoving=null;}renderRoomEditor();};return b;}));
+  const roomTabBtns=tabs.map(([k,l])=>{const b=document.createElement('button');b.type='button';b.className='pill';b.setAttribute('aria-label',l);b.title=l;if(TAB_IC[k]){const ic=document.createElement('i');ic.className='tab-ic';window.NyanICH(ic,TAB_IC[k]);b.prepend(ic);}if(k==='saves'){const ic=document.createElement('i');ic.className='tab-ic';window.NyanICH(ic,'saves');b.prepend(ic);}const on=k===roomTab||GROUP[k]&&groupOf(roomTab)===k;b.setAttribute('aria-pressed',String(on));if(NEW_TABS.includes(k)&&!tabSeen(k)){if(on) markTab(k);else{const d=document.createElement('i');d.className='new-dot';d.setAttribute('aria-hidden','true');b.append(d);}}b.onclick=()=>{markTab(k);if(!(GROUP[k]&&on)){roomTab=k;roomMoving=null;}renderRoomEditor();};return b;});
+  // owner 12/25 「ルームの模様替えのカテゴリーも同じように」: 部屋 (pink) | 家具 (blue) | 立ち位置・保存 (lavender), soft colour per group and a line between, like the dress-up tabs
+  {const RG=k=>['set','wall','floor','view','window'].includes(k)?'shell':['spot','saves'].includes(k)?'misc':'furn', out=[];let cur=null,ck='';
+   tabs.forEach(([k],i)=>{const g=RG(k);if(g!==ck){if(cur){const d=document.createElement('span');d.className='tab-sep';d.setAttribute('aria-hidden','true');out.push(d);}cur=document.createElement('div');cur.className='tab-grp '+g;cur.setAttribute('role','group');cur.setAttribute('aria-label',{shell:'部屋',furn:'家具',misc:'立ち位置・保存'}[g]);out.push(cur);ck=g;}cur.append(roomTabBtns[i]);});
+   get('room-tabs').replaceChildren(...out);}
   get('room-tabs').querySelector('[aria-pressed=true]')?.scrollIntoView({block:'nearest',inline:'nearest'});
   if(roomTab==='saves'){get('room-place').hidden=true;renderRoomSaves();return;}
   const opts=roomTab==='spot'?[]:roomTab==='wall'||roomTab==='floor'?ROOM[roomTab].map(([n])=>n):ROOM.slots[roomTab].items;

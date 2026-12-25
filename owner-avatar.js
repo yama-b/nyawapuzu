@@ -1336,8 +1336,8 @@
     const folder=()=>look().gender?'boy':'girl';
 
     // owner 12/25 「顔パーツ・頭部・服コーデは分かりやすく分けたい」: three groups (顔 | 頭 | 服), each on its own soft colour with a line between
-    const tabs=[['🙂','体','body'],['👁','目','eyes'],['〰','眉毛','brow'],['👄','口','mouth'],['💄','メイク','makeup'],['✂','前髪','front'],['♡','後ろ髪','back'],['🎀','ヘアアクセ','hairacc'],['👒','帽子','hat'],['👗','セットアップ','setup'],['👢','靴','shoes'],['💎','ネックレス','acc'],['✧','ピアス','ear'],['👓','メガネ','glasses'],['✦','コーデ','outfits']];
-    const TAB_GROUP={body:'face',eyes:'face',brow:'face',mouth:'face',makeup:'face',front:'head',back:'head',hairacc:'head',hat:'head'}, tabGroups={};
+    const tabs=[['🙂','体','body'],['👁','目','eyes'],['〰','眉毛','brow'],['👄','口','mouth'],['💄','メイク','makeup'],['✂','前髪','front'],['♡','後ろ髪','back'],['👗','セットアップ','setup'],['👢','靴','shoes'],['👒','帽子','hat'],['🎀','ヘアアクセ','hairacc'],['💎','ネックレス','acc'],['✧','ピアス','ear'],['👓','メガネ','glasses'],['✦','コーデ','outfits']];
+    const TAB_GROUP={body:'face',eyes:'face',brow:'face',mouth:'face',makeup:'face',front:'head',back:'head'}  /* owner 12/25: 帽子・リボン go after 靴 in 服・コーデ */, tabGroups={};
     // 顔 holds 目・眉毛・口; the last one opened is remembered
     const FACE=['eyes','brow','mouth'];let faceTab='eyes';
     let active='body', colorFocus='hair';
@@ -1363,7 +1363,7 @@
       const gk=TAB_GROUP[id]||'wear';
       if(!tabGroups[gk]){
         if(Object.keys(tabGroups).length){const d=document.createElement('span');d.className='tab-sep';d.setAttribute('aria-hidden','true');tabList.append(d);}
-        const g=document.createElement('div');g.className='tab-grp '+gk;g.setAttribute('role','group');g.setAttribute('aria-label',{face:'顔',head:'髪・頭',wear:'服・コーデ'}[gk]);tabList.append(g);tabGroups[gk]=g;}
+        const g=document.createElement('div');g.className='tab-grp '+gk;g.setAttribute('role','group');g.setAttribute('aria-label',{face:'顔',head:'髪',wear:'服・コーデ'}[gk]);tabList.append(g);tabGroups[gk]=g;}
       tabGroups[gk].append(button);return {button,id};
     });
 
