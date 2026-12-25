@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="de642e6">
+<meta name="nyawa-build" content="63558af">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -1830,7 +1830,7 @@ html body #arrow-pz #ac-close:active{filter:drop-shadow(1px 1px 2px #6a96bd70);t
 #owner-editor .none-mark{font-size:26px!important}
 #owner-editor .wardrobe-option .none-pic.none-sym{font-size:28px!important}
 /* item names under the tiles removed (owner 12/23 「クッションの出窓とかアーチ窓とか、この文字も消して…四角に近づく」, 「アバターの方も同じように」); names stay in title/aria-label and the 所持品一覧 */
-#room-options .room-option>span{display:none!important}
+#room-options .room-option>span:not(.sel-name){display:none!important}
 #room-options .room-option{padding:4px!important;gap:0!important}
 #owner-editor .wardrobe-option:not(.plain)>span:not(.none-mark):not(.none-pic){display:none!important}
 /* 所持品一覧 (owner 12/23): one small text line under the item list; tap → names of everything owned, ウェア and 家具 apart */
