@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="1a8cc45">
+<meta name="nyawa-build" content="cbae113">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -2756,7 +2756,7 @@ window.nyanAsk=(onYes,text='保存されていませんが大丈夫ですか？'
   if(!d.open) d.showModal();
 };
 </script>
-<script src="owner-avatar.js?v=563"></script>
+<script src="owner-avatar.js?v=564"></script>
 <script>
 const cats = [
   {name:'茶トラ', tile:'#ffaca3', fur:'#ffc894', ink:'#b76741', ear:'#ffe3bd'},
@@ -3817,6 +3817,8 @@ ROOM.wall.push(['リボンの窓の壁紙'],['ハートのストライプの壁�
 // owner 12/25 「そのアーチのやつ…削除しよう」: balcony-arch wallpaper 13 is gone from the shop, gacha and 模様替え; a room that used it shows the plain wall
 const RETIRED_WALLS=new Set([13,34]); // 34 = 雪のおとぎ話 arch balcony, owner 12/25 「ガタガタだから消そう」
 ROOM.floor.push(['ピンクのダイヤの床'],['チョコのハートの床']);
+// owner 12/25: plain one-colour floors for the shop (しろ already exists as free floor 2)
+ROOM.floor.push(['あかの床'],['くろの床']);
 for(const k of ['window','window2','window3']) ROOM.slots[k].items.push('バラのカーテン窓','チョコリボンの窓');
 ROOM.slots.bed.items.push('チョコリボンのベッド','ハートのレースベッド');
 ROOM.slots.sofa.items.push('ハートの二人掛けソファ','ハートの一人掛けチェア');
