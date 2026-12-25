@@ -1358,6 +1358,8 @@
       const mark=document.createElement('i');mark.className='tab-ic';mark.setAttribute('aria-hidden','true');mark.style.setProperty('--ic',window.NyanIC(`ic-${id}.svg`));
       button.append(mark);button.setAttribute('aria-label',label);button.title=label;
       button.onclick=()=>{active=id==='face'?faceTab:id;preview.zoom={z:1,px:0,py:0};tabButtons.forEach(t=>t.button.setAttribute('aria-pressed',String(t.button===button)));requestAnimationFrame(()=>setTimeout(()=>{showTab();get('owner-scroll').scrollTop=0;},0));};  // owner 12/23 「押して少し遅れて反応」: the tab lights up at once, the list is built after that paint
+      // owner 12/25: a dividing line before セットアップ (face/hair | clothes), like the shop's
+      if(id==='setup'){const d=document.createElement('span');d.className='tab-sep';d.setAttribute('aria-hidden','true');tabList.append(d);}
       tabList.append(button);return {button,id};
     });
 
