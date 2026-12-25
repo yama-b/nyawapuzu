@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="932ff3c">
+<meta name="nyawa-build" content="9f158ea">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -2761,7 +2761,7 @@ window.nyanAsk=(onYes,text='保存されていませんが大丈夫ですか？'
   if(!d.open) d.showModal();
 };
 </script>
-<script src="owner-avatar.js?v=575"></script>
+<script src="owner-avatar.js?v=579"></script>
 <script>
 const cats = [
   {name:'茶トラ', tile:'#ffaca3', fur:'#ffc894', ink:'#b76741', ear:'#ffe3bd'},
@@ -5226,7 +5226,7 @@ function shopCats(pool){
   const cats=[...(hasC?['girl','boy','shoes']:[]),...(hasF?[...INT,...have.filter(k=>!INT.includes(k)&&!['girl','boy','shoes'].includes(k))]:[])];
   if(shopCat!=='all'&&!cats.includes(shopCat)) shopCat='all';
   const mk=(k,label,ic)=>{const b=document.createElement('button');b.type='button';b.className='shop-cat';b.title=label;b.setAttribute('aria-label',label);b.setAttribute('aria-pressed',String(k===shopCat));
-    if(ic){const i=document.createElement('i');i.className='tab-ic';window.NyanICH(i,ic);b.append(i);} else b.textContent=label;
+    if(ic){const i=document.createElement('i');i.className='tab-ic';window.NyanICH(i,ic);if(ic==='shoes') i.style.setProperty('--ich-h','11.5px');b.append(i);} else b.textContent=label;
     b.onclick=()=>{if(shopKind!=='store'&&get('try-canvas').zoom) resetTryView();shopCat=k;renderShop();if(tryKey==='original') paintSoon(get('try-canvas'),ownerAvatar.look(),'stage');};return b;};
   // owner 12/20: ALL, then アバター (女の子・男の子・靴 icons) and インテリア (家具) as two groups split by a line
   const AV=['girl','boy','shoes'], av=AV.filter(k=>cats.includes(k)), inn=cats.filter(k=>!AV.includes(k));
