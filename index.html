@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="73cffc7">
+<meta name="nyawa-build" content="5694557">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -3904,7 +3904,7 @@ function roomItemSvg(slot,v){
   if(slot==='wall'||slot==='floor'||slot==='set'){
     if(slot==='set'&&!v)return '';
     const full=slot==='wall'?v>=wallSheetCount:slot==='floor'&&v>=floorSheetCount;
-    return `<img loading="lazy" decoding="async" class="view-pic" style="object-fit:fill" src="room/${full?'':'thumb/'}${slot}-${v}.webp" alt="">`;
+    return `<img loading="lazy" decoding="async" class="view-pic" style="object-fit:fill" src="room/${full?'':'thumb/'}${slot}-${v}.webp${slot==='wall'&&v===13?'?c':''}" alt="">`;
   }
   if(slot==='view') return ROOM.slots.view.items[v]?`<img class="view-pic" src="room/view-${v}.webp" alt="">`:'';
   if(slot==='window'||slot==='window2'||slot==='window3') return v?`<img class="window-pic" src="${v>1?`room/win/win-${v-1}.webp`:'room/window.webp'}" alt="">`:'';
@@ -3952,7 +3952,7 @@ function bgSwap(el,img,size,pos){
 const FLOOR_INLINE=["data:image/webp;base64,UklGRngCAABXRUJQVlA4TGsCAAAv58MxED8hEEjyNx1kh2meesVt28bZ2E7vu6/u04T1B/EAbAgRFcKF44JoIBYEoCKCEACAACIEQsAhSZIkRZJ6mZm5oMPs/28c3OrMvPghI/o/Aad2P/khpiX+fXka7lebBAb6drTeaSFhgRQ+HatnAmJaovrhwUg9/KiKgQnl10fj9PibhZEJUv5+Pkov/lgIiaFI6esxeqOFmJpI4fshsgoxN1HLEfKsYnSCfhofd8H83P01Ot8VAxTP7mNTns1QLB0ZLckQkd1xcUdMUXRzVNwUcxT085i4CWbp5r8R+akYprjreOhunmKVo2GV5Ino5li4KSYqujgSLoqZCvplHFwFc3WVUXAXgxV3HQUxWrH2MdjLdEXXEViVdBFd+rco5ito7zYxZFf7dhZDFs/2DDFmka1fikGLLr1aDVtw6dMqZI2iPdrFwN3sT4mBi2VvECMX2fqiGLro1pPV4AW3jgi5o9gPMXzPvRDDF6sPYvyiPRADGG2fMUzrhAwCaRvmMFbLkBxSql2KQYzSKsUoRmmTYBiDtEgMZKQ9YiRjtQZjmWqMpBLaFjGW0ZaAwQy2A8MZW4HxjG0wommBJBR6eWJEo5cGhjR4WRjUeEmY1VwOZjV6KcY1ehkQV4KXgJGNx8PQxsOZ20czt/FYJjceyeyG4xjfHMUA5xhm+BHMcPx/pjj8L4Oc/2OU8z8Mc+7PPL8v8xzvx0SHlNP7MNXvZq7fxWS/ndHObQx3bjLfrzPhr5jxp5PT/9P/0//T/9P/0//T/9P/0//T/9P/0//T/9P/0//T/9P/0//T/9P/0//T/9P/0//T/9PEAA==", "data:image/webp;base64,UklGRngCAABXRUJQVlA4TGsCAAAv58MxED8hEEjy51tphzEfYMVt28bZ2E7vu6/u04T1B/EAbAgRFcKF44JoIBYEoCKCEACAACIEQsAhSZIkRZJ6mZm5oMPs/28c3OrMvPghI/o/Aad2P/khpiX+fXka7lebBAb6drTeaSFhgRQ+HatnAmJaovrhwUg9/KiKgQnl10fj9PibhZEJUv5+Pkov/lgIiaFI6esxeqOFmJpI4fshsgoxN1HLEfKsYnSCfhofd8H83P01Ot8VAxTP7mNTns1QLB0ZLckQkd1xcUdMUXRzVNwUcxT085i4CWbp5r8R+akYprjreOhunmKVo2GV5Ino5li4KSYqujgSLoqZCvplHFwFc3WVUXAXgxV3HQUxWrH2MdjLdEXXEViVdBFd+rco5ito7zYxZFf7dhZDFs/2DDFmka1fikGLLr1aDVtw6dMqZI2iPdrFwN3sT4mBi2VvECMX2fqiGLro1pPV4AW3jgi5o9gPMXzPvRDDF6sPYvyiPRADGG2fMUzrhAwCaRvmMFbLkBxSql2KQYzSKsUoRmmTYBiDtEgMZKQ9YiRjtQZjmWqMpBLaFjGW0ZaAwQy2A8MZW4HxjG0wommBJBR6eWJEo5cGhjR4WRjUeEmY1VwOZjV6KcY1ehkQV4KXgJGNx8PQxsOZ20czt/FYJjceyeyG4xjfHMUA5xhm+BHMcPx/pjj8L4Oc/2OU8z8Mc+7PPL8v8xzvx0SHlNP7MNXvZq7fxWS/ndHObQx3bjLfrzPhr5jxp5PT/9P/0//T/9P/0//T/9P/0//T/9P/0//T/9P/0//T/9P/0//T/9P/0//T/9P/0//T/9PEAA==", "data:image/webp;base64,UklGRngCAABXRUJQVlA4TGsCAAAv58MxED8hEEjyF55gh5mffcVt28bZ2E7vu6/u04T1B/EAbAgRFcKF44JoIBYEoCKCEACAACIEQsAhSZIkRZJ6mZm5oMPs/28c3OrMvPghI/o/Aad2P/khpiX+fXka7lebBAb6drTeaSFhgRQ+HatnAmJaovrhwUg9/KiKgQnl10fj9PibhZEJUv5+Pkov/lgIiaFI6esxeqOFmJpI4fshsgoxN1HLEfKsYnSCfhofd8H83P01Ot8VAxTP7mNTns1QLB0ZLckQkd1xcUdMUXRzVNwUcxT085i4CWbp5r8R+akYprjreOhunmKVo2GV5Ino5li4KSYqujgSLoqZCvplHFwFc3WVUXAXgxV3HQUxWrH2MdjLdEXXEViVdBFd+rco5ito7zYxZFf7dhZDFs/2DDFmka1fikGLLr1aDVtw6dMqZI2iPdrFwN3sT4mBi2VvECMX2fqiGLro1pPV4AW3jgi5o9gPMXzPvRDDF6sPYvyiPRADGG2fMUzrhAwCaRvmMFbLkBxSql2KQYzSKsUoRmmTYBiDtEgMZKQ9YiRjtQZjmWqMpBLaFjGW0ZaAwQy2A8MZW4HxjG0wommBJBR6eWJEo5cGhjR4WRjUeEmY1VwOZjV6KcY1ehkQV4KXgJGNx8PQxsOZ20czt/FYJjceyeyG4xjfHMUA5xhm+BHMcPx/pjj8L4Oc/2OU8z8Mc+7PPL8v8xzvx0SHlNP7MNXvZq7fxWS/ndHObQx3bjLfrzPhr5jxp5PT/9P/0//T/9P/0//T/9P/0//T/9P/0//T/9P/0//T/9P/0//T/9P/0//T/9P/0//T/9PEAA==", "data:image/webp;base64,UklGRngCAABXRUJQVlA4TGsCAAAv58MxED8hEEjyR9trhzGfacVt28bZ2E7vu6/u04T1B/EAbAgRFcKF44JoIBYEoCKCEACAACIEQsAhSZIkRZJ6mZm5oMPs/28c3OrMvPghI/o/Aad2P/khpiX+fXka7lebBAb6drTeaSFhgRQ+HatnAmJaovrhwUg9/KiKgQnl10fj9PibhZEJUv5+Pkov/lgIiaFI6esxeqOFmJpI4fshsgoxN1HLEfKsYnSCfhofd8H83P01Ot8VAxTP7mNTns1QLB0ZLckQkd1xcUdMUXRzVNwUcxT085i4CWbp5r8R+akYprjreOhunmKVo2GV5Ino5li4KSYqujgSLoqZCvplHFwFc3WVUXAXgxV3HQUxWrH2MdjLdEXXEViVdBFd+rco5ito7zYxZFf7dhZDFs/2DDFmka1fikGLLr1aDVtw6dMqZI2iPdrFwN3sT4mBi2VvECMX2fqiGLro1pPV4AW3jgi5o9gPMXzPvRDDF6sPYvyiPRADGG2fMUzrhAwCaRvmMFbLkBxSql2KQYzSKsUoRmmTYBiDtEgMZKQ9YiRjtQZjmWqMpBLaFjGW0ZaAwQy2A8MZW4HxjG0wommBJBR6eWJEo5cGhjR4WRjUeEmY1VwOZjV6KcY1ehkQV4KXgJGNx8PQxsOZ20czt/FYJjceyeyG4xjfHMUA5xhm+BHMcPx/pjj8L4Oc/2OU8z8Mc+7PPL8v8xzvx0SHlNP7MNXvZq7fxWS/ndHObQx3bjLfrzPhr5jxp5PT/9P/0//T/9P/0//T/9P/0//T/9P/0//T/9P/0//T/9P/0//T/9P/0//T/9P/0//T/9PEAA=="];
 const floorUrl=n=>FLOOR_INLINE[n]||`room/floor-${n}.webp?g12`;
 // the background pictures a room needs (same urls renderRoom uses)
-function roomBgUrls(room){const r=validRoom(room||{});if(!r.set&&r.wall===-1)return [floorUrl(r.floor),`room/view-${r.view}.webp`];return r.set?[`${r.set===19?"room/wash.svg":`room/set/set-${r.set}.webp?r4`}`,`room/view-${r.view}.webp`]:[`${floorUrl(r.floor)}`,`${r.wall===34?"room/arch.svg":`room/wall-${r.wall}.webp?g6`}`,`room/view-${r.view}.webp`];}
+function roomBgUrls(room){const r=validRoom(room||{});if(!r.set&&r.wall===-1)return [floorUrl(r.floor),`room/view-${r.view}.webp`];return r.set?[`${r.set===19?"room/wash.svg":`room/set/set-${r.set}.webp?r4`}`,`room/view-${r.view}.webp`]:[`${floorUrl(r.floor)}`,`${r.wall===34?"room/arch.svg":`room/wall-${r.wall}.webp?g6${r.wall===13?'c':''}`}`,`room/view-${r.view}.webp`];}
 function preloadRoom(room){for(const u of roomBgUrls(room)) bgLoad(u);}
 addEventListener('load',()=>setTimeout(()=>{try{preloadRoom(player.room);}catch{}},600));
 function roomImage(){
@@ -3978,7 +3978,7 @@ function renderRoom(box,room,look,favorite,guest,previewView=false){
     bgSwap(box,`url(${room.set===19?"room/wash.svg":`room/set/set-${room.set}.webp?r4`}),url(room/view-${room.view}.webp)`,'100% 100%,cover','center,center 25%');
   }else{
   const full=WALL_FULL.has(room.wall);
-  bgSwap(box,`url(${floorUrl(room.floor)}),url(${room.wall===34?"room/arch.svg":`room/wall-${room.wall}.webp?g6`})`+(sky?`,url(room/view-${room.view}.webp)`:''),sky?(full?'100% auto,100% 100%,cover':'100% auto,100% 100%,82.2% 67.7%'):'',sky?(full?'bottom,center,center 25%':'bottom,center,50% 12.4%'):'');
+  bgSwap(box,`url(${floorUrl(room.floor)}),url(${room.wall===34?"room/arch.svg":`room/wall-${room.wall}.webp?g6${room.wall===13?'c':''}`})`+(sky?`,url(room/view-${room.view}.webp)`:''),sky?(full?'100% auto,100% 100%,cover':'100% auto,100% 100%,82.2% 67.7%'):'',sky?(full?'bottom,center,center 25%':'bottom,center,50% 12.4%'):'');
   }
   box.replaceChildren();
   if(openView&&room.set){
@@ -5762,7 +5762,7 @@ function portraitBg(el,room){
   const r=validRoom(room||{}), sky=WALL_SKY.has(r.wall);
   if(r.set)bgSwap(el,`url(${r.set===19?"room/wash.svg":`room/set/set-${r.set}.webp?r4`}),url(room/view-${r.view}.webp)`,'cover,cover','center,center 25%');
   else if(r.wall===-1)bgSwap(el,`url(${floorUrl(r.floor)}),url(room/view-${r.view}.webp)`,'auto 34%,cover','bottom,center 20%');
-  else bgSwap(el,`url(${floorUrl(r.floor)}),url(${r.wall===34?"room/arch.svg":`room/wall-${r.wall}.webp?g6`})`+(sky?`,url(room/view-${r.view}.webp)`:''),sky?'auto 34%,cover,cover':'auto 34%,cover',sky?'bottom,center,center 20%':'bottom,center');
+  else bgSwap(el,`url(${floorUrl(r.floor)}),url(${r.wall===34?"room/arch.svg":`room/wall-${r.wall}.webp?g6${r.wall===13?'c':''}`})`+(sky?`,url(room/view-${r.view}.webp)`:''),sky?'auto 34%,cover,cover':'auto 34%,cover',sky?'bottom,center,center 20%':'bottom,center');
   el.style.backgroundRepeat='no-repeat';
 }
 function showCardRoom(){
@@ -5791,7 +5791,7 @@ async function roomBackdrop(c,W,H,room,portrait){
   if(r.set){drawCover(c,await loadImg(`room/view-${r.view}.webp`),W,H,.25);drawCover(c,await loadImg(`${r.set===19?"room/wash.svg":`room/set/set-${r.set}.webp?r4`}`),W,H,.5);return;}
   if(r.wall===-1)drawCover(c,await loadImg(`room/view-${r.view}.webp`),W,H,portrait ? .2 : .25);
   else if(sky){const v=await loadImg(`room/view-${r.view}.webp`);if(v){if(portrait) drawCover(c,v,W,H,.2);else if(WALL_FULL.has(r.wall)) drawCover(c,v,W,H,.25);else c.drawImage(v,W*.089,H*.04,W*.822,H*.677);}}
-  const wl=r.wall===-1?null:await loadImg(`${r.wall===34?"room/arch.svg":`room/wall-${r.wall}.webp?g6`}`), fl=await loadImg(`${floorUrl(r.floor)}`);
+  const wl=r.wall===-1?null:await loadImg(`${r.wall===34?"room/arch.svg":`room/wall-${r.wall}.webp?g6${r.wall===13?'c':''}`}`), fl=await loadImg(`${floorUrl(r.floor)}`);
   if(portrait){drawCover(c,wl,W,H,.5);if(fl){const h=H*.34,w=fl.width*h/fl.height;c.drawImage(fl,(W-w)/2,H-h,w,h);}}
   else{if(wl) c.drawImage(wl,0,0,W,H);if(fl){const h=fl.height*W/fl.width;c.drawImage(fl,0,H-h,W,h);}}
 }
