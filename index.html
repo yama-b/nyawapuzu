@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="にゃわパズ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#e3f6ff">
-<meta name="nyawa-build" content="a972f72">
+<meta name="nyawa-build" content="a70a5e0">
 <title>にゃわパズ</title>
 <script>
 // ---- 自分のサイト版（GitHub Pages）用：claude.ai の外では、保存とみんな機能を Firebase で動かす ----
@@ -1885,7 +1885,7 @@ html body #arrow-pz #ac-close:active{filter:drop-shadow(1px 1px 2px #6a96bd70);t
   <button class="home-promo" id="home-promo" type="button" hidden><img alt=""></button>
   <div class="first-steps" id="first-steps" hidden><img src="ui/first-steps.webp" width="900" height="442" alt="初めての方へ　1. パズルで遊んでコインをためよう　2. コインでガチャを回して、服や家具をゲット　3. 着せ替えやお部屋を、好きなように飾ろう"></div>
   <img class="home-team-logo" src="ui/chomu-banner.webp" width="800" height="183" alt="ちょむGAMES">
-  <div class="home-dancer" id="home-dancer" role="button" tabindex="0" aria-label="アバターのダンス設定" hidden><canvas class="hd-low" width="800" height="1020"></canvas><canvas class="hd-up" width="800" height="1020"></canvas></div>
+  <div class="home-dancer" id="home-dancer" role="button" tabindex="0" aria-label="アバターのダンス設定" hidden><canvas class="hd-low" width="400" height="510"></canvas><canvas class="hd-up" width="400" height="510"></canvas></div>
   <div class="hd-bubble" id="hd-bubble" role="button" tabindex="-1" hidden></div>
 </section>
 <div class="layout" id="play-area" hidden>
@@ -2775,7 +2775,7 @@ window.nyanAsk=(onYes,text='保存されていませんが大丈夫ですか？'
   if(!d.open) d.showModal();
 };
 </script>
-<script src="owner-avatar.js?v=611"></script>
+<script src="owner-avatar.js?v=612"></script>
 <script>
 const cats = [
   {name:'茶トラ', tile:'#ffaca3', fur:'#ffc894', ink:'#b76741', ear:'#ffe3bd'},
@@ -8978,9 +8978,10 @@ dialog#gender-pick>.gp-shadow{filter:drop-shadow(3px 4px 3px #6a96bd70)!importan
   const KEY='nyan-dancer', box=document.getElementById('home-dancer'), low=box.querySelector('.hd-low'), up=box.querySelector('.hd-up');
   let cfg={on:true,d:1};try{Object.assign(cfg,JSON.parse(localStorage.getItem(KEY))||{});}catch{}
   const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(cfg));}catch{}};
-  const W=800,H=1020, SPLIT=Math.round(H*.66), F=Math.round(H*.05);
+  // owner 12/26 iPad 「トップページのアバターもカクついてる」: half-size canvases (the dancer is at most ~190px wide), 4x fewer pixels to redraw at each blink and to move every frame
+  const W=400,H=510, SPLIT=Math.round(H*.66), F=Math.round(H*.05);
   const src=Object.assign(document.createElement('canvas'),{width:W,height:H}), shut=Object.assign(document.createElement('canvas'),{width:W,height:H});
-  let artTop=0, artBot=1004, artL=120;
+  let artTop=0, artBot=502, artL=60;
   // owner 12/18: as big as fits between the ガチャ banner and the ちょむGAMES logo line (never over the banner)
   function fit(){
     const promo=document.getElementById('home-promo'), pr=promo&&!promo.hidden&&promo.getClientRects().length?promo.getBoundingClientRect():null;
