@@ -214,7 +214,7 @@
     c=document.createElement('canvas');c.width=a[7];c.height=a[8];c.box=[a[5],a[6],a[3],a[4]];c.ready=false;images.set(key,c);
     // owner 12/26 iPad 「洋服が全然表示されなかった」: every cut-out part is a full 800x1020 picture (3MB); they were all kept forever, so after
     // a few lists Safari ran out of picture memory and drew nothing. Keep only the 16 used most recently (the others are cut again when needed).
-    atlasUsed.add(key);while(atlasUsed.size>16){const old=atlasUsed.values().next().value;atlasUsed.delete(old);images.delete(old);}
+    atlasUsed.add(key);while(atlasUsed.size>32){const old=atlasUsed.values().next().value;atlasUsed.delete(old);images.delete(old);}
     let sh=sheets.get(a[0]);
     if(!sh){sh=new Image();sh.src=a[0]+'?v62';sheets.set(a[0],sh);}
     const cut=()=>{c.getContext('2d').drawImage(sh,a[1],a[2],a[3],a[4],a[5],a[6],a[3],a[4]);c.ready=true;};
@@ -952,7 +952,7 @@
     // owner 12/25 軽く: keep by pixel budget (was 16 entries); owner 12/26 iPad blank lists: budget lowered again (5M px / 24) to save Safari picture memory — small avatars + their blink frames no longer push each other out and get rebuilt every blink
     cache.set(stamp,out);
     {let px=0;for(const v of cache.values()) px+=v?v.width*v.height:0;
-     while((px>5e6||cache.size>24)&&cache.size>2){const k=cache.keys().next().value,v=cache.get(k);px-=v?v.width*v.height:0;cache.delete(k);}}
+     while((px>10e6||cache.size>48)&&cache.size>2){const k=cache.keys().next().value,v=cache.get(k);px-=v?v.width*v.height:0;cache.delete(k);}}
     return out;
   }
   const crops={
@@ -967,7 +967,7 @@
     for(const c of document.querySelectorAll('canvas')){
       const l=c.lastLook;
       // owner 12/18: every screen blinks (profile icon, card, みんなのコーデ…), not only the big ones
-      if(!l||l.illust||l.blink||c.width<100||!c.isConnected||!c.getClientRects().length) continue;
+      if(!l||l.illust||l.blink||c.width<100||!c.isConnected||c.closest('.wardrobe-option')||!c.getClientRects().length) continue;  // owner 12/26 iPad/iPhone 「急に重く」: the small pictures in the dress-up lists don't blink (each blink re-drew 2 whole avatars, all the time)
       const r=c.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight||r.width<50) continue;
       if(!blinkAt.has(c)){blinkAt.set(c,now+1500+Math.random()*3000);continue;}
       if(now<blinkAt.get(c)) continue;
@@ -1624,7 +1624,9 @@
     // also once on the home screen a little after the app starts, so even the first tap on 前髪 is quick (kept pictures make later starts cheap)
     {let n=0;const t=setInterval(()=>{if(++n>40||warmed) return clearInterval(t);if(!document.hidden&&document.body.dataset.screen!=='play'&&!document.querySelector('dialog[open]')){clearInterval(t);prewarmHair();}},5000);}
     function showTab(){
-      clearTimeout(showTab.warm);showTab.warm=setTimeout(()=>{if(editor.open||editor.closest("dialog[open]")) prewarmHair();},1500);
+      // owner 12/26 「急に重く」: the hair lists are made ahead only after 5s with no touches (it re-drew ~50 avatars after every pick, while she was still dressing)
+      clearTimeout(showTab.warm);showTab.warm=setTimeout(function w(){if(Date.now()-(window.__lastTouch||0)<5000){showTab.warm=setTimeout(w,2000);return;}if(editor.open||editor.closest("dialog[open]")) prewarmHair();},5000);
+      if(!showTab.tw){showTab.tw=1;addEventListener('pointerdown',()=>{window.__lastTouch=Date.now();},{capture:true,passive:true});}
       refreshFresh();
       syncDyes(draft);
       const accessoryTab=active==='hat'||active==='hairacc';
